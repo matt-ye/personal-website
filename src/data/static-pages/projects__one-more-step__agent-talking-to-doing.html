@@ -1,0 +1,247 @@
+<!-- 由 Second Brain 的 slides/build_html.py 產生；改內容請回原處重新產生，不要手改。 -->
+<style is:global>
+
+.otd{--bg:#111418;--panel:#1b2027;--line:#2c333d;--fg:#e6eaf0;--dim:#9aa5b1;--acc:#3ccb8a;--accd:#1f8a5b;
+  box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;line-height:1.5;
+  width:100%;height:100dvh;min-height:420px;overflow:hidden;position:relative}
+.otd *,.otd *::before,.otd *::after{box-sizing:border-box}
+.otd-top{display:flex;align-items:baseline;gap:12px;padding:10px 16px 6px;flex-wrap:wrap}
+.otd-name{font-size:16px;font-weight:700;margin:0}
+.otd-where{font-size:14px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.otd-progress{display:flex;gap:4px;padding:0 16px 8px}
+.otd-seg{flex:var(--n) 1 0;min-width:0;border:0;padding:0;background:none;color:var(--dim);cursor:pointer;text-align:left;font:inherit}
+.otd-seg-bar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.otd-seg-fill{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .2s}
+.otd-seg-name{display:block;font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otd-seg[aria-current="true"] .otd-seg-name{color:var(--fg);font-weight:700}
+.otd-seg:focus-visible,.otd-btn:focus-visible,.otd-thumb:focus-visible,.otd-stage:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.otd-stage{flex:1 1 auto;min-height:0;overflow:auto;display:flex;background:#0b0d10;touch-action:pan-x pan-y;position:relative}
+.otd-stage.otd-zoomed{cursor:grab}
+.otd-stage.otd-drag{cursor:grabbing}
+.otd-frame{margin:auto;flex:0 0 auto;display:block;background:#fff;user-select:none;-webkit-user-drag:none;box-shadow:0 2px 18px rgba(0,0,0,.45)}
+.otd-video{margin:auto;flex:0 0 auto;display:block;background:#000;max-width:100%;max-height:100%}
+.otd-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+.otd-btn{min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#232a33;color:var(--fg);
+  font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.otd-btn:hover{background:#2c3540}
+.otd-btn:disabled{opacity:.4;cursor:default}
+.otd-btn-main{background:var(--accd);border-color:var(--accd);font-weight:700;min-width:64px}
+.otd-btn-main:hover{background:#27a36c}
+.otd-page{min-width:96px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.otd-step{display:block;font-size:12px;color:var(--dim)}
+.otd-gap{width:10px}
+.otd-grp{display:inline-flex;align-items:center;gap:6px}
+.otd-zoom{min-width:52px;text-align:center;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.otd-grid{position:absolute;inset:0;background:rgba(11,13,16,.97);overflow:auto;padding:16px;z-index:5}
+.otd-grid[hidden]{display:none}
+.otd-grid-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;gap:12px}
+.otd-grid-title{font-size:16px;font-weight:700;margin:0}
+.otd-grid-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.otd-thumb{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px;cursor:pointer;color:var(--fg);font:inherit;text-align:left}
+.otd-thumb img{display:block;width:100%;aspect-ratio:16/9;background:#fff;border-radius:4px}
+.otd-thumb span{display:block;font-size:12px;margin-top:4px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otd-thumb[aria-current="true"]{border-color:var(--acc)}
+.otd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.otd:fullscreen{height:100vh}
+.otd:fullscreen .otd-top{padding-top:6px}
+@media (max-width:640px){
+  .otd-top{padding:8px 10px 4px}.otd-name{font-size:14px}.otd-where{font-size:12px}
+  .otd-progress{padding:0 10px 6px;gap:3px}.otd-seg-name{display:none}
+  .otd-bar{gap:4px;padding:6px}.otd-btn{padding:0 8px;font-size:14px}.otd-btn .otd-lab{display:none}
+  .otd-gap{width:2px}.otd-page{min-width:72px}.otd-grid-list{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.otd-seg-fill{transition:none}}
+
+body{margin:0;background:#111418;color:#e6eaf0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;line-height:1.75}.otd-intro,.otd-text{max-width:860px;margin:0 auto;padding:28px 20px 20px}.otd-intro h1{font-size:clamp(26px,5vw,38px);line-height:1.3;margin:6px 0 14px}.otd-intro p{margin:0 0 10px;font-size:17px}.otd-kicker,.otd-meta{color:#9aa5b1;font-size:14px!important}.otd-intro a,.otd-text a{color:#3ccb8a}.otd-text{padding-top:24px;padding-bottom:56px}.otd-text h2{font-size:20px;margin:0 0 8px}.otd-text summary{cursor:pointer;font-size:16px;padding:8px 0}.otd-text ol{list-style:none;padding:0;margin:12px 0 0}.otd-text li{padding:10px 0;border-top:1px solid #2c333d;font-size:15px;color:#c9d1d9}.otd-text li strong{color:#e6eaf0}.otd{max-width:1280px;margin:0 auto;height:min(100dvh,max(420px,calc(min(100vw,1280px)*0.5625 + 150px)))}.otd:fullscreen{max-width:none;height:100vh}
+</style>
+<header class="otd-intro">
+<p class="otd-kicker"><a href="/projects/one-more-step/">One More Step</a>　演講投影片</p>
+<h1>讓你的 Agent 從會說到會做</h1>
+<p>臺大職能治療學系為了把 AI 導入教學與研究，辦了一系列講座。這一場由我分享自己的使用經驗：怎麼把研究者常做的文獻檢索與資料萃取，交給 Agent 定期去做；過程中學到的東西，又怎麼留下來變成知識庫。</p>
+<p class="otd-meta">2026 年 12 月 2 日｜臺大醫學院職能治療學系 AI 系列講座｜講者：葉淨維</p>
+<p class="otd-meta">圖、範本與程式都在公開的資源 repo：<a href="https://github.com/matt-ye/ot-ai-resources">matt-ye/ot-ai-resources</a>。下方是 HTML 版投影片，可用方向鍵或按鈕換頁，也能縮放與全螢幕。</p>
+</header>
+<div class="otd" id="otd"><div class="otd-top"><p class="otd-name">讓你的 Agent 從會說到會做</p><span class="otd-where"></span></div><nav class="otd-progress" aria-label="段落進度"><button type="button" class="otd-seg" data-a="seg" data-k="0" style="--n:10" aria-label="跳到段落：開場"><span class="otd-seg-bar"><span class="otd-seg-fill"></span></span><span class="otd-seg-name">開場</span></button><button type="button" class="otd-seg" data-a="seg" data-k="1" style="--n:1" aria-label="跳到段落：轉場"><span class="otd-seg-bar"><span class="otd-seg-fill"></span></span><span class="otd-seg-name">轉場</span></button><button type="button" class="otd-seg" data-a="seg" data-k="2" style="--n:4" aria-label="跳到段落：① 發想與規劃"><span class="otd-seg-bar"><span class="otd-seg-fill"></span></span><span class="otd-seg-name">① 發想與規劃</span></button><button type="button" class="otd-seg" data-a="seg" data-k="3" style="--n:11" aria-label="跳到段落：② 協作開發"><span class="otd-seg-bar"><span class="otd-seg-fill"></span></span><span class="otd-seg-name">② 協作開發</span></button><button type="button" class="otd-seg" data-a="seg" data-k="4" style="--n:7" aria-label="跳到段落：③ 留下來"><span class="otd-seg-bar"><span class="otd-seg-fill"></span></span><span class="otd-seg-name">③ 留下來</span></button><button type="button" class="otd-seg" data-a="seg" data-k="5" style="--n:7" aria-label="跳到段落：④ 下一個專案"><span class="otd-seg-bar"><span class="otd-seg-fill"></span></span><span class="otd-seg-name">④ 下一個專案</span></button></nav><div class="otd-stage" tabindex="0" aria-label="投影片，可用左右方向鍵換頁"></div><div class="otd-bar" role="toolbar" aria-label="投影片控制"><button type="button" class="otd-btn" data-a="grid" aria-label="總覽">▦<span class="otd-lab">總覽</span></button><span class="otd-gap"></span><span class="otd-grp"><button type="button" class="otd-btn otd-btn-main" data-a="prev" aria-label="上一頁">‹<span class="otd-lab">上一頁</span></button><span class="otd-page" aria-hidden="true"></span><button type="button" class="otd-btn otd-btn-main" data-a="next" aria-label="下一頁"><span class="otd-lab">下一頁</span>›</button></span><span class="otd-gap"></span><span class="otd-grp"><button type="button" class="otd-btn" data-a="zout" aria-label="縮小">－</button><span class="otd-zoom" aria-hidden="true">100%</span><button type="button" class="otd-btn" data-a="zin" aria-label="放大">＋</button></span><button type="button" class="otd-btn" data-a="zfit" aria-label="符合畫面">⤢<span class="otd-lab">符合</span></button><button type="button" class="otd-btn" data-a="fs" aria-label="全螢幕">⛶<span class="otd-lab">全螢幕</span></button></div><div class="otd-grid" hidden><div class="otd-grid-head"><p class="otd-grid-title">全部投影片</p><button type="button" class="otd-btn" data-a="gclose" aria-label="關閉總覽">✕<span class="otd-lab">關閉</span></button></div><div class="otd-grid-list"></div></div><p class="otd-sr" aria-live="polite"></p></div>
+<section class="otd-text">
+<h2>投影片文字</h2>
+<details>
+<summary>展開 40 頁投影片上的文字（給螢幕報讀與搜尋用）</summary>
+<ol>
+<li><strong>第 1 頁｜讓你的 Agent 從會說到會做</strong><br>AI 系列講座｜臺大醫學院職能治療學系；National Taiwan University, College of Medicine, School of Occupational Therapy；2026 年 12 月 2 日 (三) 12:00–13:10｜公衛 431 教室 (Public Health Building 431)；Take Your Agent from Talking to Doing；葉淨維　Ching-Wei Ye；博士生；資源 repo；圖、範本、程式 都在這裡</li>
+<li><strong>第 2 頁｜同樣的指令「幫我追蹤中風上肢訓練的新論文」</strong><br>會說；幫我追蹤…的新論文；找到 3 篇：；示意；下個月要再問一次；會做；每月自己跑、自己開單</li>
+<li><strong>第 3 頁｜Agent 能做多少， 取決於你知道多少、寫下多少</strong><br>Agent 能做多少，；取決於你知道多少、寫下多少</li>
+<li><strong>第 4 頁｜周哈里窗：自己 × 他人</strong><br>Luft &amp; Ingham (1955)；Luft (1969)；他人知道；他人不知道；自己知道；自己 不知道；開放區；你知道、別人也知道；隱藏區；你知道，沒讓別人知道；盲點區；別人看得到，你看不到；未知區；兩邊都還不知道；揭露；回饋</li>
+<li><strong>第 5 頁｜把「他人」換掉，問自己： 我知不知道自己知道？</strong><br>把「他人」換掉，問自己：；我知不知道自己知道？；自己 × 他人；知識 × 覺察</li>
+<li><strong>第 6 頁｜知識 × 覺察</strong><br>Rumsfeld (2002)；Polanyi (1966)；Dunning (2011)；我意識到；我沒意識到；我知道；我不知道；已知的已知；說得出、寫得下來；未覺察的已知；做得到，說不出為什麼；已知的未知；知道自己不會；未知的未知；不知道自己不會；知識邊界；覺察邊界</li>
+<li><strong>第 7 頁｜把「他人」換成 Agent 自己 × 他人</strong><br>把「他人」換成 Agent；自己 × 他人；我 × Agent</li>
+<li><strong>第 8 頁｜我 × Agent</strong><br>Agent 知道；Agent 不知道；我知道；我不知道；開放區；寫下的規則、說明書、卡片＋Agent 的一般知識；隱藏區；你會、但沒寫下的工作流；盲點區；專家做法 Agent 見過、 你沒見過；未知區；兩邊都不知道；Agent 能照做的，只有這一格；寫下來；Agent 查，你驗證；一起做</li>
+<li><strong>第 9 頁｜三種流動，各推一條邊界</strong><br>流動；推哪條邊界；等一下在哪一段看到；寫下來；隱藏 → 開放；覺察邊界；① 把自己的做法寫下來；Agent 查，你驗證；盲點 → 開放；知識邊界；② 途中遇到的「原來不只」；一起做；未知 → 開放；兩條一起推；② 跟 Agent 把它做出來</li>
+<li><strong>第 10 頁｜底層循環：會說、會做、一起學</strong><br>你寫下知道的；Agent 去做；碰到盲點與未知；你學到新東西；寫下更多；會說 → 會做 → 一起學</li>
+<li><strong>第 11 頁｜用一個專案走一遍這個持續迭代的循環</strong><br>① 發想與規劃 把常做的事寫成排程；② 協作開發 跟 Agent 把它做出來；③ 留下來 把學到的存成知識庫；④ 下一個專案 留下的再用一次；再走一圈；規劃・研究；取材・開發・驗證；知識庫；迭代；灰字：資源 repo 流程圖裡對應的段落</li>
+<li><strong>第 12 頁｜以文獻回顧中最繁瑣的部分為例</strong><br>隱藏區；我原本手動在做的；查新論文；一篇篇篩；追全文；在全文裡找可用的數值；複製貼上到表格（N、M、SD、效果量、研究設計）；我想要的；Agent 定期查、回報可用的文章；我決定收哪幾篇；Agent 追全文；LLM 萃取數值，填進表格；我做最後檢查</li>
+<li><strong>第 13 頁｜先把自己的做法寫下來</strong><br>隱藏 → 開放；定主題；寫檢索式；定期查；篩；追全文；找可用
+數值；記下來；直覺在做，做得很順，但判斷標準不一定有寫下來</li>
+<li><strong>第 14 頁｜把做法寫成專案說明書，人點頭才開工</strong><br>隱藏 → 開放；程式；LLM；人（★ human in the loop）；API 或工具；人 ★；定題目與 檢索範圍；LLM；寫出專案說明書；高階模型；人 ★；補上何時停、 怎樣算完成、 花多少錢；人 ★；資料分級 分配模型；高階判斷／便宜量產；人 ★；點頭才開工；說明書寫清楚三件事：做什麼、何時停、怎樣算完成</li>
+<li><strong>第 15 頁｜四個實作中碰到的「原來不只」</strong><br>盲點 → 開放；檢索詞；不只 PICO；取全文；不只一個管道；排程；不只 Agent 內建的；判讀；不一定要付費；這四件事，都是做了才知道</li>
+<li><strong>第 16 頁｜問題長什麼樣，就用什麼框架</strong><br>盲點 → 開放；Munn et al. (2018)；Cochrane Handbook §4.4.2；你想問的；用這個框架；介入有沒有效；PICO；多少人有；CoCoPop；暴露和結果有沒有關聯；PEO／PECO；診斷準不準；PIRD；另有測量特性、經驗與感受、實驗操弄與機制三種</li>
+<li><strong>第 17 頁｜取全文：先抓開放的，抓不到才換人</strong><br>盲點 → 開放；程式；LLM；人（★ human in the loop）；API 或工具；程式；檢索候選；PubMed E-utilities；Europe PMC；OpenAlex；程式；DOI 比對、 去重；Crossref；NCBI 編號轉換；程式；抓開放取用 全文；PMC 開放資料桶；Unpaywall；出版社官方 API；人 ★；校內 VPN 館際合作；程式；檢查檔案 對不對、 分四級；人 ★；看有疑問的 檔案；這一段不需要 LLM；拿到的檔案進 Zotero，筆記連回條目</li>
+<li><strong>第 18 頁｜排程：你不在，它也在跑</strong><br>盲點 → 開放；固定步驟寫成程式；每月 1 號自己跑；跑完開成工作單；原本以為：只能用 Agent 產品內建的排程</li>
+<li><strong>第 19 頁｜判讀：不一定要付費</strong><br>盲點 → 開放；NVIDIA NIM、Groq、Cloudflare Workers AI；原本以為；要訂閱付費的 API；後來發現；有免費額度的服務就夠；三家輪流試，一家成功就停；都失敗就全部列出，不漏</li>
+<li><strong>第 20 頁｜整條文獻檢索流程，每一步由誰執行</strong><br>開放區；定主題；寫檢索式 人核准；每月查 Europe PMC；篩選；開工作單；讀、決定 追哪幾篇；人；LLM；程式；LLM；程式；人；公開 repo＋免費額度內，不用另外付費</li>
+<li><strong>第 21 頁｜你不用會寫程式，但要會寫「怎樣算完成目標」</strong><br>未知 → 開放；以論文資料萃取，用於 systematic review &amp; meta-analysis 為例；開發：做出萃取管線；人 ★；開工作單 寫怎樣算完成；GitHub Issues；LLM；寫程式 提示與欄位；Claude Code；程式；測試、防止 重複執行、 中斷可接續；GitHub Actions；人 ★；審查後合併；GitHub；LLM；小批試跑 只看方向；便宜模型；LLM；全批萃取；便宜模型；驗證：萃取完之後怎麼確認；LLM；換一條路再做一次 拿無關論文測試；便宜模型；程式；兩條路的結果比對；Python；LLM；沒參與的代理重算；人 ★；抽查原文、做決定；程式；通過才更新數字；Python；程式；LLM；人（★ human in the loop）；API 或工具</li>
+<li><strong>第 22 頁｜以本專案其中一張工作單為例</strong><br>未知 → 開放；要做什麼；做到哪裡算完成；做完對著標準驗</li>
+<li><strong>第 23 頁｜讓 Agent 動手：權限與空間</strong><br>未知 → 開放；Agent 想執行這個指令：；git push origin issue-5-radar；要讓它做嗎？；允許這一次；這類都允許；不允許；示意；只在專案資料夾裡動；多放一步，都要我點頭；改動先留在分支；挑工具也看這三件事：看得懂它在做什麼、活動範圍有限、權限由你決定</li>
+<li><strong>第 24 頁｜多 Agent 平行開發和協作時： 不能球員又兼裁判，分開執行者與驗證者</strong><br>未知 → 開放；LLM；主代理拆題目 寫交辦單；高階模型；LLM；子代理 平行查資料；PubMed E-utilities；Europe PMC；網頁搜尋；LLM；主代理抽驗；LLM；沒參與的代理 查核；人 ★；決定採納哪些；分工不重疊；規定回報格式；寫的代理不審自己；子代理的回報不算驗收；程式；LLM；人（★ human in the loop）；API 或工具</li>
+<li><strong>第 25 頁｜開發任務驗證後，由人來把關合併</strong><br>未知 → 開放；每次推送自動測試；改了什麼看得到、退得回；合併這一下由人按</li>
+<li><strong>第 26 頁｜把做法存起來</strong><br>未知 → 開放；每次重講一遍；（沒有任何前文）；新對話：一片空白；寫成檔案，下次直接用；規範檔，開工先讀；SOP，遇到這類事才讀；skill，做法加腳本包成一包；SOP：連結驗證與來源查核；何時讀這份：要查核引用來源時；示意；seo-aeo-audit/；SKILL.md　說明；scripts/　腳本；test/　測試；skill 例：github.com/matt-ye/yaeo</li>
+<li><strong>第 27 頁｜開放區 Agent 每次新對話都從零開始</strong><br>開放區；Agent 每次新對話都從零開始；若沒留下紀錄，半年後你還是從零用 AI</li>
+<li><strong>第 28 頁｜傳統要 Agent 更新記憶檔的做法和限制</strong><br>開放區；一開始；規則寫進記憶檔；流程寫成 SOP；後來；記憶檔越寫越長；SOP 多到讀不到對的那份；context 視窗；記憶檔＋一份份 SOP；剩這些；全塞進去，反而記不住</li>
+<li><strong>第 29 頁｜從專家管理 Agent 記憶與上下文的作法中獲得啟發</strong><br>盲點 → 開放；Karpathy (2026)；Balakrishnan (2026)；Ministry of Foreign Affairs, Singapore (2026)；Andrej Karpathy：LLM Wiki；OpenAI 創始成員、前 Tesla AI 總監；為什麼需要；LLM 每次提問都從零拼湊， 知識沒有累積；怎麼做；知識寫成一篇篇 Markdown， 持續累積；LLM 維護，人挑資料、問問題；維文：外交官的第二大腦；新加坡外交部長，退休眼科醫師；為什麼需要；外交工作資訊過載， 要記住各國背景與每個人；怎麼做；自己組裝工具，讓助理跨對話記得；介面用 Obsidian</li>
+<li><strong>第 30 頁｜三種工具幫你建置知識庫</strong><br>開放區；Obsidian 卡片與目錄 （Markdown）；Zotero 文獻與 PDF；Google Drive 備份原始大檔；連回條目；指向原檔；卡片只記重點原則，原檔留在原處</li>
+<li><strong>第 31 頁｜知識卡怎麼寫進去：AI 提議，人核准才建</strong><br>開放區；程式；LLM；人（★ human in the loop）；API 或工具；程式；原檔轉文字；Python；本機轉錄；LLM；整理重點 提議建卡；人 ★；核准建卡；LLM；寫卡 一張一個主張；Claude Code；程式；格式自動檢查 缺欄位就退回；存檔後自動檢查；人 ★；審 AI 寫的 草稿；Obsidian；AI 寫的卡先當草稿，人審過才算數</li>
+<li><strong>第 32 頁｜Agent 存取知識卡的觸發流程</strong><br>開放區；CLAUDE.md 或 memory.md（規範檔） …/knowledge_base/ 有知識庫，需要時可查；用得到時才往下讀；MOC.md（目錄） 說明各主題資料夾放了什麼；用指令搜尋關鍵字，不整包讀進來；主題資料夾 依知識類型存放知識卡（card.md）；只打開找到的那一張；知識卡 一張寫一個重點原則，附理由和證據；題目明確時 直接搜尋；Agent 自己判斷何時讀，不佔 context；context 視窗（示意）；系統與工具；規範檔；目錄；用到的那張卡；對話；剩餘空間 其他卡片沒進來</li>
+<li><strong>第 33 頁｜現場：Agent 自己找到那張卡</strong><br>開放區；&gt; 統合分析的限制段，要先寫哪幾件事？；搜尋　統合分析｜meta-analysis｜限制段；讀檔　cards/學術寫作/統合分析限制段先寫這四件事.md；回答　四件事與寫法，附出處，標明是 AI 草稿；預演紀錄｜三次相同，約 13 秒；現場看三件事；有沒有用搜尋；開了幾張卡；花了多久；庫裡有 7 張卡；規範檔 開工時自動載入；搜尋 用關鍵字找檔案；讀卡片 只開一張；回答 附出處與提醒</li>
+<li><strong>第 34 頁｜每次循環走完，留下什麼？</strong><br>開放區往外長；知識卡；skill 與規範；文獻資源；專案範例；都在開放區，下個專案直接用</li>
+<li><strong>第 35 頁｜每一輪的失敗，整理成規則再寫回規劃</strong><br>開放區往外長；程式；LLM；人（★ human in the loop）；API 或工具；程式；每月排程檢索；GitHub Actions；Europe PMC；LLM；篩選候選論文；NVIDIA NIM；Groq；Cloudflare；程式；開成工作單；GitHub Issues；人 ★；看工作單、 做決定；LLM；把失敗 整理成規則；人 ★；核准， 寫回規劃；前四步是每月那條雷達；後兩步把這一輪學到的留下來</li>
+<li><strong>第 36 頁｜PICO 之外，更多文獻檢索模板表單怎麼延伸出來？</strong><br>開放區往外長；PICO 表單上線；想追
+「失智症盛行率」
+套不進去；Agent 查出
+多種問題框架，
+做成六張表單；實際用、加檢查，
+再長出第七張；PR #11；PR #16；Issue #17 PR #19、#21、#26</li>
+<li><strong>第 37 頁｜兩條箭頭，開放區變大</strong><br>Agent 知道；Agent 不知道；我知道；我不知道；開放區；寫下的規則、說明書、卡片＋Agent 的一般知識；隱藏區；你會、但沒寫下的工作流；盲點區；專家做法 Agent 見過、 你沒見過；未知區；兩邊都不知道；Agent 查出框架， 我驗證後寫成表單；做了才發現， 寫成一條檢查；也更懂原本 不熟的領域</li>
+<li><strong>第 38 頁｜明天就能開始的三步</strong><br>①；挑一件重複做的事 寫下步驟；1-literature-radar；②；交給 Agent 做一次；2-extraction-pipeline 的範本；③；學到的寫成 規則或卡片；3-knowledge-base/ starter-vault</li>
+<li><strong>第 39 頁｜你寫下多少，Agent 就做多少 一起做，你也知道得更多</strong><br>你寫下多少，Agent 就做多少；一起做，你也知道得更多；Agent 不會因為你一句話就把專案做好做完整， 需要累積知識與規範，才能懂你並放大你的能力</li>
+<li><strong>第 40 頁｜感謝聆聽</strong><br>延伸資源；圖、範本與程式都在資源 repo， 歡迎直接取用；專案 repo；圖、範本、程式</li>
+</ol>
+</details>
+</section>
+<script>
+(function(){
+  var D = {"base":"/projects/one-more-step/agent-talking-to-doing/slides/","total":40,"segs":[{"name":"開場","start":0,"count":10},{"name":"轉場","start":10,"count":1},{"name":"① 發想與規劃","start":11,"count":4},{"name":"② 協作開發","start":15,"count":11},{"name":"③ 留下來","start":26,"count":7},{"name":"④ 下一個專案","start":33,"count":7}],"slides":[{"n":1,"title":"讓你的 Agent 從會說到會做","alt":"讓你的 Agent 從會說到會做。AI 系列講座｜臺大醫學院職能治療學系；National Taiwan University, College of Medicine, School of Occupational Therapy；2026 年 12 月 2 日 (三) 12:00–13:10｜公衛 431 教室 (Public Health Building 431)；Take Your Agent from Talking to Doing；葉淨維　Ching-Wei Ye；博士生；資源 repo；圖、範本、","frames":["s01"]},{"n":2,"title":"同樣的指令「幫我追蹤中風上肢訓練的新論文」","alt":"同樣的指令「幫我追蹤中風上肢訓練的新論文」。會說；幫我追蹤…的新論文；找到 3 篇：；示意；下個月要再問一次；會做；每月自己跑、自己開單","frames":["s02"]},{"n":3,"title":"Agent 能做多少， 取決於你知道多少、寫下多少","alt":"Agent 能做多少， 取決於你知道多少、寫下多少。Agent 能做多少，；取決於你知道多少、寫下多少","frames":["s03"]},{"n":4,"title":"周哈里窗：自己 × 他人","alt":"周哈里窗：自己 × 他人。Luft & Ingham (1955)；Luft (1969)；他人知道；他人不知道；自己知道；自己 不知道；開放區；你知道、別人也知道；隱藏區；你知道，沒讓別人知道；盲點區；別人看得到，你看不到；未知區；兩邊都還不知道；揭露；回饋","frames":["s04"]},{"n":5,"title":"把「他人」換掉，問自己： 我知不知道自己知道？","alt":"把「他人」換掉，問自己： 我知不知道自己知道？。把「他人」換掉，問自己：；我知不知道自己知道？；自己 × 他人；知識 × 覺察","frames":["s05"]},{"n":6,"title":"知識 × 覺察","alt":"知識 × 覺察。Rumsfeld (2002)；Polanyi (1966)；Dunning (2011)；我意識到；我沒意識到；我知道；我不知道；已知的已知；說得出、寫得下來；未覺察的已知；做得到，說不出為什麼；已知的未知；知道自己不會；未知的未知；不知道自己不會；知識邊界；覺察邊界","frames":["s06-0","s06-1","s06-2","s06-3"]},{"n":7,"title":"把「他人」換成 Agent 自己 × 他人","alt":"把「他人」換成 Agent 自己 × 他人。把「他人」換成 Agent；自己 × 他人；我 × Agent","frames":["s07"]},{"n":8,"title":"我 × Agent","alt":"我 × Agent。Agent 知道；Agent 不知道；我知道；我不知道；開放區；寫下的規則、說明書、卡片＋Agent 的一般知識；隱藏區；你會、但沒寫下的工作流；盲點區；專家做法 Agent 見過、 你沒見過；未知區；兩邊都不知道；Agent 能照做的，只有這一格；寫下來；Agent 查，你驗證；一起做","frames":["s08-0","s08-1","s08-2","s08-3","s08-4"]},{"n":9,"title":"三種流動，各推一條邊界","alt":"三種流動，各推一條邊界。流動；推哪條邊界；等一下在哪一段看到；寫下來；隱藏 → 開放；覺察邊界；① 把自己的做法寫下來；Agent 查，你驗證；盲點 → 開放；知識邊界；② 途中遇到的「原來不只」；一起做；未知 → 開放；兩條一起推；② 跟 Agent 把它做出來","frames":["s09"]},{"n":10,"title":"底層循環：會說、會做、一起學","alt":"底層循環：會說、會做、一起學。你寫下知道的；Agent 去做；碰到盲點與未知；你學到新東西；寫下更多；會說 → 會做 → 一起學","frames":["s10"]},{"n":11,"title":"用一個專案走一遍這個持續迭代的循環","alt":"用一個專案走一遍這個持續迭代的循環。① 發想與規劃 把常做的事寫成排程；② 協作開發 跟 Agent 把它做出來；③ 留下來 把學到的存成知識庫；④ 下一個專案 留下的再用一次；再走一圈；規劃・研究；取材・開發・驗證；知識庫；迭代；灰字：資源 repo 流程圖裡對應的段落","frames":["s11"]},{"n":12,"title":"以文獻回顧中最繁瑣的部分為例","alt":"以文獻回顧中最繁瑣的部分為例。隱藏區；我原本手動在做的；查新論文；一篇篇篩；追全文；在全文裡找可用的數值；複製貼上到表格（N、M、SD、效果量、研究設計）；我想要的；Agent 定期查、回報可用的文章；我決定收哪幾篇；Agent 追全文；LLM 萃取數值，填進表格；我做最後檢查","frames":["s12"]},{"n":13,"title":"先把自己的做法寫下來","alt":"先把自己的做法寫下來。隱藏 → 開放；定主題；寫檢索式；定期查；篩；追全文；找可用\n數值；記下來；直覺在做，做得很順，但判斷標準不一定有寫下來","frames":["s13"]},{"n":14,"title":"把做法寫成專案說明書，人點頭才開工","alt":"把做法寫成專案說明書，人點頭才開工。隱藏 → 開放；程式；LLM；人（★ human in the loop）；API 或工具；人 ★；定題目與 檢索範圍；LLM；寫出專案說明書；高階模型；人 ★；補上何時停、 怎樣算完成、 花多少錢；人 ★；資料分級 分配模型；高階判斷／便宜量產；人 ★；點頭才開工；說明書寫清楚三件事：做什麼、何時停、怎樣算完成","frames":["s14"]},{"n":15,"title":"四個實作中碰到的「原來不只」","alt":"四個實作中碰到的「原來不只」。盲點 → 開放；檢索詞；不只 PICO；取全文；不只一個管道；排程；不只 Agent 內建的；判讀；不一定要付費；這四件事，都是做了才知道","frames":["s15"]},{"n":16,"title":"問題長什麼樣，就用什麼框架","alt":"問題長什麼樣，就用什麼框架。盲點 → 開放；Munn et al. (2018)；Cochrane Handbook §4.4.2；你想問的；用這個框架；介入有沒有效；PICO；多少人有；CoCoPop；暴露和結果有沒有關聯；PEO／PECO；診斷準不準；PIRD；另有測量特性、經驗與感受、實驗操弄與機制三種","frames":["s16"]},{"n":17,"title":"取全文：先抓開放的，抓不到才換人","alt":"取全文：先抓開放的，抓不到才換人。盲點 → 開放；程式；LLM；人（★ human in the loop）；API 或工具；程式；檢索候選；PubMed E-utilities；Europe PMC；OpenAlex；程式；DOI 比對、 去重；Crossref；NCBI 編號轉換；程式；抓開放取用 全文；PMC 開放資料桶；Unpaywall；出版社官方 API；人 ★；校內 VPN 館際合作；程式；檢查檔案 對不對、 分四級；人 ★；看有疑問的 檔案；這一段不需要 LLM；拿到的檔案進 Zotero，筆記連回","frames":["s17"]},{"n":18,"title":"排程：你不在，它也在跑","alt":"排程：你不在，它也在跑。盲點 → 開放；固定步驟寫成程式；每月 1 號自己跑；跑完開成工作單；原本以為：只能用 Agent 產品內建的排程","frames":["s18"]},{"n":19,"title":"判讀：不一定要付費","alt":"判讀：不一定要付費。盲點 → 開放；NVIDIA NIM、Groq、Cloudflare Workers AI；原本以為；要訂閱付費的 API；後來發現；有免費額度的服務就夠；三家輪流試，一家成功就停；都失敗就全部列出，不漏","frames":["s19"]},{"n":20,"title":"整條文獻檢索流程，每一步由誰執行","alt":"整條文獻檢索流程，每一步由誰執行。開放區；定主題；寫檢索式 人核准；每月查 Europe PMC；篩選；開工作單；讀、決定 追哪幾篇；人；LLM；程式；LLM；程式；人；公開 repo＋免費額度內，不用另外付費","frames":["s20"]},{"n":21,"title":"你不用會寫程式，但要會寫「怎樣算完成目標」","alt":"你不用會寫程式，但要會寫「怎樣算完成目標」。未知 → 開放；以論文資料萃取，用於 systematic review & meta-analysis 為例；開發：做出萃取管線；人 ★；開工作單 寫怎樣算完成；GitHub Issues；LLM；寫程式 提示與欄位；Claude Code；程式；測試、防止 重複執行、 中斷可接續；GitHub Actions；人 ★；審查後合併；GitHub；LLM；小批試跑 只看方向；便宜模型；LLM；全批萃取；便宜模型；驗證：萃取完之後怎麼確認；LLM；換一條路再做一次 拿無關論","frames":["s21"]},{"n":22,"title":"以本專案其中一張工作單為例","alt":"以本專案其中一張工作單為例。未知 → 開放；要做什麼；做到哪裡算完成；做完對著標準驗","frames":["s22"]},{"n":23,"title":"讓 Agent 動手：權限與空間","alt":"讓 Agent 動手：權限與空間。未知 → 開放；Agent 想執行這個指令：；git push origin issue-5-radar；要讓它做嗎？；允許這一次；這類都允許；不允許；示意；只在專案資料夾裡動；多放一步，都要我點頭；改動先留在分支；挑工具也看這三件事：看得懂它在做什麼、活動範圍有限、權限由你決定","frames":["s23"]},{"n":24,"title":"多 Agent 平行開發和協作時： 不能球員又兼裁判，分開執行者與驗證者","alt":"多 Agent 平行開發和協作時： 不能球員又兼裁判，分開執行者與驗證者。未知 → 開放；LLM；主代理拆題目 寫交辦單；高階模型；LLM；子代理 平行查資料；PubMed E-utilities；Europe PMC；網頁搜尋；LLM；主代理抽驗；LLM；沒參與的代理 查核；人 ★；決定採納哪些；分工不重疊；規定回報格式；寫的代理不審自己；子代理的回報不算驗收；程式；LLM；人（★ human in the loop）；API 或工具","frames":["s24"]},{"n":25,"title":"開發任務驗證後，由人來把關合併","alt":"開發任務驗證後，由人來把關合併。未知 → 開放；每次推送自動測試；改了什麼看得到、退得回；合併這一下由人按","frames":["s25"]},{"n":26,"title":"把做法存起來","alt":"把做法存起來。未知 → 開放；每次重講一遍；（沒有任何前文）；新對話：一片空白；寫成檔案，下次直接用；規範檔，開工先讀；SOP，遇到這類事才讀；skill，做法加腳本包成一包；SOP：連結驗證與來源查核；何時讀這份：要查核引用來源時；示意；seo-aeo-audit/；SKILL.md　說明；scripts/　腳本；test/　測試；skill 例：github.com/matt-ye/yaeo","frames":["s26"]},{"n":27,"title":"開放區 Agent 每次新對話都從零開始","alt":"開放區 Agent 每次新對話都從零開始。開放區；Agent 每次新對話都從零開始；若沒留下紀錄，半年後你還是從零用 AI","frames":["s27"]},{"n":28,"title":"傳統要 Agent 更新記憶檔的做法和限制","alt":"傳統要 Agent 更新記憶檔的做法和限制。開放區；一開始；規則寫進記憶檔；流程寫成 SOP；後來；記憶檔越寫越長；SOP 多到讀不到對的那份；context 視窗；記憶檔＋一份份 SOP；剩這些；全塞進去，反而記不住","frames":["s28"]},{"n":29,"title":"從專家管理 Agent 記憶與上下文的作法中獲得啟發","alt":"從專家管理 Agent 記憶與上下文的作法中獲得啟發。盲點 → 開放；Karpathy (2026)；Balakrishnan (2026)；Ministry of Foreign Affairs, Singapore (2026)；Andrej Karpathy：LLM Wiki；OpenAI 創始成員、前 Tesla AI 總監；為什麼需要；LLM 每次提問都從零拼湊， 知識沒有累積；怎麼做；知識寫成一篇篇 Markdown， 持續累積；LLM 維護，人挑資料、問問題；維文：外交官的第二大腦；新加坡外交部長，退","frames":["s29"]},{"n":30,"title":"三種工具幫你建置知識庫","alt":"三種工具幫你建置知識庫。開放區；Obsidian 卡片與目錄 （Markdown）；Zotero 文獻與 PDF；Google Drive 備份原始大檔；連回條目；指向原檔；卡片只記重點原則，原檔留在原處","frames":["s30"]},{"n":31,"title":"知識卡怎麼寫進去：AI 提議，人核准才建","alt":"知識卡怎麼寫進去：AI 提議，人核准才建。開放區；程式；LLM；人（★ human in the loop）；API 或工具；程式；原檔轉文字；Python；本機轉錄；LLM；整理重點 提議建卡；人 ★；核准建卡；LLM；寫卡 一張一個主張；Claude Code；程式；格式自動檢查 缺欄位就退回；存檔後自動檢查；人 ★；審 AI 寫的 草稿；Obsidian；AI 寫的卡先當草稿，人審過才算數","frames":["s31"]},{"n":32,"title":"Agent 存取知識卡的觸發流程","alt":"Agent 存取知識卡的觸發流程。開放區；CLAUDE.md 或 memory.md（規範檔） …/knowledge_base/ 有知識庫，需要時可查；用得到時才往下讀；MOC.md（目錄） 說明各主題資料夾放了什麼；用指令搜尋關鍵字，不整包讀進來；主題資料夾 依知識類型存放知識卡（card.md）；只打開找到的那一張；知識卡 一張寫一個重點原則，附理由和證據；題目明確時 直接搜尋；Agent 自己判斷何時讀，不佔 context；context 視窗（示意）；系統與工具；規範檔；目錄；用到的那張卡；對話；剩餘空","frames":["s32"]},{"n":33,"title":"現場：Agent 自己找到那張卡","alt":"現場：Agent 自己找到那張卡。開放區；> 統合分析的限制段，要先寫哪幾件事？；搜尋　統合分析｜meta-analysis｜限制段；讀檔　cards/學術寫作/統合分析限制段先寫這四件事.md；回答　四件事與寫法，附出處，標明是 AI 草稿；預演紀錄｜三次相同，約 13 秒；現場看三件事；有沒有用搜尋；開了幾張卡；花了多久；庫裡有 7 張卡；規範檔 開工時自動載入；搜尋 用關鍵字找檔案；讀卡片 只開一張；回答 附出處與提醒","frames":["s33"]},{"n":34,"title":"每次循環走完，留下什麼？","alt":"每次循環走完，留下什麼？。開放區往外長；知識卡；skill 與規範；文獻資源；專案範例；都在開放區，下個專案直接用","frames":["s34"]},{"n":35,"title":"每一輪的失敗，整理成規則再寫回規劃","alt":"每一輪的失敗，整理成規則再寫回規劃。開放區往外長；程式；LLM；人（★ human in the loop）；API 或工具；程式；每月排程檢索；GitHub Actions；Europe PMC；LLM；篩選候選論文；NVIDIA NIM；Groq；Cloudflare；程式；開成工作單；GitHub Issues；人 ★；看工作單、 做決定；LLM；把失敗 整理成規則；人 ★；核准， 寫回規劃；前四步是每月那條雷達；後兩步把這一輪學到的留下來","frames":["s35"]},{"n":36,"title":"PICO 之外，更多文獻檢索模板表單怎麼延伸出來？","alt":"PICO 之外，更多文獻檢索模板表單怎麼延伸出來？。開放區往外長；PICO 表單上線；想追\n「失智症盛行率」\n套不進去；Agent 查出\n多種問題框架，\n做成六張表單；實際用、加檢查，\n再長出第七張；PR #11；PR #16；Issue #17 PR #19、#21、#26","frames":["s36"]},{"n":37,"title":"兩條箭頭，開放區變大","alt":"兩條箭頭，開放區變大。Agent 知道；Agent 不知道；我知道；我不知道；開放區；寫下的規則、說明書、卡片＋Agent 的一般知識；隱藏區；你會、但沒寫下的工作流；盲點區；專家做法 Agent 見過、 你沒見過；未知區；兩邊都不知道；Agent 查出框架， 我驗證後寫成表單；做了才發現， 寫成一條檢查；也更懂原本 不熟的領域","frames":["s37-0","s37-1","s37-2","s37-3"]},{"n":38,"title":"明天就能開始的三步","alt":"明天就能開始的三步。①；挑一件重複做的事 寫下步驟；1-literature-radar；②；交給 Agent 做一次；2-extraction-pipeline 的範本；③；學到的寫成 規則或卡片；3-knowledge-base/ starter-vault","frames":["s38"]},{"n":39,"title":"你寫下多少，Agent 就做多少 一起做，你也知道得更多","alt":"你寫下多少，Agent 就做多少 一起做，你也知道得更多。你寫下多少，Agent 就做多少；一起做，你也知道得更多；Agent 不會因為你一句話就把專案做好做完整， 需要累積知識與規範，才能懂你並放大你的能力","frames":["s39"]},{"n":40,"title":"感謝聆聽","alt":"感謝聆聽。延伸資源；圖、範本與程式都在資源 repo， 歡迎直接取用；專案 repo；圖、範本、程式","frames":["s40"]}]};
+  var root = document.getElementById('otd'); if(!root) return;
+  var $ = function(s){return root.querySelector(s)};
+  var stage=$('.otd-stage'), where=$('.otd-where'), pageEl=$('.otd-page'), zoomEl=$('.otd-zoom'),
+      live=$('.otd-sr'), grid=$('.otd-grid'), list=$('.otd-grid-list');
+  var S=D.slides, i=0, f=0, zoom=1, ZOOMS=[1,1.25,1.5,2,3];
+  var img=document.createElement('img'); img.className='otd-frame'; img.draggable=false; img.decoding='async';
+  var vid=null;
+
+  function fit(){
+    var w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return;
+    var fw=Math.min(w, h*16/9);
+    img.style.width=Math.floor(fw*zoom)+'px'; img.style.height=Math.floor(fw*zoom*9/16)+'px';
+    stage.classList.toggle('otd-zoomed', zoom>1);
+    zoomEl.textContent=Math.round(zoom*100)+'%';
+  }
+  function segOf(n){for(var k=0;k<D.segs.length;k++){var g=D.segs[k]; if(n>=g.start&&n<g.start+g.count) return k} return 0}
+  function show(){
+    var s=S[i];
+    if(s.video){
+      if(!vid){vid=document.createElement('video'); vid.className='otd-video'; vid.controls=true; vid.playsInline=true}
+      if(vid.getAttribute('src')!==D.base+s.video) vid.src=D.base+s.video;
+      vid.poster=D.base+s.frames[0]+'.webp';
+      if(img.parentNode) stage.removeChild(img);
+      if(!vid.parentNode) stage.appendChild(vid);
+    }else{
+      if(vid&&vid.parentNode){vid.pause(); stage.removeChild(vid)}
+      if(!img.parentNode) stage.appendChild(img);
+      img.src=D.base+s.frames[f]+'.webp';
+      img.alt='第 '+s.n+' 頁：'+s.alt;
+      fit();
+    }
+    var g=segOf(i);
+    root.querySelectorAll('.otd-seg').forEach(function(b,k){
+      var sg=D.segs[k], done=Math.max(0,Math.min(sg.count,i-sg.start+1));
+      b.querySelector('.otd-seg-fill').style.width=(done/sg.count*100)+'%';
+      b.setAttribute('aria-current', k===g?'true':'false');
+    });
+    where.textContent=D.segs[g].name;
+    var st=s.frames.length>1?'<span class="otd-step">步驟 '+(f+1)+' / '+s.frames.length+'</span>':'';
+    pageEl.innerHTML=s.n+' / '+D.total+st;
+    live.textContent='第 '+s.n+' 頁，共 '+D.total+' 頁。'+s.title+(s.frames.length>1?'（步驟 '+(f+1)+'）':'');
+    $('[data-a=prev]').disabled=(i===0&&f===0);
+    $('[data-a=next]').disabled=(i===S.length-1&&f===s.frames.length-1);
+    var h='#'+s.n+(f?'.'+(f+1):'');
+    if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){}}
+    var nx=null;
+    if(f<s.frames.length-1) nx=s.frames[f+1]; else{var j=i+1; while(j<S.length&&S[j].skip) j++; if(j<S.length) nx=S[j].frames[0]}
+    if(nx){var p=new Image(); p.src=D.base+nx+'.webp'}
+    stage.scrollTop=0; stage.scrollLeft=Math.max(0,(stage.scrollWidth-stage.clientWidth)/2);
+  }
+  function go(n,fr){i=Math.max(0,Math.min(S.length-1,n)); f=Math.max(0,Math.min(S[i].frames.length-1,fr||0)); show()}
+  function next(){
+    if(f<S[i].frames.length-1){f++; show(); return}
+    var j=i+1; while(j<S.length&&S[j].skip) j++;
+    if(j<S.length) go(j,0);
+  }
+  function prev(){
+    if(f>0){f--; show(); return}
+    var j=i-1; while(j>=0&&S[j].skip) j--;
+    if(j>=0) go(j,S[j].frames.length-1);
+  }
+  function setZoom(z){zoom=z; fit()}
+  function zoomBy(d){var k=ZOOMS.indexOf(zoom); if(k<0)k=0; k=Math.max(0,Math.min(ZOOMS.length-1,k+d)); setZoom(ZOOMS[k])}
+  function fs(){
+    if(document.fullscreenElement){document.exitFullscreen()}
+    else if(root.requestFullscreen){root.requestFullscreen().catch(function(){})}
+  }
+  function openGrid(o){
+    grid.hidden=!o;
+    if(o){
+      if(!list.childElementCount){
+        S.forEach(function(s,k){
+          var b=document.createElement('button'); b.type='button'; b.className='otd-thumb';
+          var im=document.createElement('img'); im.loading='lazy'; im.alt=''; im.src=D.base+s.frames[s.frames.length-1]+'.webp';
+          var sp=document.createElement('span'); sp.textContent=s.n+'　'+s.title+(s.skip?'（備援）':'');
+          b.appendChild(im); b.appendChild(sp);
+          b.addEventListener('click',function(){openGrid(false); go(k,0); stage.focus()});
+          list.appendChild(b);
+        });
+      }
+      list.querySelectorAll('.otd-thumb').forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+      var cur=list.children[i]; if(cur){cur.focus(); cur.scrollIntoView({block:'center'})}
+    }
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]'); if(!b) return;
+    var a=b.getAttribute('data-a');
+    if(a==='prev')prev(); else if(a==='next')next(); else if(a==='zin')zoomBy(1); else if(a==='zout')zoomBy(-1);
+    else if(a==='zfit')setZoom(1); else if(a==='fs')fs(); else if(a==='grid')openGrid(true); else if(a==='gclose')openGrid(false);
+    else if(a==='seg')go(D.segs[+b.getAttribute('data-k')].start,0);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    var t=e.target, tag=t&&t.tagName; if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT') return;
+    if(!root.contains(document.activeElement)&&document.activeElement!==document.body&&!document.fullscreenElement) return;
+    var k=e.key;
+    if(!grid.hidden){ if(k==='Escape'||k==='g'||k==='G'){openGrid(false); stage.focus(); e.preventDefault()} return }
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&tag!=='BUTTON')){next(); e.preventDefault()}
+    else if(k==='ArrowLeft'||k==='PageUp'){prev(); e.preventDefault()}
+    else if(k==='Home'){go(0,0); e.preventDefault()}
+    else if(k==='End'){go(S.length-1,0); e.preventDefault()}
+    else if(k==='+'||k==='='){zoomBy(1)} else if(k==='-'){zoomBy(-1)} else if(k==='0'){setZoom(1)}
+    else if(k==='f'||k==='F'){fs()} else if(k==='g'||k==='G'){openGrid(true)}
+  });
+  var tx=0,ty=0,tt=0;
+  stage.addEventListener('touchstart',function(e){if(e.touches.length===1){tx=e.touches[0].clientX; ty=e.touches[0].clientY; tt=Date.now()}},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(zoom>1||!e.changedTouches.length) return;
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Date.now()-tt<600&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0)next(); else prev() }
+  },{passive:true});
+  var drag=null;
+  stage.addEventListener('mousedown',function(e){ if(zoom>1&&e.button===0){drag={x:e.clientX,y:e.clientY,l:stage.scrollLeft,t:stage.scrollTop}; stage.classList.add('otd-drag'); e.preventDefault()} });
+  window.addEventListener('mousemove',function(e){ if(drag){stage.scrollLeft=drag.l-(e.clientX-drag.x); stage.scrollTop=drag.t-(e.clientY-drag.y)} });
+  window.addEventListener('mouseup',function(){ if(drag){drag=null; stage.classList.remove('otd-drag')} });
+  if(window.ResizeObserver){new ResizeObserver(fit).observe(stage)} else {window.addEventListener('resize',fit)}
+  document.addEventListener('fullscreenchange',function(){setTimeout(fit,60)});
+  function fromHash(){
+    var m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash); if(!m) return false;
+    var n=+m[1]; for(var k=0;k<S.length;k++){ if(S[k].n===n){go(k,m[2]?(+m[2]-1):0); return true} } return false;
+  }
+  window.addEventListener('hashchange',fromHash);
+  if(!fromHash()) show();
+})();
+</script>

@@ -135,4 +135,13 @@ export const oneMoreStep: OmsDoc[] = [
     date: '2026-06-07',
     url: '/projects/one-more-step/daniels-talk/',
   },
+  {
+    slug: 'agent-talking-to-doing',
+    title: '讓你的 Agent 從會說到會做',
+    titleEn: 'Take Your Agent from Talking to Doing',
+    description: '系上為了導入 AI 辦了一系列講座，這一場由我分享自己的使用經驗：把文獻檢索與資料萃取交給 Agent 定期去做，再把學到的留下來變成知識庫。附 HTML 版投影片。',
+    tags: ['AI Agent', '演講', '文獻回顧', '知識庫'],
+    date: '2026-11-30',
+    url: '/projects/one-more-step/agent-talking-to-doing/',
+  },
 ];
