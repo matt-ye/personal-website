@@ -389,5 +389,20 @@ export const staticPageMeta: StaticPageMeta[] = [
       "{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"懷念 Miguel 李維晏老師 ・ 教育是分享快樂的志業\", \"description\": \"李維晏（Miguel）老師紀念網站——彙整十餘年、數百位台大學生的課程回饋與留言，以及她的著作、研究計畫與開放式課程。\", \"url\": \"https://mattye.dev/writing/In-Memory-of-Miguel-Li/\", \"inLanguage\": \"zh-TW\", \"image\": \"https://mattye.dev/writing/In-Memory-of-Miguel-Li/og-miguel.jpg\", \"about\": {\"@type\": \"Person\", \"name\": \"李維晏 Miguel Li\", \"jobTitle\": \"教師\"}, \"author\": {\"@id\": \"https://mattye.dev/#person\"}, \"publisher\": {\"@id\": \"https://mattye.dev/#person\"}}",
       "{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"李維晏\", \"alternateName\": [\"Wei-Yan Li\", \"Miguel Li\"], \"jobTitle\": \"國立臺灣大學寫作教學中心副教授兼中心主任\", \"affiliation\": {\"@type\": \"CollegeOrUniversity\", \"name\": \"National Taiwan University\"}, \"sameAs\": [\"https://orcid.org/0000-0002-1803-8088\", \"https://scholars.lib.ntu.edu.tw/handle/123456789/718759\"]}"
     ]
+  },
+  {
+    "key": "projects__one-more-step__agent-talking-to-doing",
+    "route": "/projects/one-more-step/agent-talking-to-doing/",
+    "title": "讓你的 Agent 從會說到會做 · One More Step",
+    "description": "臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。",
+    "ogTitle": "讓你的 Agent 從會說到會做",
+    "ogDescription": "臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。",
+    "ogType": "article",
+    "ogImage": "https://mattye.dev/og-logo.png",
+    "canonical": "https://mattye.dev/projects/one-more-step/agent-talking-to-doing/",
+    "articlePublishedTime": "2026-11-30T00:00:00+08:00",
+    "jsonLd": [
+      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"讓你的 Agent 從會說到會做\",\n  \"description\": \"臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。\",\n  \"url\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/\",\n  \"datePublished\": \"2026-11-30\"\n}"
+    ]
   }
 ];
