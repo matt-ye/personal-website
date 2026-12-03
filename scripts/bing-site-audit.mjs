@@ -21,6 +21,8 @@ const BASE = 'https://ssl.bing.com/webmaster/api.svc/json';
 const auth = `apikey=${encodeURIComponent(KEY)}`;
 // 掛住的站不該拖住整份報告：每個請求各自限時，逾時當成該項查詢失敗
 const TIMEOUT = 20_000;
+// 自報身分：有些站（或它前面的 CDN）會擋沒有 UA 的機房流量
+const UA = 'Mozilla/5.0 (compatible; mattye-site-audit/1.0; +https://mattye.dev)';
 
 async function api(method, params = {}, body) {
   const qs = Object.entries(params).map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('');
@@ -41,23 +43,30 @@ const safe = async (fn) => { try { return { ok: await fn() }; } catch (e) { retu
 
 // 網站自己宣告的 sitemap：robots.txt 的 Sitemap: 行為準，沒有才試慣例路徑。
 // 只收真的回 200 且長得像 XML 的——把 404 頁提交給 Bing 只會多一筆錯誤。
+// 回傳 { live, probes }：probes 記下每個探測的結果，這樣「讀不到」時報告能分辨是
+// 網站真的沒有、還是 runner 被擋（首跑時四個站全數落空，卻看不出原因）。
 async function discoverSitemaps(siteUrl) {
   const origin = new URL(siteUrl).origin;
   const found = new Set();
-  try {
-    const r = await fetch(`${origin}/robots.txt`, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT) });
-    if (r.ok) for (const m of (await r.text()).matchAll(/^\s*sitemap:\s*(\S+)/gim)) found.add(m[1]);
-  } catch { /* 站連不上，下面的慣例路徑也會落空 */ }
+  const probes = [];
+  const get = async (u) => {
+    try {
+      const r = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT) });
+      return { status: r.status, text: r.ok ? await r.text() : '' };
+    } catch (e) { return { status: 0, text: '', err: e.cause?.code ?? e.name }; }
+  };
+  const robots = await get(`${origin}/robots.txt`);
+  for (const m of robots.text.matchAll(/^\s*sitemap:\s*(\S+)/gim)) found.add(m[1]);
+  probes.push(`robots.txt ${robots.err ?? `HTTP ${robots.status}`}${robots.status === 200 ? `，宣告 ${found.size} 個` : ''}`);
   if (found.size === 0) for (const p of ['/sitemap-index.xml', '/sitemap.xml']) found.add(origin + p);
   const live = [];
   for (const u of found) {
-    try {
-      const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT) });
-      const head = r.ok ? (await r.text()).slice(0, 300) : '';
-      if (r.ok && /<(urlset|sitemapindex)/i.test(head)) live.push(u);
-    } catch { /* 略過 */ }
+    const r = await get(u);
+    const isXml = /<(urlset|sitemapindex)/i.test(r.text.slice(0, 2000));
+    if (isXml) live.push(u);
+    probes.push(`${new URL(u).pathname} ${r.err ?? `HTTP ${r.status}`}${r.status === 200 && !isXml ? '（不是 sitemap XML）' : ''}`);
   }
-  return live;
+  return { live, probes };
 }
 
 const norm = (u) => u.replace(/\/+$/, '').toLowerCase();
@@ -84,7 +93,7 @@ for (const s of sites) {
   const site = s.Url;
   const feeds = await safe(() => listFeeds(site));
   const quota = await safe(() => api('GetUrlSubmissionQuota', { siteUrl: site }));
-  const declared = await discoverSitemaps(site);
+  const { live: declared, probes } = await discoverSitemaps(site);
   const have = new Set((feeds.ok ?? []).map((f) => norm(f.Url)));
   const missing = declared.filter((u) => !have.has(norm(u)));
 
@@ -96,7 +105,7 @@ for (const s of sites) {
     if (r.err) { actions.push(`✗ 提交失敗 ${u}：${r.err}`); problems++; }
     else { actions.push(`✓ 已提交 ${u}`); submitted.set(site, [...(submitted.get(site) ?? []), u]); }
   }
-  if (s.IsVerified && declared.length === 0) { actions.push('⚠ 找不到可用的 sitemap（robots.txt 沒宣告，慣例路徑也不是 XML）'); problems++; }
+  if (s.IsVerified && declared.length === 0) { actions.push(`⚠ 讀不到網站宣告的 sitemap（${probes.join('；')}）`); problems++; }
 
   const feedCell = feeds.err ? `查詢失敗：${feeds.err}`
     : feeds.ok.length ? feeds.ok.map((f) => `${f.Url}（${f.UrlCount ?? '?'} 網址，上次抓 ${date(f.LastCrawled)}，狀態 ${f.Status ?? '?'}）`).join('<br>') : '無';
