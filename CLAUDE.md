@@ -133,6 +133,19 @@ Yandex 那條仍保留在同一支 workflow 裡（`continue-on-error`，零配�
 > 「收到了，金鑰驗證排程中」。歷史上唯二的兩次綠勾都是 202，於是一個從未生效的
 > 整合被綠勾蓋了四天。**判定「成功」之前，先確認那個狀態碼真的代表事情做完了。**
 
+### Bing Webmaster 帳戶健檢（`.github/workflows/bing-site-audit.yml`）
+
+每月 1 日（或手動、或 PR 改到這支 workflow／`scripts/bing-site-audit.mjs` 時）列出 BWT 帳戶內
+**每個網站**的驗證狀態、已提交的 sitemap 與 URL 提交配額，並把「網站 robots.txt 有宣告、
+BWT 還沒收到」的 sitemap 補提交。結果看該次 run 的 job summary。
+
+- 金鑰是**帳戶層級**的，所以這支放在本 repo 卻會涵蓋其他專案的網站。
+- ⚠ **本 repo 是公開的，job summary 與 log 任何人都看得到**——輸出只放網站網址、sitemap、配額。
+  `GetUserSites` 回的驗證碼（`AuthenticationCode`／`DnsVerificationCode`）能用來認領網站，**不可印出**。
+- 補提交 sitemap 不耗 URL 提交配額（那是 `SubmitUrlbatch` 的額度），已存在就不重送，可重複執行。
+- `SubmitFeed` 回成功不代表收下：腳本提交後會再查一次 `GetFeeds`，沒出現就標 ⚠。
+- 手動執行可勾 `dry_run` 只檢查不提交；PR 觸發一律是真的提交。
+
 ### CSS
 - **不使用 Tailwind**，使用 plain CSS
 - 所有全域樣式在 `src/styles/global.css`

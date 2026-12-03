@@ -19,14 +19,19 @@ if (!KEY) { console.error('BING_KEY 沒有值（repo secret BING_WEBMASTER_API_K
 const DRY = process.argv.includes('--dry-run');
 const BASE = 'https://ssl.bing.com/webmaster/api.svc/json';
 const auth = `apikey=${encodeURIComponent(KEY)}`;
+// 掛住的站不該拖住整份報告：每個請求各自限時，逾時當成該項查詢失敗
+const TIMEOUT = 20_000;
 
 async function api(method, params = {}, body) {
   const qs = Object.entries(params).map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('');
-  const res = await fetch(`${BASE}/${method}?${auth}${qs}`, body ? {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(body),
-  } : undefined);
+  const res = await fetch(`${BASE}/${method}?${auth}${qs}`, {
+    signal: AbortSignal.timeout(TIMEOUT),
+    ...(body && {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(body),
+    }),
+  });
   const text = await res.text();
   if (!res.ok) throw new Error(`${method} HTTP ${res.status}: ${text.slice(0, 200)}`);
   try { return JSON.parse(text).d; } catch { return null; }
@@ -40,14 +45,14 @@ async function discoverSitemaps(siteUrl) {
   const origin = new URL(siteUrl).origin;
   const found = new Set();
   try {
-    const r = await fetch(`${origin}/robots.txt`, { redirect: 'follow' });
+    const r = await fetch(`${origin}/robots.txt`, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT) });
     if (r.ok) for (const m of (await r.text()).matchAll(/^\s*sitemap:\s*(\S+)/gim)) found.add(m[1]);
   } catch { /* 站連不上，下面的慣例路徑也會落空 */ }
   if (found.size === 0) for (const p of ['/sitemap-index.xml', '/sitemap.xml']) found.add(origin + p);
   const live = [];
   for (const u of found) {
     try {
-      const r = await fetch(u, { redirect: 'follow' });
+      const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT) });
       const head = r.ok ? (await r.text()).slice(0, 300) : '';
       if (r.ok && /<(urlset|sitemapindex)/i.test(head)) live.push(u);
     } catch { /* 略過 */ }
@@ -61,7 +66,11 @@ const date = (s) => { const m = /\/Date\((-?\d+)/.exec(s ?? ''); return m && +m[
 const out = [];
 const say = (s = '') => { console.log(s); out.push(s); };
 
+// GetFeeds 在網站沒有任何 sitemap 時回的 d 可能是 null，一律當空陣列處理
+const listFeeds = async (siteUrl) => (await api('GetFeeds', { siteUrl })) ?? [];
+
 const sites = await api('GetUserSites');
+if (!Array.isArray(sites)) { console.error('GetUserSites 回應不是陣列（金鑰失效或 API 格式變動？）'); process.exit(1); }
 say(`## Bing Webmaster Tools 帳戶健檢（${new Date().toISOString().slice(0, 16)}Z${DRY ? '，dry-run' : ''}）`);
 say();
 say(`帳戶內共 ${sites.length} 個網站。`);
@@ -70,9 +79,10 @@ say('| 網站 | 已驗證 | BWT 內的 sitemap | 網站宣告的 sitemap | 本�
 say('|---|---|---|---|---|---|');
 
 let problems = 0;
+const submitted = new Map(); // siteUrl → 本次送出的 sitemap，供最後複查
 for (const s of sites) {
   const site = s.Url;
-  const feeds = await safe(() => api('GetFeeds', { siteUrl: site }));
+  const feeds = await safe(() => listFeeds(site));
   const quota = await safe(() => api('GetUrlSubmissionQuota', { siteUrl: site }));
   const declared = await discoverSitemaps(site);
   const have = new Set((feeds.ok ?? []).map((f) => norm(f.Url)));
@@ -84,7 +94,7 @@ for (const s of sites) {
     if (DRY) { actions.push(`（dry-run）會提交 ${u}`); continue; }
     const r = await safe(() => api('SubmitFeed', {}, { siteUrl: site, feedUrl: u }));
     if (r.err) { actions.push(`✗ 提交失敗 ${u}：${r.err}`); problems++; }
-    else actions.push(`✓ 已提交 ${u}`);
+    else { actions.push(`✓ 已提交 ${u}`); submitted.set(site, [...(submitted.get(site) ?? []), u]); }
   }
   if (s.IsVerified && declared.length === 0) { actions.push('⚠ 找不到可用的 sitemap（robots.txt 沒宣告，慣例路徑也不是 XML）'); problems++; }
 
@@ -98,8 +108,13 @@ if (!DRY) {
   say();
   say('### 補提交後複查');
   for (const s of sites.filter((x) => x.IsVerified)) {
-    const feeds = await safe(() => api('GetFeeds', { siteUrl: s.Url }));
-    say(`- ${s.Url}：${feeds.err ? `查詢失敗 ${feeds.err}` : feeds.ok.map((f) => f.Url).join('、') || '仍無 sitemap'}`);
+    const feeds = await safe(() => listFeeds(s.Url));
+    if (feeds.err) { say(`- ${s.Url}：查詢失敗 ${feeds.err}`); continue; }
+    const have = new Set(feeds.ok.map((f) => norm(f.Url)));
+    // SubmitFeed 回成功卻沒出現在 GetFeeds 裡，才是真正要人看的情況
+    const lost = (submitted.get(s.Url) ?? []).filter((u) => !have.has(norm(u)));
+    if (lost.length) problems++;
+    say(`- ${s.Url}：${feeds.ok.map((f) => f.Url).join('、') || '仍無 sitemap'}${lost.length ? `　⚠ 已送出但 BWT 沒記下：${lost.join('、')}` : ''}`);
   }
 }
 
