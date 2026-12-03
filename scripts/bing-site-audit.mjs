@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+// Bing Webmaster Tools 帳戶健檢：列出帳戶底下每個網站的驗證狀態、已提交的 sitemap、
+// URL 提交配額，並（預設）把「網站自己宣告、但 BWT 還沒收到」的 sitemap 補提交。
+//
+//   BING_KEY=… node scripts/bing-site-audit.mjs            # 健檢＋補提交
+//   BING_KEY=… node scripts/bing-site-audit.mjs --dry-run  # 只看不動
+//
+// 金鑰是「帳戶層級」的（BWT → Settings → API access），所以一把就能看到帳戶裡
+// 所有網站——不只 mattye.dev。這也是這支腳本放在本 repo 卻能查其他專案的原因。
+//
+// ⚠ 金鑰走 query string（微軟的設計）。任何情況都不要把整串 URL 印出來；
+//   錯誤訊息只印方法名與狀態碼。
+// ⚠ GetUserSites 會回每個網站的驗證碼（AuthenticationCode／DnsVerificationCode）。
+//   那是能用來認領網站的憑證，這裡刻意不印。
+import { appendFileSync } from 'node:fs';
+
+const KEY = (process.env.BING_KEY ?? '').trim();
+if (!KEY) { console.error('BING_KEY 沒有值（repo secret BING_WEBMASTER_API_KEY）'); process.exit(1); }
+const DRY = process.argv.includes('--dry-run');
+const BASE = 'https://ssl.bing.com/webmaster/api.svc/json';
+const auth = `apikey=${encodeURIComponent(KEY)}`;
+
+async function api(method, params = {}, body) {
+  const qs = Object.entries(params).map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('');
+  const res = await fetch(`${BASE}/${method}?${auth}${qs}`, body ? {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(body),
+  } : undefined);
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${method} HTTP ${res.status}: ${text.slice(0, 200)}`);
+  try { return JSON.parse(text).d; } catch { return null; }
+}
+// 單一網站的某個查詢失敗不該讓整份報告消失
+const safe = async (fn) => { try { return { ok: await fn() }; } catch (e) { return { err: e.message }; } };
+
+// 網站自己宣告的 sitemap：robots.txt 的 Sitemap: 行為準，沒有才試慣例路徑。
+// 只收真的回 200 且長得像 XML 的——把 404 頁提交給 Bing 只會多一筆錯誤。
+async function discoverSitemaps(siteUrl) {
+  const origin = new URL(siteUrl).origin;
+  const found = new Set();
+  try {
+    const r = await fetch(`${origin}/robots.txt`, { redirect: 'follow' });
+    if (r.ok) for (const m of (await r.text()).matchAll(/^\s*sitemap:\s*(\S+)/gim)) found.add(m[1]);
+  } catch { /* 站連不上，下面的慣例路徑也會落空 */ }
+  if (found.size === 0) for (const p of ['/sitemap-index.xml', '/sitemap.xml']) found.add(origin + p);
+  const live = [];
+  for (const u of found) {
+    try {
+      const r = await fetch(u, { redirect: 'follow' });
+      const head = r.ok ? (await r.text()).slice(0, 300) : '';
+      if (r.ok && /<(urlset|sitemapindex)/i.test(head)) live.push(u);
+    } catch { /* 略過 */ }
+  }
+  return live;
+}
+
+const norm = (u) => u.replace(/\/+$/, '').toLowerCase();
+const date = (s) => { const m = /\/Date\((-?\d+)/.exec(s ?? ''); return m && +m[1] > 0 ? new Date(+m[1]).toISOString().slice(0, 10) : '—'; };
+
+const out = [];
+const say = (s = '') => { console.log(s); out.push(s); };
+
+const sites = await api('GetUserSites');
+say(`## Bing Webmaster Tools 帳戶健檢（${new Date().toISOString().slice(0, 16)}Z${DRY ? '，dry-run' : ''}）`);
+say();
+say(`帳戶內共 ${sites.length} 個網站。`);
+say();
+say('| 網站 | 已驗證 | BWT 內的 sitemap | 網站宣告的 sitemap | 本次動作 | 配額（日／月剩餘） |');
+say('|---|---|---|---|---|---|');
+
+let problems = 0;
+for (const s of sites) {
+  const site = s.Url;
+  const feeds = await safe(() => api('GetFeeds', { siteUrl: site }));
+  const quota = await safe(() => api('GetUrlSubmissionQuota', { siteUrl: site }));
+  const declared = await discoverSitemaps(site);
+  const have = new Set((feeds.ok ?? []).map((f) => norm(f.Url)));
+  const missing = declared.filter((u) => !have.has(norm(u)));
+
+  const actions = [];
+  if (!s.IsVerified) { actions.push('⚠ 未驗證，無法提交'); problems++; }
+  else for (const u of missing) {
+    if (DRY) { actions.push(`（dry-run）會提交 ${u}`); continue; }
+    const r = await safe(() => api('SubmitFeed', {}, { siteUrl: site, feedUrl: u }));
+    if (r.err) { actions.push(`✗ 提交失敗 ${u}：${r.err}`); problems++; }
+    else actions.push(`✓ 已提交 ${u}`);
+  }
+  if (s.IsVerified && declared.length === 0) { actions.push('⚠ 找不到可用的 sitemap（robots.txt 沒宣告，慣例路徑也不是 XML）'); problems++; }
+
+  const feedCell = feeds.err ? `查詢失敗：${feeds.err}`
+    : feeds.ok.length ? feeds.ok.map((f) => `${f.Url}（${f.UrlCount ?? '?'} 網址，上次抓 ${date(f.LastCrawled)}，狀態 ${f.Status ?? '?'}）`).join('<br>') : '無';
+  say(`| ${site} | ${s.IsVerified ? '✓' : '✗'} | ${feedCell} | ${declared.join('<br>') || '無'} | ${actions.join('<br>') || '無需動作'} | ${quota.ok ? `${quota.ok.DailyQuota}／${quota.ok.MonthlyQuota}` : '—'} |`);
+}
+
+// 補提交後再查一次，確認 BWT 真的記下來了（同 URL 提交的教訓：成功回應分不出收了沒）
+if (!DRY) {
+  say();
+  say('### 補提交後複查');
+  for (const s of sites.filter((x) => x.IsVerified)) {
+    const feeds = await safe(() => api('GetFeeds', { siteUrl: s.Url }));
+    say(`- ${s.Url}：${feeds.err ? `查詢失敗 ${feeds.err}` : feeds.ok.map((f) => f.Url).join('、') || '仍無 sitemap'}`);
+  }
+}
+
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join('\n') + '\n');
+if (problems) { console.log(`::warning::有 ${problems} 項需要人工處理，見上表`); }
