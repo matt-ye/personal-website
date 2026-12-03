@@ -145,6 +145,10 @@ BWT 還沒收到」的 sitemap 補提交。結果看該次 run 的 job summary�
 - 補提交 sitemap 不耗 URL 提交配額（那是 `SubmitUrlbatch` 的額度），已存在就不重送，可重複執行。
 - `SubmitFeed` 回成功不代表收下：腳本提交後會再查一次 `GetFeeds`，沒出現就標 ⚠。
 - 手動執行可勾 `dry_run` 只檢查不提交；PR 觸發一律是真的提交。
+- ⚠ **runner 讀不到 ≠ 不存在。** 實測 2026-12-03：GitHub runner 讀各站 `robots.txt` 是 200，
+  讀 sitemap XML 卻是 **403**（Cloudflare 擋機房 IP），而 Bing 自己抓得到。所以 `robots.txt` 有宣告的
+  sitemap 即使 runner 被擋也照樣提交（表格中標 ⓘ），只有確定不存在（404／410／回的不是 XML）才跳過。
+  **不要把這道改回「runner 確認是 XML 才提交」**——那會讓真正缺 sitemap 的站永遠補不上。
 
 ### CSS
 - **不使用 Tailwind**，使用 plain CSS
