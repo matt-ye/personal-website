@@ -27,6 +27,17 @@ export interface OmsDoc {
 
 export const oneMoreStep: OmsDoc[] = [
   {
+    slug: 'futures-thinking-yc',
+    title: 'AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題',
+    titleEn: 'Futures Design Thinking & YC Startup Ideas',
+    description: '參與 Speculative Futures Taipei × IxDF 工作坊實作心得與通用模板：未來錐 PPPP、三維兩兩配對情境矩陣、未來輪快思轉慢想、公民議會三色表決、長照基金原型與 Paul Graham 選題橋接。',
+    descriptionEn:
+      'Field notes and reusable templates from the Speculative Futures Taipei × IxDF Taipei workshop: Futures Cone, a 3-driver interactive 2×2 matrix, Futures Wheel (fast to slow thinking), Citizens’ Assembly voting, a hands-on eldercare fund prototype, and Paul Graham’s startup-idea lens.',
+    tags: ['前瞻設計', '設計思考', 'YC', '創業', '工作坊'],
+    date: '2026-12-07',
+    url: '/projects/one-more-step/futures-thinking-yc/',
+  },
+  {
     slug: 'symbolic-reminder',
     title: '我的格言符號象徵',
     titleEn: 'Symbolic Representation — Personal Maxims',
