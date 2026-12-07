@@ -83,7 +83,8 @@ a:hover { color: var(--color-accent-hover); text-decoration: underline; }
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-text-muted);
-  white-space: nowrap;
+  text-align: right;
+  line-height: 1.35;
 }
 
 .hero { padding: 3rem 0 1.75rem; }
@@ -405,6 +406,10 @@ h3 {
     border-radius: 8px;
     letter-spacing: 0.14em;
     z-index: 2;
+  }
+  html[lang="en"] .m-v-label {
+    text-orientation: mixed;
+    letter-spacing: 0.04em;
   }
   .m-v-label.low {
     background: #f1f5f9;
@@ -905,23 +910,23 @@ table.compare-table th {
           <circle cx="454" cy="158" r="4" fill="#0f172a"/>
 
           <!-- Explicit vertical range arrows -->
-          <line x1="674" y1="139" x2="674" y2="177" stroke="#475569" stroke-width="1.6"/>
-          <polygon points="674,134 670,141 678,141" fill="#475569"/>
-          <polygon points="674,182 670,175 678,175" fill="#475569"/>
-          <text x="681" y="155" font-size="10.5" font-weight="700" fill="#3730a3">Probable</text>
-          <text x="681" y="169" font-size="9.5" fill="#64748b">最窄</text>
+          <line x1="672" y1="139" x2="672" y2="177" stroke="#475569" stroke-width="1.6"/>
+          <polygon points="672,134 668,141 676,141" fill="#475569"/>
+          <polygon points="672,182 668,175 676,175" fill="#475569"/>
+          <text x="678" y="155" font-size="10" font-weight="700" fill="#3730a3">Probable</text>
+          <text x="678" y="169" font-size="9.5" fill="#64748b">最窄</text>
 
           <line x1="728" y1="97" x2="728" y2="219" stroke="#475569" stroke-width="1.6"/>
           <polygon points="728,92 724,99 732,99" fill="#475569"/>
           <polygon points="728,224 724,217 732,217" fill="#475569"/>
-          <text x="735" y="155" font-size="10.5" font-weight="700" fill="#0369a1">Plausible</text>
-          <text x="735" y="169" font-size="9.5" fill="#64748b">中廣</text>
+          <text x="734" y="155" font-size="10" font-weight="700" fill="#0369a1">Plausible</text>
+          <text x="734" y="169" font-size="9.5" fill="#64748b">中廣</text>
 
-          <line x1="782" y1="51" x2="782" y2="265" stroke="#475569" stroke-width="1.6"/>
-          <polygon points="782,46 778,53 786,53" fill="#475569"/>
-          <polygon points="782,270 778,263 786,263" fill="#475569"/>
-          <text x="789" y="155" font-size="10.5" font-weight="700" fill="#0f172a">Possible</text>
-          <text x="789" y="169" font-size="9.5" fill="#64748b">最廣</text>
+          <line x1="788" y1="51" x2="788" y2="265" stroke="#475569" stroke-width="1.6"/>
+          <polygon points="788,46 784,53 792,53" fill="#475569"/>
+          <polygon points="788,270 784,263 792,263" fill="#475569"/>
+          <text x="794" y="155" font-size="10" font-weight="700" fill="#0f172a">Possible</text>
+          <text x="794" y="169" font-size="9.5" fill="#64748b">最廣</text>
 
           <line x1="484" y1="292" x2="666" y2="292" stroke="#475569" stroke-width="1.6" marker-end="url(#t-arr)"/>
           <circle cx="484" cy="292" r="3" fill="#475569"/>
@@ -1393,7 +1398,7 @@ table.compare-table th {
         <li>World Economic Forum &amp; PwC (2026-06). <em>Artificial Intelligence and the Future of Entry-Level Work: A Framework for Safeguarding and Reinventing Early Career Pathways</em>. <a href="https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways/" target="_blank" rel="noopener">weforum.org/publications/ai-future-entry-level-work…</a></li>
       </ol>
 
-      <p class="author-note">作者為職能治療師與產品學習者，整理自 2026 年 12 月 6 日參與 Speculative Futures Taipei × IxDF Taipei「AI &amp; 工作未來參與式工作坊」現場演練與個人思考延伸。</p>
+      <p class="author-note">作者為職能治療師、高齡化與認知退化AI篩檢研究者、臨床研究軟體開發者，整理自 2026 年 12 月 6 日參與 Speculative Futures Taipei × IxDF Taipei「AI &amp; 工作未來參與式工作坊」現場演練與個人思考延伸。</p>
     </section>
   </div>
 </div>
@@ -1540,7 +1545,8 @@ table.compare-table th {
     if (note) note.innerHTML = p.third;
   }
 
-  var tabs = document.querySelectorAll("#matrixWidget .axis-tab");
+  var matrixRoot = document.getElementById("matrixWidget");
+  var tabs = matrixRoot ? matrixRoot.querySelectorAll(".axis-tab") : [];
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
       tabs.forEach(function (b) {
