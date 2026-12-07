@@ -1,0 +1,46 @@
+name: Threads 串文草稿（HITL 審核發布）
+description: 手動建立或編輯 Threads 多段串文草稿；審核定稿後貼上 threads-approved 標籤即自動發布
+title: "[Threads 草稿] "
+labels: ["threads-draft"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 使用說明
+        - 請保持下方 `- Threads 主題標籤` 與 ```` ```text ... ``` ```` 區塊格式，GitHub Actions 會自動解析。
+        - 每則須 <= 500 字元；**第 1 則建議純文字或只搭圖片、不放 URL**，把導流連結放在最後一則。
+        - 確認內容與配圖無誤後，在右側加上 **`threads-approved`** 標籤（限 repo owner 操作）即自動發布並關閉 Issue。
+  - type: input
+    id: topic_tag
+    attributes:
+      label: Threads 主題標籤（純文字，不可含 #、. 或 &）
+      placeholder: "前瞻設計思考"
+    validations:
+      required: false
+  - type: textarea
+    id: thread_posts
+    attributes:
+      label: 串文內容（依序放第 1～4 則，可於每則上方選填配圖公開 HTTPS 網址）
+      value: |
+        - Threads 主題標籤：`前瞻設計思考`
+
+        ### 第 1 則（Hook，不放連結）
+        - 配圖：`https://mattye.dev/og-logo.png`
+        ```text
+        [One More Step] #前瞻設計思考
+
+        在這裡寫第 1 則開場文字...
+        ```
+
+        ### 第 2 則
+        ```text
+        在這裡寫第 2 則內容...
+        ```
+
+        ### 第 3 則（單一導流連結）
+        ```text
+        完整筆記在這裡：
+        https://mattye.dev/
+        ```
+    validations:
+      required: true
