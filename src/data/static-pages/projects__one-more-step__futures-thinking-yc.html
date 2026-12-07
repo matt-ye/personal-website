@@ -1,0 +1,1571 @@
+<style is:global>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-text: #111111;
+  --color-text-muted: #555e6b;
+  --color-border: #e2e8f0;
+  --color-accent: #5b4fff;
+  --color-accent-hover: #3d31e0;
+  --color-tag-bg: #f0f4f8;
+
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Microsoft JhengHei', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+
+  --c-indigo: #5b4fff;
+  --c-coral: #df7a5e;
+  --c-teal: #0d9488;
+  --c-amber: #d97706;
+  --c-rose: #dc2626;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.wrapper, .page-body, .page-body section, .hero, .m-cell, .matrix-widget, .diagram-frame, .template-box, .ltc-flow, .whatif-canvas {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-body a, .ref-list a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+a { color: var(--color-accent); text-decoration: none; }
+a:hover { color: var(--color-accent-hover); text-decoration: underline; }
+
+.wrapper { max-width: 820px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 1.5rem); }
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.72rem 0;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.back-link:hover { color: var(--color-accent); text-decoration: none; }
+.nav-series {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.hero { padding: 3rem 0 1.75rem; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(91, 79, 255, 0.08);
+  border: 1px solid rgba(91, 79, 255, 0.22);
+  color: var(--color-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.8rem;
+  border-radius: 99px;
+  margin-bottom: 1.1rem;
+}
+.hero h1 {
+  font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  margin-bottom: 0.85rem;
+}
+.hero .subtitle {
+  font-size: 1.04rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.3rem;
+}
+.hero-meta-grid {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem 1.2rem;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+.hero-meta-grid strong { color: var(--color-text); }
+.hero-tags { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.hero-tag {
+  background: var(--color-tag-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.22rem 0.7rem;
+  border-radius: 99px;
+}
+
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.9rem 0 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.toc-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.28rem 0.72rem;
+  border-radius: 99px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.toc-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.page-body section { padding: 2.15rem 0; }
+.page-body section + section { border-top: 1px solid var(--color-border); }
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.38;
+  margin-bottom: 1.05rem;
+  color: var(--color-text);
+}
+h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.4rem 0 0.65rem;
+  color: var(--color-text);
+}
+.page-body p { margin-bottom: 1.05rem; font-size: 0.98rem; }
+.page-body p:last-child { margin-bottom: 0; }
+.page-body strong { font-weight: 700; }
+.page-body ul, .page-body ol {
+  margin: 0.65rem 0 1.1rem 1.35rem;
+  font-size: 0.96rem;
+}
+.page-body li { margin-bottom: 0.45rem; }
+
+.callout-box {
+  background: rgba(91, 79, 255, 0.05);
+  border: 1px solid rgba(91, 79, 255, 0.2);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+.callout-box.quote {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+  color: #451a03;
+}
+.callout-box p { margin-bottom: 0.45rem; }
+.callout-box p:last-child { margin-bottom: 0; }
+
+/* Responsive SVG Figure Frame */
+.diagram-frame {
+  background: #f8fafc;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin: 1.35rem 0;
+  box-shadow: var(--card-shadow);
+}
+.diagram-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.diagram-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.diagram-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.6rem;
+  border-radius: 99px;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.diagram-caption {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* Two-column Comparison Grid */
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 1.15rem 0;
+}
+@media (min-width: 640px) { .dual-grid { grid-template-columns: 1fr 1fr; } }
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.2rem;
+  box-shadow: var(--card-shadow);
+}
+.info-card.pos { border-top: 4px solid var(--c-teal); }
+.info-card.neg { border-top: 4px solid var(--c-rose); }
+.info-card h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+  color: #0f172a;
+}
+.info-card p, .info-card li {
+  font-size: 0.89rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* Amara 3 Premises */
+.tri-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin: 1.1rem 0;
+}
+@media (min-width: 640px) { .tri-grid { grid-template-columns: repeat(3, 1fr); } }
+.tri-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3.5px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+.tri-card h4 {
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+.tri-card p {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Interactive 3-Axis 2x2 Matrix Widget */
+.matrix-widget {
+  background: #f8fafc;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  margin: 1.35rem 0;
+  box-shadow: var(--card-shadow);
+}
+.axis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.axis-tab {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.48rem 0.85rem;
+  border-radius: 99px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.axis-tab:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.axis-tab.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+.matrix-pole-top, .matrix-pole-bottom {
+  text-align: center;
+  margin: 0.4rem 0;
+}
+.pole-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.24rem 0.85rem;
+  border-radius: 99px;
+  background: #1e293b;
+  color: #ffffff;
+}
+.pole-pill.sub {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Desktop wide-cross-river 2x2 Grid */
+.m-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0.65rem 0;
+}
+.m-v-river, .m-h-river, .m-cross { display: none; }
+
+@media (min-width: 680px) {
+  .m-grid {
+    grid-template-columns: 1fr 56px 1fr;
+    grid-template-rows: auto 44px auto;
+    gap: 0;
+    align-items: stretch;
+  }
+  #mQ2 { grid-column: 1; grid-row: 1; }
+  #mQ1 { grid-column: 3; grid-row: 1; }
+  #mQ4 { grid-column: 1; grid-row: 3; }
+  #mQ3 { grid-column: 3; grid-row: 3; }
+  .vr-top { grid-column: 2; grid-row: 1; }
+  .vr-bot { grid-column: 2; grid-row: 3; }
+  .hr-left { grid-column: 1; grid-row: 2; }
+  .hr-right { grid-column: 3; grid-row: 2; }
+  .m-v-river {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .m-v-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2.5px;
+    transform: translateX(-50%);
+    background: #64748b;
+  }
+  .m-v-label {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    background: #eef2ff;
+    border: 1.5px solid #6366f1;
+    color: #312e81;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.5rem 0.28rem;
+    border-radius: 8px;
+    letter-spacing: 0.14em;
+    z-index: 2;
+  }
+  .m-v-label.low {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #1e293b;
+  }
+  .m-h-river {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 0.4rem;
+  }
+  .m-h-river.right { justify-content: space-between; }
+  .m-h-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2.5px;
+    transform: translateY(-50%);
+    background: #64748b;
+    z-index: 0;
+  }
+  .m-x-pill {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 99px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #d97706;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .m-x-pill.wide {
+    background: #e0f2fe;
+    color: #075985;
+    border-color: #0284c7;
+  }
+  .m-x-name {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 99px;
+    background: #1e293b;
+    color: #ffffff;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .m-cross {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .m-cross-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid #f8fafc;
+    z-index: 3;
+  }
+}
+
+.m-cell {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.m-cell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.m-cell-title { font-size: 0.94rem; font-weight: 800; color: #0f172a; }
+.m-cell-coord {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 99px;
+  background: #f1f5f9;
+  color: #475569;
+}
+.m-cell p { font-size: 0.84rem; color: #475569; line-height: 1.55; margin: 0; }
+.m-cell .m-prompt {
+  margin-top: 0.2rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 0.8rem;
+  color: #3730a3;
+  font-weight: 600;
+}
+.third-axis-note {
+  margin-top: 0.85rem;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.third-axis-note strong { color: #93c5fd; }
+
+/* Sticky Notes & Role Switcher */
+.sticky-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin: 1.15rem 0;
+}
+@media (min-width: 640px) { .sticky-grid { grid-template-columns: repeat(3, 1fr); } }
+.sticky-card {
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--color-border);
+  border-top-width: 5px;
+  box-shadow: var(--card-shadow);
+}
+.sticky-card.g { background: #ecfdf5; border-top-color: #10b981; }
+.sticky-card.y { background: #fffbeb; border-top-color: #f59e0b; }
+.sticky-card.r { background: #fef2f2; border-top-color: #ef4444; }
+.sticky-card h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.35rem; color: #0f172a; }
+.sticky-card p { font-size: 0.84rem; color: #334155; line-height: 1.6; margin: 0; }
+
+/* LTC Prototype Flow */
+.ltc-flow {
+  background: #f8fafc;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  margin: 1.25rem 0;
+}
+.ltc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+@media (min-width: 640px) { .ltc-grid { grid-template-columns: repeat(3, 1fr); } }
+.ltc-node {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+}
+.ltc-node .tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.14rem 0.55rem;
+  border-radius: 99px;
+  background: #eef2ff;
+  color: #3730a3;
+  margin-bottom: 0.4rem;
+}
+.ltc-node h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.3rem; }
+.ltc-node p { font-size: 0.82rem; color: #475569; line-height: 1.55; margin: 0; }
+
+/* What if 4-quadrant Blank Canvas */
+.whatif-canvas {
+  background: linear-gradient(135deg, #4338ca 0%, #312e81 100%);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  margin: 1.35rem 0;
+  color: #ffffff;
+}
+.whatif-canvas-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.whatif-canvas-head h4 { font-size: 0.98rem; font-weight: 800; }
+.whatif-canvas-head span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.18rem 0.65rem;
+  border-radius: 99px;
+}
+.whatif-cells {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+@media (min-width: 640px) { .whatif-cells { grid-template-columns: 1fr 1fr; } }
+.w-blank {
+  background: rgba(255, 255, 255, 0.97);
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+.w-blank .w-kicker { font-size: 0.76rem; font-weight: 800; color: #4338ca; margin-bottom: 0.25rem; }
+.w-blank .w-q { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+.w-blank .w-hint { font-size: 0.8rem; color: #64748b; line-height: 1.5; }
+.w-impact-note {
+  margin-top: 0.75rem;
+  background: #fef08a;
+  color: #713f12;
+  border-radius: 8px;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Comparison Table */
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 520px;
+}
+table.compare-table th, table.compare-table td {
+  text-align: left;
+  padding: 0.68rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+table.compare-table th {
+  background: var(--color-surface);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Copyable Template Box */
+.template-box {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1.35rem 0;
+}
+.template-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.template-bar span { font-size: 0.82rem; font-weight: 700; color: #93c5fd; }
+.copy-btn {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  background: rgba(59, 73, 223, 0.45);
+  color: #ffffff;
+  cursor: pointer;
+}
+.copy-btn:hover { background: #5b4fff; }
+.template-pre {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #cbd5e1;
+}
+
+/* References */
+.ref-group-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #334155;
+  margin: 1.25rem 0 0.5rem;
+}
+.ref-list {
+  margin-left: 1.25rem;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+.ref-list li { margin-bottom: 0.42rem; }
+
+.author-note {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1.6rem 0 2.2rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+</style>
+
+<nav class="site-nav" aria-label="頁面導覽">
+  <div class="wrapper nav-inner">
+    <a href="/projects/one-more-step/" class="back-link">← One More Step</a>
+    <span class="nav-series">前瞻設計思考 × YC 創業選題</span>
+  </div>
+</nav>
+
+<div class="wrapper">
+  <header class="hero">
+    <span class="hero-badge">One More Step · Futures &amp; Product Thinking</span>
+    <h1>AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題</h1>
+    <p class="subtitle">當 UI 與軟體開發的門檻快速歸零，真正難的是想清楚「未來缺什麼、今天該做什麼」。整理我在推測設計工作坊學到的整套結構化工具，做成可套用的通用模板，並接回 Y Combinator 的選題思考。</p>
+
+    <div class="hero-meta-grid">
+      <div><strong>工作坊名稱</strong>：#2026 週末未來 Future Weekend — AI &amp; 工作未來參與式工作坊</div>
+      <div><strong>主辦單位</strong>：Speculative Futures Taipei × IxDF Taipei（Phil Balagtas、Ricky Yu、Lydia Lu）</div>
+      <div><strong>日期與地點</strong>：2026 年 12 月 6 日（週日）14:00–18:00｜臺北 Day 1 CoWorking（國父紀念館站）</div>
+    </div>
+
+    <div class="hero-tags">
+      <span class="hero-tag">前瞻設計</span>
+      <span class="hero-tag">設計思考</span>
+      <span class="hero-tag">YC 創業選題</span>
+      <span class="hero-tag">Speculative Futures</span>
+      <span class="hero-tag">工作坊實作筆記</span>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="文章目錄">
+    <a class="toc-chip" href="#sec-intro">起點：UI 容易、UX 缺席</a>
+    <a class="toc-chip" href="#sec-ft-dt">未來思考 vs. 設計思考</a>
+    <a class="toc-chip" href="#sec-cone">未來錐 PPPP</a>
+    <a class="toc-chip" href="#sec-matrix">三維度情境矩陣（互動）</a>
+    <a class="toc-chip" href="#sec-wheel">未來輪：快思轉慢想</a>
+    <a class="toc-chip" href="#sec-assembly">未來頭條 × 公民議會</a>
+    <a class="toc-chip" href="#sec-ltc">現場實作：長照資源重分配</a>
+    <a class="toc-chip" href="#sec-yc">What if 黃金圈 × YC 選題</a>
+    <a class="toc-chip" href="#sec-refs">參考文獻</a>
+  </nav>
+
+  <div class="page-body">
+    <section id="sec-intro">
+      <h2>當做出網頁與 App 變得極度容易，我為什麼跑去上這場課？</h2>
+      <p>參加這場工作坊之前，我一直從設計的角度在思考一個問題：在 AI 開發能力爆發性成長的時代，做出一個網頁、一支 App 或完整的使用者介面（UI）已經變得非常容易；但真正牽動人與服務如何互動的<strong>使用者體驗（UX）</strong>，以及「到底做什麼才真正有價值、值得投入時間」，卻還沒有被大家好好想過。</p>
+      <p>那段時間我剛好也在思考創業選題與接下來該往哪裡投入。走進由 <strong>Speculative Futures Taipei</strong> 與 <strong>IxDF Taipei</strong> 主辦的工作坊，跟著 Phil Balagtas、Ricky Yu 和 Lydia Lu 走完四個小時的參與式演練後，我有個很深的體會：這套前瞻設計（Futures / Speculative Design）的方法並不是什麼我完全沒想過的新道理，而是它用文獻和清楚的步驟，把我原本零散放在腦袋裡的思考習慣<strong>結構化</strong>下來——讓我自己看懂原來我平常就是這樣想事情的，也終於有一套共通語言，能清楚地把這些思考過程跟別人溝通。</p>
+    </section>
+
+    <section id="sec-ft-dt">
+      <h2>一、設計思考 vs. 未來思考：什麼時候發散、什麼時候收斂？</h2>
+      <p>很多人熟悉的設計思考（Design Thinking），核心節奏是<strong>「先發散、再收斂」</strong>——從眼前的現況出發，經過同理、定義需求、發想與原型測試，最後收斂成一個可落地的產品或 MVP。但在技術每半年就翻新一次的環境裡，如果只盯著當下的痛點收斂，很可能產品剛寫好，底層模型就直接把它涵蓋掉了。</p>
+      <p>未來思考（Futures Thinking）做的事剛好相反，它的核心是<strong>「持續發散（Diverge）」</strong>：把時間尺拉長到三至十年，從趨勢、微弱訊號（Signals）與變革驅動力（Drivers of change）一路展開成多重可能未來，逼自己先看見結構性的變化，最後再透過回溯（Backcasting）接回今天要做的最小實驗。</p>
+
+      <div class="diagram-frame">
+        <div class="diagram-head">
+          <span class="diagram-title">通用模板 1｜設計思考（發散後收斂）vs. 未來思考（持續發散）</span>
+          <span class="diagram-badge">空白觀念對照圖</span>
+        </div>
+        <svg viewBox="0 0 860 355" role="img" aria-label="設計思考與未來思考的發散收斂對照模板圖">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+            </marker>
+          </defs>
+          <!-- Left Card -->
+          <rect x="8" y="8" width="412" height="278" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="24" y="37" font-size="15.5" font-weight="800" fill="#0f172a">設計思考 Design Thinking</text>
+          <rect x="226" y="19" width="184" height="25" rx="12.5" fill="#5b4fff"/>
+          <text x="318" y="35.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">發散後收斂 Diverge → Converge</text>
+          <text x="24" y="59" font-size="12" fill="#64748b">尺度：當下至 1 年｜針對已浮現痛點做出原型</text>
+
+          <line x1="68" y1="165" x2="345" y2="165" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <circle cx="44" cy="165" r="16" fill="#818cf8"/>
+          <circle cx="44" cy="165" r="6" fill="#ffffff"/>
+          <text x="44" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">現況問題</text>
+
+          <path d="M 68 165 C 86 96, 108 96, 126 165 C 144 218, 166 218, 184 165 C 202 115, 224 115, 242 165 C 258 202, 278 202, 294 165 C 310 138, 326 138, 344 165 L 354 159"
+                fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+          <path d="M 68 165 C 86 234, 108 234, 126 165 C 144 112, 166 112, 184 165 C 202 215, 224 215, 242 165 C 258 128, 278 128, 294 165 C 310 192, 326 192, 344 165 L 354 171"
+                fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+          <text x="97" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">探索</text>
+          <text x="155" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">洞察</text>
+          <text x="213" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">理解需求</text>
+          <text x="268" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">定義核心</text>
+          <text x="319" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">發想原型</text>
+
+          <rect x="364" y="143" width="42" height="42" rx="9" fill="#5b4fff"/>
+          <text x="385" y="169" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">MVP</text>
+          <text x="385" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">可行產品</text>
+
+          <!-- Right Card -->
+          <rect x="440" y="8" width="412" height="278" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="458" y="38" font-size="17" font-weight="800" fill="#0f172a">未來思考 Futures Thinking</text>
+          <rect x="722" y="20" width="114" height="26" rx="13" fill="#df7a5e"/>
+          <text x="779" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">持續發散 Diverge</text>
+          <text x="458" y="59" font-size="12" fill="#64748b">尺度：3–10 年｜先看清結構變化與多重可能未來</text>
+
+          <line x1="464" y1="165" x2="762" y2="165" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <path d="M 464 165 C 480 140, 496 140, 512 165 C 530 198, 550 198, 568 165 C 588 122, 610 122, 630 165 C 652 214, 676 214, 700 165 C 722 114, 742 96, 766 82"
+                fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+          <path d="M 464 165 C 480 190, 496 190, 512 165 C 530 132, 550 132, 568 165 C 588 208, 610 208, 630 165 C 652 116, 676 116, 700 165 C 722 216, 742 234, 766 248"
+                fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+          <text x="488" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">趨勢</text>
+          <text x="540" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">微弱訊號</text>
+          <text x="599" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">驅動力</text>
+          <text x="665" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">預測推演</text>
+          <text x="742" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">情境原型</text>
+
+          <text x="812" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">多重未來</text>
+          <circle cx="812" cy="104" r="13" fill="#df7a5e"/>
+          <polygon points="812,130 827,156 797,156" fill="#df7a5e"/>
+          <polygon points="812,168 816,175 824,173 820,181 826,187 818,189 819,197 812,193 805,197 806,189 798,187 804,181 800,173 808,175" fill="#df7a5e"/>
+          <rect x="798" y="212" width="28" height="28" rx="6" fill="#df7a5e"/>
+
+          <!-- Bottom Flow Bar -->
+          <rect x="8" y="302" width="844" height="44" rx="10" fill="#1e293b"/>
+          <text x="430" y="329" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">
+            1. 未來思考（訊號 → 未來錐 → 情境矩陣 → 未來輪） ──▶  2. Backcasting 回推  ──▶ 3. 設計思考（切入今日 MVP）
+          </text>
+        </svg>
+        <div class="diagram-caption">對照史丹佛 d.school 設計思考流程與工作坊的前瞻思考發散架構。兩者不是二選一，而是「先向外展開、再向內切入」。</div>
+      </div>
+    </section>
+
+    <section id="sec-cone">
+      <h2>二、未來錐（Futures Cone）：像多重宇宙樹狀圖一樣做雙面校準</h2>
+      <p>看著投影片上的 <strong>PPPP 未來錐（Possible / Plausible / Probable / Preferable）</strong>時，我馬上想到電影裡常出現的多重宇宙分歧樹狀圖——從「現在」這一點往外展開，所有未來的分支其實可以被三個層層擴張的範圍框住：</p>
+      <ul>
+        <li><strong>Possible（可能未來）</strong>：只要不違背物理與邏輯限制，理論上都可能發生。</li>
+        <li><strong>Plausible（合理未來）</strong>：依現有的科技、經濟與制度驅動力推演，說得通的幾種演變方向。</li>
+        <li><strong>Probable（最可能／慣性未來）</strong>：如果大家什麼都不改、照現在的軌道滑行，大機率會走到的樣子。</li>
+        <li><strong>Preferable（期望未來）</strong>：橫跨在合理與可能之間，依價值選擇主動決定「我們想要什麼樣的未來」。</li>
+      </ul>
+      <p>這個圖對我來說有兩個對稱的提醒：一面當然是思考<strong>「我們要透過哪些選擇與行動，把未來導向 Preferable Future」</strong>；另一面同樣重要——<strong>「我們絕對不能採取哪些行動，才不會讓自己一步步滑進不想要的未來？」</strong></p>
+
+      <div class="diagram-frame">
+        <div class="diagram-head">
+          <span class="diagram-title">通用模板 2｜PPPP 未來錐（Futures Cone）與前瞻三大前提</span>
+          <span class="diagram-badge">空白校準畫布</span>
+        </div>
+        <svg viewBox="0 0 860 325" role="img" aria-label="PPPP 未來錐模板圖，包含 Possible、Plausible、Probable 與 Preferable 期望未來">
+          <defs>
+            <marker id="t-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+            </marker>
+          </defs>
+          <!-- Left panel -->
+          <rect x="6" y="6" width="420" height="312" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="22" y="30" font-size="13.5" font-weight="800" fill="#0f172a">1. 展開三層未來光譜</text>
+          <polygon points="28,158 242,46 242,270" fill="#bae6fd"/>
+          <polygon points="28,158 242,92 242,224" fill="#7dd3fc"/>
+          <polygon points="28,158 242,134 242,182" fill="#5b4fff"/>
+          <circle cx="28" cy="158" r="4" fill="#0f172a"/>
+
+          <line x1="242" y1="68" x2="262" y2="68" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="268" y="64" font-size="12.5" font-weight="800" fill="#0369a1">Possible（可能未來）</text>
+          <text x="268" y="80" font-size="11" fill="#64748b">不違物理邏輯皆可能</text>
+
+          <line x1="242" y1="114" x2="262" y2="114" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="268" y="110" font-size="12.5" font-weight="800" fill="#0369a1">Plausible（合理未來）</text>
+          <text x="268" y="126" font-size="11" fill="#64748b">依現有驅動力可推演</text>
+
+          <line x1="242" y1="158" x2="262" y2="158" stroke="#4338ca" stroke-width="1.5"/>
+          <text x="268" y="154" font-size="12.5" font-weight="800" fill="#3730a3">Probable（慣性未來）</text>
+          <text x="268" y="170" font-size="11" fill="#64748b">什麼都不改的滑行軌道</text>
+
+          <rect x="266" y="198" width="146" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="275" y="217" font-size="11" font-weight="800" fill="#334155">自填檢核：</text>
+          <text x="275" y="234" font-size="10.5" fill="#64748b">若我照慣性不變，</text>
+          <text x="275" y="249" font-size="10.5" fill="#64748b">5 年後會停在哪裡？</text>
+
+          <line x1="58" y1="292" x2="242" y2="292" stroke="#475569" stroke-width="1.6" marker-end="url(#t-arr)"/>
+          <circle cx="58" cy="292" r="3" fill="#475569"/>
+          <text x="26" y="296" font-size="11" font-weight="700" fill="#475569">Time</text>
+          <text x="64" y="309" font-size="11" font-weight="700" fill="#1e293b">現在 Present</text>
+          <text x="242" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">未來 Future</text>
+
+          <!-- Right panel -->
+          <rect x="434" y="6" width="420" height="312" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="450" y="30" font-size="13.5" font-weight="800" fill="#0f172a">2. 標定「期望未來（Preferable）」與範圍比較</text>
+          <polygon points="454,158 666,46 666,270" fill="#bae6fd"/>
+          <polygon points="454,158 666,92 666,224" fill="#7dd3fc"/>
+          <polygon points="454,158 666,134 666,182" fill="#5b4fff"/>
+
+          <!-- Preferable wedge comfortably sized for text -->
+          <polygon points="462,156 648,74 648,154" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.2"/>
+          <text x="602" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">Preferable</text>
+          <text x="602" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">期望未來</text>
+          <circle cx="454" cy="158" r="4" fill="#0f172a"/>
+
+          <!-- Explicit vertical range arrows -->
+          <line x1="674" y1="139" x2="674" y2="177" stroke="#475569" stroke-width="1.6"/>
+          <polygon points="674,134 670,141 678,141" fill="#475569"/>
+          <polygon points="674,182 670,175 678,175" fill="#475569"/>
+          <text x="681" y="155" font-size="10.5" font-weight="700" fill="#3730a3">Probable</text>
+          <text x="681" y="169" font-size="9.5" fill="#64748b">最窄</text>
+
+          <line x1="728" y1="97" x2="728" y2="219" stroke="#475569" stroke-width="1.6"/>
+          <polygon points="728,92 724,99 732,99" fill="#475569"/>
+          <polygon points="728,224 724,217 732,217" fill="#475569"/>
+          <text x="735" y="155" font-size="10.5" font-weight="700" fill="#0369a1">Plausible</text>
+          <text x="735" y="169" font-size="9.5" fill="#64748b">中廣</text>
+
+          <line x1="782" y1="51" x2="782" y2="265" stroke="#475569" stroke-width="1.6"/>
+          <polygon points="782,46 778,53 786,53" fill="#475569"/>
+          <polygon points="782,270 778,263 786,263" fill="#475569"/>
+          <text x="789" y="155" font-size="10.5" font-weight="700" fill="#0f172a">Possible</text>
+          <text x="789" y="169" font-size="9.5" fill="#64748b">最廣</text>
+
+          <line x1="484" y1="292" x2="666" y2="292" stroke="#475569" stroke-width="1.6" marker-end="url(#t-arr)"/>
+          <circle cx="484" cy="292" r="3" fill="#475569"/>
+          <text x="454" y="296" font-size="11" font-weight="700" fill="#475569">Time</text>
+          <text x="490" y="309" font-size="11" font-weight="700" fill="#1e293b">現在 Present</text>
+          <text x="666" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">未來 Future</text>
+        </svg>
+        <div class="diagram-caption">模型綜整 Henchey (1978)、Taylor (1990)、Hancock &amp; Bezold (1994)、Voros (2003) 與 Dunne &amp; Raby (2013)。</div>
+      </div>
+
+      <div class="tri-grid">
+        <div class="tri-card">
+          <h4>1. 未來不可完全預測</h4>
+          <p>Roy Amara (1981) 的第一前提：別把單一技術成長曲線直接線性外推成五年後的必然結果。</p>
+        </div>
+        <div class="tri-card">
+          <h4>2. 未來非預先註定</h4>
+          <p>不存在單一宿命劇本；AI 究竟取代工作還是強化人類判斷，取決於制度、教育與工具設計。</p>
+        </div>
+        <div class="tri-card">
+          <h4>3. 未來可被選擇影響</h4>
+          <p>今天的產品取捨與社群規範本身就是槓桿，決定我們往哪條分支走去。</p>
+        </div>
+      </div>
+
+      <div class="dual-grid">
+        <div class="info-card pos">
+          <h4>正向校準｜走向 Preferable Future</h4>
+          <p>如果希望五年後的產業或團隊保有某種核心價值，今天該投資哪些無法被模型一鍵生成的經驗與驗證場？</p>
+        </div>
+        <div class="info-card neg">
+          <h4>反向防呆｜避開不想要的未來</h4>
+          <p>哪些偷懶的捷徑或產品設計（例如只靠資訊不對稱賺快錢、只教過時介面操作）做下去就會把我們推往不想要的未來？</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-matrix">
+      <h2>三、超越 2×2：把三個結構驅動力「兩兩配對」再合起來看</h2>
+      <p>工作坊介紹「未來情境四象限」時，引用了 Shell 情境規劃（Wack, 1985；Schwartz, 1991）與世界經濟論壇（WEF, 2026）《Four Futures for Jobs in the New Economy》的框架，先點出影響工作的<strong>普遍三種變量</strong>：</p>
+      <ol>
+        <li><strong>AI 能力演進的性質</strong>：是漸進式輔助工具（Copilot），還是邁向具自主代理（Agentic）的指數型躍進？</li>
+        <li><strong>勞動力與教育體系的調適速度</strong>：教育與再培訓是否趕得上培養出足夠的 AI 素養與以人為本技能？</li>
+        <li><strong>制度與社會信任的支撐力</strong>：法規跟得上技術保護眾人，還是監管落後導致寡頭壟斷與社會撕裂？</li>
+      </ol>
+      <p>現場的 2×2 矩陣主要拿了前兩個變量（AI 進展 × 勞動力準備度）來拆出四個世界，但我覺得這裡有一個非常值得深化的做法：<strong>以後遇到任何複雜的大問題，至少都要先列出三個維度，先把三個維度兩兩配對（A×B、A×C、B×C）各自攤開檢視，最後再把三個維度合起來看一次。</strong></p>
+      <p>下面我把這個想法做成一個可以切換的<strong>三軸兩兩配對 2×2 空白情境模板</strong>，點選不同組合就能對應檢查盲點：</p>
+
+      <div class="matrix-widget" id="matrixWidget">
+        <div class="axis-tabs" role="tablist" aria-label="切換兩兩配對軸線">
+          <button type="button" class="axis-tab active" data-pair="ab" role="tab" aria-selected="true">組合 A｜AI 進展 × 勞動力準備度（WEF 2026）</button>
+          <button type="button" class="axis-tab" data-pair="ac" role="tab" aria-selected="false">組合 B｜AI 進展 × 制度與社會信任</button>
+          <button type="button" class="axis-tab" data-pair="bc" role="tab" aria-selected="false">組合 C｜勞動力準備度 × 制度與社會信任</button>
+        </div>
+
+        <div class="matrix-pole-top">
+          <span class="pole-pill" id="mTopPole">▲ 縱軸：AI 進展（指數型突破 Agentic）</span>
+        </div>
+
+        <div class="m-grid">
+          <!-- Top Right on desktop / 1st on mobile (Q1) -->
+          <div class="m-cell" id="mQ1">
+            <div class="m-cell-head">
+              <span class="m-cell-title" id="mQ1Title">情境一｜超高速時代</span>
+              <span class="m-cell-coord" id="mQ1Coord">指數型突破 × 廣泛準備</span>
+            </div>
+            <p id="mQ1Desc"></p>
+            <div class="m-prompt" id="mQ1Prompt"></div>
+          </div>
+
+          <!-- Top Left on desktop / 2nd on mobile (Q2) -->
+          <div class="m-cell" id="mQ2">
+            <div class="m-cell-head">
+              <span class="m-cell-title" id="mQ2Title">情境二｜代理替換潮</span>
+              <span class="m-cell-coord" id="mQ2Coord">指數型突破 × 有限準備</span>
+            </div>
+            <p id="mQ2Desc"></p>
+            <div class="m-prompt" id="mQ2Prompt"></div>
+          </div>
+
+          <div class="m-v-river vr-top">
+            <div class="m-v-line"></div>
+            <div class="m-v-label" id="mVTop">指數型突破</div>
+          </div>
+
+          <!-- Horizontal River -->
+          <div class="m-h-river hr-left">
+            <div class="m-h-line"></div>
+            <span class="m-x-pill" id="mHLeft">◀ 有限準備</span>
+          </div>
+
+          <div class="m-cross">
+            <div class="m-v-line"></div>
+            <div class="m-h-line"></div>
+            <div class="m-cross-dot"></div>
+          </div>
+
+          <div class="m-h-river right hr-right">
+            <div class="m-h-line"></div>
+            <span class="m-x-pill wide" id="mHRight">廣泛準備 ▶</span>
+            <span class="m-x-name" id="mXName">橫軸：勞動力準備度</span>
+          </div>
+
+          <!-- Bottom Right on desktop / 3rd on mobile (Q3) -->
+          <div class="m-cell" id="mQ3">
+            <div class="m-cell-head">
+              <span class="m-cell-title" id="mQ3Title">情境三｜副駕駛經濟</span>
+              <span class="m-cell-coord" id="mQ3Coord">漸進型發展 × 廣泛準備</span>
+            </div>
+            <p id="mQ3Desc"></p>
+            <div class="m-prompt" id="mQ3Prompt"></div>
+          </div>
+
+          <div class="m-v-river vr-bot">
+            <div class="m-v-line"></div>
+            <div class="m-v-label low" id="mVBot">漸進型發展</div>
+          </div>
+
+          <!-- Bottom Left on desktop / 4th on mobile (Q4) -->
+          <div class="m-cell" id="mQ4">
+            <div class="m-cell-head">
+              <span class="m-cell-title" id="mQ4Title">情境四｜進展停滯的時代</span>
+              <span class="m-cell-coord" id="mQ4Coord">漸進型發展 × 有限準備</span>
+            </div>
+            <p id="mQ4Desc"></p>
+            <div class="m-prompt" id="mQ4Prompt"></div>
+          </div>
+        </div>
+
+        <div class="matrix-pole-bottom">
+          <span class="pole-pill sub" id="mBotPole">▼ 漸進型發展（Copilot 輔助）</span>
+        </div>
+
+        <div class="third-axis-note" id="mThirdNote"></div>
+      </div>
+    </section>
+
+    <section id="sec-wheel">
+      <h2>四、未來輪（Futures Wheel）：強迫思考從「快思」切換到「慢想」</h2>
+      <p>人腦在面對一個新事件時，本能會先啟動《快思慢想》（Kahneman, 2011）裡的<strong>系統一（System 1）</strong>——立刻冒出一個直覺結論或情緒反應（例如「AI 會搶走初階工作」、「我們來開一門教寫 Prompt 的課」）。問題是，真實世界真正的轉折點，往往不在第一步，而是在第二階與第三階的連鎖反應裡。</p>
+      <p>Jerome C. Glenn（1971 提出）發明的<strong>未來輪（Futures Wheel）</strong>，做法非常直覺卻很有效：把「假設已經成真」的一句情境寫進正中央，強制往外推演三圈。第一圈寫直覺一階，接著對每一個一階節點不斷追問<strong>「下一步呢？那然後呢？（If X happens, then what...?）」</strong>。當我們跨過前面兩步、被迫寫到第三圈時，大腦就會從快思轉進<strong>系統二（System 2）慢想</strong>，脫離當下的情緒與直覺，開始看見非顯而易見的系統盲點或反直覺的新稀缺。</p>
+
+      <div class="diagram-frame">
+        <div class="diagram-head">
+          <span class="diagram-title">通用模板 3｜未來輪（Futures Wheel）一至三階推演空白圖</span>
+          <span class="diagram-badge">空白連鎖推演圖</span>
+        </div>
+        <svg viewBox="0 0 860 440" role="img" aria-label="未來輪一至三階連鎖後果空白結構圖">
+          <!-- Left Prompt Panel -->
+          <rect x="8" y="10" width="292" height="154" rx="12" fill="#1e293b"/>
+          <text x="26" y="34" font-size="11" font-weight="700" fill="#93c5fd">核心追問心法（快思 → 慢想）</text>
+          <text x="26" y="60" font-size="14.5" font-weight="800" fill="#ffffff">「如果 X 真的發生了，</text>
+          <text x="26" y="80" font-size="14.5" font-weight="800" fill="#ffffff">接下來會發生什麼？」</text>
+          <text x="26" y="105" font-size="13.5" font-weight="700" fill="#bae6fd">If X happens, then what...?</text>
+          <text x="26" y="130" font-size="11.5" fill="#cbd5e1">先寫直覺一階，再強制往外推進兩圈，</text>
+          <text x="26" y="148" font-size="11.5" fill="#cbd5e1">把三階的系統盲點與新稀缺逼出來。</text>
+
+          <rect x="8" y="178" width="292" height="58" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <circle cx="28" cy="198" r="6" fill="#1e293b"/>
+          <text x="42" y="202" font-size="12.5" font-weight="800" fill="#0f172a">中心情境（假設已成立）</text>
+          <text x="42" y="222" font-size="11" fill="#64748b">填一句「已經普及」的技術或社會前提</text>
+
+          <rect x="8" y="244" width="292" height="58" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <circle cx="28" cy="264" r="6" fill="#5b4fff"/>
+          <text x="42" y="268" font-size="12.5" font-weight="800" fill="#0f172a">第一圈｜一階直接反應（系統一）</text>
+          <text x="42" y="288" font-size="11" fill="#64748b">大家第一眼就想得到的直接改變</text>
+
+          <rect x="8" y="310" width="292" height="58" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <circle cx="28" cy="330" r="6" fill="#0284c7"/>
+          <text x="42" y="334" font-size="12.5" font-weight="800" fill="#0f172a">第二圈｜二階連鎖效應（開始慢想）</text>
+          <text x="42" y="354" font-size="11" fill="#64748b">組織、定價、行為與制度如何跟著變</text>
+
+          <rect x="8" y="376" width="292" height="54" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+          <circle cx="28" cy="396" r="6" fill="#ea580c"/>
+          <text x="42" y="400" font-size="12.5" font-weight="800" fill="#9a3412">第三圈外環｜三階盲點與新稀缺</text>
+          <text x="42" y="419" font-size="11" fill="#7c2d12">最不擁擠的真實問題與切入點常在這裡</text>
+
+          <!-- Right Concentric Wheel centered at (585, 220) -->
+          <rect x="316" y="10" width="536" height="420" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <circle cx="585" cy="220" r="192" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,5"/>
+          <circle cx="585" cy="220" r="152" fill="none" stroke="#e0f2fe" stroke-width="1.2"/>
+          <circle cx="585" cy="220" r="84" fill="none" stroke="#e0e7ff" stroke-width="1.2"/>
+
+          <!-- Spokes & 1st/2nd ring nodes (5 sectors, 2 sub-nodes each) -->
+          <!-- Angles: -90, -18, 54, 126, 198 -->
+          <g stroke="#5b4fff" stroke-width="1.8">
+            <line x1="585" y1="220" x2="585" y2="136"/>
+            <line x1="585" y1="220" x2="664.9" y2="194"/>
+            <line x1="585" y1="220" x2="634.4" y2="288"/>
+            <line x1="585" y1="220" x2="535.6" y2="288"/>
+            <line x1="585" y1="220" x2="505.1" y2="194"/>
+          </g>
+          <g stroke="#0284c7" stroke-width="1.4">
+            <line x1="585" y1="136" x2="538" y2="75.4"/>
+            <line x1="585" y1="136" x2="632" y2="75.4"/>
+            <line x1="664.9" y1="194" x2="708" y2="130.6"/>
+            <line x1="664.9" y1="194" x2="737" y2="220"/>
+            <line x1="634.4" y1="288" x2="708" y2="309.4"/>
+            <line x1="634.4" y1="288" x2="632" y2="364.6"/>
+            <line x1="535.6" y1="288" x2="538" y2="364.6"/>
+            <line x1="535.6" y1="288" x2="462" y2="309.4"/>
+            <line x1="505.1" y1="194" x2="433" y2="220"/>
+            <line x1="505.1" y1="194" x2="462" y2="130.6"/>
+          </g>
+
+          <!-- 2nd ring circles -->
+          <g fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6">
+            <circle cx="538" cy="75.4" r="22"/>
+            <circle cx="632" cy="75.4" r="22"/>
+            <circle cx="708" cy="130.6" r="22"/>
+            <circle cx="737" cy="220" r="22"/>
+            <circle cx="708" cy="309.4" r="22"/>
+            <circle cx="632" cy="364.6" r="22"/>
+            <circle cx="538" cy="364.6" r="22"/>
+            <circle cx="462" cy="309.4" r="22"/>
+            <circle cx="433" cy="220" r="22"/>
+            <circle cx="462" cy="130.6" r="22"/>
+          </g>
+          <g font-size="10.5" font-weight="700" fill="#0c4a6e" text-anchor="middle">
+            <text x="538" y="79">二階 A1</text>
+            <text x="632" y="79">二階 A2</text>
+            <text x="708" y="134">二階 B1</text>
+            <text x="737" y="224">二階 B2</text>
+            <text x="708" y="313">二階 C1</text>
+            <text x="632" y="368">二階 C2</text>
+            <text x="538" y="368">二階 D1</text>
+            <text x="462" y="313">二階 D2</text>
+            <text x="433" y="224">二階 E1</text>
+            <text x="462" y="134">二階 E2</text>
+          </g>
+
+          <!-- 1st ring circles -->
+          <g fill="#eef2ff" stroke="#5b4fff" stroke-width="1.8">
+            <circle cx="585" cy="136" r="25"/>
+            <circle cx="664.9" cy="194" r="25"/>
+            <circle cx="634.4" cy="288" r="25"/>
+            <circle cx="535.6" cy="288" r="25"/>
+            <circle cx="505.1" cy="194" r="25"/>
+          </g>
+          <g font-size="11" font-weight="800" fill="#312e81" text-anchor="middle">
+            <text x="585" y="140">一階 A</text>
+            <text x="664.9" y="198">一階 B</text>
+            <text x="634.4" y="292">一階 C</text>
+            <text x="535.6" y="292">一階 D</text>
+            <text x="505.1" y="198">一階 E</text>
+          </g>
+
+          <!-- Center Node -->
+          <circle cx="585" cy="220" r="40" fill="#1e293b" stroke="#5b4fff" stroke-width="3"/>
+          <text x="585" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">中心情境</text>
+          <text x="585" y="233" text-anchor="middle" font-size="10" fill="#cbd5e1">假設 X 已成立</text>
+
+          <!-- Safe outer callout -->
+          <rect x="720" y="22" width="120" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+          <text x="780" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">第三圈（外推）</text>
+          <text x="780" y="56" text-anchor="middle" font-size="9.5" fill="#7c2d12">追問盲點與新稀缺</text>
+        </svg>
+        <div class="diagram-caption">改繪自 Jerome C. Glenn (1972 / 2009) 未來輪空白模板，刻意把第三圈保留成外圍追問空間，避免只停在第一圈直覺反應。</div>
+      </div>
+    </section>
+
+    <section id="sec-assembly">
+      <h2>五、未來頭條 × 公民議會三色便利貼：當 Threads 聳動貼文成真怎麼辦？</h2>
+      <p>接下來這兩個工具串在一起，我覺得特別有趣。平常我們滑新聞或看到 Threads 上面某些非常聳動的貼文，直覺反應常常是「這大概是寫來操縱風向、騙流量的吧」。</p>
+      <p><strong>未來頭條（Headlines from the Future，IDEO.org）</strong>做的事是把問題反過來問：<em>「如果這則看起來很誇張的頭條，十年後真的發生了呢？」</em> 當那件事成為現實，不論我站的位置是醫療人員、創業者、政府官員還是一位普通公民，我們勢必都要去想：該用什麼樣的制度、規則或新法案來解決這個問題？</p>
+      <p>而一旦進入討論制度或規則的階段，單純自由發言很容易吵成一團。工作坊引入的<strong>模擬公民議會「三色便利貼」規則</strong>，讓我發現這不只適合未來推演，其實放在任何會議都非常具有建設性：</p>
+
+      <div class="sticky-grid">
+        <div class="sticky-card g">
+          <h4>🟢 綠色便利貼｜同意</h4>
+          <p>明確支持該法案、產品設計或制度方向，讓團隊知道基本共識落在哪裡。</p>
+        </div>
+        <div class="sticky-card y">
+          <h4>🟡 黃色便利貼｜有條件同意</h4>
+          <p>保留意見後同意，但規定<strong>必須寫出「要補上哪一條前提或防護」才會變成綠貼</strong>——把模糊抱怨變成具體修改條件。</p>
+        </div>
+        <div class="sticky-card r">
+          <h4>🔴 紅色便利貼｜拒絕／反對</h4>
+          <p>指出不可妥協的死穴、公平性問題或倫理紅線，迫使提案者直面最致命的風險。</p>
+        </div>
+      </div>
+
+      <p>三種顏色迫使每個人的發言都有明確的目的與走向：你不能只說「我覺得怪怪的」，而要表態你站哪一色、缺什麼條件。這樣開會，才真的有機會收斂出一個可被表決的具體提案。</p>
+    </section>
+
+    <section id="sec-ltc">
+      <h2>六、現場實作：在「進展停滯」情境下重新設計長照資源分配</h2>
+      <p>工作坊下半場進入實作時，我們這組（共四位組員）抽到的是<strong>「未來情境四：進展停滯的時代」</strong>——在這個設定裡，AI 持續呈線性進步，但整個社會與人類生活並沒有因此變得更好。</p>
+      <p>我們四個人把這個現象往下推，討論很快就聚焦在<strong>資源分配不均</strong>：可能只有 AI 相關與極少數高度受益的產業獲得巨額獲利，其他傳統或非 AI 產業相對衰退，許多人失去原本的工作機會。更棘手的是，這個衝擊正好撞上急速高齡化——未來的社會結構裡，高齡人口占多數，而且手上可能握有全社會將近八成的資產；相反地，年輕人一面覺得自己未來沒有穩定的工作、不知道能做什麼也賺不到錢，一面卻因為人口結構而被期待要承擔照顧長輩的責任。</p>
+      <p>如果資源集中在握有資產的世代與高成長產業手裡、卻沒有重新流動回照護與下一代的工作機會，這個系統遲早會卡死。於是我們決定設計一個<strong>完全獨立於現行健保或保險基金體制之外的「長照專稅與基金」</strong>：</p>
+
+      <div class="ltc-flow">
+        <strong style="font-size:0.95rem; color:#0f172a;">我們提出的獨立長照基金機制（工作坊現場方案）</strong>
+        <div class="ltc-grid">
+          <div class="ltc-node">
+            <span class="tag">來源端｜依產業貢獻動態課稅</span>
+            <h4>高成長產業與高資產者注資</h4>
+            <p><strong>依照不同產業對 GDP 的貢獻或營收表現調整稅率</strong>：高度成長、獲利豐厚的產業須為長照與社會扶持繳納較多稅賦或投入資金；富人與企業注資可換取減稅與未來長照資源的優先保障，資金用來確保資源缺乏者獲得服務。</p>
+          </div>
+          <div class="ltc-node">
+            <span class="tag">照護端｜家屬與社區加給</span>
+            <h4>年輕人照顧長輩獲減稅與補助</h4>
+            <p>年輕人申報自己實際照顧家中長輩，即可獲得減稅與額外補助；若願意進一步照顧社區裡的其他長者，照顧人數越多，能疊加獲得的減稅與照護加給也越高。</p>
+          </div>
+          <div class="ltc-node">
+            <span class="tag">創業端｜專業＋AI 輔具企業</span>
+            <h4>長照服務企業享更高稅優與補助</h4>
+            <p>若專業人員（例如治療師）號召夥伴成立專門的長照與健康照顧企業，並導入 AI、機器人協助長輩翻身轉位、或用外骨骼輔助移動，讓照護更安全且自動化，這類企業可獲更高減稅與補助，也創造年輕人有尊嚴的新工作。</p>
+          </div>
+        </div>
+      </div>
+
+      <p>最後在製作「敘事原型」時，我們直接用手邊的小廢物拼出一個實體<strong>小金庫</strong>，用好幾條<strong>布條</strong>貼上金額標籤來代表稅收與資金怎麼流進基金，再做出不同顏色的手作角色代表長輩與年輕人，用細線與小物件串出「誰提供照護服務、誰繳稅換保障、資金怎麼透過基金回流給第一線照護者與創業者」。當整個多方循環被擺在桌面上看得到、摸得到時，現場其他組很快就能針對稅率公平性或道德風險直接貼便利貼辯論——這比只寫十頁文字提案有力得多。</p>
+    </section>
+
+    <section id="sec-yc">
+      <h2>七、What if 敘事原型（黃金圈）× 接軌 YC 創業選題原則</h2>
+      <p>工作坊最後一個畫布工具是 <strong>What if 敘事原型（Diegetic Prototype，Kirby 2010；Bleecker 2009）</strong>。它要求我們假想一個彷彿已經存在於未來世界中的具體產品或制度，依序回答四個格子，並在角落補上「對自己的影響」：</p>
+
+      <div class="whatif-canvas">
+        <div class="whatif-canvas-head">
+          <h4>通用模板 4｜What if 敘事原型空白四格畫布</h4>
+          <span>對標 Simon Sinek 黃金圈（What / How / Why）</span>
+        </div>
+        <div class="whatif-cells">
+          <div class="w-blank">
+            <div class="w-kicker">1. 產品或服務名稱（What）</div>
+            <div class="w-q">這個未來的物件、表單或服務叫什麼？</div>
+            <div class="w-hint">把它具體化到像明天就能拿在手上（例如：可穿戴認證、某張專稅扣繳憑證、一份稽核報告）。</div>
+          </div>
+          <div class="w-blank">
+            <div class="w-kicker">2. 在什麼情境下使用？（How / Context）</div>
+            <div class="w-q">使用者在什麼真實時刻會掏出或打開它？</div>
+            <div class="w-hint">描述具體衝突與摩擦現場，而不是「任何時候都可以用」。</div>
+          </div>
+          <div class="w-blank">
+            <div class="w-kicker">3. 為誰設計？（Who）</div>
+            <div class="w-q">核心受益者與買單者各自是誰？</div>
+            <div class="w-hint">對照三維情境，寫清楚使用者、付費者與把關者角色。</div>
+          </div>
+          <div class="w-blank">
+            <div class="w-kicker">4. 會帶來什麼改變？（Why / Impact）</div>
+            <div class="w-q">它改寫了哪一個行為、解除了哪個三階斷層？</div>
+            <div class="w-hint">如果拿掉這個物件，人們的生活或組織決定會退回什麼樣子？</div>
+          </div>
+        </div>
+        <div class="w-impact-note">
+          💡 角落必答自問（對自己的影響）：如果這個未來成品真的存在，它會如何改變我現在每天學習、設計與工作的優先順序？
+        </div>
+      </div>
+
+      <p>填完這四格時我突然發現，這不就是 <strong>Simon Sinek（2009）在《先問為什麼（Start with Why）》提出的黃金圈（What / How / Why）</strong> 嗎？平常我們知道這個架構，但想事情時並不一定會時時記得拿出來核對；有了這張四格畫布跟著走，就能穩穩地在「往未來發散」與「回到現在動手」之間架起橋樑。</p>
+
+      <h3>把前瞻設計接回 YC 的名言：<em>"Live in the future, then build what's missing."</em></h3>
+      <p>這也是為什麼這整套流程，和我平常看 <strong>Y Combinator</strong> 的創業選題思維完全打通了。Paul Graham 在 2012 年那篇經典文章〈How to Get Startup Ideas〉裡說過一句話：<strong>「Live in the future, then build what's missing.（活在未來，然後打造那個世界裡還缺的東西。）」</strong></p>
+      <p>兩件事其實在講同一枚硬幣的兩面。<strong>前瞻與推測設計</strong>幫你用結構化的方式先「住進未來」——靠未來錐看清什麼值得打造與該避開什麼、用三維矩陣做跨情境壓力測試、用未來輪推演到二三階才浮現的真稀缺；而 <strong>YC 選題原則</strong>則在最後一步把你拉回地面，追問：在那個未來顯然缺的東西裡，哪一小塊是<strong>今天已經有人痛到願意付錢、而且當 AI 模型變強十倍時，你的價值反而不會被原廠吞掉</strong>的最小切口（Wedge）？</p>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>前瞻思考步驟</th>
+              <th>幫你看見什麼（Live in the future）</th>
+              <th>接回 YC 創業題目判斷（Build what's missing）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>未來錐 PPPP</strong></td>
+              <td>對齊想促成的 <em>Preferable Future</em>，避開不想要的滑坡軌道</td>
+              <td>確認題目是不是「等全世界都改了才能賣」——今天先切哪一小塊可交付成果？</td>
+            </tr>
+            <tr>
+              <td><strong>三維度兩兩 2×2 矩陣</strong></td>
+              <td>把 AI 進展、勞動力調適與制度信任交叉檢驗</td>
+              <td>壓力測試護城河：只在「技術進展停滯」才成立嗎？還是模型越強越有需求？</td>
+            </tr>
+            <tr>
+              <td><strong>未來輪（1→2→3 階）</strong></td>
+              <td>從快思轉進慢想，挖出三階系統斷層與新稀缺</td>
+              <td>避開人人搶的第一階紅海工具，尋找二三階「高判斷、需負責」的真痛點</td>
+            </tr>
+            <tr>
+              <td><strong>未來頭條 × 公民議會三色貼</strong></td>
+              <td>假設極端頭條成真，用不同利害關係人檢驗黃／紅貼阻力</td>
+              <td>預先看見買家與監管者的信任、合規、責任歸屬門檻，直接設計進產品規格</td>
+            </tr>
+            <tr>
+              <td><strong>What if 黃金圈畫布</strong></td>
+              <td>把抽象願景壓縮成有使用場景的具體敘事物件</td>
+              <td>鎖定第一個願意付費試點的對象（Who）與明確可驗收的改變（Impact）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>如果你也是正在 AI 時代學設計、寫產品、剛開始跨領域，或常對「到底該做什麼題目」感到焦慮的人，我把這次整理出的整套空白提問模板放在下面。你可以直接複製貼進自己的筆記裡，拿你手邊最在意的一個題目，從頭到尾跑完一輪看看。</p>
+
+      <div class="template-box">
+        <div class="template-bar">
+          <span>📋 可直接複製套用的空白思考模板（Foresight × YC Wedge）</span>
+          <button type="button" class="copy-btn" id="copyTplBtn">複製 Markdown 模板</button>
+        </div>
+        <pre class="template-pre" id="tplSource">## 主題／構想名稱：&lt;一句話寫下你在想的題目&gt;
+
+### 1. 訊號與未來錐校準（Futures Cone）
+- 我觀察到哪 1–2 個真實改變的微弱訊號（新行為、新抱怨、新制度）：
+- **Probable（照慣性什麼都不改）**：5 年後這個領域最可能長成什麼樣子？
+- **Preferable（我想促成的未來）**：我希望這個領域保留什麼核心價值？
+- **反向防呆**：為了不滑進「不想要的未來」，哪些做法我絕對不該做？
+
+### 2. 三維度兩兩配對壓力測試（3 Drivers → 2×2）
+- 列出影響這個題目的 3 個核心維度（例：A. AI 自主度 / B. 使用者準備度 / C. 制度與信任）：
+- **A × B、A × C、B × C 分別檢查**：我的題目在哪幾個象限會直接失效？有沒有隨技術變強反而更值錢的切口？
+
+### 3. 未來輪（從快思轉到慢想，推演 1→2→3 階）
+- 假設「&lt;某個技術或制度&gt; 已經全面普及」：
+  - **一階（直覺反應）**：
+  - **二階（下一步呢？產業與行為如何連動）**：
+  - **三階（那然後呢？反直覺的系統斷層／新稀缺）**：
+
+### 4. 未來頭條 × 公民議會三色便利貼
+- 如果這件事變成 5 年後的聳動新聞頭條（假設成真）：
+- 切換 4 個視角（從業者／創業者／監管者／一般使用者），貼出三色意見：
+  - 🟢 **綠貼（同意）**：
+  - 🟡 **黃貼（要補上什麼前提或防護才同意）**：
+  - 🔴 **紅貼（這個提案最致命的死穴是什麼）**：
+
+### 5. What if 黃金圈畫布 × 接回今日 YC Wedge
+- **What（物件／服務名稱）**：
+- **Context（什麼具體時刻使用）**：
+- **Who（為誰設計／誰願意為這件事付錢）**：
+- **Why（解決哪個三階斷層、帶來什麼可被驗收的改變）**：
+- **Live in the future, build what's missing**：如果 5 年後需要它，今天已經痛到願意嘗試的最小版本（Wedge）是什麼？</pre>
+      </div>
+    </section>
+
+    <section id="sec-refs">
+      <h2>八、參考文獻</h2>
+
+      <div class="ref-group-title">一、創業選題與思維經典</div>
+      <ol class="ref-list">
+        <li>Graham, P. (2012, November). <em>How to Get Startup Ideas</em>. Y Combinator / Paul Graham Essays. <a href="https://paulgraham.com/startupideas.html" target="_blank" rel="noopener">paulgraham.com/startupideas.html</a></li>
+        <li>Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>. New York: Farrar, Straus and Giroux. ISBN 978-0374275631.</li>
+        <li>Sinek, S. (2009). <em>Start with Why: How Great Leaders Inspire Everyone to Take Action</em>. New York: Portfolio (Penguin Group). ISBN 978-1591842804.</li>
+      </ol>
+
+      <div class="ref-group-title">二、前瞻與推測設計原典方法</div>
+      <ol class="ref-list" start="4">
+        <li>Amara, R. (1981). The Futures Field: Searching for Definitions and Boundaries. <em>The Futurist</em>, 15(1), 25–29.</li>
+        <li>Henchey, N. (1978). Making Sense of Future Studies. <em>Alternatives</em>, 7(2), 24–28.</li>
+        <li>Taylor, C. W. (1990). <em>Creating Strategic Visions</em>. Strategic Studies Institute, U.S. Army War College.</li>
+        <li>Hancock, T., &amp; Bezold, C. (1994). Possible futures, preferable futures. <em>The Healthcare Forum Journal</em>, 37(2), 23–29.</li>
+        <li>Voros, J. (2003). A generic foresight process framework. <em>Foresight</em>, 5(3), 10–21. DOI: <a href="https://doi.org/10.1108/14636680310698379" target="_blank" rel="noopener">10.1108/14636680310698379</a></li>
+        <li>Dunne, A., &amp; Raby, F. (2013). <em>Speculative Everything: Design, Fiction, and Social Dreaming</em>. Cambridge, MA: The MIT Press.</li>
+        <li>Wack, P. (1985). Scenarios: Uncharted Waters Ahead. <em>Harvard Business Review</em>, 63(5), 73–89.</li>
+        <li>Schwartz, P. (1991). <em>The Art of the Long View: Paths to Strategic Insight for Yourself and Your Company</em>. New York: Doubleday / Currency.</li>
+        <li>Glenn, J. C. (1972). Futurizing Teaching vs. Futures Courses. <em>Social Science Record</em>, 9(3), 26–29; 彙編於 Glenn, J. C., &amp; Gordon, T. J. (Eds.) (2009), <em>Futures Research Methodology — Version 3.0</em>, Ch. 6: The Futures Wheel, The Millennium Project.</li>
+        <li>IDEO.org. <em>Headlines from the Future</em>. Design Kit. <a href="https://www.designkit.org/" target="_blank" rel="noopener">designkit.org</a></li>
+        <li>Kirby, D. A. (2010). The Future is Now: Diegetic Prototypes and the Role of Popular Films in Generating Real-World Technological Development. <em>Social Studies of Science</em>, 40(1), 41–70. DOI: <a href="https://doi.org/10.1177/0306312709338325" target="_blank" rel="noopener">10.1177/0306312709338325</a></li>
+        <li>Bleecker, J. (2009). <em>Design Fiction: A Short Essay on Design, Science, Fact and Fiction</em>. Near Future Laboratory.</li>
+      </ol>
+
+      <div class="ref-group-title">三、工作坊引用之外部公開報告（2026）</div>
+      <ol class="ref-list" start="16">
+        <li>Coursera &amp; Udemy (2026). <em>Global Skills Report 2026: Build the AI–human skills advantage</em>. <a href="https://www.coursera.org/skills-reports/global/" target="_blank" rel="noopener">coursera.org/skills-reports/global/</a></li>
+        <li>McKinsey Global Institute (2026). <em>Workforce in motion: Skills and pathways to future jobs in the United States</em>. <a href="https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states" target="_blank" rel="noopener">mckinsey.com/mgi/…/workforce-in-motion</a></li>
+        <li>World Economic Forum (2026-01). <em>Four Futures for Jobs in the New Economy: AI and Talent in 2030</em>. <a href="https://www.weforum.org/publications/four-futures-for-jobs-in-the-new-economy-ai-and-talent-in-2030/" target="_blank" rel="noopener">weforum.org/publications/four-futures-for-jobs…</a></li>
+        <li>World Economic Forum &amp; PwC (2026-06). <em>Artificial Intelligence and the Future of Entry-Level Work: A Framework for Safeguarding and Reinventing Early Career Pathways</em>. <a href="https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways/" target="_blank" rel="noopener">weforum.org/publications/ai-future-entry-level-work…</a></li>
+      </ol>
+
+      <p class="author-note">作者為職能治療師與產品學習者，整理自 2026 年 12 月 6 日參與 Speculative Futures Taipei × IxDF Taipei「AI &amp; 工作未來參與式工作坊」現場演練與個人思考延伸。</p>
+    </section>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <p>One More Step · 葉淨維 Matt Ye — 把複雜的東西搞懂，然後寫下來。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PAIRS = {
+    ab: {
+      topPole: "▲ 縱軸：AI 進展（指數型突破 Agentic）",
+      botPole: "▼ 漸進型發展（Copilot 輔助）",
+      vTop: "指數型突破",
+      vBot: "漸進型發展",
+      hLeft: "◀ 有限準備",
+      hRight: "廣泛準備 ▶",
+      xName: "橫軸：勞動力準備度",
+      q1: {
+        title: "情境一｜超高速時代（Agentic Leap）",
+        coord: "指數型突破 × 廣泛準備",
+        desc: "模型大幅自主，同時教育與勞動力快速轉型成「高密度 AI 協作與指揮者」。",
+        prompt: "思考提示：當多數人都能駕馭代理時，你的產品如何比一般 Prompt 更深地嵌入工作流？"
+      },
+      q2: {
+        title: "情境二｜代理替換潮（Age of Displacement）",
+        coord: "指數型突破 × 有限準備",
+        desc: "AI 自主完成大量初階工作，但人才與教育體系來不及補上驗證與判斷能力。",
+        prompt: "思考提示：這裡會爆發什麼「AI 做很快、但沒人敢簽字驗證」的新稀缺或社會裂縫？"
+      },
+      q3: {
+        title: "情境三｜副駕駛經濟（Copilot Economy）",
+        coord: "漸進型發展 × 廣泛準備",
+        desc: "AI 穩步輔助現有工作，人才普遍完成再培訓並重組既有流程。",
+        prompt: "思考提示：若 AI 只是副駕駛，哪一段既有產業整合成本最高、最需要專門產品？"
+      },
+      q4: {
+        title: "情境四｜進展停滯的時代（Stalled Progress）",
+        coord: "漸進型發展 × 有限準備",
+        desc: "技術線性緩進卻未轉化成普遍福祉，獲利集中少數產業、其餘部門陷入停滯與不均。",
+        prompt: "思考提示：當總體紅利沒擴大時，資源重分配與降低照護／生存成本會變成核心剛需。"
+      },
+      third: "<strong>三軸合一檢核（加入維度 3「制度與社會信任」）：</strong>如果監管落後或社會信任撕裂，情境一也可能滑向少數巨頭壟斷；若制度扶持強，情境四的資源分配壓力就能靠專稅或社會機制緩衝。"
+    },
+    ac: {
+      topPole: "▲ 縱軸：AI 進展（指數型突破 Agentic）",
+      botPole: "▼ 漸進型發展（Copilot 輔助）",
+      vTop: "指數型突破",
+      vBot: "漸進型發展",
+      hLeft: "◀ 監管落後／信任撕裂",
+      hRight: "法規支撐／信任穩固 ▶",
+      xName: "橫軸：制度與信任",
+      q1: {
+        title: "情境 B1｜可問責的代理生態",
+        coord: "指數型突破 × 法規信任穩固",
+        desc: "資料、稽核與責任歸屬框架清晰，高自主 AI 得以進入醫療、金融等高風險場域。",
+        prompt: "思考提示：在明確法規與稽核標準下，什麼自動化合規或驗證工具會成為標配？"
+      },
+      q2: {
+        title: "情境 B2｜少數巨頭壟斷與信任危機",
+        coord: "指數型突破 × 監管落後撕裂",
+        desc: "算力與代理能力集中在少數平台，真假內容與責任斷裂使大眾普遍懷疑自動化產出。",
+        prompt: "思考提示：當大家都懷疑 AI 產出真偽時，「溯源證明」或「人工最終驗證」值多少錢？"
+      },
+      q3: {
+        title: "情境 B3｜穩健制度下的精實輔助",
+        coord: "漸進型發展 × 法規信任穩固",
+        desc: "技術與規則同步微調，市場偏好穩定、低誤差與人機協同的漸進改善。",
+        prompt: "思考提示：不追最新噱頭，哪些傳統產業正缺一套「不踩法規紅線」的安全小工具？"
+      },
+      q4: {
+        title: "情境 B4｜制度僵化與雙重落後",
+        coord: "漸進型發展 × 監管落後撕裂",
+        desc: "技術沒帶來實質生產力飛躍，舊制度又卡住資源重分配，社會摩擦擴大。",
+        prompt: "思考提示：既有體制接不住的地方，民間能用什麼低信任成本的互助工具補位？"
+      },
+      third: "<strong>三軸合一檢核（加入維度 2「勞動力與教育調適」）：</strong>在「信任撕裂」的象限，如果勞動力剛好有足夠批判查證能力，民間會自發長出開源或社群驗證工具；若兩者皆弱，就必須靠政策強制介入。"
+    },
+    bc: {
+      topPole: "▲ 縱軸：勞動力與教育體系（廣泛準備）",
+      botPole: "▼ 有限準備（人才與訓練缺口大）",
+      vTop: "廣泛準備",
+      vBot: "有限準備",
+      hLeft: "◀ 監管落後／信任撕裂",
+      hRight: "法規支撐／信任穩固 ▶",
+      xName: "橫軸：制度與信任",
+      q1: {
+        title: "情境 C1｜制度與人才雙重接軌",
+        coord: "廣泛準備 × 法規信任穩固",
+        desc: "不管 AI 跑多快，教育與政策都能接住轉換路徑，社會集體生產力向上移動。",
+        prompt: "思考提示：在轉換意願高的健康市場中，哪種進階技能或跨領域協作平台會有溢價？"
+      },
+      q2: {
+        title: "情境 C2｜個人會用、制度卻扯後腿",
+        coord: "廣泛準備 × 監管落後撕裂",
+        desc: "工作者個人很積極學 AI，但組織與法規不承認產出、也沒有明確保護機制。",
+        prompt: "思考提示：人們急著尋找「可被外界採信的作品集與能力證明」，這是不是切入點？"
+      },
+      q3: {
+        title: "情境 C3｜規則有保障、但人還跟不上",
+        coord: "有限準備 × 法規信任穩固",
+        desc: "政府或企業雖訂出規範與預算，但現場從業者不知道怎麼開始第一步。",
+        prompt: "思考提示：最有價值的不是賣原始 API，而是做成「把規範寫進預設流程」的引導式產品。"
+      },
+      q4: {
+        title: "情境 C4｜雙重斷層高壓區",
+        coord: "有限準備 × 監管落後撕裂",
+        desc: "基層工作流失、培訓趕不上、社會保障又不足——最容易引爆世代與貧富對立。",
+        prompt: "思考提示：思考制度創新與低門檻再就業設計時，這裡往往是最需要被優先解決的死角。"
+      },
+      third: "<strong>三軸合一檢核（加入維度 1「AI 進展速度」）：</strong>同樣在「雙重斷層（C4）」，如果 AI 指數爆發會立刻引爆大規模失業抗爭；若僅線性發展，壓力則會慢慢累積成長期高齡照護與資源停滯問題。"
+    }
+  };
+
+  function setText(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function renderPair(key) {
+    var p = PAIRS[key];
+    if (!p) return;
+    setText("mTopPole", p.topPole);
+    setText("mBotPole", p.botPole);
+    setText("mVTop", p.vTop);
+    setText("mVBot", p.vBot);
+    setText("mHLeft", p.hLeft);
+    setText("mHRight", p.hRight);
+    setText("mXName", p.xName);
+
+    [["Q1", p.q1], ["Q2", p.q2], ["Q3", p.q3], ["Q4", p.q4]].forEach(function (entry) {
+      var prefix = "m" + entry[0];
+      var d = entry[1];
+      setText(prefix + "Title", d.title);
+      setText(prefix + "Coord", d.coord);
+      setText(prefix + "Desc", d.desc);
+      setText(prefix + "Prompt", d.prompt);
+    });
+
+    var note = document.getElementById("mThirdNote");
+    if (note) note.innerHTML = p.third;
+  }
+
+  var tabs = document.querySelectorAll("#matrixWidget .axis-tab");
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabs.forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderPair(btn.getAttribute("data-pair"));
+    });
+  });
+  renderPair("ab");
+
+  var copyBtn = document.getElementById("copyTplBtn");
+  var tplSrc = document.getElementById("tplSource");
+  if (copyBtn && tplSrc) {
+    copyBtn.addEventListener("click", function () {
+      var text = tplSrc.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = "已複製 ✓";
+          setTimeout(function () { copyBtn.textContent = "複製 Markdown 模板"; }, 1800);
+        });
+      }
+    });
+  }
+})();
+</script>

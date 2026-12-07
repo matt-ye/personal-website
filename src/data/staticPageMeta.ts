@@ -59,6 +59,22 @@ export interface StaticPageMeta {
 
 export const staticPageMeta: StaticPageMeta[] = [
   {
+    "key": "projects__one-more-step__futures-thinking-yc",
+    "route": "/projects/one-more-step/futures-thinking-yc/",
+    "title": "AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題 · One More Step",
+    "description": "整理 2026-12-06 Speculative Futures Taipei × IxDF 工作坊實作心得與通用模板：未來錐 PPPP、三維兩兩配對情境矩陣、未來輪快思轉慢想、公民議會三色便利貼、長照專稅金庫原型與 Paul Graham 選題橋接。",
+    "ogTitle": "AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題",
+    "ogDescription": "當 UI 與軟體開發變得極度容易，如何用未來錐、三維情境矩陣、未來輪與 What if 黃金圈畫布，對接 Paul Graham「Live in the future, then build what's missing」。附通用模板與互動矩陣。",
+    "ogType": "article",
+    "ogImage": "https://mattye.dev/og-logo.png",
+    "canonical": "https://mattye.dev/projects/one-more-step/futures-thinking-yc/",
+    "ogLocale": "zh_TW",
+    "articlePublishedTime": "2026-12-07T00:00:00+08:00",
+    "jsonLd": [
+      "{\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Article\",\n    \"headline\": \"AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題\",\n    \"description\": \"當 UI 與軟體開發變得極度容易，如何用未來錐、三維情境矩陣、未來輪與 What if 黃金圈畫布，對接 Paul Graham「Live in the future, then build what's missing」。附通用模板與互動矩陣。\",\n    \"url\": \"https://mattye.dev/projects/one-more-step/futures-thinking-yc/\",\n    \"inLanguage\": \"zh-TW\",\n    \"image\": \"https://mattye.dev/og-logo.png\",\n    \"author\": {\n      \"@id\": \"https://mattye.dev/#person\"\n    },\n    \"publisher\": {\n      \"@id\": \"https://mattye.dev/#person\"\n    },\n    \"mainEntityOfPage\": \"https://mattye.dev/projects/one-more-step/futures-thinking-yc/\",\n    \"datePublished\": \"2026-12-07\"\n  }"
+    ]
+  },
+  {
     "key": "projects__marketing__faceless-pipeline",
     "route": "/projects/marketing/faceless-pipeline/",
     "title": "不露臉短影音 Pipeline — Faceless Video | Marketing Column · Matt Ye",
