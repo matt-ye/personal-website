@@ -1,0 +1,256 @@
+name: Content Threads Autopost (HITL)
+
+# 新文章上線後自動建立 Threads HITL 草稿 Issue；owner 貼上 threads-approved 標籤才發布；
+# 另於每月 1 / 15 日自動刷新 60 天長效權杖（參考 matt-ye/opengsa threads-digest.yml）。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/blog/*.md'
+      - 'src/data/static-pages/*.html'
+      - 'src/data/oneMoreStep.ts'
+      - 'src/data/marketing.ts'
+      - 'src/data/essays.ts'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: '執行動作（draft 針對指定路徑建草稿 Issue / verify_auth 驗權 / refresh_token 刷新權杖）'
+        type: choice
+        required: false
+        default: 'draft'
+        options:
+          - draft
+          - verify_auth
+          - refresh_token
+      source_path:
+        description: '僅 action=draft 時使用：檔案相對於 repo 根目錄的路徑（例：src/data/static-pages/projects__one-more-step__futures-thinking-yc.html）'
+        type: string
+        required: false
+        default: ''
+      dry_run:
+        description: '乾跑（只產出 draft.json 與 issue.md artifact，不建立 Issue）'
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    # 每月 1 日、15 日 11:37（臺北時間 03:37 UTC），與 opengsa 錯開 14 分鐘。
+    - cron: '37 3 1,15 * *'
+  issues:
+    types:
+      - labeled
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-threads-autopost
+  cancel-in-progress: false
+
+jobs:
+  verify_auth:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'verify_auth'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify Meta Threads & optional LLM keys (read-only)
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python scripts/threads_content_post.py --verify-auth
+      - name: Verify THREADS_SECRET_ROTATE_TOKEN access to repo secrets
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.THREADS_SECRET_ROTATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "THREADS_SECRET_ROTATE_TOKEN is not set (required only for automatic 60-day secret rotation)."
+            exit 0
+          fi
+          gh api "repos/$GH_REPO/actions/secrets/public-key" --jq '{key_id}'
+          gh api "repos/$GH_REPO/actions/secrets/THREADS_ACCESS_TOKEN" --jq '{name, updated_at}'
+
+  refresh_token:
+    if: (github.event_name == 'schedule' && github.event.schedule == '37 3 1,15 * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'refresh_token')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Refresh 60-day Threads long-lived access token
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        shell: bash
+        run: python scripts/threads_content_post.py --refresh-token --token-output-file "$RUNNER_TEMP/threads_new_token.txt"
+      - name: Write refreshed token back to THREADS_ACCESS_TOKEN secret
+        env:
+          GH_TOKEN: ${{ secrets.THREADS_SECRET_ROTATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "THREADS_SECRET_ROTATE_TOKEN is not set; skipping automatic secret write-back." >&2
+            exit 1
+          fi
+          if [ ! -s "$RUNNER_TEMP/threads_new_token.txt" ]; then
+            echo "Refreshed token file is empty" >&2
+            exit 1
+          fi
+          gh secret set THREADS_ACCESS_TOKEN --repo "$GH_REPO" < "$RUNNER_TEMP/threads_new_token.txt"
+      - name: Clean temporary token file
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/threads_new_token.txt"
+
+  detect_and_draft:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'draft')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Detect new articles and generate HITL Threads draft Issues
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          INPUT_SOURCE: ${{ inputs.source_path }}
+          DRY_RUN: ${{ github.event_name == 'push' && 'false' || inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        shell: bash
+        run: |
+          mkdir -p work/threads-drafts
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -z "$INPUT_SOURCE" ]; then
+              echo "Please provide source_path when dispatching draft." >&2
+              exit 1
+            fi
+            TARGETS=$(python3 -c 'import json, sys; print(json.dumps([{"source_path": sys.argv[1]}]))' "$INPUT_SOURCE")
+          else
+            TARGETS=$(python scripts/threads_content_post.py --detect-new-content --base "${BASE_SHA:-HEAD~1}" --head "${HEAD_SHA:-HEAD}" | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin).get("items", [])))')
+          fi
+
+          COUNT=$(python3 -c 'import json, sys; print(len(json.loads(sys.argv[1])))' "$TARGETS")
+          echo "Detected new content count: $COUNT"
+          if [ "$COUNT" = "0" ]; then
+            exit 0
+          fi
+
+          gh label create "threads-draft" --color "1D76DB" --description "Threads HITL 待審核草稿" --force || true
+          gh label create "threads-approved" --color "0E8A16" --description "核准發布此 Threads 草稿（貼上後觸發發文）" --force || true
+          gh label create "threads-published" --color "5319E7" --description "此草稿已透過 Threads API 發布完成" --force || true
+
+          python3 - <<'PY' "$TARGETS" "$DRY_RUN"
+          import json, pathlib, subprocess, sys
+          targets = json.loads(sys.argv[1])
+          dry_run = sys.argv[2] == "true"
+
+          for idx, t in enumerate(targets, 1):
+              src = t["source_path"]
+              out_dir = pathlib.Path("work/threads-drafts") / f"item-{idx}"
+              res = json.loads(
+                  subprocess.check_output(
+                      ["python", "scripts/threads_content_post.py", "--generate-draft", "--source", src, "--output", str(out_dir)],
+                      text=True,
+                      encoding="utf-8",
+                  )
+              )
+              if dry_run:
+                  print(f"[dry-run] Generated draft for {res['title']} ({res['post_count']} posts)")
+                  continue
+
+              issue_title = f"[Threads 草稿] {res['title']}"
+              existing = subprocess.check_output(
+                  ["gh", "issue", "list", "--state", "open", "--label", "threads-draft", "--json", "number,title"],
+                  text=True,
+                  encoding="utf-8",
+              )
+              match = [x["number"] for x in json.loads(existing) if x["title"] == issue_title]
+              body_file = str(out_dir / "issue.md")
+              if match:
+                  subprocess.run(["gh", "issue", "edit", str(match[0]), "--body-file", body_file], check=True)
+              else:
+                  subprocess.run(["gh", "issue", "create", "--title", issue_title, "--label", "threads-draft", "--body-file", body_file], check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: threads-drafts
+          path: work/threads-drafts/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  publish_approved_issue:
+    if: github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'threads-approved' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Publish approved Issue body to Meta Threads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/issue.json"
+          python3 - <<'PY' "$RUNNER_TEMP/issue.json" "$RUNNER_TEMP/issue_body.md"
+          import json, pathlib, sys
+          data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          labels = {lb["name"] for lb in (data.get("labels") or [])}
+          if "threads-draft" not in labels:
+              raise SystemExit("Issue lacks threads-draft label; refusing to publish.")
+          if "threads-published" in labels:
+              raise SystemExit("Issue already marked threads-published; skipping duplicate publish.")
+          if data.get("state") != "open":
+              raise SystemExit("Issue is not open; refusing to publish.")
+          pathlib.Path(sys.argv[2]).write_text(data.get("body") or "", encoding="utf-8")
+          PY
+
+          python scripts/threads_content_post.py --publish-from-issue-file "$RUNNER_TEMP/issue_body.md" > "$RUNNER_TEMP/publish_result.json"
+          cat "$RUNNER_TEMP/publish_result.json"
+
+          post_ids=$(python3 -c "import json; d=json.load(open('$RUNNER_TEMP/publish_result.json', encoding='utf-8')); print(', '.join(str(i) for i in d.get('post_ids', [])))")
+          gh issue comment "$ISSUE_NUMBER" --body "已透過 Threads API 發布完成，貼文 ID：\`${post_ids}\`。"
+          gh issue edit "$ISSUE_NUMBER" --remove-label "threads-approved" --add-label "threads-published"
+          gh issue close "$ISSUE_NUMBER"
