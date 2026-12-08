@@ -2,16 +2,16 @@
   "site": "https://mattye.dev",
   "pages": {
     "https://mattye.dev/about/": {
-      "hash": "68828d60e9406d16",
-      "lastChanged": "2026-11-07"
+      "hash": "9c584f518be7f2f8",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/coaching/": {
       "hash": "0250244987ece349",
       "lastChanged": "2026-12-07"
     },
     "https://mattye.dev/en/about/": {
-      "hash": "47cd7f497d8e499c",
-      "lastChanged": "2026-12-07"
+      "hash": "3b5c4bab26827e22",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/en/coaching/": {
       "hash": "f6f43bfd3ae05edf",
@@ -178,8 +178,8 @@
       "lastChanged": "2026-08-30"
     },
     "https://mattye.dev/en/projects/one-more-step/futures-thinking-yc/": {
-      "hash": "ec2477ef93b1bd10",
-      "lastChanged": "2026-12-07"
+      "hash": "6b8a14e95ea2500d",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/en/projects/one-more-step/ga4-guide/": {
       "hash": "ab253720db3823b5",
@@ -210,8 +210,8 @@
       "lastChanged": "2026-11-07"
     },
     "https://mattye.dev/en/speeches/": {
-      "hash": "a281ab6ed6813e1b",
-      "lastChanged": "2026-12-07"
+      "hash": "9bfa9a82198ae6a6",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/en/sponsor/": {
       "hash": "5d7c894c45a02b5f",
@@ -278,12 +278,12 @@
       "lastChanged": "2026-12-07"
     },
     "https://mattye.dev/en/": {
-      "hash": "604c9e69c71ec1eb",
-      "lastChanged": "2026-12-07"
+      "hash": "0faa6dee39bf3c6b",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/": {
-      "hash": "afb5cf8d8d97d3c5",
-      "lastChanged": "2026-12-07"
+      "hash": "eadaa1588c61c73f",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/projects/agent-skills/": {
       "hash": "ae41ccc95742e5c4",
@@ -450,8 +450,8 @@
       "lastChanged": "2026-08-30"
     },
     "https://mattye.dev/projects/one-more-step/futures-thinking-yc/": {
-      "hash": "6d92561898e17016",
-      "lastChanged": "2026-12-07"
+      "hash": "39a38788f97fad14",
+      "lastChanged": "2026-12-08"
     },
     "https://mattye.dev/projects/one-more-step/ga4-guide/": {
       "hash": "2ea3bb4d6f94d783",
