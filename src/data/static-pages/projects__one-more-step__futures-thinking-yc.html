@@ -79,12 +79,41 @@ a:hover { color: var(--color-accent-hover); text-decoration: underline; }
   white-space: nowrap;
 }
 .back-link:hover { color: var(--color-accent); text-decoration: none; }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
 .nav-series {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-text-muted);
   text-align: right;
   line-height: 1.35;
+}
+a.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: rgba(91, 79, 255, 0.08);
+  border: 1px solid rgba(91, 79, 255, 0.28);
+  padding: 0.26rem 0.68rem;
+  border-radius: 99px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+a.lang-pill:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  text-decoration: none;
+}
+@media (max-width: 540px) {
+  .nav-series { display: none; }
 }
 
 .hero { padding: 3rem 0 1.75rem; }
@@ -265,7 +294,7 @@ h3 {
 }
 .info-card.pos { border-top: 4px solid var(--c-teal); }
 .info-card.neg { border-top: 4px solid var(--c-rose); }
-.info-card h4 {
+.info-card h3 {
   font-size: 0.95rem;
   font-weight: 800;
   margin-bottom: 0.45rem;
@@ -292,7 +321,7 @@ h3 {
   border-radius: var(--radius-sm);
   padding: 0.85rem 1rem;
 }
-.tri-card h4 {
+.tri-card h3 {
   font-size: 0.88rem;
   font-weight: 800;
   margin-bottom: 0.3rem;
@@ -541,7 +570,7 @@ h3 {
 .sticky-card.g { background: #ecfdf5; border-top-color: #10b981; }
 .sticky-card.y { background: #fffbeb; border-top-color: #f59e0b; }
 .sticky-card.r { background: #fef2f2; border-top-color: #ef4444; }
-.sticky-card h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.35rem; color: #0f172a; }
+.sticky-card h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.35rem; color: #0f172a; }
 .sticky-card p { font-size: 0.84rem; color: #334155; line-height: 1.6; margin: 0; }
 
 /* LTC Prototype Flow */
@@ -575,7 +604,7 @@ h3 {
   color: #3730a3;
   margin-bottom: 0.4rem;
 }
-.ltc-node h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.3rem; }
+.ltc-node h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.3rem; }
 .ltc-node p { font-size: 0.82rem; color: #475569; line-height: 1.55; margin: 0; }
 
 /* What if 4-quadrant Blank Canvas */
@@ -594,7 +623,7 @@ h3 {
   gap: 0.5rem;
   margin-bottom: 0.85rem;
 }
-.whatif-canvas-head h4 { font-size: 0.98rem; font-weight: 800; }
+.whatif-canvas-head h3 { font-size: 0.98rem; font-weight: 800; }
 .whatif-canvas-head span {
   font-size: 0.74rem;
   font-weight: 700;
@@ -721,13 +750,16 @@ table.compare-table th {
 <nav class="site-nav" aria-label="頁面導覽">
   <div class="wrapper nav-inner">
     <a href="/projects/one-more-step/" class="back-link">← One More Step</a>
-    <span class="nav-series">前瞻設計思考 × YC 創業選題</span>
+    <div class="nav-right">
+      <span class="nav-series">前瞻設計思考 × YC 創業選題</span>
+      <span data-lang-slot></span>
+    </div>
   </div>
 </nav>
 
 <div class="wrapper">
   <header class="hero">
-    <span class="hero-badge">One More Step · Futures &amp; Product Thinking</span>
+    <span class="hero-badge">One More Step · Futures &amp; Product Thinking · <time datetime="2026-12-07">2026-12-07</time></span>
     <h1>AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題</h1>
     <p class="subtitle">當 UI 與軟體開發的門檻快速歸零，真正難的是想清楚「未來缺什麼、今天該做什麼」。整理我在推測設計工作坊學到的整套結構化工具，做成可套用的通用模板，並接回 Y Combinator 的選題思考。</p>
 
@@ -939,26 +971,26 @@ table.compare-table th {
 
       <div class="tri-grid">
         <div class="tri-card">
-          <h4>1. 未來不可完全預測</h4>
+          <h3>1. 未來不可完全預測</h3>
           <p>Roy Amara (1981) 的第一前提：別把單一技術成長曲線直接線性外推成五年後的必然結果。</p>
         </div>
         <div class="tri-card">
-          <h4>2. 未來非預先註定</h4>
+          <h3>2. 未來非預先註定</h3>
           <p>不存在單一宿命劇本；AI 究竟取代工作還是強化人類判斷，取決於制度、教育與工具設計。</p>
         </div>
         <div class="tri-card">
-          <h4>3. 未來可被選擇影響</h4>
+          <h3>3. 未來可被選擇影響</h3>
           <p>今天的產品取捨與社群規範本身就是槓桿，決定我們往哪條分支走去。</p>
         </div>
       </div>
 
       <div class="dual-grid">
         <div class="info-card pos">
-          <h4>正向校準｜走向 Preferable Future</h4>
+          <h3>正向校準｜走向 Preferable Future</h3>
           <p>如果希望五年後的產業或團隊保有某種核心價值，今天該投資哪些無法被模型一鍵生成的經驗與驗證場？</p>
         </div>
         <div class="info-card neg">
-          <h4>反向防呆｜避開不想要的未來</h4>
+          <h3>反向防呆｜避開不想要的未來</h3>
           <p>哪些偷懶的捷徑或產品設計（例如只靠資訊不對稱賺快錢、只教過時介面操作）做下去就會把我們推往不想要的未來？</p>
         </div>
       </div>
@@ -1196,15 +1228,15 @@ table.compare-table th {
 
       <div class="sticky-grid">
         <div class="sticky-card g">
-          <h4>🟢 綠色便利貼｜同意</h4>
+          <h3>🟢 綠色便利貼｜同意</h3>
           <p>明確支持該法案、產品設計或制度方向，讓團隊知道基本共識落在哪裡。</p>
         </div>
         <div class="sticky-card y">
-          <h4>🟡 黃色便利貼｜有條件同意</h4>
+          <h3>🟡 黃色便利貼｜有條件同意</h3>
           <p>保留意見後同意，但規定<strong>必須寫出「要補上哪一條前提或防護」才會變成綠貼</strong>——把模糊抱怨變成具體修改條件。</p>
         </div>
         <div class="sticky-card r">
-          <h4>🔴 紅色便利貼｜拒絕／反對</h4>
+          <h3>🔴 紅色便利貼｜拒絕／反對</h3>
           <p>指出不可妥協的死穴、公平性問題或倫理紅線，迫使提案者直面最致命的風險。</p>
         </div>
       </div>
@@ -1215,7 +1247,7 @@ table.compare-table th {
     <section id="sec-ltc">
       <h2>六、現場實作：在「進展停滯」情境下重新設計長照資源分配</h2>
       <p>工作坊下半場進入實作時，我們這組（共四位組員）抽到的是<strong>「未來情境四：進展停滯的時代」</strong>——在這個設定裡，AI 持續呈線性進步，但整個社會與人類生活並沒有因此變得更好。</p>
-      <p>我們四個人把這個現象往下推，討論很快就聚焦在<strong>資源分配不均</strong>：可能只有 AI 相關與極少數高度受益的產業獲得巨額獲利，其他傳統或非 AI 產業相對衰退，許多人失去原本的工作機會。更棘手的是，這個衝擊正好撞上急速高齡化——未來的社會結構裡，高齡人口占多數，而且手上可能握有全社會將近八成的資產；相反地，年輕人一面覺得自己未來沒有穩定的工作、不知道能做什麼也賺不到錢，一面卻因為人口結構而被期待要承擔照顧長輩的責任。</p>
+      <p>我們四個人把這個現象往下推，討論很快就聚焦在<strong>資源分配不均</strong>：可能只有 AI 相關與極少數高度受益的產業獲得巨額獲利，其他傳統或非 AI 產業相對衰退，許多人失去原本的工作機會。更棘手的是，這個衝擊正好撞上急速高齡化——未來的社會結構裡，高齡人口占多數，而且手上可能握有全社會約 80% 的資產；相反地，年輕人一面覺得自己未來沒有穩定的工作、不知道能做什麼也賺不到錢，一面卻因為人口結構而被期待要承擔照顧長輩的責任。</p>
       <p>如果資源集中在握有資產的世代與高成長產業手裡、卻沒有重新流動回照護與下一代的工作機會，這個系統遲早會卡死。於是我們決定設計一個<strong>完全獨立於現行健保或保險基金體制之外的「長照專稅與基金」</strong>：</p>
 
       <div class="ltc-flow">
@@ -1223,17 +1255,17 @@ table.compare-table th {
         <div class="ltc-grid">
           <div class="ltc-node">
             <span class="tag">來源端｜依產業貢獻動態課稅</span>
-            <h4>高成長產業與高資產者注資</h4>
+            <h3>高成長產業與高資產者注資</h3>
             <p><strong>依照不同產業對 GDP 的貢獻或營收表現調整稅率</strong>：高度成長、獲利豐厚的產業須為長照與社會扶持繳納較多稅賦或投入資金；富人與企業注資可換取減稅與未來長照資源的優先保障，資金用來確保資源缺乏者獲得服務。</p>
           </div>
           <div class="ltc-node">
             <span class="tag">照護端｜家屬與社區加給</span>
-            <h4>年輕人照顧長輩獲減稅與補助</h4>
+            <h3>年輕人照顧長輩獲減稅與補助</h3>
             <p>年輕人申報自己實際照顧家中長輩，即可獲得減稅與額外補助；若願意進一步照顧社區裡的其他長者，照顧人數越多，能疊加獲得的減稅與照護加給也越高。</p>
           </div>
           <div class="ltc-node">
             <span class="tag">創業端｜專業＋AI 輔具企業</span>
-            <h4>長照服務企業享更高稅優與補助</h4>
+            <h3>長照服務企業享更高稅優與補助</h3>
             <p>若專業人員（例如治療師）號召夥伴成立專門的長照與健康照顧企業，並導入 AI、機器人協助長輩翻身轉位、或用外骨骼輔助移動，讓照護更安全且自動化，這類企業可獲更高減稅與補助，也創造年輕人有尊嚴的新工作。</p>
           </div>
         </div>
@@ -1248,7 +1280,7 @@ table.compare-table th {
 
       <div class="whatif-canvas">
         <div class="whatif-canvas-head">
-          <h4>通用模板 4｜What if 敘事原型空白四格畫布</h4>
+          <h3>通用模板 4｜What if 敘事原型空白四格畫布</h3>
           <span>對標 Simon Sinek 黃金圈（What / How / Why）</span>
         </div>
         <div class="whatif-cells">
@@ -1367,14 +1399,14 @@ table.compare-table th {
     <section id="sec-refs">
       <h2>八、參考文獻</h2>
 
-      <div class="ref-group-title">一、創業選題與思維經典</div>
+      <h3 class="ref-group-title">一、創業選題與思維經典</h3>
       <ol class="ref-list">
         <li>Graham, P. (2012, November). <em>How to Get Startup Ideas</em>. Y Combinator / Paul Graham Essays. <a href="https://paulgraham.com/startupideas.html" target="_blank" rel="noopener">paulgraham.com/startupideas.html</a></li>
         <li>Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>. New York: Farrar, Straus and Giroux. ISBN 978-0374275631.</li>
         <li>Sinek, S. (2009). <em>Start with Why: How Great Leaders Inspire Everyone to Take Action</em>. New York: Portfolio (Penguin Group). ISBN 978-1591842804.</li>
       </ol>
 
-      <div class="ref-group-title">二、前瞻與推測設計原典方法</div>
+      <h3 class="ref-group-title">二、前瞻與推測設計原典方法</h3>
       <ol class="ref-list" start="4">
         <li>Amara, R. (1981). The Futures Field: Searching for Definitions and Boundaries. <em>The Futurist</em>, 15(1), 25–29.</li>
         <li>Henchey, N. (1978). Making Sense of Future Studies. <em>Alternatives</em>, 7(2), 24–28.</li>
@@ -1390,7 +1422,7 @@ table.compare-table th {
         <li>Bleecker, J. (2009). <em>Design Fiction: A Short Essay on Design, Science, Fact and Fiction</em>. Near Future Laboratory.</li>
       </ol>
 
-      <div class="ref-group-title">三、工作坊引用之外部公開報告（2026）</div>
+      <h3 class="ref-group-title">三、工作坊引用之外部公開報告（2026）</h3>
       <ol class="ref-list" start="16">
         <li>Coursera &amp; Udemy (2026). <em>Global Skills Report 2026: Build the AI–human skills advantage</em>. <a href="https://www.coursera.org/skills-reports/global/" target="_blank" rel="noopener">coursera.org/skills-reports/global/</a></li>
         <li>McKinsey Global Institute (2026). <em>Workforce in motion: Skills and pathways to future jobs in the United States</em>. <a href="https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states" target="_blank" rel="noopener">mckinsey.com/mgi/…/workforce-in-motion</a></li>

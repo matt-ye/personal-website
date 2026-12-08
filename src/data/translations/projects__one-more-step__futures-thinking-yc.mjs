@@ -304,7 +304,7 @@ export const MAP = {
   '我們四個人把這個現象往下推，討論很快就聚焦在':
     'As the four of us traced its second- and third-order effects, our discussion converged on ',
   '資源分配不均': 'skewed resource distribution',
-  '：可能只有 AI 相關與極少數高度受益的產業獲得巨額獲利，其他傳統或非 AI 產業相對衰退，許多人失去原本的工作機會。更棘手的是，這個衝擊正好撞上急速高齡化——未來的社會結構裡，高齡人口占多數，而且手上可能握有全社會將近八成的資產；相反地，年輕人一面覺得自己未來沒有穩定的工作、不知道能做什麼也賺不到錢，一面卻因為人口結構而被期待要承擔照顧長輩的責任。':
+  '：可能只有 AI 相關與極少數高度受益的產業獲得巨額獲利，其他傳統或非 AI 產業相對衰退，許多人失去原本的工作機會。更棘手的是，這個衝擊正好撞上急速高齡化——未來的社會結構裡，高齡人口占多數，而且手上可能握有全社會約 80% 的資產；相反地，年輕人一面覺得自己未來沒有穩定的工作、不知道能做什麼也賺不到錢，一面卻因為人口結構而被期待要承擔照顧長輩的責任。':
     ': massive profits pool in AI-linked and a handful of winner sectors while other industries stagnate and jobs erode. Worse, this collides with rapid population aging — older cohorts make up the majority and may hold close to 80% of societal wealth, while younger generations face precarious work and low income yet are still expected to shoulder eldercare.',
   '如果資源集中在握有資產的世代與高成長產業手裡、卻沒有重新流動回照護與下一代的工作機會，這個系統遲早會卡死。於是我們決定設計一個':
     'If capital stays locked inside asset-rich cohorts and booming industries without flowing back into caregiving and youth livelihoods, the system locks up. So we designed an ',

@@ -18,13 +18,15 @@
  *   分成兩份實作的話，症狀是同一頁出現兩顆語言鈕，或一顆都沒有。
  */
 
-/* 頁面自己的工具列錨點：主題切換鈕，語言鈕插在它前面。
-   各頁的 id 不同（紀念頁 themeBtn、課程週次頁 themeToggle），比對形狀不比對字面值。 */
+/* 頁面自己的工具列錨點：
+   ① 主題切換鈕（紀念頁 themeBtn、課程週次頁 themeToggle），語言鈕插在它前面。
+   ② 自訂頂導覽插槽（<span data-lang-slot></span>），供沒有主題鈕但頂部有固定導覽列的手刻頁替換。 */
 const TOOLBAR_ANCHOR = /<button\b[^>]*\bid="(themeBtn|themeToggle)"[^>]*>/;
+const SLOT_ANCHOR = /<span\b[^>]*\bdata-lang-slot\b[^>]*><\/span>/;
 
 /** 這個片段有沒有可以掛語言鈕的工具列 */
 export function hasToolbar(fragment) {
-  return TOOLBAR_ANCHOR.test(fragment);
+  return TOOLBAR_ANCHOR.test(fragment) || SLOT_ANCHOR.test(fragment);
 }
 
 /*
@@ -48,6 +50,15 @@ const A_FIXES =
  * @param {{href: string, hreflang: string, isEn: boolean}} opts
  */
 export function injectLangButton(fragment, { href, hreflang, isEn }) {
+  const hint = isEn ? '切換到中文' : 'Switch to English';
+
+  if (SLOT_ANCHOR.test(fragment)) {
+    const label = isEn ? '🌐 中文' : '🌐 English';
+    const pill =
+      `<a class="lang-pill" href="${href}" hreflang="${hreflang}" title="${hint}" aria-label="${hint}">${label}</a>`;
+    return fragment.replace(SLOT_ANCHOR, pill);
+  }
+
   const anchor = fragment.match(TOOLBAR_ANCHOR);
   if (!anchor) return fragment;
   const themeId = anchor[1];
@@ -55,7 +66,6 @@ export function injectLangButton(fragment, { href, hreflang, isEn }) {
   /* 鈕面用**目標語言**標示：要切過去的人看得懂的是那一邊的語言。
      方鈕放不下 🌐 ＋ 文字，所以只留文字，說明放 title／aria-label。 */
   const label = isEn ? '中' : 'EN';
-  const hint = isEn ? '切換到中文' : 'Switch to English';
   const btn =
     `<a class="langbtn" href="${href}" hreflang="${hreflang}" title="${hint}" aria-label="${hint}">${label}</a>\n  `;
 
