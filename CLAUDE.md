@@ -18,6 +18,21 @@
 - 改內容 / 樣式 → merge 後 Cloudflare Pages 幾秒內自動 deploy，不需要本地預覽
 - 例外：需要快速迭代 UI 時，可在桌機用本地 `npm run dev`，但要記得先 pull main
 
+### 本機正本與工作樹（2026-12-15 整理，見 #334）
+
+- **本機只有一份正本：`D:\Claude_Project_Space\personal-website`**，完整歷史、平時停在 `main`。
+  不要再 clone 第二份，也不要用 `--depth` 或 `--single-branch`——shallow clone 下
+  `git log --follow`、blame 查不到早期紀錄，`git rev-list origin/main..分支` 的數字也不可信
+- **工作樹固定放 `D:\Claude_Project_Space\_worktrees\personal-website\<type>-<slug>`**，
+  `<type>-<slug>` 對應分支名（分支 `fix/dead-links-307` → 資料夾 `fix-dead-links-307`）：
+  `git worktree add ../_worktrees/personal-website/fix-dead-links-307 -b fix/dead-links-307 origin/main`
+- 不放在與專案同層的資料夾，也不放系統暫存目錄（暫存目錄被清掉後會留下失效登記）
+- **PR 合併後即移除**：`git worktree remove <路徑>` → 刪本機分支 → `git worktree prune`。
+  Windows 上 `worktree remove` 可能因檔案被占用而只刪一半，這時手動刪掉殘留資料夾再 `prune`
+- 判斷分支能不能刪，看 PR 是否已合併＋本機 tip 是否等於遠端 tip，不看資料夾名稱
+- `scripts/_data_in/`（失智症圖層的原始資料，約 1.6GB，已 gitignore）只存在正本裡，
+  沒有備份在 GitHub。淘汰或重建正本前先把它搬走
+
 ---
 
 ## 工作流程規則
@@ -64,10 +79,11 @@
 
 ### 發佈前檢核（YAEO）
 - SEO/AEO 檢核用 owner 自己的 skill（repo：`matt-ye/yaeo`，skills/seo-aeo-audit）：
-  `node scripts/seo-check.mjs --dir ./dist --site https://mattye.dev`
+  `node ~/.claude/skills/seo-aeo-audit/scripts/seo-check.mjs --dir ./dist --site https://mattye.dev`
+  （腳本在 skill 裡，不在本 repo 的 `scripts/`；先 `npm run build` 產出 `dist/`）
 - 大改版或新頁上線前跑一次，看 error/warn（info 不用歸零，`noindex` 等是刻意設計）
-- 已知待修：25 頁課程英文版 title 超過 60 字元（L1-TITLE-LONG）。新頁的英文 title
-  控制在 60 字元內，不要再加長這個名單
+- 已知待修：英文 title 超過 60 字元（L1-TITLE-LONG）。2026-12-15 實測為 8 頁——投資課 5 篇在 #335、
+  其餘 3 頁在 #325。新頁的英文 title 控制在 60 字元內，不要再加長這個名單
 
 ### 頁面指紋清單 `data/page-manifest.json`（跨 session 的內容變更帳本）
 
