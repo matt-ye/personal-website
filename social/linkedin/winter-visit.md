@@ -1,5 +1,19 @@
 ## LinkedIn post
 ```text
+I went to Jane Chao’s Codex workshop to make an NFC Christmas gift. I’d already built a digital dreamcatcher postcard for my AI reading group that Wednesday. One tap to test the tag, and I was done.
+
+So I spent the afternoon on the warm-up exercise.
+
+One version of my digital business card had a fox in the snow and a cabin in the distance. What if the fox lived there? And what if tapping my card meant you were coming over for a visit?
+
+I asked Codex to draw the flow first. Looking at it gave me the idea of putting a sealed invitation in your hands. Walking through the prototype gave me a different thought. Hang on, didn’t I just pick three questions? Why am I being asked again?
+
+In my head, you’d walk a little farther with each choice. By the third question, you’d be at the door.
+
+I used to stop at the thought of how long it would take me to model and animate a scene like this. Now I’m curious which other ideas I talked myself out of a little too soon.
+
+English write-up https://mattye.dev/en/writing/winter-visit/
+
 【去做 NFC 聖誕禮物，結果花最多時間的，竟然是暖身活動 XD】
 
 「欸，那我今天下午要做什麼？」
@@ -29,20 +43,6 @@
 來我家坐坐 🦊
 https://matt-nfc-ink.pages.dev/
 中文心得 https://mattye.dev/writing/winter-visit/
-
-I went to Jane Chao’s Codex workshop to make an NFC Christmas gift. I’d already built a digital dreamcatcher postcard for my AI reading group that Wednesday. One tap to test the tag, and I was done.
-
-So I spent the afternoon on the warm-up exercise.
-
-One version of my digital business card had a fox in the snow and a cabin in the distance. What if the fox lived there? And what if tapping my card meant you were coming over for a visit?
-
-I asked Codex to draw the flow first. Looking at it gave me the idea of putting a sealed invitation in your hands. Walking through the prototype gave me a different thought. Hang on, didn’t I just pick three questions? Why am I being asked again?
-
-In my head, you’d walk a little farther with each choice. By the third question, you’d be at the door.
-
-I used to stop at the thought of how long it would take me to model and animate a scene like this. Now I’m curious which other ideas I talked myself out of a little too soon.
-
-English write-up https://mattye.dev/en/writing/winter-visit/
 ```
 
 ## First comment
