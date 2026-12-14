@@ -16,10 +16,10 @@ const parts = (isEn ? english : chinese).split(/<!-- diagram:(tree|build|plan) -
 if (parts.filter((_, i) => i % 2).join(',') !== 'tree,build,plan') {
   throw new Error('Winter Visit requires a project tree, workflow and proposal');
 }
-const title = isEn ? 'A Winter Visit · My 3D NFC Card with Codex' : '冬夜來信｜用 Codex 把 NFC 名片做成 3D 雪地拜訪';
+const title = isEn ? 'A Winter Visit · 3D NFC Card with Codex' : '冬夜來信｜用 Codex 和 Three.js 做一張 NFC 互動名片';
 const description = isEn
-  ? 'A Codex workshop, two NFC tags and a 3D Christmas card. How I plan with AI, decide what to build and pick a first project.'
-  : '週三讀書會的捕夢網明信片，到了週末成了 NFC 聖誕禮物。記下我怎麼和 Codex 把暖身名片做成 3D 拜訪，以及給 AI 開發新手的三個起點。';
+  ? 'At a Codex workshop in Taipei, I set out to make an NFC Christmas gift. I ended up building an interactive 3D business card with OpenAI Codex and Three.js.'
+  : 'Codex Community Events 台北工作坊心得。從 NFC 聖誕禮物到用 AI 做 3D 互動網頁，這篇 OpenAI Codex 實作案例帶你走進狐狸的家。';
 const cover = '/images/winter-visit.webp';
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const lang = isEn ? 'en' : 'zh-TW';
