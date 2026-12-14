@@ -25,12 +25,34 @@ English https://mattye.dev/en/writing/winter-visit/
 ```
 ````
 
+## 取得 token 與作者 URN（每 60 天一次，在自己電腦上跑）
+
+LinkedIn 的 OpenID Connect 只負責「你是誰」（回傳 `sub`），能發文的是另一個產品給的 `w_member_social`。兩個都要開，才拿得到可發文的 token 與 `urn:li:person:<sub>`。
+
+1. [Developer Portal](https://www.linkedin.com/developers/apps) 建立 App（需關聯一個 LinkedIn Page）。
+2. Products 分頁申請 **Sign In with LinkedIn using OpenID Connect** 與 **Share on LinkedIn**。
+3. Auth 分頁的 Authorized redirect URLs 加入 `http://localhost:3000/api/auth/callback/linkedin`。
+4. 本機執行（需已登入的 `gh`）：
+
+   ```bash
+   export LINKEDIN_CLIENT_ID=… LINKEDIN_CLIENT_SECRET=…
+   python scripts/linkedin_auth.py --repo matt-ye/personal-website
+   ```
+
+   腳本開瀏覽器到授權頁、在 localhost 接回呼並比對 `state`、在本機換 token、讀 `/v2/userinfo` 的 `sub`，再用 `gh` 寫入 secret `LINKEDIN_ACCESS_TOKEN` 與 variable `LINKEDIN_AUTHOR_URN`。token 不會印出來（除非加 `--print-token`）。
+
+- **不申請 `email`**：發文用不到，不多拿資料。
+- **不用舊端點 `/v2/me` 與 `r_liteprofile`**：OIDC 權限下會 403，一律走 `/v2/userinfo`。
+- **Client Secret 不進 repo、不進 GitHub**：只有換 token 這一步用到，而這一步在本機做。GitHub 上只存換出來的 token。
+- **token 約 60 天到期，沒有 refresh token**。腳本會印出到期日；到期後發布會在 Issue 留言 `HTTP 401`，重跑上面的指令即可。
+- 本站是靜態網站，沒有「用 LinkedIn 登入」的需求，所以不做網站端的登入流程，只用這支腳本取一次授權。
+
 ## 發布設定與故障處理
 
 - GitHub Actions secret `LINKEDIN_ACCESS_TOKEN` 存個人授權的 OAuth token。Variables `LINKEDIN_AUTHOR_URN` 為相符的 `urn:li:person:…`，`LINKEDIN_VERSION` 為應用程式可用的六位年月版本。使用前依[版本清單](https://learn.microsoft.com/en-us/linkedin/marketing/versioning)核對支援狀態。
 - [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api) 列出個人發文權限 `w_member_social`。主文依 [little 格式](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format) 跳脫保留字元。
 - 設定缺漏會留下草稿並中止。若尚未送出，補齊後由擁有者移除再加核准標籤。開始送出前標記 `linkedin-sending`；遇到逾時、回應異常時保留鎖定，先在 LinkedIn 核對發送結果。若文章已上線，標記 `linkedin-published` 並關閉。若確認完全沒有發出，才移除 `linkedin-sending` 並重新核准。成功時自動記下貼文 URN，標記已發布並關閉。
-- 離線測試 `python -B -m unittest discover -s tests -p test_linkedin.py` 使用模擬的 GitHub 與 LinkedIn 回應，不能驗證帳號授權或真實發文。
+- 離線測試 `python -B -m unittest discover -s tests -p 'test_linkedin*.py'` 使用模擬的 GitHub 與 LinkedIn 回應，不能驗證帳號授權或真實發文。
 
 
 ## 寫作檢核

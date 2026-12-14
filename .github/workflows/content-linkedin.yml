@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -B -m unittest discover -s tests -p test_linkedin.py
+      - run: python -B -m unittest discover -s tests -p 'test_linkedin*.py'
       - run: python scripts/linkedin.py draft
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,7 +47,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -B -m unittest discover -s tests -p test_linkedin.py
+      - run: python -B -m unittest discover -s tests -p 'test_linkedin*.py'
       - run: python scripts/linkedin.py publish
         env:
           GH_TOKEN: ${{ github.token }}
