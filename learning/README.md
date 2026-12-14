@@ -44,11 +44,12 @@ Owner 葉淨維（Matt）要用一年（52 週）自學管理學，培養擔任�
    - 結構：驅動問題開場 → 核心概念（保留講義的表格與實例，去除作業/quiz 框架）→
      「動手試試」（原實作任務的讀者版，一小段）→ 「自我檢核三問」（原 quiz 精選改寫，不附解答式長文）→
      出處與延伸閱讀（沿用編輯原則：一手來源、附連結引流、paywall 標注）；
-   - **每篇同步雙語**（Owner 決定）：`lang-zh` div＋`lang-en` div（hidden），
-     frontmatter 含 titleEn/descriptionEn（英文 title ≤60 字元）；格式對照 `management-3r-01-manifesto.md`。
+   - **每篇同步雙語**（Owner 決定）：**中英拆成兩個檔**（2026-09 起全站規範）——中文 `src/content/blog/<slug>.md`（`lang: zh`），
+     英文 `src/content/blog/en/<slug>.md`（`lang: en`，title ≤60 字元），兩檔 frontmatter 的 `draft`／`pubDate` 要同步。
+     舊的 `titleEn`／`descriptionEn`＋`lang-zh`/`lang-en` div 寫法已廢止（schema 已移除）。格式對照 `management-3r-01-manifesto.md` 與 `en/` 同名檔。
 3. **存稿池機制**（Owner 決定）：新文章一律 `draft: true` 提交 PR——merge 後不會出現在站上；
-   Matt 審稿、**親筆寫 100–200 字編輯後記**（文中有標記的佔位區）、把 `draft` 改為 `false` 並更新
-   `pubDate` 才算發佈。模型不得代寫編輯後記。
+   Matt 審稿、**親筆寫 100–200 字編輯後記**（文中有標記的佔位區）、把**中英兩檔**的 `draft` 改為 `false` 並更新
+   `pubDate` 才算發佈（英文檔的後記由 Matt 決定是否自譯）。模型不得代寫編輯後記。
 4. **編號與檔名**：接續現有編號（發刊詞為 01）——`management-3r-NN-slug.md`。
 5. **記錄**：更新 `progress.md` 文章進度表（草稿/待審/已發佈），與文章同一個 PR。
 
