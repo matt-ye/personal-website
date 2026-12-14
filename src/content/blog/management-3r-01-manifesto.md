@@ -28,7 +28,7 @@ lang: zh
 
 涵蓋外部環境與時間維度的管理。
 
-- **戰略時機（Timing）**：何時進入新市場、何時推出新產品（[敏捷開發](https://agilemanifesto.org/)、[精實創業](https://theleanstartup.com/principles)的市場驗證）。
+- **戰略時機（Timing）**：何時進入新市場、何時推出新產品（[敏捷開發](https://agilemanifesto.org/)、[精實創業](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything)的市場驗證）。
 - **變革管理（Change Management）**：組織轉型的時機點——在公司大賺錢時轉型，還是危機發生時轉型？（見 [Kotter 變革八步驟](https://hbr.org/1995/05/leading-change-why-transformation-efforts-fail-2)）
 - **危機處理（Crisis Management）**：在黃金時間內做出決策。
 
@@ -97,7 +97,7 @@ lang: zh
 **方法論工具**
 
 - 敏捷開發（Agile）——[Agile Manifesto《敏捷宣言》](https://agilemanifesto.org/)（Kent Beck 等 17 人，2001）。
-- 精實創業 / Build-Measure-Learn——Eric Ries，[*The Lean Startup*](https://theleanstartup.com/principles)（2011）。
+- 精實創業 / Build-Measure-Learn——Eric Ries，[*The Lean Startup*](https://www.penguinrandomhouse.com/books/210088/the-lean-startup-by-eric-ries/)（2011）。
 - 變革管理——John P. Kotter，[Leading Change: Why Transformation Efforts Fail](https://hbr.org/1995/05/leading-change-why-transformation-efforts-fail-2)（HBR, 1995；書《領導變革》, 1996）。
 - 精實生產 / 豐田生產方式（TPS）——大野耐一（Taiichi Ohno）開創；Womack & Jones 以「Lean」推廣。參見 [Lean Enterprise Institute：A Brief History of Lean](https://www.lean.org/explore-lean/a-brief-history-of-lean/)。
 - 蓋洛普優勢管理（CliftonStrengths）——Don Clifton 與 Gallup，[History of CliftonStrengths](https://www.gallup.com/cliftonstrengths/en/253754/history-cliftonstrengths.aspx)。
