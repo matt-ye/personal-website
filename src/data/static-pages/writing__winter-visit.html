@@ -22,19 +22,19 @@
 <details class="contents">
   <summary>這篇回顧的目錄</summary>
   <ol>
-    <li><a href="#gift">週三的讀書會，週末的聖誕禮物</a></li>
+    <li><a href="#gift">從讀書會的聖誕專案到 NFC 禮物</a></li>
     <li><a href="#workshop">用 NFC 上第一堂課</a></li>
     <li><a href="#evolution">專案演進樹與 2D 名片</a></li>
     <li><a href="#tools">如果讓狐狸住進小屋呢？</a></li>
     <li><a href="#process">先畫流程，再多走一步</a></li>
     <li><a href="#decisions">我把哪些決定留給自己？</a></li>
     <li><a href="#mittens">為什麼又戴回手套？</a></li>
-    <li><a href="#visit">3D 定稿與體驗</a></li>
+    <li><a href="#visit">3D 互動電子名片定稿與體驗</a></li>
     <li><a href="#start">One More Step｜第一次用 AI 開發，可以做什麼？</a></li>
   </ol>
 </details>
 <section id="gift">
-  <h2>週三的讀書會，週末的聖誕禮物</h2>
+  <h2>週三的讀書會，週末的 NFC 聖誕禮物</h2>
   <p>這次看到有聖誕節的特別場，想說可以趁著週末偷個閒，利用 AI 做一點跟工作無關的事。另一個吸引我報名的原因是<a href="https://zh.wikipedia.org/zh-tw/近場通訊">近場通訊</a>（Near Field Communication，NFC）。過去自己做過一些軟體開發，倒是還沒試過把自己寫的程式跟一個實體物品結合起來，讓拿到這個物品的人可以直接用手機跟它互動。</p>
   <p>剛好同一週的星期三，Generative AI 讀書會年會也要大家展示一個自己做的聖誕專案。兩場活動都要做聖誕禮物，我就一起做了。那張<a href="https://telaaurealab.com/festive/xmas">聖誕捕夢網明信片</a>到了週末，連網址都有了。</p>
   <p>到了現場，我才發現自己好像做得太早了。把網址寫進 NFC 標籤，收禮的人用手機碰一下就能打開明信片。剩下這個下午，欸，那我今天要做什麼？</p>
@@ -111,7 +111,7 @@
 </section>
 
 <section id="visit">
-  <h2>冬夜來信，3D 定稿</h2>
+  <h2>冬夜來信，一張可以走進去的 3D 互動電子名片</h2>
   <div class="stages">
     <figure>
       <a href="/images/winter-visit/invitation.png"><img src="/images/winter-visit/invitation.png" width="390" height="844" loading="lazy" alt="拆開邀請信" /></a>
@@ -167,8 +167,8 @@
     <li><a href="https://luma.com/8lm21esz">活動資訊與主辦人資料來源</a></li>
     <li><a href="https://matt-nfc-ink.pages.dev/?flat&amp;lang=zh">開啟平面版名片</a></li>
   </ul>
-  <h3>《冬夜來信》是怎麼做出來的？</h3>
-  <p>現場要把作品放進 NFC 標籤，其實只要寫入一個網址。至於手機打開網址之後，怎麼從一張名片走進小木屋，這次我用到了以下幾個工具。</p>
+  <h3>我怎麼用 Codex 和 Three.js 做出這個 3D 互動網頁？</h3>
+  <p>製作 NFC 互動名片時，寫進標籤的其實就只有一個網址。那手機碰一下、打開網頁以後，怎麼讓人每選一題，就沿著雪徑往狐狸家走一段？</p>
   <ul class="tech">
     <li><strong><a href="https://openai.com/codex/">OpenAI Codex</a></strong> · 我把情境口述給 Codex，請它先用 Mermaid 畫出流程，再依照實際操作的結果來回修改。工作坊建議搭配的三個 Plugin 是 Creative Production、Build Web Apps 和 Game Studio。</li>
     <li><strong><a href="https://github.com/whatwg/html">HTML</a> / <a href="https://github.com/w3c/csswg-drafts">CSS</a> / <a href="https://github.com/tc39/ecma262">JavaScript</a></strong> · 名片本身是靜態網頁。雙語切換、選題和步行的進度都由瀏覽器處理，沒有另外架設後端。</li>
@@ -179,7 +179,7 @@
   <p>至於你現在看到的這篇心得，則是用我個人網站原本的框架 <a href="https://astro.build/">Astro</a> 製作的。</p>
   <h3>原始碼與延伸閱讀</h3>
   <ul>
-    <li>開發工具 · <a href="https://github.com/openai/codex">Codex CLI</a> · <a href="https://github.com/openai/plugins">OpenAI Plugins</a> · <a href="https://github.com/mermaid-js/mermaid">Mermaid</a> · <a href="https://github.com/microsoft/playwright">Playwright</a></li>
+    <li>網頁開發工具 · <a href="https://github.com/openai/codex">Codex CLI</a> · <a href="https://github.com/openai/plugins">OpenAI Plugins</a> · <a href="https://github.com/mermaid-js/mermaid">Mermaid</a> · <a href="https://github.com/microsoft/playwright">Playwright</a></li>
     <li>3D 與網頁開發 · <a href="https://github.com/mrdoob/three.js">Three.js</a> · <a href="https://github.com/vitejs/vite">Vite</a> · <a href="https://github.com/withastro/astro">Astro</a></li>
     <li>近場通訊 · <a href="https://nfc-forum.org/">NFC Forum</a></li>
     <li>網站收錄與流量分析 · <a href="https://search.google.com/search-console/about">Google Search Console</a> · <a href="https://analytics.google.com/">Google Analytics</a></li>

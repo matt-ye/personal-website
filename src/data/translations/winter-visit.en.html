@@ -22,21 +22,21 @@
 <details class="contents">
   <summary>In this workshop journal</summary>
   <ol>
-    <li><a href="#gift">One Christmas project for two events</a></li>
+    <li><a href="#gift">From a reading group demo to an NFC Christmas gift</a></li>
     <li><a href="#workshop">A lesson that starts with a tap</a></li>
     <li><a href="#evolution">Project tree and the 2D card</a></li>
     <li><a href="#tools">What if the fox lived in the cabin?</a></li>
     <li><a href="#process">Sketching the visit</a></li>
     <li><a href="#decisions">Which decisions do I keep?</a></li>
     <li><a href="#mittens">Why bring back the mittens?</a></li>
-    <li><a href="#visit">The finished 3D visit</a></li>
+    <li><a href="#visit">Try the interactive 3D business card</a></li>
     <li><a href="#start">One More Step · Three ideas for a first project</a></li>
   </ol>
 </details>
 <section id="gift">
-  <h2>One Christmas project for two events</h2>
+  <h2>A Wednesday demo and a weekend NFC Christmas gift</h2>
   <p>The Christmas edition sounded like a good excuse to take a weekend afternoon off and do something with AI that had nothing to do with work. I was also curious about <a href="https://en.wikipedia.org/wiki/Near-field_communication">near-field communication</a> (NFC). I’d written software before, but I’d never connected it to a physical object that someone could interact with using their phone.</p>
-  <p>That Wednesday, my generative AI reading group was holding its annual gathering. We were each bringing a Christmas project to demo. I decided to make one thing for both events. By the weekend, my <a href="https://telaaurealab.com/festive/xmas">Christmas Dreamcatcher Postcard</a> already had a URL.</p>
+  <p>That Wednesday, my Generative AI reading group was holding its annual gathering. We were each bringing a Christmas project to demo. I decided to make one thing for both events. By the weekend, my <a href="https://telaaurealab.com/festive/xmas">Christmas Dreamcatcher Postcard</a> already had a URL.</p>
   <p>At the workshop it dawned on me that I might have started a little too early. All I had left was to write the URL to an NFC tag so someone could open the card with a tap of their phone. What was I going to do with the rest of the afternoon?</p>
 </section>
 
@@ -111,7 +111,7 @@
 </section>
 
 <section id="visit">
-  <h2>A Winter Visit in 3D</h2>
+  <h2>A Winter Visit, an interactive 3D business card you can walk into</h2>
   <div class="stages">
     <figure>
       <a href="/images/winter-visit/invitation-en.png"><img src="/images/winter-visit/invitation-en.png" width="390" height="844" loading="lazy" alt="Break the seal" /></a>
@@ -167,8 +167,8 @@
     <li><a href="https://luma.com/8lm21esz">Event listing and host details</a></li>
     <li><a href="https://matt-nfc-ink.pages.dev/?flat&amp;lang=en">Open the illustrated 2D card</a></li>
   </ul>
-  <h3>How I built A Winter Visit</h3>
-  <p>All I needed to write to the NFC tag was a URL. Here’s what I used to build the visit that opens when someone taps it.</p>
+  <h3>How did I build an interactive 3D website with Codex and Three.js?</h3>
+  <p>All I had to write to the NFC tag was the URL of my interactive business card. Once the page opened on someone’s phone, how could I make each question they picked take them a little farther down the snowy path to the fox’s cabin?</p>
   <ul class="tech">
     <li><strong><a href="https://openai.com/codex/">OpenAI Codex</a></strong> · I described the scene to Codex, asked it to map the flow in Mermaid and revised it as I tested. I connected the three plugins recommended at the workshop, Creative Production, Build Web Apps and Game Studio.</li>
     <li><strong><a href="https://github.com/whatwg/html">HTML</a> / <a href="https://github.com/w3c/csswg-drafts">CSS</a> / <a href="https://github.com/tc39/ecma262">JavaScript</a></strong> · The card is a static site. The browser handles language switching, question selection and progress along the trail without a backend.</li>
@@ -179,7 +179,7 @@
   <p>The workshop journal you’re reading is part of my personal site, which I built with <a href="https://astro.build/">Astro</a>.</p>
   <h3>Source code and further reading</h3>
   <ul>
-    <li>Development tools · <a href="https://github.com/openai/codex">Codex CLI</a> · <a href="https://github.com/openai/plugins">OpenAI Plugins</a> · <a href="https://github.com/mermaid-js/mermaid">Mermaid</a> · <a href="https://github.com/microsoft/playwright">Playwright</a></li>
+    <li>Web development tools · <a href="https://github.com/openai/codex">Codex CLI</a> · <a href="https://github.com/openai/plugins">OpenAI Plugins</a> · <a href="https://github.com/mermaid-js/mermaid">Mermaid</a> · <a href="https://github.com/microsoft/playwright">Playwright</a></li>
     <li>3D and web development · <a href="https://github.com/mrdoob/three.js">Three.js</a> · <a href="https://github.com/vitejs/vite">Vite</a> · <a href="https://github.com/withastro/astro">Astro</a></li>
     <li>Near-field communication · <a href="https://nfc-forum.org/">NFC Forum</a></li>
     <li>Indexing and analytics · <a href="https://search.google.com/search-console/about">Google Search Console</a> · <a href="https://analytics.google.com/">Google Analytics</a></li>
