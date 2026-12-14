@@ -6,33 +6,33 @@
     "org_en": "National Taiwan University",
     "title": "PhD Candidate · 職能治療學系",
     "title_eng": "PhD Candidate · School of Occupational Therapy",
-    "description": "研究 AI 輔助認知障礙診斷，結合動作科學與機器學習方法。其他研究主題和經歷：<a href=\"https://doi.org/10.1016/j.apmr.2026.04.024\" target=\"_blank\">VR神經復健</a>、\n<a href=\"https://doi.org/10.6534/jtotrp.202306_19(1).0006\" target=\"_blank\">正念減壓</a>、\n<a href=\"https://doi.org/10.6534/jtotrp.202412_20(2).0004\" target=\"_blank\">Matlab/Android 研究軟體開發</a>、\n<a href=\"https://brownyeh.notion.site/?source=copy_link\" target=\"_blank\">AI輔助文獻回顧方法教學</a>。",
-    "description_eng": "Research on AI-assisted diagnosis of cognitive impairment, combining motion science and machine learning methods. Other research topics and experiences: <a href=\"https://doi.org/10.1016/j.apmr.2026.04.024\" target=\"_blank\">VR neurorehabilitation</a>, \n<a href=\"https://doi.org/10.6534/jtotrp.202306_19(1).0006\" target=\"_blank\">Mindfulness-based stress reduction</a>, \n<a href=\"https://doi.org/10.6534/jtotrp.202412_20(2).0004\" target=\"_blank\">Matlab/Android research software development</a>, \n<a href=\"https://brownyeh.notion.site/?source=copy_link\" target=\"_blank\">AI-assisted literature review teaching</a>.",
+    "description": "研究 AI 輔助認知障礙診斷，結合動作科學與機器學習方法。其他研究主題和經歷：<a href=\"https://doi.org/10.1016/j.apmr.2026.04.024\" target=\"_blank\">VR神經復健</a>、<a href=\"https://doi.org/10.6534/jtotrp.202306_19(1).0006\" target=\"_blank\">正念減壓</a>、<a href=\"https://doi.org/10.6534/jtotrp.202412_20(2).0004\" target=\"_blank\">Matlab/Android 研究軟體開發</a>、<a href=\"https://brownyeh.notion.site/?source=copy_link\" target=\"_blank\">AI輔助文獻回顧方法教學</a>、<a href=\"https://github.com/matt-ye/ot-ai-resources\" target=\"_blank\">AI 文獻雷達x資料萃取x個人知識庫建置x開源教學專案</a>。",
+    "description_eng": "Research on AI-assisted diagnosis of cognitive impairment, combining motion science and machine learning methods. Other research topics and experiences: <a href=\"https://doi.org/10.1016/j.apmr.2026.04.024\" target=\"_blank\">VR neurorehabilitation</a>, \n<a href=\"https://doi.org/10.6534/jtotrp.202306_19(1).0006\" target=\"_blank\">Mindfulness-based stress reduction</a>, \n<a href=\"https://doi.org/10.6534/jtotrp.202412_20(2).0004\" target=\"_blank\">Matlab/Android research software development</a>, \n<a href=\"https://brownyeh.notion.site/?source=copy_link\" target=\"_blank\">AI-assisted literature review teaching</a>, <a href=\"https://github.com/matt-ye/ot-ai-resources\" target=\"_blank\">AI-powered literature radar, data extraction, personal knowledge base building, and open-source teaching projects</a>.",
     "period": "2019 – present",
     "show": "TRUE"
   },
   {
     "排序": "2",
+    "icon": "🎓",
+    "org_zh": "國立臺灣大學研究生協會",
+    "org_en": "National Taiwan University Graduate Student Association",
+    "title": "第58屆 學術事務長",
+    "title_eng": "The 58th Director of Academic Affairs",
+    "description": "負責研究生協會的學術事務，整理與研究生學習、研究相關的校園資訊，例如<a href=\"https://www.instagram.com/ntugsa.taiwan/p/De_99O0EzNe/\" target=\"_blank\">臺大 EndNote 校園授權終止後的備份與轉移指引</a>。另開發開源專案 <a href=\"https://opengsa.mattye.dev/\" target=\"_blank\">OpenGSA</a>（<a href=\"https://github.com/matt-ye/opengsa\" target=\"_blank\">GitHub</a>），整理臺灣碩博士生的獎學金、研究獎勵、出國補助與 RA／TA 權益資訊。活動與學權資訊請見 <a href=\"https://www.instagram.com/ntugsa.taiwan/\" target=\"_blank\">IG</a>、<a href=\"https://www.facebook.com/NTUGSA\" target=\"_blank\">FB</a>。",
+    "description_eng": "Responsible for the association's academic affairs, compiling campus information relevant to graduate students' study and research, such as a <a href=\"https://www.instagram.com/ntugsa.taiwan/p/De_99O0EzNe/\" target=\"_blank\">backup and migration guide for the end of NTU's EndNote campus license</a>. Also developed the open-source project <a href=\"https://opengsa.mattye.dev/\" target=\"_blank\">OpenGSA</a> (<a href=\"https://github.com/matt-ye/opengsa\" target=\"_blank\">GitHub</a>), which organizes scholarships, research awards, overseas travel grants, and RA/TA rights information for master's and doctoral students in Taiwan. For events and student rights updates, see <a href=\"https://www.instagram.com/ntugsa.taiwan/\" target=\"_blank\">Instagram</a> and <a href=\"https://www.facebook.com/NTUGSA\" target=\"_blank\">Facebook</a>.",
+    "period": "2026.09 – present",
+    "show": "TRUE"
+  },
+  {
+    "排序": "3",
     "icon": "🕸️",
     "org_zh": "黃金畫布工作室",
     "org_en": "Tela Aurea Lab",
     "title": "創辦人",
     "title_eng": "Founder",
-    "description": "出於對捕夢網手工藝的熱愛創立 <a href=\"https://telaaurealab.com/\" target=\"_blank\">Tela Aurea Lab</a>，理解捕夢網走線數學規則後，開發網頁捕夢網設計工具，未來計畫無償提供給北美原住民的文化教育機構使用，希望能協助保存文化遺產。歡迎體驗互動式網站入口 <a href=\"https://telaaurealab.com/?dd=1\" target=\"_blank\">每日一網 (Daily Dose)</a>",
-    "description_eng": "Driven by a passion for dreamcatcher craftsmanship, <a href=\"https://telaaurealab.com/\" target=\"_blank\">Tela Aurea Lab</a> was founded. After understanding the mathematical rules governing dreamcatcher weaving, a web-based dreamcatcher design tool was developed. The plan is to provide this tool free of charge to Native American cultural and educational institutions in North America, hoping to help preserve cultural heritage. Welcome to experience the interactive website: <a href=\"https://telaaurealab.com/?dd=1\" target=\"_blank\">Daily Dose</a>.",
+    "description": "出於對捕夢網手工藝的熱愛創立 <a href=\"https://telaaurealab.com/\" target=\"_blank\">Tela Aurea Lab</a>，理解捕夢網走線數學規則後，開發網頁捕夢網設計工具，未來計畫無償提供給北美原住民的文化教育機構使用，希望能協助保存文化遺產。歡迎體驗互動式網站入口 <a href=\"https://telaaurealab.com/?dd=1\" target=\"_blank\">每日一網 (Daily Dose)</a> 和 <a href=\"https://telaaurealab.com/festive/xmas\" target=\"_blank\">聖誕風捕夢網明信片</a>。",
+    "description_eng": "Driven by a passion for dreamcatcher craftsmanship, <a href=\"https://telaaurealab.com/\" target=\"_blank\">Tela Aurea Lab</a> was founded. After understanding the mathematical rules governing dreamcatcher weaving, a web-based dreamcatcher design tool was developed. The plan is to provide this tool free of charge to Native American cultural and educational institutions in North America, hoping to help preserve cultural heritage. Welcome to experience the interactive website: <a href=\"https://telaaurealab.com/?dd=1\" target=\"_blank\">Daily Dose</a> and <a href=\"https://telaaurealab.com/festive/xmas\" target=\"_blank\">Xmas Style Dreamcatcher Postcard</a>.",
     "period": "2026 – present",
-    "show": "TRUE"
-  },
-  {
-    "排序": "3",
-    "icon": "🎤",
-    "org_zh": "自由講師",
-    "org_en": "Freelance Speaker",
-    "title": "講師",
-    "title_eng": "Lecturer",
-    "description": "已受邀於企業、學術機構、非營利組織進行 150+ 場<a href=\"https://mattye.dev/coaching/\" target=\"_blank\">演講與工作坊</a>。利用職能治療專業背景分析簡報表達技能，並設計系統化訓課程。",
-    "description_eng": "I have been invited to give over 150 <a href=\"https://mattye.dev/coaching/\" target=\"_blank\"> lectures and workshops</a> at businesses, academic institutions, and non-profit organizations. I utilize my occupational therapy background to analyze presentation skills and design systematic training courses.",
-    "period": "2020 – present",
     "show": "TRUE"
   },
   {
@@ -49,6 +49,18 @@
   },
   {
     "排序": "5",
+    "icon": "🎤",
+    "org_zh": "自由講師",
+    "org_en": "Freelance Speaker",
+    "title": "講師",
+    "title_eng": "Lecturer",
+    "description": "已受邀於企業、學術機構、非營利組織進行 150+ 場<a href=\"https://mattye.dev/coaching/\" target=\"_blank\">演講與工作坊</a>。利用職能治療專業背景分析簡報表達技能，並設計系統化訓課程。",
+    "description_eng": "I have been invited to give over 150 <a href=\"https://mattye.dev/coaching/\" target=\"_blank\"> lectures and workshops</a> at businesses, academic institutions, and non-profit organizations. I utilize my occupational therapy background to analyze presentation skills and design systematic training courses.",
+    "period": "2020 – present",
+    "show": "TRUE"
+  },
+  {
+    "排序": "6",
     "icon": "🍎",
     "org_zh": "Straight A 晶盛科技｜Apple優質教育合作夥伴",
     "org_en": "Straight A × Apple Premium Education Partner",
@@ -60,7 +72,7 @@
     "show": "TRUE"
   },
   {
-    "排序": "6",
+    "排序": "7",
     "icon": "🌍",
     "org_zh": "Falling Walls Lab Taipei",
     "org_en": "Falling Walls Lab Taipei",
@@ -72,7 +84,7 @@
     "show": "TRUE"
   },
   {
-    "排序": "7",
+    "排序": "8",
     "icon": "⚗️",
     "org_zh": "財團法人遠哲科學教育基金會",
     "org_en": "Yuan T. Lee Foundation Science Education",
@@ -84,7 +96,7 @@
     "show": "TRUE"
   },
   {
-    "排序": "8",
+    "排序": "9",
     "icon": "🗣️",
     "org_zh": "華視文教基金會訓練中心",
     "org_en": "CCEF TRAINING CENTER",
@@ -96,7 +108,7 @@
     "show": "TRUE"
   },
   {
-    "排序": "9",
+    "排序": "10",
     "icon": "✈️",
     "org_zh": "啟夢股份有限公司",
     "org_en": "Enlighten-Dream Social Enterprise",
@@ -108,15 +120,51 @@
     "show": "FALSE"
   },
   {
-    "排序": "10",
-    "icon": "",
-    "org_zh": "OT學會",
-    "org_en": "ISW PEERS 等等",
-    "title": "",
-    "title_eng": "",
+    "排序": "11",
+    "icon": "🧑‍🏫",
+    "org_zh": "國立臺灣大學教學發展中心暨數位學習中心",
+    "org_en": "National Taiwan University Center for Teaching and Learning Development & Digital Learning Center",
+    "title": "教學技巧工作坊（ISW）國際認證",
+    "title_eng": "Instructional Skills Workshop (ISW) Certification",
+    "description": "完成 24 小時<a href=\"https://www.dlc.ntu.edu.tw/2023/01/10/isw2023spring/\" target=\"_blank\">教學技巧工作坊（ISW）</a>訓練，取得國際認可的結業證書。",
+    "description_eng": "Completed the 24-hour <a href=\"https://www.dlc.ntu.edu.tw/2023/01/10/isw2023spring/\" target=\"_blank\">Instructional Skills Workshop (ISW)</a> training and received an internationally recognized certificate of completion.",
+    "period": "2023.05",
+    "show": "TRUE"
+  },
+  {
+    "排序": "12",
+    "icon": "🩺",
+    "org_zh": "社團法人臺灣職能治療學會",
+    "org_en": "Taiwan Occupational Therapy Association",
+    "title": "第19屆 國際事務委員會、專業推廣委員會 委員 · 第18屆 國際事務委員會 幹事",
+    "title_eng": "Committee Member, International Affairs and Professional Promotion Committees (19th term) · Secretary, International Affairs Committee (18th term)",
     "description": "",
     "description_eng": "",
-    "period": "",
+    "period": "2018.11 – 2026.11",
+    "show": "TRUE"
+  },
+  {
+    "排序": "13",
+    "icon": "🎙️",
+    "org_zh": "國立臺灣大學國際英語演講社",
+    "org_en": "National Taiwan University Toastmasters Club",
+    "title": "第51屆 公關副社長",
+    "title_eng": "The 51st Vice President Public Relations",
+    "description": "",
+    "description_eng": "",
+    "period": "2022.06 – 2023.08",
+    "show": "FALSE"
+  },
+  {
+    "排序": "14",
+    "icon": "🤝",
+    "org_zh": "國立臺灣大學學務處學生心理輔導中心資源教室",
+    "org_en": "Disability Support Services, Student Counseling Center, Office of Student Affairs, NTU",
+    "title": "PEERS®NTU 社交技巧訓練團體 學伴",
+    "title_eng": "Peer Mentor, PEERS®NTU Social Skills Training Group",
+    "description": "",
+    "description_eng": "",
+    "period": "2020.09 – 2021.05",
     "show": "FALSE"
   }
 ]

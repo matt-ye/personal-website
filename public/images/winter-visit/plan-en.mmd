@@ -1,0 +1,76 @@
+flowchart TD
+    A["Agree on the interaction script and art direction"] --> B["Check the repository, packages and tools"]
+
+    B --> C["Creative Production<br/>Define the visual style"]
+
+    subgraph ART["Phase 1 · Art direction"]
+        C --> C1["Forest and snowy trail concepts"]
+        C --> C2["Cabin exterior and doorway concepts"]
+        C --> C3["Living room and interactive prop concepts"]
+        C --> C4["Three views of the fox"]
+        C1 --> REVIEW1
+        C2 --> REVIEW1
+        C3 --> REVIEW1
+        C4 --> REVIEW1
+        REVIEW1{"Matt’s art review"}
+    end
+
+    REVIEW1 -->|Revise| C
+    REVIEW1 -->|Approved| D
+
+    subgraph CORE["Phase 2 · 3D prototype"]
+        D["Three.js + Vite"]
+        D --> D1["Block out the forest and cabin"]
+        D1 --> D2["Move the camera along the trail in three steps"]
+        D2 --> D3["Open the door and transition indoors"]
+        D3 --> D4{"Mobile performance and controls"}
+        D4 -->|Refine| D1
+    end
+
+    D4 -->|Approved| E
+
+    subgraph PRODUCTION["Phase 3 · Production"]
+        E["Set scene dimensions and asset specifications"]
+        E --> F1["Forest, snow and outdoor lighting"]
+        E --> F2["Cabin, furniture and fireplace"]
+        E --> F3["Fox model and skeletal animation"]
+        E --> F4["Bilingual interface and questions"]
+        E --> F5["Interactive objects and seven links"]
+    end
+
+    F1 --> G
+    F2 --> G
+    F3 --> G
+    F4 --> G
+    F5 --> G
+
+    subgraph INTEGRATION["Phase 4 · Integration and polish"]
+        G["Assemble the full 3D experience"]
+        G --> G1["Add particles, sound and motion"]
+        G1 --> G2["Compress models and load in stages"]
+        G2 --> G3["Support slower devices and add a static fallback"]
+    end
+
+    subgraph QA["Phase 5 · Testing"]
+        G3 --> H1["Test portrait phones and desktops"]
+        H1 --> H2["Check both languages, interactions and links"]
+        H2 --> H3["Measure performance and loading times"]
+        H3 --> H4{"Tests passed?"}
+        H4 -->|No| G
+    end
+
+    H4 -->|Yes| PR["GitHub PR"]
+    PR --> PREVIEW["Cloudflare Pages Preview"]
+    PREVIEW --> OWNER{"Matt’s final review"}
+    OWNER -->|Revise| G
+    OWNER -->|Approved| MERGE["Merge commit"]
+    MERGE --> CF["Deploy to Cloudflare"]
+    CF --> SITES["Sync the original NFC link on Sites"]
+    SITES --> LIVE(["🎄 Live"])
+
+    style ART fill:#e7edf5,stroke:#7392b3
+    style CORE fill:#d9ece9,stroke:#58978d
+    style PRODUCTION fill:#f8edd9,stroke:#bc9354
+    style INTEGRATION fill:#eee5f5,stroke:#9876b1
+    style QA fill:#e3efdd,stroke:#76a565
+    style LIVE fill:#28604f,color:#ffffff

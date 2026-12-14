@@ -1,9 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, statSync, readFileSync, writeFileSync } from 'fs';
-import { join, relative, sep } from 'path';
+import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { join, relative, sep, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { htmlToMarkdown } from './scripts/lib/html-to-markdown.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const SITE = 'https://mattye.dev';
@@ -799,6 +800,185 @@ const lastmodByUrl = new Map([
   [`${SITE}/writing/`, newest(ess, blog, oms, mkt)],
 ]);
 
+/*
+ * 把鎖在 modal JS 裡的來源連結，也輸出一份到伺服器渲染的 HTML。
+ *
+ * investment-notes 這類手刻頁把 71 個 modal 的內容（含 38 張卡的來源註記）
+ * 放在 <script> 的 MODALS 物件裡，要點開彈窗才看得到。後果是：
+ *   · 讀者不點就看不到出處——而那頁自己寫著「可查證的事實已附官方出處」
+ *   · 爬蟲與 AI 讀到的是沒有引用的版本（不執行 JS）
+ * 實測該頁在 SEO 檢核裡「外部引用 0 個」，但 modal 裡其實有 17 個網域，
+ * 包含 SEC.gov、federalreserve.gov、twse.com.tw、Damodaran(NYU Stern)。
+ *
+ * 這裡不搬動 modal，只在 </main> 前補一份靜態清單。
+ * **MODALS 仍是唯一真相**，清單是它的衍生物，改 modal 會自動同步。
+ *
+ * 為什麼放在 build 期而不是寫進原始 HTML：那樣要為每個連結標籤新增
+ * 中英對照條目（check-translations.mjs 會擋），而標籤本來就已經有翻譯了
+ * ——英文頁的 script 裡是 MODALS_EN。從各自的產物抽，新增的可翻譯字串是零。
+ */
+function injectModalSources() {
+  return {
+    name: 'inject-modal-sources',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const pages = [];
+        const walk = (d) => {
+          for (const entry of readdirSync(d)) {
+            const p = join(d, entry);
+            if (statSync(p).isDirectory()) { walk(p); continue; }
+            if (entry === 'index.html') pages.push(p);
+          }
+        };
+        walk(root);
+
+        let injectedPages = 0, injectedLinks = 0;
+        for (const file of pages) {
+          const html = readFileSync(file, 'utf8');
+          if (!html.includes('class="source-link"')) continue;
+          const closeMain = html.lastIndexOf('</main>');
+          if (closeMain === -1) continue;
+
+          /* 只從 <script> 裡抽——正文若已經有這些連結就不必再列一次 */
+          const scripts = (html.match(/<script\b[\s\S]*?<\/script>/gi) || []).join('');
+          const visible = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+          const seen = new Set();
+          const items = [];
+          for (const m of scripts.matchAll(/<a class="source-link" href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+            const [, href, rawLabel] = m;
+            if (seen.has(href)) continue;
+            if (visible.includes(`href="${href}"`)) continue; // 正文已經有了
+            seen.add(href);
+            const label = rawLabel.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').replace(/^[→\s]+/, '').trim();
+            if (label) items.push({ href, label });
+          }
+          if (!items.length) continue;
+
+          /* 標題依頁面自己宣告的語言決定，不另建對照表 */
+          const isEn = /<html[^>]*\blang="en"/i.test(html);
+          const heading = isEn ? 'Sources cited in this page' : '本頁引用的來源';
+          const note = isEn
+            ? 'Collected from the cards above, so they are readable without opening each one.'
+            : '彙整自上方各張卡片的來源註記，不必逐一點開也看得到。';
+
+          const section =
+            `<section class="modal-sources" aria-labelledby="modal-sources-h">` +
+            `<h2 id="modal-sources-h">${heading}</h2><p>${note}</p><ul>` +
+            items.map((x) => `<li><a href="${x.href}" target="_blank" rel="noopener noreferrer">${x.label}</a></li>`).join('') +
+            `</ul></section>`;
+
+          writeFileSync(file, html.slice(0, closeMain) + section + html.slice(closeMain), 'utf8');
+          injectedPages++;
+          injectedLinks += items.length;
+        }
+        logger.info(`modal sources surfaced: ${injectedLinks} link(s) across ${injectedPages} page(s)`);
+      },
+    },
+  };
+}
+
+// AI agent 取用的 markdown 分身：每個頁面在 /md/ 底下產一份 markdown，
+// 並在該頁 <head> 加 <link rel="alternate" type="text/markdown">。
+//
+// 為什麼要有：首頁 HTML 73KB，去掉標籤後只剩約 10KB 是正文——agent 抓一次
+// 有六成以上的位元組是版面。llms.txt 只給網站地圖層級的摘要，碰不到單頁內容。
+//
+// ⚠ 為什麼放在 /md/ 前綴，而不是 /about.md 這種更常見的形狀：
+//   Cloudflare Pages 的 _headers **只允許單一 splat 且貪婪吃到底**，
+//   寫不出 /*.md 這種副檔名比對（官方文件明載 "You may only include a
+//   single splat in the URL"）。放在單一前綴底下，public/_headers 一條
+//   `/md/*` 就能同時釘住 Content-Type 與 X-Robots-Tag: noindex。
+//   noindex 是刻意的：markdown 分身不該和本尊在搜尋結果裡互相稀釋，
+//   但 noindex 不影響 agent 直接抓取（那是索引控制，不是存取控制）。
+//
+// ⚠ 排在 injectModalSources 之後：那些外掛會改寫 dist 的 HTML，
+//   markdown 要反映改寫後的最終內容。
+function emitMarkdownTwins() {
+  const MD_DIR = 'md';
+  return {
+    name: 'emit-markdown-twins',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const pages = [];
+        const walk = (d) => {
+          for (const entry of readdirSync(d)) {
+            const p = join(d, entry);
+            if (statSync(p).isDirectory()) { walk(p); continue; }
+            if (entry === 'index.html') pages.push(p);
+          }
+        };
+        walk(root);
+
+        const emitted = [];
+        let skippedNoindex = 0, skippedEmpty = 0;
+
+        for (const file of pages) {
+          const segments = relative(root, file).split(sep).slice(0, -1);
+          if (segments[0] === MD_DIR) continue;
+          const route = segments.length ? `/${segments.join('/')}/` : '/';
+          const html = readFileSync(file, 'utf8');
+
+          /* noindex 的頁是刻意對搜尋隱形的（dashboard、prototype）。
+             不因為換一種格式就把它們攤出來——沿用既有意圖，不另立判斷。 */
+          const robots = html.match(/<meta[^>]+name=["']robots["'][^>]*>/i)?.[0] ?? '';
+          if (/noindex/i.test(robots)) { skippedNoindex++; continue; }
+
+          const body = htmlToMarkdown(html, { baseUrl: SITE + route });
+          if (!body) { skippedEmpty++; continue; }
+
+          const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '')
+            .replace(/\s+/g, ' ').trim();
+          const lang = html.match(/<html[^>]+lang=["']([^"']+)["']/i)?.[1] ?? 'zh-TW';
+
+          /* 不寫時間戳：同樣的輸入要產生同樣的輸出，否則每次 build 都是新內容 */
+          const front = [
+            '---',
+            `title: ${JSON.stringify(title)}`,
+            `source: ${SITE}${route}`,
+            `lang: ${lang}`,
+            '---',
+            '',
+          ].join('\n');
+
+          const mdRel = segments.length ? `${segments.join('/')}.md` : 'index.md';
+          const mdPath = join(root, MD_DIR, ...mdRel.split('/'));
+          mkdirSync(dirname(mdPath), { recursive: true });
+          writeFileSync(mdPath, front + body + '\n', 'utf8');
+
+          const href = `/${MD_DIR}/${mdRel}`;
+          const link = `<link rel="alternate" type="text/markdown" href="${href}">`;
+          if (!html.includes(link)) {
+            const headClose = html.indexOf('</head>');
+            if (headClose !== -1) {
+              writeFileSync(file, html.slice(0, headClose) + link + html.slice(headClose), 'utf8');
+            }
+          }
+          emitted.push({ file, href, mdPath });
+        }
+
+        /* 自我驗證：產物不回頭讀一次，就只是「我以為寫出去了」。
+           三件事各自出過錯的可能不同——檔案沒寫成、內容空掉、連結沒注入。 */
+        const broken = [];
+        for (const e of emitted) {
+          if (!existsSync(e.mdPath)) { broken.push(`${e.href} 檔案不存在`); continue; }
+          if (readFileSync(e.mdPath, 'utf8').trim().length < 80) broken.push(`${e.href} 內容過短`);
+          if (!readFileSync(e.file, 'utf8').includes(`href="${e.href}"`)) broken.push(`${e.href} 的 link 沒注入`);
+        }
+        if (broken.length) {
+          throw new Error(`markdown 分身驗證失敗（${broken.length}）：\n  ${broken.slice(0, 10).join('\n  ')}`);
+        }
+
+        logger.info(
+          `markdown twins: ${emitted.length} page(s) → /${MD_DIR}/`
+          + `（略過 noindex ${skippedNoindex}、無 <main> ${skippedEmpty}）`,
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE,
   output: 'static',
@@ -832,6 +1012,11 @@ export default defineConfig({
        麵包屑則從 dist 的目錄結構推導，新增內容不必另外設定。 */
     injectArticleDates(lastmodByUrl),
     injectBreadcrumbs(),
+    /* 必須排在 verify* 之前：它改寫 dist 的 HTML，驗證要看到改寫後的結果 */
+    injectModalSources(),
+    /* 同樣必須排在 verify* 之前，而且要排在 injectModalSources 之後——
+       markdown 分身要反映所有改寫外掛跑完後的最終 HTML */
+    emitMarkdownTwins(),
     verifyRssFeed(),
     verifyI18nHreflang(),
     verifyI18nMeta(),

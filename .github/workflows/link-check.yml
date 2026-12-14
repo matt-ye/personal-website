@@ -1,6 +1,7 @@
 # 全站連結健檢：站內連結／頁內錨點／外部網址是否還活著
 # 手動觸發：Actions → link-check → Run workflow
 # 也會在改動頁面內容的 PR 上自動跑一次；結果看 job summary 表格。
+# 若發現失效連結，不會讓 Action 中斷紅燈，而是自動建立或更新 `link-check` 追蹤 Issue。
 #
 # 掃描對象是 build 出來的 dist/，所以任何會改變輸出 HTML 的來源都要能觸發：
 # 教材頁（public/）、Astro 頁與元件、部落格 md、以及頁面用的資料檔（src/）。
@@ -20,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: link-check-${{ github.ref }}
@@ -35,5 +37,32 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
-      - name: 檢查所有連結（全站）
-        run: node scripts/check-links.mjs
+      - name: 檢查所有連結（全站；紀錄失效不中斷）
+        run: node scripts/check-links.mjs --no-fail --report-file "$RUNNER_TEMP/link-issues.md" --json-file "$RUNNER_TEMP/link-result.json"
+      - name: 同步失效連結追蹤 Issue
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          HAS_ISSUES=$(node -e "const d = JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP + '/link-result.json', 'utf8')); console.log(d.hasIssues ? 'true' : 'false');")
+          OPEN_NUM=$(gh issue list --state open --label "link-check" --json number --jq '.[0].number // empty')
+          TITLE="[Link Check] 全站偵測到失效連結提醒修正"
+
+          if [ "$HAS_ISSUES" = "true" ]; then
+            gh label create "link-check" --color "D93F0B" --description "全站失效連結自動追蹤提醒" --force || true
+            if [ -n "$OPEN_NUM" ]; then
+              gh issue edit "$OPEN_NUM" --body-file "$RUNNER_TEMP/link-issues.md"
+              echo "Updated existing link-check issue #$OPEN_NUM"
+            else
+              gh issue create --title "$TITLE" --label "link-check" --body-file "$RUNNER_TEMP/link-issues.md"
+              echo "Created new link-check tracking issue"
+            fi
+          elif [ -n "$OPEN_NUM" ]; then
+            gh issue comment "$OPEN_NUM" --body "全站連結健檢已全數恢復正常，自動關閉追蹤 Issue。"
+            gh issue close "$OPEN_NUM"
+            echo "Closed resolved link-check issue #$OPEN_NUM"
+          else
+            echo "No broken links found and no open link-check issue."
+          fi

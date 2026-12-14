@@ -17,6 +17,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'winter-visit',
+    title: '冬夜來信',
+    titleEn: 'A Winter Visit',
+    description: '聖誕禮物沿用捕夢網明信片，反而是工作坊的小練習一路做了下去。看看一張 2D 名片怎麼變成一場 3D 拜訪。',
+    descriptionEn: 'I reused my dreamcatcher postcard for the Christmas gift. The workshop warm-up was the project I kept building, from a 2D card to a 3D visit.',
+    status: 'live',
+    url: '/writing/winter-visit/',
+    tags: ['工作坊', 'NFC', '互動名片'],
+    tagsEn: ['Workshop', 'NFC', 'Digital Card'],
+    internal: true,
+  },
+  {
     slug: 'dreamcatcher',
     title: '捕夢網產生器',
     titleEn: 'Dreamcatcher Generator',
@@ -90,6 +102,18 @@ export const projects: Project[] = [
     url: 'https://brain-exposome.mattye.dev',
     tags: ['健康工具', '文獻實證'],
     tagsEn: ['Health Tool', 'Evidence-Based'],
+    internal: false,
+  },
+  {
+    slug: 'opengsa',
+    title: 'OpenGSA 碩博士獎助資訊',
+    titleEn: 'OpenGSA: Grants for Taiwan Grad Students',
+    description: '整理臺灣碩博士獎助與權益資訊的開源工具：用甘特圖一次看截止時間，未明資訊導回官方來源。把時間留給研究，把獎助檢索交給 OpenGSA。',
+    descriptionEn: 'An open-source guide to grants and rights for graduate students in Taiwan. See deadlines on a single Gantt chart, with unclear details linked back to official sources.',
+    status: 'live',
+    url: 'https://opengsa.mattye.dev',
+    tags: ['開源', '研究生資源'],
+    tagsEn: ['Open Source', 'Grad Students'],
     internal: false,
   },
 ];

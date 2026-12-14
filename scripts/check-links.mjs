@@ -20,6 +20,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const SCAN_DIRS = [DIST];
 const ONLY_INTERNAL = process.argv.includes('--internal');
+const NO_FAIL = process.argv.includes('--no-fail');
+function argValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
+  const eq = process.argv.find((a) => a.startsWith(`${flag}=`));
+  return eq ? eq.slice(flag.length + 1) : '';
+}
+const REPORT_FILE = argValue('--report-file');
+const JSON_FILE = argValue('--json-file');
 const TIMEOUT_MS = 20000;
 const CONCURRENCY = 6;
 const UA = 'Mozilla/5.0 (compatible; mattye-link-check/1.0; +https://mattye.dev)';
@@ -297,5 +306,65 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md.join('\n') + '\n');
 }
 
-const hardFail = internalIssues.length > 0 || externalResults.some((r) => r.icon === '❌');
+const brokenExternal = ONLY_INTERNAL ? [] : externalResults.filter((r) => r.icon === '❌');
+const warnExternal = ONLY_INTERNAL ? [] : externalResults.filter((r) => r.icon === '⚠️');
+const hasIssues = internalIssues.length > 0 || brokenExternal.length > 0;
+
+if (JSON_FILE) {
+  fs.mkdirSync(path.dirname(JSON_FILE), { recursive: true });
+  fs.writeFileSync(
+    JSON_FILE,
+    JSON.stringify(
+      {
+        hasIssues,
+        scannedPages: files.length,
+        internalOk,
+        internalIssueCount: internalIssues.length,
+        externalTotal: externalMap.size,
+        externalBrokenCount: brokenExternal.length,
+        warnCount: warnExternal.length,
+      },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
+}
+
+if (REPORT_FILE && hasIssues) {
+  const today = new Date().toISOString().slice(0, 10);
+  const rpt = [];
+  rpt.push(`# 全站失效連結健檢報告（${today}）`, '');
+  rpt.push(
+    `- 掃描頁面：${files.length} 頁（\`dist/\`）`,
+    `- 站內問題：**${internalIssues.length}** 個（通過 ${internalOk} 個）`,
+    `- 外部新失效（\`❌\`）：**${brokenExternal.length}** 個（另有需人工點檢 \`⚠️\` ${warnExternal.length} 個）`,
+    ''
+  );
+  if (internalIssues.length) {
+    rpt.push('## 站內連結與錨點問題', '', '| 頁面 | 連結 | 問題 |', '|---|---|---|');
+    for (const i of internalIssues) {
+      rpt.push(`| \`${i.label}\` | \`${i.href}\` | ${i.msg} |`);
+    }
+    rpt.push('');
+  }
+  if (brokenExternal.length) {
+    rpt.push('## 外部失效連結（`❌`）', '', '| 狀態 | 失效網址 | 使用頁面 |', '|---|---|---|');
+    for (const r of brokenExternal) {
+      rpt.push(`| ${r.icon} ${r.text} | ${r.url} | ${pagesLabel(r.pages).replace(/、/g, '<br>')} |`);
+    }
+    rpt.push('');
+  }
+  rpt.push(
+    '## 後續處理建議',
+    '- 若網址確實失效：請更新來源頁面連結為正確網址或補充替代說明。',
+    '- 若為對方網站阻擋機房 IP（人工瀏覽器實測正常）：可將該網址加入 `scripts/link-check-verified.txt`。',
+    '- 若暫時保留待修：可將該網址加入 `scripts/link-check-ignore.txt`（系統會在對方恢復 2xx 時提醒移除）。',
+    '- 全數修復或處理完畢後，下次 `link-check` 通過將自動關閉本 Issue。'
+  );
+  fs.mkdirSync(path.dirname(REPORT_FILE), { recursive: true });
+  fs.writeFileSync(REPORT_FILE, rpt.join('\n') + '\n', 'utf8');
+}
+
+const hardFail = !NO_FAIL && hasIssues;
 process.exit(hardFail ? 1 : 0);

@@ -1,0 +1,76 @@
+flowchart TD
+    A["確認互動腳本與美術方向"] --> B["檢查現有 Repo、套件與工具"]
+
+    B --> C["Creative Production<br/>建立美術設定"]
+
+    subgraph ART["Phase 1 · 視覺前期"]
+        C --> C1["森林與雪徑概念圖"]
+        C --> C2["木屋外觀與門前概念圖"]
+        C --> C3["客廳與互動物件概念圖"]
+        C --> C4["狐狸角色三視圖"]
+        C1 --> REVIEW1
+        C2 --> REVIEW1
+        C3 --> REVIEW1
+        C4 --> REVIEW1
+        REVIEW1{"Matt 美術確認"}
+    end
+
+    REVIEW1 -->|調整| C
+    REVIEW1 -->|通過| D
+
+    subgraph CORE["Phase 2 · 3D 技術原型"]
+        D["Three.js + Vite"]
+        D --> D1["簡化立體森林與木屋"]
+        D1 --> D2["雪徑鏡頭與三次前進"]
+        D2 --> D3["開門與室內轉場"]
+        D3 --> D4{"手機效能與操作驗收"}
+        D4 -->|需優化| D1
+    end
+
+    D4 -->|通過| E
+
+    subgraph PRODUCTION["Phase 3 · 正式製作"]
+        E["鎖定場景尺寸與資產規格"]
+        E --> F1["森林、雪地與戶外光影"]
+        E --> F2["木屋、家具與壁爐"]
+        E --> F3["狐狸模型與骨架動畫"]
+        E --> F4["雙語 UI 與問題系統"]
+        E --> F5["互動物件與七個連結"]
+    end
+
+    F1 --> G
+    F2 --> G
+    F3 --> G
+    F4 --> G
+    F5 --> G
+
+    subgraph INTEGRATION["Phase 4 · 整合與打磨"]
+        G["整合完整 3D 體驗"]
+        G --> G1["粒子、音效與動態細節"]
+        G1 --> G2["模型壓縮與分段載入"]
+        G2 --> G3["低效能裝置與靜態備援"]
+    end
+
+    subgraph QA["Phase 5 · 驗證"]
+        G3 --> H1["手機直式與桌機測試"]
+        H1 --> H2["雙語、互動與連結測試"]
+        H2 --> H3["效能與載入測試"]
+        H3 --> H4{"驗收通過？"}
+        H4 -->|否| G
+    end
+
+    H4 -->|是| PR["GitHub PR"]
+    PR --> PREVIEW["Cloudflare Pages Preview"]
+    PREVIEW --> OWNER{"Matt 最終確認"}
+    OWNER -->|調整| G
+    OWNER -->|核准| MERGE["Merge Commit"]
+    MERGE --> CF["Cloudflare 正式部署"]
+    CF --> SITES["同步原 NFC 的 Sites 網址"]
+    SITES --> LIVE(["🎄 正式上線"])
+
+    style ART fill:#e7edf5,stroke:#7392b3
+    style CORE fill:#d9ece9,stroke:#58978d
+    style PRODUCTION fill:#f8edd9,stroke:#bc9354
+    style INTEGRATION fill:#eee5f5,stroke:#9876b1
+    style QA fill:#e3efdd,stroke:#76a565
+    style LIVE fill:#28604f,color:#ffffff

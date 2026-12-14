@@ -267,6 +267,24 @@ footer .container {
 
 .footer-links { display: flex; gap: var(--spacing-md); }
 .footer-links a { color: var(--color-text-muted); font-size: 0.85rem; }
+@media (max-width: 640px) {
+  footer .footer-links { flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+}
+@media (max-width: 445px) {
+  html[lang="en"] body > header .container {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+  }
+  html[lang="en"] body > header .nav-right { display: contents; }
+  html[lang="en"] body > header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 22px;
+  }
+}
 
 /* ===== Home Page ===== */
 .home-intro { margin-bottom: var(--spacing-xl); }
@@ -3077,3 +3095,31 @@ footer .container {
 [data-theme="dark"] .peop-venn .v-p { fill: #c4b5fd; }   /* 深底 10.48:1 */
 [data-theme="dark"] .peop-venn .v-e { fill: #5eead4; }   /* 13.08:1 */
 [data-theme="dark"] .peop-venn .v-o { fill: #fcd34d; }   /* 13.42:1 */
+
+/* ===== build 期注入的「本頁引用的來源」區塊 =====
+   由 astro.config.mjs 的 inject-modal-sources 產生：把鎖在 modal JS 裡的
+   來源連結，也輸出一份到伺服器渲染的 HTML。原因與取捨見該外掛的註解。 */
+.modal-sources {
+  margin: var(--spacing-xl) 0 var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+.modal-sources h2 { font-size: 1.15rem; margin-bottom: .35rem; }
+.modal-sources > p {
+  color: var(--color-text-muted);
+  font-size: .86rem;
+  margin-bottom: .9rem;
+}
+.modal-sources ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .45rem;
+}
+.modal-sources li { font-size: .9rem; line-height: 1.5; }
+.modal-sources a {
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+}
+.modal-sources a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
