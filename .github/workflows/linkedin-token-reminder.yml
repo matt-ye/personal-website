@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: read
   issues: write
 
 jobs:
@@ -16,6 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/linkedin-token-renewal.md
+          sparse-checkout-cone-mode: false
       - name: 到期前 14 天內開提醒 Issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,14 +44,5 @@ jobs:
             echo "已有提醒 Issue #$existing。"
             exit 0
           fi
-          body=$(printf '%s\n' \
-            'LinkedIn 發文 token 約 60 天到期，沒有 refresh token，需要本人在自己電腦上重新授權一次。' \
-            '' \
-            '在 repo 目錄執行（Client ID 與 Secret 已存在使用者層環境變數時不用再貼）：' \
-            '' \
-            '```' \
-            "python scripts/linkedin_auth.py --repo $REPO --save-user-env" \
-            '```' \
-            '' \
-            '瀏覽器跳出授權頁時按允許。完成後 secret、到期日與本機環境變數會一起更新，這張 Issue 可以關閉。細節見 docs/LINKEDIN-PUBLISH.md。')
-          gh issue create --repo "$REPO" --title "$title" --body "$body"
+          sed -e "s|{{EXPIRES}}|$EXPIRES|g" -e "s|{{REPO}}|$REPO|g" .github/linkedin-token-renewal.md > "$RUNNER_TEMP/body.md"
+          gh issue create --repo "$REPO" --title "$title" --body-file "$RUNNER_TEMP/body.md"
