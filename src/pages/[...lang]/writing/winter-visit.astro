@@ -68,6 +68,8 @@ const lang = isEn ? 'en' : 'zh-TW';
   .visit .visit-link { display: inline-flex; align-items: center; gap: .65rem; padding: .6rem 1.2rem; margin-top: .5rem; background: var(--color-accent); color: var(--color-accent-fg); border-radius: var(--radius-sm); font-weight: 650; text-decoration: none; }
   .visit .visit-link:hover { background: var(--color-accent-hover); }
   .visit .note { margin-top: .6rem; }
+  .visit .event-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  @media (max-width: 540px) { .visit .event-pair { grid-template-columns: 1fr; } }
   .visit .event-media { margin: 1.6rem auto; max-width: 40rem; }
   .visit .event-media :is(img, video) { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
   .visit .event-media figcaption { margin-top: .55rem; font-size: .9rem; line-height: 1.6; }
