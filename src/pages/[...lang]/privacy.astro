@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../components/T.astro';
+import { localeHref } from '../../lib/i18n';
+
+/* 隱私權政策（issue #330）。同時產出 /privacy/ 與 /en/privacy/。
+
+   ⚠ 這頁的每一句「本站做了什麼」都對得到程式碼，改追蹤或金流時要回來同步：
+   - GA4 與自訂事件：三個 layout 的 gtag config、components/AnalyticsEvents.astro、
+     components/Sponsor.astro、components/Tour.astro、lib/donate.ts
+   - localStorage：BaseLayout／Header（theme、lang）、Tour（tour_seen）、
+     data/course-weeks（fic-w* 勾選進度）
+   - 第三方資源：data/staticPageMeta.ts（Google Fonts）、speeches.astro（jsDelivr）、
+     data/static-pages/writing__In-Memory-of-Miguel-Li.html（Google 表單／試算表）
+   - 社群發文工具：scripts/linkedin_auth.py 的 SCOPES、scripts/threads_*.py
+   寫多寫少都算錯：新增一種資料流就補一段，拿掉就刪掉。 */
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+
+const isEn = Astro.currentLocale === 'en';
+const loc = Astro.currentLocale;
+const EMAIL = 'chingweiye@mattye.dev';
+const UPDATED = '2026-12-15';
+---
+<BaseLayout
+  title={isEn ? 'Privacy Policy' : '隱私權政策'}
+  description={isEn
+    ? 'What mattye.dev collects and why: Google Analytics usage data, payments handled by ECPay and Polar, browser storage, and how to ask for deletion.'
+    : 'mattye.dev 的隱私權政策：說明本站用 Google Analytics 收集哪些瀏覽資料、贊助付款交給誰處理、瀏覽器裡存了什麼，以及如何聯絡我刪除資料。'}
+  lang={isEn ? 'en' : 'zh-TW'}
+>
+  <article class="pv">
+    <h1 class="pv-title"><T zh="隱私權政策" en="Privacy Policy" /></h1>
+    <p class="pv-updated">
+      <T zh="最後更新：" en="Last updated: " /><time datetime={UPDATED}>{UPDATED}</time>
+    </p>
+
+    <p class="pv-lead">
+      <T
+        zh="這是葉淨維（Matt Ye）的個人網站。這裡沒有會員、沒有留言功能、沒有電子報，也不放廣告。下面照實列出這個網站會碰到你的哪些資料、為什麼，以及交給了誰。"
+        en="This is the personal website of Ching-Wei (Matt) Ye. There are no accounts, no comment system, no newsletter and no ads. Below is a plain account of what data this site touches, why, and who else handles it."
+      />
+    </p>
+
+    <h2><T zh="流量統計" en="Analytics" /></h2>
+    <p>
+      <T
+        zh="每一頁都會載入 Google Analytics 4，用來了解哪些內容有人看。Google 會在你的瀏覽器放 cookie 來分辨回訪，並收到你瀏覽的頁面、來源、大致地區、裝置與瀏覽器類型。"
+        en="Every page loads Google Analytics 4 so I can see which content gets read. Google sets cookies in your browser to recognise return visits, and receives the pages you view, where you came from, your approximate region, and your device and browser type."
+      />
+    </p>
+    <p><T zh="除了瀏覽紀錄，本站另外送出這些事件：" en="Beyond page views, the site sends these events:" /></p>
+    <ul>
+      <li><T
+        zh="點擊外部連結：GitHub、我的其他專案網站、聯絡方式（Email、LinkedIn、Instagram），會記下連結網址或聯絡方式的種類，以及你當時所在的頁面。"
+        en="Outbound clicks to GitHub, my other project sites and contact links (email, LinkedIn, Instagram), with the link or contact type and the page you were on."
+      /></li>
+      <li><T zh="文章頁捲動到約九成，視為讀完。" en="Scrolling roughly 90% of the way through an article, counted as a completed read." /></li>
+      <li><T
+        zh="打開贊助視窗、瀏覽贊助頁、按下付款，後者會帶上金額與幣別。"
+        en="Opening the sponsor dialog, viewing the sponsor page and starting a payment; the last one includes the amount and currency."
+      /></li>
+      <li><T zh="首頁導覽的開始、步數與結束。" en="Starting, stepping through and finishing the homepage tour." /></li>
+    </ul>
+    <p>
+      <T
+        zh="這些事件不含姓名、Email 或你在表單輸入的內容。彙總後的報表只有我自己看。本站目前沒有 cookie 同意視窗；不想被統計的話，可以用瀏覽器的追蹤防護、內容阻擋工具，或 Google 提供的 Analytics 不透露資訊外掛。"
+        en="None of these events contain your name, email address or anything you type into a form. Only I look at the aggregated reports. The site does not currently show a cookie consent prompt; if you would rather not be counted, your browser's tracking protection, a content blocker or Google's Analytics opt-out add-on will stop it."
+      />
+    </p>
+
+    <h2><T zh="代管與第三方資源" en="Hosting and third-party resources" /></h2>
+    <ul>
+      <li><T
+        zh="網站放在 Cloudflare。和所有網站一樣，它在傳送頁面時會處理你的 IP 位址與瀏覽器資訊；我只看彙總後的流量數字。"
+        en="The site is hosted on Cloudflare. Like any host, it processes your IP address and browser details in order to serve pages; I only look at aggregated traffic figures."
+      /></li>
+      <li><T
+        zh="少數頁面會從 Google Fonts 載入字型，演講紀錄頁會從 jsDelivr 載入圖表程式庫。載入時你的瀏覽器會直接連到這些服務。"
+        en="A few pages load typefaces from Google Fonts, and the speeches page loads a charting library from jsDelivr. Your browser connects to those services directly when it does."
+      /></li>
+      <li><T
+        zh="紀念 Miguel 老師的頁面，留言是透過 Google 表單送出、經審核後從 Google 試算表顯示。你在那裡寫下的內容會交給 Google，並可能公開刊出。"
+        en="On the memorial page for Miguel, messages are submitted through a Google Form and, once reviewed, displayed from a Google Sheet. What you write there goes to Google and may be published."
+      /></li>
+    </ul>
+
+    <h2><T zh="存在你瀏覽器裡的東西" en="What stays in your browser" /></h2>
+    <p>
+      <T
+        zh="深色或淺色主題、語言偏好、是否看過導覽、課程頁的勾選進度，這些都存在你瀏覽器的 localStorage，不會傳給我。清除瀏覽器的網站資料就會消失。站上的計算機（例如體態管理計算機）也只在你的瀏覽器裡運算，輸入的數字不會上傳。"
+        en="Your light or dark theme, language preference, whether you have seen the tour, and checklist progress on course pages are kept in your browser's localStorage and never sent to me. Clearing site data removes them. The calculators on this site, such as the body composition calculator, also run entirely in your browser; the numbers you enter are not uploaded."
+      />
+    </p>
+
+    <h2><T zh="贊助付款" en="Sponsorship payments" /></h2>
+    <p>
+      <T
+        zh="按下付款時，本站只把金額與幣別送到我自己的付款後端（與 telaaurealab.com 共用），由它建立訂單後把你帶到金流頁：台幣是綠界（ECPay），美金是 Polar。卡號與付款資料是在它們的頁面上輸入，不會經過這個網站。它們如何處理你的資料，以各自的隱私權政策為準。"
+        en="When you start a payment, this site sends only the amount and currency to my own payment backend (shared with telaaurealab.com), which creates the order and hands you over to the payment provider: ECPay for TWD, Polar for USD. Card and payment details are entered on their pages and never pass through this site. How they handle your data is governed by their own privacy policies."
+      />
+    </p>
+    <p>
+      <a href={localeHref('/sponsor/', loc)}><T zh="贊助說明 →" en="About sponsorship →" /></a>
+    </p>
+
+    <h2><T zh="你寫信給我的時候" en="When you email me" /></h2>
+    <p>
+      <T
+        zh="我會收到你的 Email 地址與信件內容，只用來回覆你，不會加入任何名單，也不會提供給其他人。"
+        en="I receive your email address and whatever you write. I use it to reply to you, and I do not add it to any list or pass it on to anyone."
+      />
+    </p>
+
+    <h2><T zh="社群發文工具" en="Social posting tools" /></h2>
+    <p>
+      <T
+        zh="我用自己寫的腳本把文章發到我本人的 LinkedIn 與 Threads 帳號。LinkedIn 應用程式只申請 openid、profile 與 w_member_social 三項權限，用途是確認我自己的身分並以我的名義發文。訪客不需要、也無法用它登入；它不讀取也不儲存其他人的 LinkedIn 或 Threads 資料。"
+        en="I use scripts of my own to publish posts to my personal LinkedIn and Threads accounts. The LinkedIn app requests only the openid, profile and w_member_social permissions, which identify my own account and let it post on my behalf. Visitors do not and cannot sign in with it, and it neither reads nor stores anyone else's LinkedIn or Threads data."
+      />
+    </p>
+
+    <h2><T zh="連到其他網站" en="Links to other sites" /></h2>
+    <p>
+      <T
+        zh="這裡的連結會帶你到其他網站，包括我自己的其他專案（例如 telaaurealab.com）。它們各有自己的做法，不在這份說明的範圍內。"
+        en="Links here lead to other websites, including other projects of mine such as telaaurealab.com. Each has its own practices, which this page does not cover."
+      />
+    </p>
+
+    <h2><T zh="查詢、更正與刪除" en="Questions, corrections and deletion" /></h2>
+    <p>
+      <T zh="想知道我手上有沒有你的資料，或希望我刪除（例如你寄過的信），寫信到 " en="To ask what I hold about you, or to have it deleted (an email you sent, for instance), write to " /><a href={`mailto:${EMAIL}`}>{EMAIL}</a><T zh="。Google Analytics 的資料無法對應到特定的人，所以我沒辦法替你單獨找出或刪除那一部分。" en=". Google Analytics data cannot be tied to a specific person, so I am unable to look up or delete that part individually." />
+    </p>
+
+    <h2><T zh="這份說明的更動" en="Changes to this page" /></h2>
+    <p>
+      <T
+        zh="網站的做法改變時，我會更新這一頁與上方的日期。"
+        en="When the site's practices change, I will update this page and the date at the top."
+      />
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .pv-title { font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+  .pv-updated { font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: var(--spacing-md); }
+  .pv-lead { margin-bottom: var(--spacing-md); }
+  .pv h2 { font-size: 1.1rem; margin: var(--spacing-lg) 0 var(--spacing-xs); }
+  .pv p, .pv li { font-size: 0.95rem; line-height: 1.8; }
+  .pv p { margin-bottom: var(--spacing-sm); }
+  .pv ul { padding-left: 1.3rem; margin-bottom: var(--spacing-sm); }
+  .pv li { margin-bottom: 0.4rem; }
+</style>
