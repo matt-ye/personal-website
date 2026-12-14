@@ -74,15 +74,16 @@ def author_urn(access_token, opener=request.urlopen):
 
 def save_user_env(values):
     """Persist values to the Windows user environment (HKCU\\Environment)."""
-    if sys.platform != "win32":
-        raise SystemExit("--save-user-env 目前只支援 Windows")
     import ctypes
     import winreg
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment", 0, winreg.KEY_SET_VALUE) as key:
         for name, value in values.items():
             winreg.SetValueEx(key, name, 0, winreg.REG_SZ, value)
     # Broadcast WM_SETTINGCHANGE so newly started programs see the change.
-    ctypes.windll.user32.SendMessageTimeoutW(0xFFFF, 0x001A, 0, "Environment", 0x0002, 5000, None)
+    send = ctypes.windll.user32.SendMessageTimeoutW
+    send.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_void_p, ctypes.c_wchar_p,
+                     ctypes.c_uint, ctypes.c_uint, ctypes.c_void_p]
+    send(0xFFFF, 0x001A, None, "Environment", 0x0002, 5000, None)
 
 
 def wait_for_code(redirect_uri, state):
@@ -125,7 +126,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", help="owner/repo；給了就用 gh 寫入 secret 與 variable")
     parser.add_argument("--save-user-env", action="store_true",
-                        help="同時寫入 Windows 使用者層環境變數，供本機其他工具發文")
+                        help="同時寫入 Windows 使用者層環境變數，供本機其他工具發文"
+                             "（明文存放，這台電腦上你執行的程式都讀得到）")
     parser.add_argument("--print-token", action="store_true", help="改為把 token 印在終端機（不建議）")
     args = parser.parse_args()
     client_id = os.environ.get("LINKEDIN_CLIENT_ID", "").strip()
@@ -135,6 +137,8 @@ def main():
         raise SystemExit("請先設定 LINKEDIN_CLIENT_ID 與 LINKEDIN_CLIENT_SECRET")
     if not args.repo and not args.print_token and not args.save_user_env:
         raise SystemExit("請指定 --repo owner/repo（用 gh 寫入）、--save-user-env 或 --print-token")
+    if args.save_user_env and sys.platform != "win32":
+        raise SystemExit("--save-user-env 目前只支援 Windows")
 
     state = secrets.token_urlsafe(32)
     url = authorize_url(client_id, redirect_uri, state)
@@ -143,13 +147,22 @@ def main():
     code = wait_for_code(redirect_uri, state)
     token = exchange(code, client_id, client_secret, redirect_uri)
     urn = author_urn(token["access_token"])
-    expires = date.today() + timedelta(seconds=int(token.get("expires_in", 0)))
+    lifetime = int(token.get("expires_in") or 0)
+    if lifetime <= 0:
+        raise SystemExit("LinkedIn 沒有回傳 expires_in，無法記錄到期日；未寫入任何地方")
+    expires = date.today() + timedelta(seconds=lifetime)
     print("LINKEDIN_AUTHOR_URN =", urn)
     print(f"token 到期日約 {expires.isoformat()}，到期前重跑這支腳本即可。")
 
     if token.get("refresh_token"):
         print("注意：LinkedIn 這次有回傳 refresh_token，可以改做自動續期（目前腳本未使用）。")
 
+    if args.save_user_env:
+        save_user_env({"LINKEDIN_ACCESS_TOKEN": token["access_token"],
+                       "LINKEDIN_AUTHOR_URN": urn,
+                       "LINKEDIN_TOKEN_EXPIRES": expires.isoformat()})
+        print("已寫入使用者層環境變數：LINKEDIN_ACCESS_TOKEN、LINKEDIN_AUTHOR_URN、"
+              "LINKEDIN_TOKEN_EXPIRES（新開的終端機才讀得到）")
     if args.repo:
         subprocess.run(["gh", "secret", "set", "LINKEDIN_ACCESS_TOKEN", "--repo", args.repo],
                        input=token["access_token"].encode(), check=True)
@@ -159,12 +172,6 @@ def main():
                             "--body", value], check=True)
         print("已寫入 GitHub：secret LINKEDIN_ACCESS_TOKEN、"
               "variable LINKEDIN_AUTHOR_URN、LINKEDIN_TOKEN_EXPIRES")
-    if args.save_user_env:
-        save_user_env({"LINKEDIN_ACCESS_TOKEN": token["access_token"],
-                       "LINKEDIN_AUTHOR_URN": urn,
-                       "LINKEDIN_TOKEN_EXPIRES": expires.isoformat()})
-        print("已寫入使用者層環境變數：LINKEDIN_ACCESS_TOKEN、LINKEDIN_AUTHOR_URN、"
-              "LINKEDIN_TOKEN_EXPIRES（新開的終端機才讀得到）")
     if args.print_token:
         print("LINKEDIN_ACCESS_TOKEN =", token["access_token"], file=sys.stderr)
 

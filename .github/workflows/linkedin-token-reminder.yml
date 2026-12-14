@@ -22,15 +22,19 @@ jobs:
           REPO: ${{ github.repository }}
           EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
         run: |
-          if ! date -d "$EXPIRES" +%s >/dev/null 2>&1 || [ -z "$EXPIRES" ]; then
-            echo "LINKEDIN_TOKEN_EXPIRES 未設定或格式不是 YYYY-MM-DD，略過。"
+          if [ -z "$EXPIRES" ]; then
+            echo "LINKEDIN_TOKEN_EXPIRES 未設定，略過。"
             exit 0
+          fi
+          if ! date -d "$EXPIRES" +%s >/dev/null 2>&1; then
+            echo "::error::LINKEDIN_TOKEN_EXPIRES 不是 YYYY-MM-DD 格式，無法判斷到期日。"
+            exit 1
           fi
           days=$(( ( $(date -d "$EXPIRES" +%s) - $(date +%s) ) / 86400 ))
           echo "LinkedIn token 到期日 $EXPIRES，剩 $days 天。"
           if [ "$days" -gt 14 ]; then exit 0; fi
           title="LinkedIn token 將於 $EXPIRES 到期，請重新授權"
-          existing=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          existing=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             echo "已有提醒 Issue #$existing。"
             exit 0

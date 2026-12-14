@@ -41,7 +41,7 @@ LinkedIn 的 OpenID Connect 只負責「你是誰」（回傳 `sub`），能發�
 
    腳本開瀏覽器到授權頁、在 localhost 接回呼並比對 `state`、在本機換 token、讀 `/v2/userinfo` 的 `sub`，再用 `gh` 寫入 secret `LINKEDIN_ACCESS_TOKEN` 與 variables `LINKEDIN_AUTHOR_URN`、`LINKEDIN_TOKEN_EXPIRES`（到期日）。token 不會印出來（除非加 `--print-token`）。
 
-5. 要讓本機其他工具也能發文，加 `--save-user-env`（僅 Windows）：同一次授權會把 `LINKEDIN_ACCESS_TOKEN`、`LINKEDIN_AUTHOR_URN`、`LINKEDIN_TOKEN_EXPIRES` 寫進使用者層環境變數，新開的終端機才讀得到。把 `LINKEDIN_CLIENT_ID` 與 `LINKEDIN_CLIENT_SECRET` 也設在使用者層，之後續期只要一行指令加按一次允許：
+5. 要讓本機其他工具也能發文，加 `--save-user-env`（僅 Windows）：同一次授權會把 `LINKEDIN_ACCESS_TOKEN`、`LINKEDIN_AUTHOR_URN`、`LINKEDIN_TOKEN_EXPIRES` 寫進使用者層環境變數，新開的終端機才讀得到。使用者層環境變數是明文，這台電腦上你執行的程式都讀得到，而這把 token 可以用你的名義發文；不想承擔就不要加這個參數，只留 GitHub 那份。把 `LINKEDIN_CLIENT_ID` 與 `LINKEDIN_CLIENT_SECRET` 也設在使用者層（同樣是明文，介意就每次續期時才臨時設定），之後續期只要一行指令加按一次允許：
 
    ```powershell
    python scripts/linkedin_auth.py --repo matt-ye/personal-website --save-user-env
