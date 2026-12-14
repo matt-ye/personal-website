@@ -598,6 +598,47 @@ def parse_issue_markdown(markdown_text: str) -> dict[str, Any]:
     return {"topic_tag": topic_tag, "posts": posts}
 
 
+def container_status(container_id: str, access_token: str) -> dict[str, Any]:
+    _, data = _http_request(
+        f"{THREADS_GRAPH_BASE}/{container_id}?fields=status,error_message",
+        headers={"Authorization": f"Bearer {access_token}"},
+        secrets=(access_token,),
+    )
+    return data
+
+
+def _retry(operation, sleep_fn):
+    """Retry only transient errors. Publishing always reuses the saved creation ID."""
+    for attempt in range(3):
+        try:
+            return operation()
+        except (RuntimeError, OSError) as exc:
+            msg = str(exc)
+            transient = (
+                isinstance(exc, (TimeoutError, ConnectionError))
+                or re.match(r"HTTP (408|429|5\d\d):", msg)
+                or re.search(r'"is_transient"\s*:\s*true', msg)
+                or re.search(r"timed out|connection reset|temporarily unavailable|remote end closed", msg, re.I)
+            )
+            if not transient or attempt == 2:
+                raise
+            sleep_fn(2 ** (attempt + 1))
+
+
+def _publish_error(exc: Exception, token: str) -> str:
+    # Do not echo Graph response bodies, request URLs or user-generated text.
+    msg = redact_secret(str(exc), token, urllib.parse.quote_plus(token))
+    http = re.match(r"HTTP (\d{3}):", msg)
+    if http:
+        codes = re.findall(r'"(code|error_subcode)"\s*:\s*(\d+)', msg)
+        return "HTTP " + http[1] + "".join(f" {k}={v}" for k, v in codes)
+    if re.fullmatch(r"container_(?:ERROR|EXPIRED)(?: [A-Z_]{1,60})?|processing_timeout|unexpected_status|missing_(?:creation|published)_id", msg):
+        return msg
+    if "timed out" in msg.lower() or isinstance(exc, TimeoutError):
+        return "network_timeout"
+    return type(exc).__name__ + " ***"
+
+
 def publish_thread(
     posts: list[dict[str, str | None]] | list[str],
     user_id: str,
@@ -607,6 +648,9 @@ def publish_thread(
     dry_run: bool = False,
     post_fn=_post_form,
     sleep_fn=time.sleep,
+    status_fn=container_status,
+    progress=None,
+    checkpoint=None,
 ) -> dict[str, Any]:
     """Publish a multi-post Threads thread (TEXT or IMAGE + reply chain)."""
     normalized: list[dict[str, str | None]] = [
@@ -637,11 +681,20 @@ def publish_thread(
     user_seg = urllib.parse.quote(user_id, safe="")
     create_url = f"{THREADS_GRAPH_BASE}/{user_seg}/threads"
     publish_url = f"{THREADS_GRAPH_BASE}/{user_seg}/threads_publish"
-    published_ids: list[str] = []
+    published_ids = list((progress or {}).get("post_ids", []))
+    pending = (progress or {}).get("pending")
+    if (len(published_ids) + int(pending is not None) > len(normalized)
+            or any(not re.fullmatch(r"[0-9]+", str(v)) for v in published_ids + ([pending] if pending is not None else []))):
+        return {"published": False, "reason": "invalid_progress", "post_ids": []}
 
-    for idx, entry in enumerate(normalized):
+    def save():
+        if checkpoint:
+            checkpoint({"post_ids": published_ids.copy(), "pending": pending})
+
+    for idx in range(len(published_ids), len(normalized)):
+        entry = normalized[idx]
         img = (entry.get("image_url") or "").strip()
-        params: dict[str, str] = {
+        params = {
             "media_type": "IMAGE" if img else "TEXT",
             "text": entry["text"] or "",
             "access_token": access_token,
@@ -650,45 +703,60 @@ def publish_thread(
             params["image_url"] = img
         if clean_tag:
             params["topic_tag"] = clean_tag
-        if idx > 0 and published_ids:
+        if published_ids:
             params["reply_to_id"] = published_ids[-1]
 
+        stage = "create"
         try:
-            created = post_fn(create_url, params, secrets=(access_token,))
-            creation_id = created.get("id")
-            if not creation_id:
-                return {
-                    "published": False,
-                    "reason": "missing_creation_id",
-                    "post_ids": published_ids,
-                }
-            sleep_fn(5.0 if img else 2.0)
-            published = post_fn(
-                publish_url,
-                {"creation_id": str(creation_id), "access_token": access_token},
-                secrets=(access_token,),
-            )
-            post_id = published.get("id")
-            if not post_id:
-                return {
-                    "published": False,
-                    "reason": "missing_published_id",
-                    "post_ids": published_ids,
-                }
-            published_ids.append(str(post_id))
-        except Exception as exc:
-            return {
-                "published": False,
-                "reason": redact_secret(str(exc), access_token),
-                "post_ids": published_ids,
-            }
+            if pending is None:
+                created = _retry(lambda: post_fn(create_url, params, secrets=(access_token,)), sleep_fn)
+                pending = str(created.get("id", ""))
+                if not re.fullmatch(r"[0-9]+", pending):
+                    raise RuntimeError("missing_creation_id")
+                stage = "checkpoint"
+                save()
 
-    return {
-        "published": True,
-        "reason": "ok",
-        "post_ids": published_ids,
-        "topic_tag": clean_tag or None,
-    }
+            stage = "status"
+            for poll in range(5):
+                if poll:
+                    sleep_fn(60)
+                data = _retry(lambda: status_fn(pending, access_token), sleep_fn)
+                status = data.get("status")
+                if status in ("FINISHED", "PUBLISHED"):
+                    break
+                if status in ("ERROR", "EXPIRED"):
+                    # Meta has confirmed this container cannot publish.
+                    pending = None
+                    stage = "checkpoint"
+                    save()
+                    stage = "status"
+                    detail = str(data.get("error_message") or "")
+                    suffix = " " + detail if re.fullmatch(r"[A-Z_]{1,60}", detail) else ""
+                    raise RuntimeError(f"container_{status}{suffix}")
+                if status != "IN_PROGRESS":
+                    raise RuntimeError("unexpected_status")
+            else:
+                raise RuntimeError("processing_timeout")
+
+            # Meta returns the original post ID for an already published container.
+            stage = "publish"
+            result = _retry(lambda: post_fn(
+                publish_url, {"creation_id": pending, "access_token": access_token},
+                secrets=(access_token,),
+            ), sleep_fn)
+            post_id = str(result.get("id", ""))
+            if not re.fullmatch(r"[0-9]+", post_id):
+                raise RuntimeError("missing_published_id")
+            published_ids.append(post_id)
+            pending = None
+            stage = "checkpoint"
+            save()
+        except Exception as exc:
+            return {"published": False, "reason": _publish_error(exc, access_token),
+                    "stage": stage, "index": idx + 1, "post_ids": published_ids}
+
+    return {"published": True, "reason": "ok", "post_ids": published_ids,
+            "topic_tag": clean_tag or None}
 
 
 def main(argv: list[str] | None = None) -> int:

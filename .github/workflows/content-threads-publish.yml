@@ -43,7 +43,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: content-threads-autopost
+  # Serialize retries for one approved Issue without dropping unrelated approvals.
+  group: ${{ github.event_name == 'issues' && github.event.label.name == 'threads-approved' && format('threads-publish-{0}', github.event.issue.number) || 'content-threads-autopost' }}
   cancel-in-progress: false
 
 jobs:
@@ -213,7 +214,7 @@ jobs:
   publish_approved_issue:
     if: github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'threads-approved' && github.event.sender.login == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 40
     permissions:
       contents: read
       issues: write
@@ -224,33 +225,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Test publisher offline
+        run: python -B -m unittest discover -s tests -p 'test_threads*.py'
       - name: Publish approved Issue body to Meta Threads
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-        shell: bash
-        run: |
-          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/issue.json"
-          python3 - <<'PY' "$RUNNER_TEMP/issue.json" "$RUNNER_TEMP/issue_body.md"
-          import json, pathlib, sys
-          data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          labels = {lb["name"] for lb in (data.get("labels") or [])}
-          if "threads-draft" not in labels:
-              raise SystemExit("Issue lacks threads-draft label; refusing to publish.")
-          if "threads-published" in labels:
-              raise SystemExit("Issue already marked threads-published; skipping duplicate publish.")
-          if data.get("state") != "open":
-              raise SystemExit("Issue is not open; refusing to publish.")
-          pathlib.Path(sys.argv[2]).write_text(data.get("body") or "", encoding="utf-8")
-          PY
-
-          python scripts/threads_content_post.py --publish-from-issue-file "$RUNNER_TEMP/issue_body.md" > "$RUNNER_TEMP/publish_result.json"
-          cat "$RUNNER_TEMP/publish_result.json"
-
-          post_ids=$(python3 -c "import json; d=json.load(open('$RUNNER_TEMP/publish_result.json', encoding='utf-8')); print(', '.join(str(i) for i in d.get('post_ids', [])))")
-          gh issue comment "$ISSUE_NUMBER" --body "已透過 Threads API 發布完成，貼文 ID：\`${post_ids}\`。"
-          gh issue edit "$ISSUE_NUMBER" --remove-label "threads-approved" --add-label "threads-published"
-          gh issue close "$ISSUE_NUMBER"
+        run: python -u scripts/threads_issue_publish.py
