@@ -56,5 +56,22 @@ class LinkedInAuthTests(unittest.TestCase):
             auth.author_urn("t", opener_returning({"sub": "a b"}, []))
 
 
+    @unittest.skipUnless(sys.platform == "win32", "Windows user environment only")
+    def test_save_user_env_writes_each_value_to_hkcu_environment(self):
+        from unittest import mock
+        import winreg
+        written = {}
+        fake_key = mock.MagicMock()
+        fake_key.__enter__.return_value = "KEY"
+        with mock.patch.object(winreg, "OpenKey", return_value=fake_key) as open_key, \
+             mock.patch.object(winreg, "SetValueEx",
+                               side_effect=lambda k, n, r, t, v: written.__setitem__(n, v)), \
+             mock.patch("ctypes.windll") as windll:
+            auth.save_user_env({"LINKEDIN_ACCESS_TOKEN": "tok", "LINKEDIN_AUTHOR_URN": "urn:li:person:x"})
+        self.assertEqual(open_key.call_args.args[:2], (winreg.HKEY_CURRENT_USER, "Environment"))
+        self.assertEqual(written, {"LINKEDIN_ACCESS_TOKEN": "tok", "LINKEDIN_AUTHOR_URN": "urn:li:person:x"})
+        windll.user32.SendMessageTimeoutW.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()

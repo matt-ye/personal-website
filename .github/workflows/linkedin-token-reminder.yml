@@ -1,0 +1,48 @@
+name: LinkedIn token expiry reminder
+
+# LinkedIn 的個人發文 token 約 60 天到期，而且沒有 refresh token，無法在 CI 自動續期。
+# 這支流程只負責在到期前開一張 Issue 提醒擁有者在自己電腦上重跑 scripts/linkedin_auth.py。
+
+on:
+  schedule:
+    - cron: '0 1 * * 1' # 每週一 09:00（台北）
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 到期前 14 天內開提醒 Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
+        run: |
+          if ! date -d "$EXPIRES" +%s >/dev/null 2>&1 || [ -z "$EXPIRES" ]; then
+            echo "LINKEDIN_TOKEN_EXPIRES 未設定或格式不是 YYYY-MM-DD，略過。"
+            exit 0
+          fi
+          days=$(( ( $(date -d "$EXPIRES" +%s) - $(date +%s) ) / 86400 ))
+          echo "LinkedIn token 到期日 $EXPIRES，剩 $days 天。"
+          if [ "$days" -gt 14 ]; then exit 0; fi
+          title="LinkedIn token 將於 $EXPIRES 到期，請重新授權"
+          existing=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            echo "已有提醒 Issue #$existing。"
+            exit 0
+          fi
+          body=$(printf '%s\n' \
+            'LinkedIn 發文 token 約 60 天到期，沒有 refresh token，需要本人在自己電腦上重新授權一次。' \
+            '' \
+            '在 repo 目錄執行（Client ID 與 Secret 已存在使用者層環境變數時不用再貼）：' \
+            '' \
+            '```' \
+            "python scripts/linkedin_auth.py --repo $REPO --save-user-env" \
+            '```' \
+            '' \
+            '瀏覽器跳出授權頁時按允許。完成後 secret、到期日與本機環境變數會一起更新，這張 Issue 可以關閉。細節見 docs/LINKEDIN-PUBLISH.md。')
+          gh issue create --repo "$REPO" --title "$title" --body "$body"

@@ -39,12 +39,18 @@ LinkedIn 的 OpenID Connect 只負責「你是誰」（回傳 `sub`），能發�
    python scripts/linkedin_auth.py --repo matt-ye/personal-website
    ```
 
-   腳本開瀏覽器到授權頁、在 localhost 接回呼並比對 `state`、在本機換 token、讀 `/v2/userinfo` 的 `sub`，再用 `gh` 寫入 secret `LINKEDIN_ACCESS_TOKEN` 與 variable `LINKEDIN_AUTHOR_URN`。token 不會印出來（除非加 `--print-token`）。
+   腳本開瀏覽器到授權頁、在 localhost 接回呼並比對 `state`、在本機換 token、讀 `/v2/userinfo` 的 `sub`，再用 `gh` 寫入 secret `LINKEDIN_ACCESS_TOKEN` 與 variables `LINKEDIN_AUTHOR_URN`、`LINKEDIN_TOKEN_EXPIRES`（到期日）。token 不會印出來（除非加 `--print-token`）。
+
+5. 要讓本機其他工具也能發文，加 `--save-user-env`（僅 Windows）：同一次授權會把 `LINKEDIN_ACCESS_TOKEN`、`LINKEDIN_AUTHOR_URN`、`LINKEDIN_TOKEN_EXPIRES` 寫進使用者層環境變數，新開的終端機才讀得到。把 `LINKEDIN_CLIENT_ID` 與 `LINKEDIN_CLIENT_SECRET` 也設在使用者層，之後續期只要一行指令加按一次允許：
+
+   ```powershell
+   python scripts/linkedin_auth.py --repo matt-ye/personal-website --save-user-env
+   ```
 
 - **不申請 `email`**：發文用不到，不多拿資料。
 - **不用舊端點 `/v2/me` 與 `r_liteprofile`**：OIDC 權限下會 403，一律走 `/v2/userinfo`。
 - **Client Secret 不進 repo、不進 GitHub**：只有換 token 這一步用到，而這一步在本機做。GitHub 上只存換出來的 token。
-- **token 約 60 天到期，沒有 refresh token**。腳本會印出到期日；到期後發布會在 Issue 留言 `HTTP 401`，重跑上面的指令即可。
+- **token 約 60 天到期，沒有 refresh token**，所以無法在 CI 全自動續期，一定要本人按一次允許。腳本會印出到期日並存成 `LINKEDIN_TOKEN_EXPIRES`；`linkedin-token-reminder.yml` 每週一檢查，到期前 14 天內開一張提醒 Issue。到期後發布會在 Issue 留言 `HTTP 401`，重跑上面的指令即可。若哪天腳本印出「有回傳 refresh_token」，代表 App 取得了續期資格，可以改做自動續期。
 - 本站是靜態網站，沒有「用 LinkedIn 登入」的需求，所以不做網站端的登入流程，只用這支腳本取一次授權。
 
 ## 發布設定與故障處理
