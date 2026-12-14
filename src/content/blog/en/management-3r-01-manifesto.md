@@ -28,7 +28,7 @@ The drawers I've chosen are the three terms every Chinese speaker knows — **�
 
 Everything to do with the external environment and the dimension of timing.
 
-- **Strategic timing**: when to enter a new market, when to ship a new product (market validation in [agile development](https://agilemanifesto.org/) and [the lean startup](https://theleanstartup.com/principles)).
+- **Strategic timing**: when to enter a new market, when to ship a new product (market validation in [agile development](https://agilemanifesto.org/) and [the lean startup](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything)).
 - **Change management**: when to transform the organisation — while the company is making money, or once a crisis hits? (See [Kotter's eight steps](https://hbr.org/1995/05/leading-change-why-transformation-efforts-fail-2).)
 - **Crisis management**: making decisions inside the window that matters.
 
@@ -97,7 +97,7 @@ Most of the concepts above have a traceable origin. They are grouped below into 
 **Methodological tools**
 
 - Agile — the [Agile Manifesto](https://agilemanifesto.org/) (Kent Beck and 16 others, 2001).
-- The Lean Startup / Build-Measure-Learn — Eric Ries, [*The Lean Startup*](https://theleanstartup.com/principles) (2011).
+- The Lean Startup / Build-Measure-Learn — Eric Ries, [*The Lean Startup*](https://www.penguinrandomhouse.com/books/210088/the-lean-startup-by-eric-ries/) (2011).
 - Change management — John P. Kotter, [Leading Change: Why Transformation Efforts Fail](https://hbr.org/1995/05/leading-change-why-transformation-efforts-fail-2) (HBR, 1995; the book *Leading Change*, 1996).
 - Lean production / the Toyota Production System — pioneered by Taiichi Ohno; popularised as "Lean" by Womack and Jones. See [Lean Enterprise Institute: A Brief History of Lean](https://www.lean.org/explore-lean/a-brief-history-of-lean/).
 - CliftonStrengths — Don Clifton and Gallup, [History of CliftonStrengths](https://www.gallup.com/cliftonstrengths/en/253754/history-cliftonstrengths.aspx).
