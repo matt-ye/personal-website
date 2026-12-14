@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../components/T.astro';
 import { localeHref } from '../../lib/i18n';
+import { EMAIL } from '../../data/contact';
 
 /* 隱私權政策（issue #330）。同時產出 /privacy/ 與 /en/privacy/。
 
@@ -10,8 +11,8 @@ import { localeHref } from '../../lib/i18n';
      components/Sponsor.astro、components/Tour.astro、lib/donate.ts
    - localStorage：BaseLayout／Header（theme、lang）、Tour（tour_seen）、
      data/course-weeks（fic-w* 勾選進度）
-   - 第三方資源：data/staticPageMeta.ts（Google Fonts）、speeches.astro（jsDelivr）、
-     data/static-pages/writing__In-Memory-of-Miguel-Li.html（Google 表單／試算表）
+   - 第三方資源：data/staticPageMeta.ts（Google Fonts）、speeches.astro（jsDelivr）
+   - Miguel 紀念頁的留言走 Google 表單／試算表；owner 決定這頁暫時不提（2026-12-15）
    - 社群發文工具：scripts/linkedin_auth.py 的 SCOPES、scripts/threads_*.py
    寫多寫少都算錯：新增一種資料流就補一段，拿掉就刪掉。 */
 export function getStaticPaths() {
@@ -20,7 +21,6 @@ export function getStaticPaths() {
 
 const isEn = Astro.currentLocale === 'en';
 const loc = Astro.currentLocale;
-const EMAIL = 'chingweiye@mattye.dev';
 const UPDATED = '2026-12-15';
 ---
 <BaseLayout
@@ -80,10 +80,6 @@ const UPDATED = '2026-12-15';
         zh="少數頁面會從 Google Fonts 載入字型，演講紀錄頁會從 jsDelivr 載入圖表程式庫。載入時你的瀏覽器會直接連到這些服務。"
         en="A few pages load typefaces from Google Fonts, and the speeches page loads a charting library from jsDelivr. Your browser connects to those services directly when it does."
       /></li>
-      <li><T
-        zh="紀念 Miguel 老師的頁面，留言是透過 Google 表單送出、經審核後從 Google 試算表顯示。你在那裡寫下的內容會交給 Google，並可能公開刊出。"
-        en="On the memorial page for Miguel, messages are submitted through a Google Form and, once reviewed, displayed from a Google Sheet. What you write there goes to Google and may be published."
-      /></li>
     </ul>
 
     <h2><T zh="存在你瀏覽器裡的東西" en="What stays in your browser" /></h2>
@@ -97,8 +93,8 @@ const UPDATED = '2026-12-15';
     <h2><T zh="贊助付款" en="Sponsorship payments" /></h2>
     <p>
       <T
-        zh="按下付款時，本站只把金額與幣別送到我自己的付款後端（與 telaaurealab.com 共用），由它建立訂單後把你帶到金流頁：台幣是綠界（ECPay），美金是 Polar。卡號與付款資料是在它們的頁面上輸入，不會經過這個網站。它們如何處理你的資料，以各自的隱私權政策為準。"
-        en="When you start a payment, this site sends only the amount and currency to my own payment backend (shared with telaaurealab.com), which creates the order and hands you over to the payment provider: ECPay for TWD, Polar for USD. Card and payment details are entered on their pages and never pass through this site. How they handle your data is governed by their own privacy policies."
+        zh="按下付款時，本站只把金額與幣別送到我自己的付款後端（與 telaaurealab.com 共用），由它把你帶到金流頁：台幣是綠界（ECPay），美金是 Polar。卡號與付款資料是在它們的頁面上輸入，不會經過這個網站。我這邊不保存訂單，也不保存贊助者的資料；交易紀錄留在綠界與 Polar，它們如何處理你的資料，以各自的隱私權政策為準。"
+        en="When you start a payment, this site sends only the amount and currency to my own payment backend (shared with telaaurealab.com), which hands you over to the payment provider: ECPay for TWD, Polar for USD. Card and payment details are entered on their pages and never pass through this site. I do not keep order records or any sponsor details on my side; the transaction record stays with ECPay and Polar, and how they handle your data is governed by their own privacy policies."
       />
     </p>
     <p>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../components/T.astro';
 import { AWARD } from '../../i18n/dict';
+import { EMAIL } from '../../data/contact';
 import { getMenteesAwards, getTestimonials } from '../../lib/sheets';
 
 /* 資料在 build 期備好（src/data/sheets/*.json，每日由 Actions 同步）。
@@ -211,7 +212,7 @@ const totalPrize = [...maicRows, ...atccRows].reduce((s, r) => {
     <!-- CTA -->
     <section class="coaching-cta-section">
       <p class="coaching-cta-text"><T zh="想為你的團隊安排競賽培訓？" en="Want to arrange competition coaching for your team?" /></p>
-      <a href="mailto:f08429008@ntu.edu.tw" class="hero-cta"><T zh="合作洽詢 →" en="Get in touch →" /></a>
+      <a href={`mailto:${EMAIL}`} class="hero-cta"><T zh="合作洽詢 →" en="Get in touch →" /></a>
     </section>
 
   </div>
