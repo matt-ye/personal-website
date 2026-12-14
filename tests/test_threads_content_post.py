@@ -1,6 +1,7 @@
 import pathlib
 import sys
 import unittest
+from unittest.mock import Mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import threads_content_post as tcp  # noqa: E402
@@ -75,9 +76,7 @@ class ThreadsContentPostTests(unittest.TestCase):
 
         def fake_post(url, params, secrets=()):
             calls.append((url, dict(params)))
-            if url.endswith("/threads"):
-                return {"id": f"cre_{len(calls)}"}
-            return {"id": f"pub_{len(calls)}"}
+            return {"id": str(len(calls))}
 
         posts = [
             {"text": "第一則搭配圖片", "image_url": "https://mattye.dev/social/x/01.png"},
@@ -89,6 +88,7 @@ class ThreadsContentPostTests(unittest.TestCase):
             "SECRET_TOKEN_ABC",
             topic_tag="#前瞻設計",
             post_fn=fake_post,
+            status_fn=lambda *_: {"status": "FINISHED"},
             sleep_fn=lambda _s: None,
         )
         self.assertTrue(res["published"])
@@ -98,6 +98,88 @@ class ThreadsContentPostTests(unittest.TestCase):
         self.assertEqual(calls[0][1]["topic_tag"], "前瞻設計")
         self.assertEqual(calls[2][1]["media_type"], "TEXT")
         self.assertEqual(calls[2][1]["reply_to_id"], res["post_ids"][0])
+
+    def test_wait_for_media_and_save_each_checkpoint(self):
+        snapshots = []
+        post = Mock(side_effect=[{"id": "10"}, {"id": "11"}])
+        status = Mock(side_effect=[{"status": "IN_PROGRESS"}, {"status": "FINISHED"}])
+        res = tcp.publish_thread(
+            [{"text": "圖", "image_url": "https://mattye.dev/test.png"}], "1", "TOKEN",
+            post_fn=post, status_fn=status, sleep_fn=Mock(), checkpoint=snapshots.append,
+        )
+        self.assertTrue(res["published"])
+        self.assertEqual(status.call_count, 2)
+        self.assertEqual(post.call_args.args[1]["creation_id"], "10")
+        self.assertEqual(snapshots, [
+            {"post_ids": [], "pending": "10"},
+            {"post_ids": ["11"], "pending": None},
+        ])
+
+    def test_processing_error_expiry_or_timeout_never_publishes(self):
+        for state in ["ERROR", "EXPIRED", "IN_PROGRESS"]:
+            with self.subTest(state=state):
+                post = Mock(return_value={"id": "10"})
+                status = Mock(return_value={"status": state, "error_message": "invalid TOKEN"})
+                res = tcp.publish_thread(
+                    ["第一則", "第二則"], "1", "TOKEN",
+                    post_fn=post, status_fn=status, sleep_fn=Mock(),
+                )
+                self.assertFalse(res["published"])
+                self.assertEqual(res["post_ids"], [])
+                self.assertTrue(res["stage"])
+                self.assertNotIn("TOKEN", str(res))
+                self.assertEqual(status.call_count, 5 if state == "IN_PROGRESS" else 1)
+                self.assertEqual(post.call_count, 1)
+
+    def test_temporary_failure_retries_are_bounded(self):
+        for code, attempts in [(503, 3), (400, 1)]:
+            with self.subTest(code=code):
+                post = Mock(side_effect=RuntimeError(f"HTTP {code}: temporary"))
+                res = tcp.publish_thread(
+                    ["貼文"], "1", "TOKEN", post_fn=post, status_fn=Mock(), sleep_fn=Mock(),
+                )
+                self.assertFalse(res["published"])
+                self.assertEqual(post.call_count, attempts)
+
+    def test_resume_reuses_published_container_and_replies_to_recovered_id(self):
+        post = Mock(side_effect=[{"id": "22"}, {"id": "30"}, {"id": "33"}])
+        status = Mock(side_effect=[{"status": "PUBLISHED"}, {"status": "FINISHED"}])
+        res = tcp.publish_thread(
+            ["已發", "待取回 ID", "接續回覆"], "1", "TOKEN",
+            progress={"post_ids": ["11"], "pending": "20"},
+            post_fn=post, status_fn=status, sleep_fn=Mock(),
+        )
+        self.assertEqual(res["post_ids"], ["11", "22", "33"])
+        self.assertTrue(res["published"])
+        self.assertEqual(post.call_args_list[0].args[1]["creation_id"], "20")
+        reply = post.call_args_list[1].args[1]
+        self.assertEqual(reply["text"], "接續回覆")
+        self.assertEqual(reply["reply_to_id"], "22")
+
+    def test_failed_checkpoint_stops_before_next_request(self):
+        for fail_at in [1, 2]:
+            with self.subTest(fail_at=fail_at):
+                checkpoint = Mock(side_effect=[None] * (fail_at - 1) + [RuntimeError("offline")])
+                post = Mock(side_effect=[{"id": "10"}, {"id": "11"}])
+                res = tcp.publish_thread(
+                    ["首則", "回覆"], "1", "TOKEN", post_fn=post,
+                    status_fn=lambda *_: {"status": "FINISHED"}, sleep_fn=Mock(),
+                    checkpoint=checkpoint,
+                )
+                self.assertFalse(res["published"])
+                self.assertEqual(post.call_count, fail_at)
+                self.assertEqual(res["post_ids"], [] if fail_at == 1 else ["11"])
+
+    def test_fully_published_checkpoint_does_not_send_anything(self):
+        post, status = Mock(), Mock()
+        res = tcp.publish_thread(
+            ["已發"], "1", "TOKEN", post_fn=post, status_fn=status, sleep_fn=Mock(),
+            progress={"post_ids": ["11"], "pending": None},
+        )
+        self.assertTrue(res["published"])
+        self.assertEqual(res["post_ids"], ["11"])
+        post.assert_not_called()
+        status.assert_not_called()
 
     def test_publish_thread_rejects_over_500_chars_and_redacts_errors(self):
         over = tcp.publish_thread(["字" * 501], "123", "TOK")

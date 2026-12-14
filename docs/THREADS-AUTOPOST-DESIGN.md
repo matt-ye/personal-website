@@ -32,3 +32,13 @@
 | `OPENROUTER_API_KEY` | 第三順位 `:free` LLM 備援（可另存） | 選用 | 是 |
 
 > ⚠ **與 `opengsa` 權杖獨立性**：本 repo 每月 1 日、15 日 `11:37`（`37 3 1,15 * *`）會呼叫 `refresh_access_token` 並透過 `THREADS_SECRET_ROTATE_TOKEN` 回寫本 repo 的 `THREADS_ACCESS_TOKEN`，與 `matt-ye/opengsa` 各自的 `OPENGSA_THREADS_ACCESS_TOKEN` 互不影響。
+
+## 發布失敗與接續
+
+- 只有擁有者核准的開啟中草稿才會發布。工作開始時若正文與核准事件不同，請重新核對再加標籤。每次發布都會先跑離線測試。
+- `scripts/threads_issue_publish.py` 在原 Issue 使用一則 `github-actions[bot]` 進度留言。送出前先存容器 ID，每次成功後更新貼文 ID。請保留這則留言（包含隱藏的 JSON）。刪除或修改可能使續發失效或造成重複。
+- [Meta 容器狀態說明](https://developers.facebook.com/documentation/threads/troubleshooting)︰`IN_PROGRESS` 每分鐘再查，最多查五輪。`FINISHED` 才送出，`PUBLISHED` 用相同容器取回既有 ID。`ERROR` 或 `EXPIRED` 清除失效容器並停止。暫時性網路和 HTTP 錯誤最多嘗試三次，間隔 2、4 秒。沒有確認結果時保留原容器。
+- 發布失敗會在 Actions 和原 Issue 留下階段、則次及經過篩選的錯誤碼。若 GitHub 寫入失敗，請查看 Actions。若已完成發文但收尾失敗，先核對 ID 及標籤，勿另建草稿重發。
+- 核對實際貼文和進度後，擁有者移除再加回 `threads-approved` 即可續發。已發及處理中部分的文字、配圖、主題和帳號須與紀錄一致。只修改尚未建立容器的後續內容時可以重新核准。若狀態不符，先比對草稿歷史及已發布貼文。
+- 舊版失敗的工作沒有這份進度。先人工確認 Threads 上沒有任何已發段落，再決定是否重新核准。重跑舊的 Actions run 仍會使用舊版工作流程。
+- 本機離線測試使用 `python -B -m unittest discover -s tests -p "test_threads*.py"`。不需要 Meta 憑證。
