@@ -684,7 +684,7 @@ function toggleTheme(){
   const isDark = html.dataset.theme === 'dark';
   html.dataset.theme = isDark ? 'light' : 'dark';
   document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-  try { localStorage.setItem('oms_theme', html.dataset.theme); } catch(e) {}
+  try { localStorage.setItem('theme', html.dataset.theme); } catch(e) {}
 }
 function toggleLang(){
   const html = document.documentElement;
@@ -693,7 +693,6 @@ function toggleLang(){
   document.getElementById('langBtn').textContent = isZh ? '🌐 中' : '🌐 EN';
   document.title = isZh ? 'Tech Publishing Platforms | Marketing Column · Matt Ye' : '技術人發文平台 — Tech Publishing | Marketing Column · Matt Ye';
   document.getElementById('searchBox').placeholder = isZh ? 'Search…' : '搜尋平台… / Search…';
-  try { localStorage.setItem('oms_lang', html.dataset.lang); } catch(e) {}
 }
 let searchTimer;
 function handleSearch(val){
@@ -720,10 +719,7 @@ updateActiveNav();
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGlossary(); });
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 (function init(){
-  try {
-    const t = localStorage.getItem('oms_theme'), l = localStorage.getItem('oms_lang');
-    if (t) { document.documentElement.dataset.theme = t; document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙'; }
-    if (l) { document.documentElement.dataset.lang = l; document.getElementById('langBtn').textContent = l === 'en' ? '🌐 中' : '🌐 EN'; }
-  } catch(e) {}
+  /* data-theme 已由 <head> 依站台的 theme 鍵設好（StaticPageLayout），這裡只同步按鈕圖示 */
+  document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
 })();
 </script>

@@ -701,8 +701,9 @@
 
   /* ── state ── */
   var state = {
-    lang:  store.get("oms-lang")  || "zh",
-    theme: store.get("oms-theme") || "light"
+    lang:  "zh",
+    /* 與站台共用 theme 鍵；初始值已由 <head> 設好（StaticPageLayout） */
+    theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"
   };
 
   /* ── i18n strings ── */
@@ -908,14 +909,12 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     var icon = $("themeIcon");
     if (icon) icon.textContent = state.theme === "dark" ? "light_mode" : "dark_mode";
-    store.set("oms-theme", state.theme);
   }
 
   /* ── apply lang ── */
   function applyLang() {
     var lang = state.lang;
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-TW" : "en");
-    store.set("oms-lang", lang);
     var lbl = $("langLabel");
     if (lbl) lbl.textContent = lang === "en" ? "中" : "EN";
     document.title = lang === "zh"
@@ -1076,6 +1075,7 @@
 
     $("themeToggle").addEventListener("click", function() {
       state.theme = state.theme === "dark" ? "light" : "dark";
+      store.set("theme", state.theme);
       applyTheme();
     });
     $("langToggle").addEventListener("click", function() {

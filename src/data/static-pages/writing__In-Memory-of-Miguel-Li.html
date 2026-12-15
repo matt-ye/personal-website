@@ -418,8 +418,8 @@ $('#courseList').innerHTML=DATA.courses.map(c=>{
 
 /* theme */
 const tb=$('#themeBtn');
-function setT(m){document.documentElement.setAttribute('data-theme',m);tb.textContent=m==='dark'?'☀️':'🌙';try{localStorage.setItem('mtheme',m)}catch(e){}}
-let init='light';try{init=localStorage.getItem('mtheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
-setT(init);
-tb.onclick=()=>setT(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+/* 與站台共用 theme 鍵；初始值已由 <head> 設好（StaticPageLayout），只在使用者按下時才寫入 */
+function setT(m){document.documentElement.setAttribute('data-theme',m);tb.textContent=m==='dark'?'☀️':'🌙'}
+setT(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light');
+tb.onclick=()=>{const m=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';setT(m);try{localStorage.setItem('theme',m)}catch(e){}};
 </script>

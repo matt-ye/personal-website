@@ -1277,7 +1277,7 @@ function toggleTheme() {
   const isDark = html.dataset.theme === 'dark';
   html.dataset.theme = isDark ? 'light' : 'dark';
   document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-  try { localStorage.setItem('ga4_theme', html.dataset.theme); } catch(e) {}
+  try { localStorage.setItem('theme', html.dataset.theme); } catch(e) {}
 }
 
 // ── Language ──
@@ -1290,7 +1290,6 @@ function toggleLang() {
   document.getElementById('searchBox').placeholder = isZh
     ? 'Search concepts, terms…'
     : '搜尋概念、術語…';
-  try { localStorage.setItem('ga4_lang', html.dataset.lang); } catch(e) {}
 }
 
 // ── Search ──
@@ -1344,11 +1343,7 @@ function escapeHtml(str) {
 
 // ── Init ──
 (function init() {
-  try {
-    const theme = localStorage.getItem('ga4_theme');
-    const lang = localStorage.getItem('ga4_lang');
-    if (theme) { document.documentElement.dataset.theme = theme; document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙'; }
-    if (lang) { document.documentElement.dataset.lang = lang; document.getElementById('langBtn').textContent = lang === 'en' ? '🌐 中' : '🌐 EN'; }
-  } catch(e) {}
+  /* data-theme 已由 <head> 依站台的 theme 鍵設好（StaticPageLayout），這裡只同步按鈕圖示 */
+  document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
 })();
 </script>

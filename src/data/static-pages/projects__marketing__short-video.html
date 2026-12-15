@@ -3,7 +3,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg:#f8f9fa; --card:#fff; --border:#e5e7eb; --text:#111827; --muted:#6b7280;
-      --light-text:#9ca3af; --accent:#7c3aed; --accent-bg:#f5f3ff; --accent-hover:#6d28d9;
+      --light-text:#9ca3af; --accent:#1d4ed8; --accent-bg:#eff6ff; --accent-hover:#1e40af; --accent-fg:#fff;
       --green:#059669; --green-bg:#d1fae5; --blue:#1d4ed8; --blue-bg:#dbeafe;
       --orange:#d97706; --orange-bg:#fef3c7; --red:#dc2626; --red-bg:#fee2e2;
       --sidebar-w:260px; --header-h:58px; --radius:12px; --radius-sm:8px;
@@ -13,7 +13,7 @@
     }
     [data-theme="dark"] {
       --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8;
-      --light-text:#64748b; --accent:#a78bfa; --accent-bg:#2e1065; --accent-hover:#c4b5fd;
+      --light-text:#64748b; --accent:#93c5fd; --accent-bg:#172554; --accent-hover:#bfdbfe; --accent-fg:#0b1220;
       --green:#34d399; --green-bg:#064e3b; --blue:#60a5fa; --blue-bg:#1e3a5f;
       --orange:#fbbf24; --orange-bg:#451a03; --red:#f87171; --red-bg:#450a0a;
       --shadow:0 1px 3px rgba(0,0,0,.3); --shadow-md:0 4px 12px rgba(0,0,0,.4);
@@ -36,8 +36,8 @@
     .icon-btn { background:none; border:1px solid var(--border); border-radius:var(--radius-sm); cursor:pointer;
       color:var(--text); padding:6px 10px; font-size:.8rem; display:flex; align-items:center; gap:4px; white-space:nowrap; }
     .icon-btn:hover { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
-    .glossary-btn { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .glossary-btn:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:#fff; }
+    .glossary-btn { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+    .glossary-btn:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--accent-fg); }
     #layout { display:flex; padding-top:var(--header-h); min-height:100vh; }
     #sidebar { width:var(--sidebar-w); flex-shrink:0; position:sticky; top:var(--header-h);
       height:calc(100vh - var(--header-h)); overflow-y:auto; border-right:1px solid var(--border);
@@ -51,10 +51,10 @@
     .nav-item .icon { font-size:1rem; flex-shrink:0; width:20px; text-align:center; }
     .sidebar-divider { height:1px; background:var(--border); margin:8px 12px; }
     #main { flex:1; padding:32px 24px 64px; max-width:900px; min-width:0; }
-    .hero { background:linear-gradient(135deg,var(--accent) 0%,#db2777 100%); border-radius:var(--radius);
-      padding:32px; margin-bottom:28px; color:#fff; }
+    .hero { background:var(--accent); border-radius:var(--radius);
+      padding:32px; margin-bottom:28px; color:var(--accent-fg); }
     .hero .crumb { font-size:.8rem; opacity:.85; margin-bottom:8px; }
-    .hero .crumb a { color:#fff; }
+    .hero .crumb a { color:var(--accent-fg); }
     .hero h1 { font-size:1.6rem; font-weight:800; margin-bottom:6px; }
     .hero p { opacity:.92; font-size:.95rem; margin-bottom:16px; }
     .hero-goals { background:rgba(255,255,255,.15); border-radius:8px; padding:14px 16px; font-size:.875rem; }
@@ -632,7 +632,7 @@ function toggleTheme(){
   const isDark = html.dataset.theme === 'dark';
   html.dataset.theme = isDark ? 'light' : 'dark';
   document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-  try { localStorage.setItem('oms_theme', html.dataset.theme); } catch(e) {}
+  try { localStorage.setItem('theme', html.dataset.theme); } catch(e) {}
 }
 function toggleLang(){
   const html = document.documentElement;
@@ -641,7 +641,6 @@ function toggleLang(){
   document.getElementById('langBtn').textContent = isZh ? '🌐 中' : '🌐 EN';
   document.title = isZh ? 'Short-Form Video Production | Marketing Column · Matt Ye' : '短影音製作方法 — Short-Form Video | Marketing Column · Matt Ye';
   document.getElementById('searchBox').placeholder = isZh ? 'Search…' : '搜尋… / Search…';
-  try { localStorage.setItem('oms_lang', html.dataset.lang); } catch(e) {}
 }
 let searchTimer;
 function handleSearch(val){
@@ -668,10 +667,7 @@ updateActiveNav();
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGlossary(); });
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 (function init(){
-  try {
-    const t = localStorage.getItem('oms_theme'), l = localStorage.getItem('oms_lang');
-    if (t) { document.documentElement.dataset.theme = t; document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙'; }
-    if (l) { document.documentElement.dataset.lang = l; document.getElementById('langBtn').textContent = l === 'en' ? '🌐 中' : '🌐 EN'; }
-  } catch(e) {}
+  /* data-theme 已由 <head> 依站台的 theme 鍵設好（StaticPageLayout），這裡只同步按鈕圖示 */
+  document.getElementById('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
 })();
 </script>
