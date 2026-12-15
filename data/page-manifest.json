@@ -17,6 +17,10 @@
       "hash": "9d29c1cb1c913281",
       "lastChanged": "2026-12-14"
     },
+    "https://mattye.dev/en/privacy/": {
+      "hash": "413af0391f23d5eb",
+      "lastChanged": "2026-12-15"
+    },
     "https://mattye.dev/en/projects/agent-skills/": {
       "hash": "5bfc6b3823ce8584",
       "lastChanged": "2026-08-30"
@@ -214,8 +218,8 @@
       "lastChanged": "2026-12-14"
     },
     "https://mattye.dev/en/sponsor/": {
-      "hash": "5d7c894c45a02b5f",
-      "lastChanged": "2026-09-29"
+      "hash": "aeb2d20ac9228a78",
+      "lastChanged": "2026-12-15"
     },
     "https://mattye.dev/en/writing/In-Memory-of-Miguel-Li/": {
       "hash": "06ccd537b47a07a5",
@@ -288,6 +292,10 @@
     "https://mattye.dev/": {
       "hash": "7854ad02ff93af7d",
       "lastChanged": "2026-12-14"
+    },
+    "https://mattye.dev/privacy/": {
+      "hash": "f0a09f3a6ac57e72",
+      "lastChanged": "2026-12-15"
     },
     "https://mattye.dev/projects/agent-skills/": {
       "hash": "ae41ccc95742e5c4",
@@ -490,8 +498,8 @@
       "lastChanged": "2026-12-14"
     },
     "https://mattye.dev/sponsor/": {
-      "hash": "376068ec47efdf32",
-      "lastChanged": "2026-09-29"
+      "hash": "acf4e1efc8a6e4a6",
+      "lastChanged": "2026-12-15"
     },
     "https://mattye.dev/writing/In-Memory-of-Miguel-Li/": {
       "hash": "c87c239c421de36e",
