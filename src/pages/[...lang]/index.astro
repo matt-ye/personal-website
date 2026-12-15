@@ -5,6 +5,7 @@ import PostCard from '../../components/PostCard.astro';
 import Tour from '../../components/Tour.astro';
 import { getPostsByLocale } from '../../lib/writing';
 import { localeHref } from '../../lib/i18n';
+import { EMAIL } from '../../data/contact';
 import { Image } from 'astro:assets';
 import { projects } from '../../data/projects';
 /* hero 照片放 src/assets/ 而非 public/：只有前者會經過 Astro 的圖片最佳化。
@@ -119,7 +120,7 @@ const awards = getPersonalAwards();
           <span class="hero-tag">🏆 <T zh="3MT 冠軍" en="3MT Champion" /></span>
         </div>
         <div class="hero-actions">
-          <a href="mailto:f08429008@ntu.edu.tw" class="hero-cta">
+          <a href={`mailto:${EMAIL}`} class="hero-cta">
             <T zh="合作洽詢 →" en="Get in Touch →" />
           </a>
           <button type="button" class="hero-cta hero-cta-sponsor" data-sponsor-open data-source="mattye_hero">
