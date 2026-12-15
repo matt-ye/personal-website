@@ -27,8 +27,23 @@
   --card-shadow: 0 1px 4px rgba(0,0,0,.06);
   --card-shadow-hover: 0 8px 24px rgba(0,0,0,.1);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  /* 中文字體寫明，不交給瀏覽器 fallback 猜。只用系統字，不載入網頁字型（#342 決定 10）。
+     拉丁字放前面：英數用系統 UI 字，中文落到後面的繁中字體。 */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+               'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   --font-mono: 'SF Mono', 'Fira Code', Consolas, monospace;
+
+  /* ── 全站規格（#342）。新頁只引用這些值，不自創 ──────────────
+     字級：H1 隨寬度在 28–38px 間縮放，其餘固定。
+     粗細：只用 400／600／700，標題上限 700（800、900 在中文會糊成一團，層級靠字級拉開）。
+     圓角：只有兩種，容器 8px、膠囊 999px。圓形用 50%，不算第三種。
+     斷點約定：480px（小手機）、640px（手機／平板）、960px（平板／桌機，= --max-width-wide）。
+       media query 不能讀 CSS 變數，所以斷點只寫在這裡當約定，新寫的 @media 用這三個值。 */
+  --fs-h1: clamp(1.75rem, 1.2rem + 2.2vw, 2.375rem);  /* 28 → 38px */
+  --fs-h2: 1.5rem;     /* 24px */
+  --fs-h3: 1.25rem;    /* 20px */
+  --fs-body: 1rem;     /* 16px */
+  --fs-small: 0.875rem;/* 14px */
 
   --max-width: 680px;
   --max-width-wide: 960px;
@@ -38,9 +53,12 @@
   --spacing-lg: 2.5rem;
   --spacing-xl: 4rem;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius: 8px;
+  --radius-pill: 999px;
+  /* 舊名保留成別名，元件與內容頁還在用；新程式碼直接寫 --radius */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
 }
 
 /* ===== Dark Theme ===== */
@@ -68,9 +86,6 @@
   --card-border: rgba(255,255,255,.08);
   --card-shadow: none;
   --card-shadow-hover: 0 18px 40px -20px rgba(59,130,246,.38);
-
-  --grad-1: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
-  --grad-2: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
 }
 
 /* ===== Reset ===== */
@@ -90,6 +105,17 @@ body {
 }
 
 img { max-width: 100%; display: block; }
+
+/* 系統設定「減少動態效果」時，全站的轉場與動畫歸零。
+   用 0.01ms 而不是 none：仍會觸發 transitionend／animationend，依賴這些事件的腳本不會卡住。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 a {
   color: var(--color-accent);
@@ -209,7 +235,7 @@ nav a[aria-current="page"] {
   justify-content: center;
   height: 34px;
   padding: 0 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   background: var(--color-tag-bg);
   cursor: pointer;
@@ -287,39 +313,29 @@ footer .container {
 }
 
 /* ===== Home Page ===== */
-.home-intro { margin-bottom: var(--spacing-xl); }
-
-.home-intro h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: var(--spacing-xs);
-  line-height: 1.3;
-}
-
-.home-intro .subtitle {
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  margin-bottom: var(--spacing-md);
-}
-
-.home-intro .bio {
-  font-size: 1rem;
-  margin-bottom: var(--spacing-md);
-  max-width: 560px;
-}
-
 .social-links { display: flex; gap: var(--spacing-md); flex-wrap: wrap; }
 .social-links a { font-size: 0.9rem; color: var(--color-text-muted); }
 .social-links a:hover { color: var(--color-accent); }
 
-/* Section heading */
+/* Section heading：區塊的 H2。原本是 0.8rem 灰色大寫，比內文還小、層級是反的 */
 .section-heading {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text);
   margin-bottom: var(--spacing-md);
+}
+
+/* 頁面主標題（H1）共用一組規格；各頁 scoped style 裡的 H1 也改讀 --fs-h1 */
+.hero-text h1,
+.about-header h1,
+.writing-header h1,
+.post-page-header h1,
+.speeches-hero h1,
+.coaching-hero h1 {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 /* Teaser link */
@@ -404,17 +420,12 @@ footer .container {
 
 /* ===== Writing Page ===== */
 .writing-header { margin-bottom: var(--spacing-lg); }
-.writing-header h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+
 
 /* ===== Single Post Page ===== */
 .post-page-header { margin-bottom: var(--spacing-lg); }
 
-.post-page-header h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: var(--spacing-xs);
-}
+.post-page-header h1 { margin-bottom: var(--spacing-xs); }
 
 .post-meta {
   display: flex;
@@ -436,7 +447,7 @@ footer .container {
 
 .about-section { margin-bottom: var(--spacing-xl); }
 .about-section > h2 {
-  font-size: 1.15rem;
+  font-size: var(--fs-h2);
   margin-bottom: var(--spacing-md);
   padding-bottom: var(--spacing-xs);
   border-bottom: 1px solid var(--color-border);
@@ -478,7 +489,7 @@ footer .container {
 .about-strength {
   padding: var(--spacing-md);
   background: var(--color-tag-bg);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .about-strength-icon { font-size: 1.4rem; }
 .about-strength-title { font-size: 1rem; margin: 0.3em 0; }
@@ -496,7 +507,7 @@ footer .container {
   gap: 0.4em;
   padding: 0.4em 0.8em;
   background: var(--color-tag-bg);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
 }
 .about-profile-value { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
@@ -532,10 +543,10 @@ footer .container {
 
 /* ===== Prose ===== */
 /* 參考來源的長網址沒有可斷行處，不設這條會把整頁撐寬 */
-.prose { font-size: 1rem; line-height: 1.8; color: var(--color-text); overflow-wrap: break-word; }
+.prose { font-size: var(--fs-body); line-height: 1.8; color: var(--color-text); overflow-wrap: break-word; }
 
 .prose h2 {
-  font-size: 1.3rem;
+  font-size: var(--fs-h2);
   font-weight: 700;
   margin-top: var(--spacing-lg);
   margin-bottom: var(--spacing-xs);
@@ -543,7 +554,7 @@ footer .container {
 }
 
 .prose h3 {
-  font-size: 1.1rem;
+  font-size: var(--fs-h3);
   font-weight: 600;
   margin-top: var(--spacing-md);
   margin-bottom: var(--spacing-xs);
@@ -573,7 +584,7 @@ footer .container {
 .prose pre {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: var(--spacing-sm);
   overflow-x: auto;
   margin-bottom: var(--spacing-sm);
@@ -675,13 +686,13 @@ footer .container {
 .chart-label { color: var(--color-text-muted); font-size: 0.82rem; }
 .chart-track {
   background: var(--color-border);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   height: 8px;
   overflow: hidden;
 }
 .chart-fill {
   height: 100%;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
   opacity: 0.75;
 }
@@ -709,7 +720,7 @@ footer .container {
 .funding-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -769,7 +780,7 @@ footer .container {
 .ownership-bar {
   display: flex;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--color-border);
   margin-bottom: 0.5rem;
@@ -862,7 +873,7 @@ footer .container {
 .scenario-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -929,7 +940,7 @@ footer .container {
 /* ETF basket visualisation */
 .etf-basket {
   border: 2px solid var(--color-accent);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1rem 1.1rem;
   margin: 1.5rem 0;
   background: var(--color-surface);
@@ -951,7 +962,7 @@ footer .container {
 .etf-stock {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.25rem 0.55rem;
   font-size: 0.78rem;
   color: var(--color-text);
@@ -980,7 +991,7 @@ footer .container {
   min-width: 120px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 0.8rem 1rem;
   text-align: center;
 }
@@ -1010,7 +1021,7 @@ footer .container {
 .moat-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .moat-card-head {
@@ -1053,7 +1064,7 @@ footer .container {
 .moat-analysis {
   margin: 1.5rem 0;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .moat-analysis-head {
@@ -1457,7 +1468,7 @@ footer .container {
 .dec-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1rem 1.1rem 0.9rem;
   position: relative;
   display: flex;
@@ -1466,7 +1477,7 @@ footer .container {
 }
 .dec-num {
   font-size: 0.65rem;
-  font-weight: 800;
+  font-weight: 700;
   font-family: var(--font-mono);
   color: var(--color-accent);
   letter-spacing: 0.08em;
@@ -1525,7 +1536,7 @@ footer .container {
 }
 .dec-flow-num {
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 700;
   font-family: var(--font-mono);
   color: var(--color-accent);
   letter-spacing: 0.06em;
@@ -1565,7 +1576,7 @@ footer .container {
   padding: 0.85rem 1rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   align-items: flex-start;
 }
 .series-item-num {
@@ -1688,7 +1699,7 @@ footer .container {
   .stmt-grid { grid-template-columns: 1fr; }
 }
 .stmt-card {
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 1rem 1rem 0.85rem;
   border: 1px solid;
 }
@@ -1725,7 +1736,7 @@ footer .container {
 .ftree {
   margin: 1.5rem 0;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1.1rem 1.1rem 0.8rem;
   background: var(--color-surface);
   overflow-x: auto;
@@ -1828,24 +1839,7 @@ footer .container {
   margin-bottom: var(--spacing-lg);
 }
 
-.speeches-hero h1 {
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: var(--spacing-xs);
-  letter-spacing: -0.02em;
-}
-
-.accent-text {
-  color: var(--color-accent);
-}
-
-[data-theme="dark"] .accent-text {
-  background: var(--grad-1);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.speeches-hero h1 { margin-bottom: var(--spacing-xs); }
 
 .speeches-hero .subtitle {
   color: var(--color-text-muted);
@@ -1867,32 +1861,21 @@ footer .container {
   border-radius: var(--radius-md);
   padding: 16px 20px;
   box-shadow: var(--card-shadow);
-  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
   position: relative;
   overflow: hidden;
 }
-
-.bento-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow-hover);
-}
-
-[data-theme="dark"] .bento-card:hover {
-  border-color: rgba(255,255,255,.14);
-}
+/* 統計卡不能點，所以沒有 hover 效果——上浮會讓人以為是連結 */
 
 .bento-card-label {
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
   margin-bottom: 8px;
 }
 
 .bento-card-num {
   font-size: clamp(1.1rem, 2vw, 1.7rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--color-text);
@@ -1901,12 +1884,6 @@ footer .container {
   white-space: nowrap;
 }
 
-[data-theme="dark"] .bento-card-num {
-  background: var(--grad-1);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .bento-card-sub {
   font-size: 0.78rem;
@@ -1986,7 +1963,7 @@ footer .container {
   padding: 5px 12px;
   font-size: 0.8rem;
   font-weight: 500;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
@@ -2097,7 +2074,7 @@ footer .container {
 .chart-badge {
   font-size: 0.68rem;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-tag-bg);
   color: var(--color-accent);
   font-weight: 600;
@@ -2189,7 +2166,7 @@ footer .container {
 }
 .orgs-scroll-wrap::-webkit-scrollbar { width: 6px; }
 .orgs-scroll-wrap::-webkit-scrollbar-track { background: transparent; }
-.orgs-scroll-wrap::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 999px; }
+.orgs-scroll-wrap::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: var(--radius-pill); }
 
 .orgs-grid {
   display: grid;
@@ -2209,9 +2186,7 @@ footer .container {
   border: 1px solid var(--card-border);
   border-radius: var(--radius-sm);
   box-shadow: var(--card-shadow);
-  transition: transform 0.2s, border-color 0.2s;
 }
-.org-row:hover { transform: translateX(4px); border-color: var(--color-accent); }
 
 .org-rank {
   font-size: 0.72rem;
@@ -2259,14 +2234,14 @@ footer .container {
   flex: 0 0 80px;
   height: 6px;
   background: var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .org-bar {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(90deg, var(--color-accent), var(--color-accent-grad2));
   width: 0%;
   min-width: 0px;
@@ -2326,7 +2301,7 @@ footer .container {
 .clear-btn {
   font-size: 0.8rem;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
   background: none;
@@ -2352,18 +2327,8 @@ footer .container {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   position: relative;
   overflow: hidden;
-}
-
-.speech-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow-hover);
-}
-
-[data-theme="dark"] .speech-card:hover {
-  border-color: rgba(255,255,255,.15);
 }
 
 .card-meta-row {
@@ -2468,7 +2433,7 @@ footer .container {
 
 .show-more-btn {
   padding: 10px 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-accent-fg);
   font-weight: 600;
@@ -2577,13 +2542,7 @@ footer .container {
   transform: scale(1.2);
 }
 
-.hero-text h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin-bottom: 6px;
-}
+.hero-text h1 { margin-bottom: 6px; }
 
 .hero-text h1 .name-en {
   display: block;
@@ -2623,7 +2582,7 @@ footer .container {
   font-size: 0.78rem;
   font-weight: 600;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   color: var(--color-text-muted);
 }
@@ -2641,7 +2600,7 @@ footer .container {
   color: var(--color-accent-fg);
   font-weight: 600;
   font-size: 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   text-decoration: none;
   transition: opacity 0.2s, transform 0.2s;
 }
@@ -2735,12 +2694,7 @@ footer .container {
   border-radius: var(--radius-md);
   padding: 22px;
   box-shadow: var(--card-shadow);
-  transition: transform 0.25s, box-shadow 0.25s;
 }
-
-.pillar-card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
-
-[data-theme="dark"] .pillar-card:hover { border-color: rgba(255,255,255,.14); }
 
 .pillar-icon {
   font-size: 1.6rem;
@@ -2758,53 +2712,6 @@ footer .container {
   font-size: 0.82rem;
   color: var(--color-text-muted);
   line-height: 1.6;
-}
-
-/* ===== Home: Experience Roles ===== */
-.roles-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: var(--spacing-xl);
-}
-
-.role-card {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 14px;
-  align-items: start;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  box-shadow: var(--card-shadow);
-  transition: transform 0.2s;
-}
-
-.role-card:hover { transform: translateX(4px); }
-
-.role-icon-box {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  background: var(--color-tag-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.role-body {}
-.role-org { font-size: 0.78rem; font-weight: 600; color: var(--color-accent); letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 2px; }
-.role-org-en { font-weight: 400; color: var(--color-text-muted); text-transform: none; letter-spacing: 0; }
-.role-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
-.role-desc { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.55; }
-.role-period { font-size: 0.75rem; color: var(--color-text-muted); font-family: var(--font-mono); white-space: nowrap; padding-top: 2px; }
-
-@media (max-width: 560px) {
-  .role-card { grid-template-columns: auto 1fr; }
-  .role-period { grid-column: 2; margin-top: -4px; }
 }
 
 /* ===== Personal Awards Timeline ===== */
@@ -2860,7 +2767,7 @@ footer .container {
 
 /* ===== Coaching Page ===== */
 .coaching-hero { margin-bottom: var(--spacing-xl); }
-.coaching-hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.5rem; }
+.coaching-hero h1 { margin-bottom: 0.5rem; }
 .coaching-subtitle { font-size: 1.05rem; color: var(--color-text-muted); line-height: 1.7; }
 
 .coaching-stats-grid { grid-template-columns: repeat(3, 1fr); margin-bottom: var(--spacing-xl); }
@@ -2881,22 +2788,21 @@ footer .container {
 .maic-award-row:hover { background: var(--color-surface); }
 .maic-medal { font-size: 1.2rem; flex-shrink: 0; }
 .maic-award-name { flex: 1; font-size: 0.9rem; font-weight: 600; min-width: 120px; }
-.maic-teams-x { font-size: 0.85rem; font-weight: 700; color: var(--color-text); background: var(--color-tag-bg); padding: 2px 10px; border-radius: 999px; }
+.maic-teams-x { font-size: 0.85rem; font-weight: 700; color: var(--color-text); background: var(--color-tag-bg); padding: 2px 10px; border-radius: var(--radius-pill); }
 .maic-prize-tag { font-size: 0.78rem; color: var(--color-text-muted); margin-left: auto; }
 
 /* Falling Walls */
 .fw-container { display: flex; flex-direction: column; gap: 12px; }
-.fw-card { display: flex; gap: 20px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--card-shadow); transition: transform 0.2s, box-shadow 0.2s; }
-.fw-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+.fw-card { display: flex; gap: 20px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--card-shadow); }
 .fw-card-featured { border-color: var(--color-accent); }
 .fw-card-left { flex-shrink: 0; }
-.fw-year-badge { font-size: 0.72rem; font-weight: 700; color: var(--color-accent); background: var(--color-tag-bg); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.fw-year-badge { font-size: 0.72rem; font-weight: 700; color: var(--color-accent); background: var(--color-tag-bg); padding: 4px 10px; border-radius: var(--radius-pill); white-space: nowrap; }
 .fw-card-body { flex: 1; min-width: 0; }
 .fw-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .fw-name { font-size: 1rem; font-weight: 700; }
-.fw-intl-badge { font-size: 0.72rem; font-weight: 600; color: var(--color-accent-fg); background: var(--color-accent); padding: 2px 8px; border-radius: 999px; }
+.fw-intl-badge { font-size: 0.72rem; font-weight: 600; color: var(--color-accent-fg); background: var(--color-accent); padding: 2px 8px; border-radius: var(--radius-pill); }
 .fw-venues { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.fw-venue-tag { font-size: 0.82rem; font-weight: 600; background: var(--color-surface); border: 1px solid var(--color-border); padding: 3px 10px; border-radius: 999px; }
+.fw-venue-tag { font-size: 0.82rem; font-weight: 600; background: var(--color-surface); border: 1px solid var(--color-border); padding: 3px 10px; border-radius: var(--radius-pill); }
 .fw-venue-arrow { font-size: 0.9rem; color: var(--color-accent); font-weight: 700; }
 .fw-topic { font-size: 0.82rem; color: var(--color-text-muted); font-style: italic; }
 .fw-notes-link { font-size: 0.82rem; font-weight: 600; color: var(--color-accent); align-self: center; }
@@ -2978,8 +2884,6 @@ footer .container {
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
   }
-  .home-intro h1 { font-size: 1.5rem; }
-  .post-page-header h1 { font-size: 1.4rem; }
 }
 
 /* PEOP Venn diagram (硬核簡報 column) */

@@ -87,7 +87,7 @@ const yearSpan = (() => {
 
     <!-- Hero -->
     <section class="speeches-hero">
-      <h1><T zh="演講" en="Speeches" /> &amp; <span class="accent-text"><T zh="工作坊" en="Workshops" /></span></h1>
+      <h1><T zh="演講" en="Speeches" /> &amp; <T zh="工作坊" en="Workshops" /></h1>
       <p class="subtitle">
         <T zh="2020 年起的演講、工作坊與競賽紀錄。" en="A record of speeches, workshops, and competitions since 2020." />
       </p>
@@ -98,32 +98,26 @@ const yearSpan = (() => {
       {/* 數字在 build 期就填好——JS 載入後會用 countUp 動畫重寫同一個值，
           但不執行 JS 的訪客與爬蟲看到的不再是破折號。 */}
       <div class="bento-card">
-        <div class="bento-card-label">Total Events</div>
         <div class="bento-card-num" id="val-total">{totalEvents}</div>
         <div class="bento-card-sub"><T zh="場次累計" en="Total Events" /></div>
       </div>
       <div class="bento-card">
-        <div class="bento-card-label">Total Hours</div>
         <div class="bento-card-num" id="val-hours">{totalHours}</div>
         <div class="bento-card-sub"><T zh="講台時數" en="Total Hours" /></div>
       </div>
       <div class="bento-card">
-        <div class="bento-card-label">Audience</div>
         <div class="bento-card-num" id="val-audience">{totalAudience.toLocaleString('en-US')}</div>
         <div class="bento-card-sub"><T zh="觸及人次" en="Audience Reached" /></div>
       </div>
       <div class="bento-card">
-        <div class="bento-card-label">Organizations</div>
         <div class="bento-card-num" id="val-orgs">{totalOrgs}</div>
         <div class="bento-card-sub"><T zh="合作單位" en="Partner organizations" /></div>
       </div>
       <div class="bento-card">
-        <div class="bento-card-label">Languages</div>
         <div class="bento-card-num" id="val-langs">2</div>
         <div class="bento-card-sub"><T zh="中文 · 英文" en="Chinese · English" /></div>
       </div>
       <div class="bento-card">
-        <div class="bento-card-label">Since</div>
         <div class="bento-card-num" id="val-since">2020</div>
         <div class="bento-card-sub" id="val-span">{yearSpan}</div>
       </div>

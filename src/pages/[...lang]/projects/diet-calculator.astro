@@ -38,7 +38,7 @@ const descriptionEn =
 
     <!-- Hero -->
     <section class="calc-hero">
-      <h1><T zh="體態管理" en="Body Composition" /> <span class="accent-text"><T zh="計算機" en="Calculator" /></span></h1>
+      <h1><T zh="體態管理" en="Body Composition" /> <T zh="計算機" en="Calculator" /></h1>
       <p class="calc-subtitle">
         <T zh="依據台灣「國人膳食營養素參考攝取量」第八版（DRIs）與國際運動營養學會（ISSN）、美國運動醫學會（ACSM）等文獻，估算你的 BMR、TDEE、每日巨量營養素目標，並規劃碳循環週菜單。" en="Estimate your BMR, TDEE, and daily macronutrient targets, and plan a weekly carb-cycling menu — grounded in Taiwan's Dietary Reference Intakes (DRIs, 8th ed.), the ISSN, and ACSM literature." />
       </p>
@@ -465,7 +465,7 @@ const descriptionEn =
 
 <style>
   .calc-hero { margin-bottom: var(--spacing-md); }
-  .calc-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 0.6rem; }
+  .calc-hero h1 { font-size: var(--fs-h1); font-weight: 700; margin-bottom: 0.6rem; }
   .calc-subtitle { color: var(--color-text-muted); font-size: 1rem; line-height: 1.7; max-width: 720px; }
   .calc-privacy { font-size: 0.85rem; color: var(--color-accent); margin-top: 0.6rem; }
 
@@ -552,7 +552,7 @@ const descriptionEn =
   .stat-row-num {
     flex-shrink: 0;
     font-size: clamp(1.2rem, 3vw, 1.7rem);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
