@@ -1,0 +1,61 @@
+---
+/*
+ * 版型 5｜系列入口：系列介紹 → 從哪裡開始 → 全部單元。
+ * 給各系列首頁（投資課、marketing、One More Step、agent-skills…）。
+ *
+ * 單元清單沿用 /writing/ 的平鋪列表：一列一則，標題＋一句說明＋小字資訊，不包卡片。
+ * 有 group 的單元會依 group 分段（例如投資課的 Q1／Q2）。
+ *
+ * Slots：default＝系列介紹
+ */
+import { ptLabels, type PtLang } from './labels';
+
+export interface StartStep { title: string; href: string; why: string }
+export interface Unit { title: string; href: string; desc?: string; meta?: string; group?: string }
+
+interface Props {
+  start?: StartStep[];
+  units: Unit[];
+  lang?: PtLang;
+}
+const { start = [], units, lang = 'zh' } = Astro.props;
+const L = ptLabels(lang);
+const groups = [...new Set(units.map((u) => u.group ?? ''))];
+---
+<div class="pt-series">
+  <div class="pt-prose pt-series-intro">
+    <slot />
+  </div>
+
+  {start.length > 0 && (
+    <section class="pt-start" aria-labelledby="pt-start-h">
+      <h2 id="pt-start-h">{L.startHere}</h2>
+      <ol>
+        {start.map((s) => (
+          <li>
+            <a href={s.href}>{s.title}</a>
+            <p>{s.why}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <section class="pt-units" aria-labelledby="pt-units-h">
+    <h2 id="pt-units-h">{L.allUnits}<span class="pt-count">{units.length}</span></h2>
+    {groups.map((g) => (
+      <Fragment>
+        {g && <h3 class="pt-units-group">{g}</h3>}
+        <ul>
+          {units.filter((u) => (u.group ?? '') === g).map((u) => (
+            <li>
+              <a href={u.href}>{u.title}</a>
+              {u.desc && <p>{u.desc}</p>}
+              {u.meta && <span class="pt-units-meta">{u.meta}</span>}
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    ))}
+  </section>
+</div>

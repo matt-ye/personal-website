@@ -1,0 +1,45 @@
+---
+// 審閱用樣板頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 示範內容節錄自 src/content/blog/hello-world.md，一字未改。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import ArticleBody from '../../components/page-templates/ArticleBody.astro';
+import ReviewNote from '../../components/page-templates/ReviewNote.astro';
+---
+<TemplateShell
+  title="為什麼建立這個網站"
+  description="這個網站的起點——一個記錄自己「不務正業」經歷的空間，以及我想持續書寫的多面向職涯（The Portfolio Life）。"
+  kicker="寫作 · 隨筆"
+  date="2026-05-31"
+  lede="這個網站的起點——一個記錄自己「不務正業」經歷的空間，以及我想持續書寫的多面向職涯（The Portfolio Life）。"
+  tags={['關於', '隨筆']}
+  breadcrumbs={[
+    { label: '首頁', href: '/' },
+    { label: '寫作', href: '/writing/' },
+    { label: '為什麼建立這個網站' },
+  ]}
+  related={[
+    { title: '又一個 SEO 工具。差別是每條規則都附出處', href: '/writing/seo-rules-with-sources/', note: '2026-08-19 · SEO、AI 可見度' },
+    { title: '把簡報當成一種「職能」：硬核簡報專欄的起點', href: '/writing/hardcore-presentation-00-roadmap/', note: '2026-06-25 · 簡報、職能治療' },
+    { title: '天時、地利、人和：現代管理者的 3R 實踐指南（發刊詞）', href: '/writing/management-3r-01-manifesto/', note: '2026-06-25 · 管理思維' },
+  ]}
+  ads="preview"
+  noindex
+  ogType="article"
+>
+  <ReviewNote slot="notice"
+    fit="寫作與觀點文、隨筆、發刊詞、紀念文。一篇從頭讀到尾、不需要頁內導覽的文字。"
+    notFit="超過六個大段、讀者會跳著找的長文（用「教材」）；以數據為主、需要附來源的投資或健康內容（用「資料／證據」）。"
+    appliesTo="寫作專欄的 Markdown 文章（hello-world、seo-rules、硬核簡報 00、3R 01）、symbolic-reminder、ip-governance-ai、Miguel 紀念頁、agent-talking-to-doing（改寫成文章後）。"
+  />
+  <p slot="meta" class="pt-byline"><a href="/about/" rel="author">葉淨維</a></p>
+
+  <ArticleBody>
+    <h2>為什麼建立這個網站</h2>
+    <p>最初是希望有個空間，記錄自己不（誤／務）正業的經歷，希望能放在名片的 QR Code 上，在建立人脈時能更快介紹自己。在身邊朋友們的教學與不斷 Vibe Coding 後，我的個人網站架構逐漸完整。</p>
+    <p>這邊要特別感謝 <strong><a href="https://www.peteraim.com/">張庭維 Peter Chang</a>、<a href="https://tensorowl.dev/">李維 Levi Lee</a>、<a href="https://www.andrewshhuang.com/">黃聖瀚 Andrew Huang</a></strong> 在我學習 Vibe Coding 過程中的指引；你們的示範與衝勁，也讓我開始行動。</p>
+    <p>這個網站將持續記錄我從 2020 年開始累積的競賽、演講、培訓與顧問經歷，也會持續更新我學到的新知，分享給大家。</p>
+    <h2>接下來想寫什麼</h2>
+    <p>我想記錄在發展多面向職涯（The Portfolio Life）的過程中，各個面向的學習：研究新知、創業學習、技術筆記、投資知識、閱讀筆記、提案訣竅，或是心情隨筆。</p>
+    <p>內容會非常多面向。希望記錄在這裡的雜學，能幫助我的家人、伴侶、朋友、創業夥伴、學生，或是某天被 SEO／AEO／GEO 推薦來的有緣人。</p>
+  </ArticleBody>
+</TemplateShell>

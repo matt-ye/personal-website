@@ -1,0 +1,109 @@
+---
+/*
+ * 五種版型共用的骨架。位置固定，由上而下：
+ *   站台頁首（BaseLayout）→ 麵包屑 → 標題區 → 內文 → 延伸閱讀 → 站台頁尾（BaseLayout）
+ * 五種版型的差別只在「內文」這一格，由 components/page-templates/ 底下的
+ * ArticleBody／CourseBody／EventBody／EvidenceBody／SeriesBody 決定。
+ *
+ * 樣式在 styles/page-templates.css，class 一律 pt- 前綴，不依賴也不覆寫 global.css 的版面 class。
+ *
+ * Slots：
+ *   notice   最上方的說明條（只有審閱頁用）
+ *   meta     標題區內、標籤下方的補充資訊（例如作者與日期）
+ *   default  內文（放一個 *Body 元件）
+ */
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/page-templates/AdSlot.astro';
+import { ptLabels, type PtLang } from '../components/page-templates/labels';
+import '../styles/page-templates.css';
+
+export interface Crumb { label: string; href?: string }
+export interface RelatedLink { title: string; href: string; note?: string }
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: PtLang;
+  /** 標題上方一行：分類 · 日期這類定位資訊 */
+  kicker?: string;
+  /** ISO 日期，會附在 kicker 後面並輸出 <time> */
+  date?: string;
+  lede?: string;
+  tags?: string[];
+  breadcrumbs?: Crumb[];
+  related?: RelatedLink[];
+  /** article＝680px 單欄；wide＝960px（教材、系列入口） */
+  width?: 'article' | 'wide';
+  ads?: 'off' | 'preview' | 'on';
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title, description, lang = 'zh', kicker, date, lede, tags = [],
+  breadcrumbs = [], related = [], width = 'article', ads = 'off',
+  noindex = false, ogType = 'website',
+} = Astro.props;
+const L = ptLabels(lang);
+const isEn = lang === 'en';
+const dateText = date
+  ? new Date(`${date}T00:00:00+08:00`).toLocaleDateString(isEn ? 'en-US' : 'zh-TW', {
+      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Taipei',
+    })
+  : '';
+---
+<BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType}>
+  {noindex && <meta slot="head" name="robots" content="noindex, nofollow" />}
+
+  <div slot="full-width" class:list={['pt-page', `pt-page--${width}`]}>
+    <slot name="notice" />
+
+    {breadcrumbs.length > 0 && (
+      <nav class="pt-crumbs" aria-label={L.breadcrumb}>
+        <ol>
+          {breadcrumbs.map((c, i) => (
+            <li>
+              {c.href && i < breadcrumbs.length - 1
+                ? <a href={c.href}>{c.label}</a>
+                : <span aria-current="page">{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <header class="pt-head">
+      {(kicker || date) && (
+        <p class="pt-kicker">
+          {kicker}{kicker && date && ' · '}{date && <time datetime={date}>{dateText}</time>}
+        </p>
+      )}
+      <h1 class="pt-title">{title}</h1>
+      {lede && <p class="pt-lede">{lede}</p>}
+      {tags.length > 0 && (
+        <ul class="pt-tags">
+          {tags.map((t) => <li class="pt-tag">{t}</li>)}
+        </ul>
+      )}
+      <slot name="meta" />
+    </header>
+
+    <slot />
+
+    <AdSlot mode={ads} lang={lang} where={isEn ? 'after the main content' : '內文結束後、延伸閱讀之前'} />
+
+    {related.length > 0 && (
+      <section class="pt-related" aria-labelledby="pt-related-h">
+        <h2 id="pt-related-h">{L.related}</h2>
+        <ul>
+          {related.map((r) => (
+            <li>
+              <a href={r.href}>{r.title}</a>
+              {r.note && <span class="pt-related-note">{r.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>

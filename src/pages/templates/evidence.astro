@@ -1,0 +1,91 @@
+---
+// 審閱用樣板頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 示範內容節錄自 src/content/blog/family-investing-05-etf-dca.md 的「最大的迷思：我要等最低點再買」一節。
+// 數字、來源與免責聲明都照原文，沒有新增；「結論」兩句都是原文的句子，引言是為樣板寫的導讀句。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import EvidenceBody from '../../components/page-templates/EvidenceBody.astro';
+import ReviewNote from '../../components/page-templates/ReviewNote.astro';
+---
+<TemplateShell
+  title="ETF 與定期定額：讓市場幫你工作，讓紀律保護你的心智"
+  description="什麼是 ETF？為什麼 80% 的主動基金長期跑輸大盤？定期定額為何打敗「等最低點再買」？文獻數據與 0050 回測一次說清楚。"
+  kicker="寫給家人的投資入門 · 第 5 篇"
+  date="2026-06-16"
+  lede="「我要等最低點再買」——三組資料，看擇時到底差多少。"
+  tags={['ETF', '定期定額', '指數投資', '投資心理']}
+  breadcrumbs={[
+    { label: '首頁', href: '/' },
+    { label: '寫作', href: '/writing/' },
+    { label: 'ETF 與定期定額' },
+  ]}
+  related={[
+    { title: 'W17 入場策略——Lump Sum vs DCA', href: '/projects/family-investing-course/week-17-entry-strategy/', note: '投資課：同一題的完整教材' },
+    { title: '股票是什麼？你買的不是符號，是公司的一部分', href: '/writing/family-investing-04-what-is-stock/', note: '專欄第 4 篇' },
+    { title: '護城河——什麼樣的公司值得長期持有？', href: '/writing/family-investing-06-economic-moat/', note: '專欄第 6 篇' },
+  ]}
+  ads="preview"
+  noindex
+  ogType="article"
+>
+  <ReviewNote slot="notice"
+    fit="研究整理與 YMYL 內容（投資、健康）：讀者要先拿到答案，再決定要不要看資料；每個數字都要查得到出處。"
+    notFit="沒有數據的觀點文（用「文章」）；單一組資料，頁籤只有一個時不需要這個版型。"
+    appliesTo="quantum-photonics 投資地圖、investment-notes 投資知識庫；「寫給家人的投資入門」專欄 8 篇（待 owner 決定，見 PR）。"
+  />
+
+  <EvidenceBody tabs={[
+    { id: 't-0050', label: '0050 扣款日（17 年）' },
+    { id: 't-schwab', label: 'Schwab 20 年研究' },
+    { id: 't-god', label: '完美擇時實驗' },
+  ]}>
+    <Fragment slot="conclusion">
+      <p><strong>擇時的影響遠小於「有沒有投資」。</strong></p>
+      <p>最大的風險不是「買貴了」，是「沒有買」。</p>
+    </Fragment>
+
+    <Fragment slot="t-0050">
+      <p>《數位時代》用 0050 的歷史股價與配息回測 17 年（2009 年 10 月到 2026 年 9 月），比較每月 1 日到 28 日共 28 個扣款日：<strong>期末資產最好與最差只差 0.61%</strong>。縮短成 10 年，差距也只有 1.27%（配息再投入，未計手續費）。</p>
+    </Fragment>
+
+    <Fragment slot="t-schwab">
+      <p>以每年投入 2,000 美元到 S&P 500（2003–2022 年）：</p>
+      <table>
+        <thead><tr><th>策略</th><th class="pt-num">最終資產</th></tr></thead>
+        <tbody>
+          <tr><td>完美擇時（每年精準買在最低點）</td><td class="pt-num">約 $138,000</td></tr>
+          <tr><td>年初立刻投入（DCA 變體）</td><td class="pt-num">約 $127,000</td></tr>
+          <tr><td>最差擇時（每年買在最高點）</td><td class="pt-num">約 $121,000</td></tr>
+          <tr><td>完全不投資，放在現金</td><td class="pt-num">約 $66,000</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>完美擇時 vs 最差擇時，相差只有 <strong>$17,000（約 14%）</strong></li>
+        <li>完全不投資比任何策略都糟，差距高達 <strong>2 倍</strong></li>
+      </ul>
+    </Fragment>
+
+    <Fragment slot="t-god">
+      <p>理財作家 Nick Maggiulli（《Of Dollars and Data》）做了一個思想實驗：假設有一個<strong>全知全能的投資人</strong>，每次都能精準買在歷史最低點。</p>
+      <p><strong>即便是完美預知未來、每次精準買在底部，定期定額仍然贏過「等最低點策略」70% 的時間。</strong>若預測稍有偏差（底部前後各 2 個月），「等最低點」的策略勝率僅剩 <strong>3%</strong>。</p>
+      <p>原因：市場大多數時候在上漲。等在場外的代價，往往超過精準進場的好處。</p>
+    </Fragment>
+
+    <Fragment slot="method">
+      <ul>
+        <li>0050 回測：歷史股價與配息、配息再投入，<strong>未計手續費</strong>；比較的是 28 個不同扣款日的期末資產。</li>
+        <li>Schwab 研究：每年投入固定金額 2,000 美元到 S&P 500，期間 2003–2022 年。</li>
+        <li>Maggiulli：思想實驗，假設投資人能預知底部；「稍有偏差」定義為底部前後各 2 個月。</li>
+        <li>本文為個人學習紀錄與家人教育素材，非投資建議；內容涉及之制度與稅率以主管機關現行公告為準。</li>
+      </ul>
+    </Fragment>
+
+    <Fragment slot="sources">
+      <ul>
+        <li>數位時代 (2026)：<a href="https://www.bnext.com.tw/article/92908/0050-dca-best-day-stop-on-drop-backtest">0050 定期定額 17 年回測：不同扣款日的差距</a></li>
+        <li>Nick Maggiulli (2021)：<a href="https://ofdollarsanddata.com/even-god-couldnt-beat-dollar-cost-averaging/">Even God Couldn't Beat Dollar-Cost Averaging</a></li>
+        <li>Vanguard Research (2012)：<a href="https://static.twentyoverten.com/5980d16bbfb1c93238ad9c24/rJpQmY8o7/Dollar-Cost-Averaging-Just-Means-Taking-Risk-Later-Vanguard.pdf">Dollar-cost averaging just means taking risk later</a></li>
+        <li>Charles Schwab 20 年研究：原文沒有附連結（套用正式頁面時要補）</li>
+      </ul>
+    </Fragment>
+  </EvidenceBody>
+</TemplateShell>
