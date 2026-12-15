@@ -242,7 +242,7 @@ VOO 和 VTI 費用率極低，台積電的 ADR 也包含在 S&P 500 內。如果
 
 ### 數據三：0050 買哪天都差不多
 
-元大投信對 0050 做回測：不論每月哪一天買進（月初、月底、高點、低點），**長期年化報酬率差距僅 0.x 個百分點**。
+《數位時代》用 0050 的歷史股價與配息回測 17 年（2009 年 10 月到 2026 年 9 月），比較每月 1 日到 28 日共 28 個扣款日：**期末資產最好與最差只差 0.61%**。縮短成 10 年，差距也只有 1.27%（配息再投入，未計手續費）。
 
 <div class="callout">
   <strong>最大的風險不是「買貴了」，是「沒有買」。</strong>
@@ -336,3 +336,4 @@ VOO 和 VTI 費用率極低，台積電的 ADR 也包含在 S&P 500 內。如果
 *· Edleson, M.E. (2007): [Value Averaging](https://www.amazon.com/Value-Averaging-Strategy-Investment-Returns/dp/0470049774)*
 *· 聯合新聞網 (2024): [0050 逢低加碼回測，分批進場差了近 40% 報酬](https://udn.com/news/story/123006/8356292)*
 *· 旺得富 (2026): [0050 定期定額 vs 單筆 All-in 四年回測](https://wantrich.chinatimes.com/news/20260502900003-420401)*
+*· 數位時代 (2026): [0050 定期定額 17 年回測：不同扣款日的差距](https://www.bnext.com.tw/article/92908/0050-dca-best-day-stop-on-drop-backtest)*
