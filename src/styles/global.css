@@ -531,7 +531,8 @@ footer .container {
 .back-link:hover { color: var(--color-accent); text-decoration: none; }
 
 /* ===== Prose ===== */
-.prose { font-size: 1rem; line-height: 1.8; color: var(--color-text); }
+/* 參考來源的長網址沒有可斷行處，不設這條會把整頁撐寬 */
+.prose { font-size: 1rem; line-height: 1.8; color: var(--color-text); overflow-wrap: break-word; }
 
 .prose h2 {
   font-size: 1.3rem;
@@ -604,6 +605,11 @@ footer .container {
 }
 .prose tr:last-child td { border-bottom: none; }
 .prose tbody tr:hover { background: var(--color-surface); }
+
+/* 手機上欄位擠不下時讓表格自己橫向捲動，不要撐寬整頁 */
+@media (max-width: 640px) {
+  .prose table { display: block; overflow-x: auto; }
+}
 
 /* 出處註記：緊接在數據圖表之後，說明數字從哪來。
    刻意做得小而不搶戲——它的作用是讓讀者「查得到」，不是強調。
