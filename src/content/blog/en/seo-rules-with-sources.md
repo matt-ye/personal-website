@@ -1,6 +1,6 @@
 ---
-title: "Yet Another SEO Tool. The Difference: Every Rule Cites a Source"
-description: "Learning SEO, I found that almost none of the advice in circulation cites any evidence. This is the record of turning what does have sources into 59 checkable rules — and four findings that contradicted what I expected."
+title: "Yet Another SEO Tool, Except Every Rule Cites a Source"
+description: "Almost no SEO advice cites evidence. I turned the parts that do into 59 checkable rules, and found four things that contradicted what I expected."
 pubDate: 2026-08-19
 series: one-more-step
 tags: [SEO, AI 可見度, 開源工具]

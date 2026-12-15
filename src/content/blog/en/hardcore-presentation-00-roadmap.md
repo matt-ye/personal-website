@@ -1,6 +1,6 @@
 ---
-title: "Presentation as a Competency: Where the Hardcore Presentation Column Begins"
-description: "Breaking presentation down with the PEOP model from occupational therapy — Person, Environment, Occupation, Performance. This is both the opening piece and the index to everything that follows."
+title: "Presentation as a Competency: Hardcore Presentation Begins"
+description: "Presentation seen through occupational therapy's PEOP model: Person, Environment, Occupation, Performance. The opening piece and index of this column."
 pubDate: 2026-06-25
 series: hardcore-presentation
 tags: [簡報, 認知科學, 職能治療, 表達]

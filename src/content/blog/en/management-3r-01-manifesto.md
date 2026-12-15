@@ -1,6 +1,6 @@
 ---
-title: "Right Time, Right Place, Right People: A 3R Field Guide for Modern Managers (Introduction)"
-description: "Mapping the classical triad of Right Time, Right Place and Right People onto the three faces of modern management — strategy, operations and organization — as the learning map for this column."
+title: "Right Time, Place, People: A 3R Field Guide for Managers"
+description: "The opening piece of the 3R column: mapping the classical triad of Right Time, Right Place and Right People onto strategy, operations and organization."
 pubDate: 2026-06-25
 series: management-3r
 tags: [管理思維, 發刊詞]
