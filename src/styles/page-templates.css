@@ -228,6 +228,8 @@
 .pt-conclusion-body > * + * { margin-top: 0.5rem; }
 
 .pt-tabs { margin-bottom: 2rem; scroll-margin-top: 5rem; }
+/* 網址直達頁籤時，瀏覽器會自己捲到面板；多留一段，讓上方的頁籤列不被固定頁首蓋住 */
+.pt-page .pt-tabs section[id] { scroll-margin-top: 10rem; }
 .pt-tablist {
   display: flex;
   gap: 0.25rem;
