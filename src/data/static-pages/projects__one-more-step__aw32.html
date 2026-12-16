@@ -384,8 +384,9 @@
   }
 
   var state = {
-    lang:  store.get("aw32-lang")  || "zh",
-    theme: store.get("aw32-theme") || "light",
+    lang:  "zh",
+    /* 與站台共用 theme 鍵；初始值已由 <head> 設好（StaticPageLayout） */
+    theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
     filter: "all",
     sort: "tier"
   };
@@ -824,13 +825,12 @@
 
   document.getElementById("langToggle").addEventListener("click", function() {
     state.lang = state.lang === "zh" ? "en" : "zh";
-    store.set("aw32-lang", state.lang);
     renderAll();
   });
 
   document.getElementById("themeToggle").addEventListener("click", function() {
     state.theme = state.theme === "dark" ? "light" : "dark";
-    store.set("aw32-theme", state.theme);
+    store.set("theme", state.theme);
     applyTheme();
   });
 
