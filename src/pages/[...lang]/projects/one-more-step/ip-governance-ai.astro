@@ -578,8 +578,8 @@ const articleLd = {
 
     <div class="info-box">
       <strong>{t('一句話摘要：', 'In one sentence: ')}</strong>{t(
-        '2026–2030 年，生成式 AI 市場將從數千億擴張至萬億美元，軟體端貢獻 80% 以上價值；中美脫鉤、歐盟 AI Act、量子運算 IP 爆發，將迫使企業建立「AI IP 治理藍圖」。',
-        'Between 2026 and 2030 the generative-AI market grows from hundreds of billions to trillions of dollars, with software contributing over 80% of the value. US–China decoupling, the EU AI Act and a surge in quantum-computing IP will force companies to draw up an AI IP governance blueprint.',
+        '原文作者估計，2026–2030 年，生成式 AI 市場將從數千億擴張至萬億美元，軟體端貢獻 80% 以上價值；中美脫鉤、歐盟 AI Act、量子運算 IP 爆發，將迫使企業建立「AI IP 治理藍圖」。',
+        'The author estimates that between 2026 and 2030 the generative-AI market grows from hundreds of billions to trillions of dollars, with software contributing over 80% of the value. US–China decoupling, the EU AI Act and a surge in quantum-computing IP will force companies to draw up an AI IP governance blueprint.',
       )}
     </div>
 
@@ -588,17 +588,16 @@ const articleLd = {
       <div class="ip-card">
         <span class="tag">{t('趨勢 1', 'Trend 1')}</span>
         <h3>{t('IP 與 AI 倫理／透明度整合', 'IP folded into AI ethics and transparency')}</h3>
-        <p>{t(
-          '歐盟 AI Act 要求高風險 AI 系統公開訓練資料來源與演算法邏輯。企業需建置「AI IP 透明度報告」，涵蓋資料溯源、偏誤審核與生成內容標記。',
-          'The EU AI Act requires high-risk systems to disclose training-data sources and algorithmic logic. Companies will need an AI IP transparency report covering provenance, bias review and labelling of generated content.',
-        )}</p>
+        <p>{isEn
+          ? <>The EU AI Act sets data-governance requirements for high-risk systems (<a href="https://artificialintelligenceact.eu/article/10/" target="_blank" rel="noopener">Article 10</a>) and requires providers of general-purpose AI models to publish a summary of their training content (<a href="https://artificialintelligenceact.eu/article/53/" target="_blank" rel="noopener">Article 53</a>). Companies will need an AI IP transparency report covering provenance, bias review and labelling of generated content.</>
+          : <>歐盟 AI Act 對高風險 AI 系統訂有訓練資料治理的要求（<a href="https://artificialintelligenceact.eu/article/10/" target="_blank" rel="noopener">第 10 條</a>），並要求通用 AI 模型的提供者公開訓練內容摘要（<a href="https://artificialintelligenceact.eu/article/53/" target="_blank" rel="noopener">第 53 條</a>）。企業需建置「AI IP 透明度報告」，涵蓋資料溯源、偏誤審核與生成內容標記。</>}</p>
       </div>
       <div class="ip-card">
         <span class="tag">{t('趨勢 2', 'Trend 2')}</span>
         <h3>{t('量子與邊緣運算 IP 爆發', 'A surge in quantum and edge-computing IP')}</h3>
         <p>{t(
-          '量子運算專利申請量 2026 年預計成長 50%。IP 治理需從雲端轉向分散式保護，採用區塊鏈溯源確保模型參數在邊緣裝置的安全傳輸。',
-          'Quantum-computing patent filings are expected to grow 50% in 2026. Governance has to move from the cloud to distributed protection, using on-chain provenance to keep model parameters safe in transit to edge devices.',
+          '原文作者預估，量子運算專利申請量 2026 年成長 50%。IP 治理需從雲端轉向分散式保護，採用區塊鏈溯源確保模型參數在邊緣裝置的安全傳輸。',
+          'The author expects quantum-computing patent filings to grow 50% in 2026. Governance has to move from the cloud to distributed protection, using on-chain provenance to keep model parameters safe in transit to edge devices.',
         )}</p>
       </div>
       <div class="ip-card">

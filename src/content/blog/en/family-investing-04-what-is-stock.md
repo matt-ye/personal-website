@@ -251,4 +251,4 @@ A stock isn't a numbers game. It's a certificate of ownership.
 - Secondary-market trading is **a transfer of ownership between investors**; the money does not reach the company
 - EPS and P/E are the basic valuation vocabulary, and every piece from here on uses them
 
-Next: **ETFs**. If a single stock is too risky, how does an ETF spread that risk while still capturing the growth of the market as a whole?
+[Next](/en/writing/family-investing-05-etf-dca/): **ETFs**. If a single stock is too risky, how does an ETF spread that risk while still capturing the growth of the market as a whole?
