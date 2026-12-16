@@ -329,33 +329,37 @@ if (localized) {
        改法：把監聽掛到一顆用完即丟的元素上。它永遠不會被點到，所以處理器
        永遠不觸發；而那一行仍然有東西可掛，不會丟 null 錯誤——
        元素直接拿掉的話，後面的主題切換與所有 render 都會跟著不執行。 */
-    const HANDLER = /(?:document\.getElementById|\$)\("langToggle"\)(\.addEventListener\("click")/;
-    if (!HANDLER.test(fragment)) {
-      throw new Error(`${pageKey}：找不到 #langToggle 的 click 監聽，語言鈕可能改了寫法——請確認後更新這裡`);
-    }
-    fragment = fragment.replace(
-      HANDLER,
-      'document.createElement("button")/* 語言改由 <a> 導航，見 StaticPageContent */$1',
-    );
+    /* 套用站台版型的頁（staticPageMeta 的 template）拿掉了自己的頂欄：沒有 #langToggle，
+       語言切換改用站台頁首的中／EN。片段裡沒有這顆按鈕時，下面的替換整段跳過。 */
+    if (/id="langToggle"/.test(fragment)) {
+      const HANDLER = /(?:document\.getElementById|\$)\("langToggle"\)(\.addEventListener\("click")/;
+      if (!HANDLER.test(fragment)) {
+        throw new Error(`${pageKey}：找不到 #langToggle 的 click 監聽，語言鈕可能改了寫法——請確認後更新這裡`);
+      }
+      fragment = fragment.replace(
+        HANDLER,
+        'document.createElement("button")/* 語言改由 <a> 導航，見 StaticPageContent */$1',
+      );
 
-    /* 按鈕換成 <a>。id 保留給 CSS 與 applyI18n() 的 langLabel 使用。 */
-    const TOGGLE = /<button\b([^>]*\bid="langToggle"[^>]*)>([\s\S]*?)<\/button>/;
-    const m = fragment.match(TOGGLE);
-    if (!m) {
-      throw new Error(`${pageKey}：找不到 id="langToggle" 的按鈕，語言鈕可能改了寫法——請確認後更新這裡`);
+      /* 按鈕換成 <a>。id 保留給 CSS 與 applyI18n() 的 langLabel 使用。 */
+      const TOGGLE = /<button\b([^>]*\bid="langToggle"[^>]*)>([\s\S]*?)<\/button>/;
+      const m = fragment.match(TOGGLE);
+      if (!m) {
+        throw new Error(`${pageKey}：找不到 id="langToggle" 的按鈕，語言鈕可能改了寫法——請確認後更新這裡`);
+      }
+      if (/<button[\s>]/i.test(m[2])) {
+        throw new Error(`${pageKey}：#langToggle 內含巢狀 <button>，替換會提早閉合`);
+      }
+      /* 內層的圖示與標籤原樣保留，只把標籤文字換成「切過去之後」的語言 */
+      const inner = m[2].replace(
+        /(<span[^>]*\bid="langLabel"[^>]*>)[\s\S]*?(<\/span>)/,
+        `$1${isEn ? '中文' : 'EN'}$2`,
+      );
+      fragment = fragment.replace(
+        TOGGLE,
+        `<a${m[1].replace(/\stype="button"/, '')} href="${target}" hreflang="${hreflang}">${inner}</a>`,
+      );
     }
-    if (/<button[\s>]/i.test(m[2])) {
-      throw new Error(`${pageKey}：#langToggle 內含巢狀 <button>，替換會提早閉合`);
-    }
-    /* 內層的圖示與標籤原樣保留，只把標籤文字換成「切過去之後」的語言 */
-    const inner = m[2].replace(
-      /(<span[^>]*\bid="langLabel"[^>]*>)[\s\S]*?(<\/span>)/,
-      `$1${isEn ? '中文' : 'EN'}$2`,
-    );
-    fragment = fragment.replace(
-      TOGGLE,
-      `<a${m[1].replace(/\stype="button"/, '')} href="${target}" hreflang="${hreflang}">${inner}</a>`,
-    );
   } else if (/id="langBtn"/.test(fragment)) {
     /* ── 機制 A：zh-only ＋ id="langBtn" ── */
 

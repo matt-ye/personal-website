@@ -33,6 +33,13 @@ export interface RelatedLink { title: string; href: string; note?: string }
 interface Props {
   /** 頁面 h1，也是 <title>（BaseLayout 加站名後綴） */
   title: string;
+  /** 完整的 <title>，不加站名後綴。只給 <title> 已被索引、原本就自帶後綴的遷移頁 */
+  documentTitle?: string;
+  /** og:／twitter: 另外寫過標題與描述的遷移頁才傳 */
+  ogTitle?: string;
+  ogDescription?: string;
+  /** false＝不畫標題區：內文自己帶（手刻頁片段的頁首已經改用 pt-head 的 class） */
+  header?: boolean;
   /** 只在 h1 必須和 <title> 不同時才傳（例如既有頁面的 <title> 已被索引、不想改動）；省略時 h1 就是 title */
   heading?: string;
   description: string;
@@ -60,7 +67,7 @@ interface Props {
 }
 
 const {
-  title, heading, description, lang = Astro.currentLocale === 'en' ? 'en' : 'zh', image, imageAlt, kicker, date, lede, tags = [],
+  title, heading, documentTitle, ogTitle, ogDescription, header = true, description, lang = Astro.currentLocale === 'en' ? 'en' : 'zh', image, imageAlt, kicker, date, lede, tags = [],
   breadcrumbs = [], related = [], width = 'article', ads = 'off',
   noindex = false, ogType = 'website',
 } = Astro.props;
@@ -72,7 +79,7 @@ const dateText = date
     })
   : '';
 ---
-<BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType} image={image} imageAlt={imageAlt}>
+<BaseLayout title={title} documentTitle={documentTitle} ogTitle={ogTitle} ogDescription={ogDescription} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType} image={image} imageAlt={imageAlt}>
   {noindex && <meta slot="head" name="robots" content="noindex, nofollow" />}
   <slot name="head" slot="head" />
 
@@ -93,7 +100,7 @@ const dateText = date
       </nav>
     )}
 
-    <header class="pt-head">
+    {header && <header class="pt-head">
       {(kicker || date) && (
         <p class="pt-kicker">
           {kicker}{kicker && date && ' · '}{date && <time datetime={date}>{dateText}</time>}
@@ -107,7 +114,7 @@ const dateText = date
         </ul>
       )}
       <slot name="meta" />
-    </header>
+    </header>}
 
     <slot />
 

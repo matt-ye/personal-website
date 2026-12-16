@@ -7,6 +7,11 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  /** 完整的 <title>（不加站名後綴），見下方 fullTitle */
+  documentTitle?: string;
+  /** og:／twitter: 的標題與描述另外寫過的遷移頁才傳；省略時同 <title> 與 description */
+  ogTitle?: string;
+  ogDescription?: string;
   description?: string;
   lang?: string;
   ogType?: 'website' | 'article';
@@ -52,12 +57,14 @@ const siteName = lang === 'en' ? 'Matt Ye' : '葉淨維 Matt Ye';
 /* 首頁傳 title === siteName 時不加後綴（避免「葉淨維 Matt Ye · 葉淨維 Matt Ye」），
    但光是人名對搜尋結果的資訊量太低——補一句身分描述。
    長度控制：中文標題約 40 字元內不會被 SERP 截斷，這裡是 28 字元。 */
-const fullTitle =
-  title === siteName
+/* documentTitle：整個 <title> 由頁面決定、不加站名後綴。只給從手刻頁遷移過來、
+   <title> 已被索引且原本就自帶後綴（· One More Step）的頁，避免改動既有標題。 */
+const fullTitle = Astro.props.documentTitle ??
+  (title === siteName
     ? lang === 'en'
       ? `${siteName}｜OT · Presentation Coach · AI Researcher`
       : `${siteName}｜職能治療師 · 簡報教練 · AI 認知科學研究`
-    : `${title} · ${siteName}`;
+    : `${title} · ${siteName}`);
 
 const personLd = {
   '@type': 'Person',
@@ -141,8 +148,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [personLd, websiteL
     <meta name="author" content="Ching-Wei (Matt) Ye" />
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={Astro.props.ogTitle ?? fullTitle} />
+    <meta property="og:description" content={Astro.props.ogDescription ?? description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content={siteName} />
     {/* 跟著頁面語言走，值域與另外兩個 layout 一致（zh_TW／en_US）。
@@ -156,8 +163,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [personLd, websiteL
     <meta property="og:image:alt" content={imageAlt ?? fullTitle} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={Astro.props.ogTitle ?? fullTitle} />
+    <meta name="twitter:description" content={Astro.props.ogDescription ?? description} />
     <meta name="twitter:image" content={imageURL} />
     {/* creator 標作者、site 標網站帳號——X 的卡片歸屬兩者都會讀，只有 creator 會少一半。
       個人網站兩者同帳號是正常的。
