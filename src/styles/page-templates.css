@@ -284,3 +284,83 @@
   .pt-units ul { columns: 2; column-gap: 2.5rem; }
   .pt-units li { break-inside: avoid; }
 }
+
+/* ---------- 版型 6｜專案總覽 ---------- */
+/* 元件會用 hidden 切換列與區塊；這條讓 hidden 永遠贏過下面的 display 設定 */
+.pt-page [hidden] { display: none !important; }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pt-filter { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.pt-filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pt-chip {
+  font: inherit;
+  font-size: var(--pt-small);
+  line-height: 1.4;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--pt-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.pt-chip:hover { border-color: var(--color-accent); }
+.pt-chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.pt-chip[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg); }
+.pt-chip-n { margin-left: 0.4rem; font-size: var(--pt-tiny); opacity: 0.75; font-variant-numeric: tabular-nums; }
+.pt-chip-toggle[aria-pressed='false']::before { content: '○ '; }
+.pt-chip-toggle[aria-pressed='true']::before { content: '● '; }
+.pt-result { margin: 1rem 0 0.5rem; font-size: var(--pt-small); color: var(--color-text-muted); }
+
+.pt-proj-list { list-style: none; border-top: 1px solid var(--color-border); }
+.pt-proj { position: relative; padding: 0.9rem 0.5rem; border-bottom: 1px solid var(--color-border); }
+.pt-proj:hover { background: var(--color-surface); }
+.pt-proj-title { font-weight: 700; color: var(--color-text); }
+.pt-proj-title::after { content: ''; position: absolute; inset: 0; }   /* 整列可點 */
+.pt-proj:hover .pt-proj-title { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.pt-proj-title:focus-visible { outline: none; }
+.pt-proj-title:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: -2px; border-radius: var(--pt-radius); }
+.pt-status {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0 0.55rem;
+  border-radius: var(--pt-pill);
+  border: 1px solid currentColor;
+  color: var(--color-warn);
+  vertical-align: 0.1em;
+}
+.pt-status--archived { color: var(--color-neutral); }
+.pt-proj-desc {
+  margin-top: 0.2rem;
+  font-size: var(--pt-small);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* 手機：三項資訊排成一行小字，順序固定 */
+.pt-proj-meta { display: flex; flex-wrap: wrap; margin-top: 0.35rem; font-size: var(--pt-tiny); color: var(--color-text-muted); line-height: 1.6; }
+.pt-proj-meta > div { display: flex; }
+.pt-proj-meta > div:not(:first-child)::before { content: '·'; margin: 0 0.45rem; }
+.pt-proj-meta > .pt-none { display: none; }   /* 手機上沒有值的欄位不佔位 */
+.pt-proj-meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pt-proj-meta dd { font-variant-numeric: tabular-nums; }
+.pt-proj-head { display: none; }
+
+/* 桌機：四欄對齊，往下掃同一欄就能比較 */
+@media (min-width: 640px) {
+  .pt-proj-head,
+  .pt-proj { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7.5rem 6.5rem; gap: 1.25rem; align-items: start; }
+  .pt-proj-head { padding: 0 0.5rem 0.4rem; font-size: var(--pt-tiny); color: var(--color-text-muted); }
+  .pt-proj-meta { display: contents; }
+  .pt-proj-meta > div,
+  .pt-proj-meta > .pt-none { display: block; font-size: var(--pt-small); padding-top: 0.15rem; }
+  .pt-proj-meta > div:not(:first-child)::before { content: none; }
+}
+
+.pt-empty { padding: 2.5rem 1rem; text-align: center; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--pt-radius); color: var(--color-text-muted); }
+.pt-empty p { margin-bottom: 1rem; }

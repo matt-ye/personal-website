@@ -1,0 +1,139 @@
+---
+/*
+ * 版型 6｜專案總覽：篩選列＋固定欄位的清單列。給 /projects/。
+ *
+ * 呈現選清單列，不選卡片格：每列欄位位置固定（名稱與一句話、類型、規模、最近更新），
+ * 讀者往下掃同一欄就能比較；卡片格會因描述長短而高低不一，視線要左右來回。
+ * 整列可點（標題連結延伸到整列），狀態只標例外（進行中、規劃中、已封存）。
+ *
+ * 篩選：
+ *   - 類型單選（全部／各類型），加一個「只看進行中」開關；兩者可同時用，所以會有零筆的情況
+ *   - 狀態寫進網址（?type=tools&status=active），pushState，返回鍵與重新整理都會還原
+ *   - 篩選鈕是 <button aria-pressed>；結果數在 aria-live 區塊，變動時螢幕閱讀器會讀出
+ *   - 沒有 JavaScript：篩選列不出現（hidden），全部專案照常顯示
+ */
+import { ptLabels, type PtLang } from './labels';
+
+export interface ProjectKind { id: string; label: string }
+export interface ProjectRow {
+  title: string;
+  href: string;
+  external?: boolean;
+  desc: string;
+  kind: string;            // ProjectKind.id
+  status?: 'in-progress' | 'planned' | 'archived';  // 上線中不標
+  scale?: string;          // 可比較的量：27 / 52 週、8 篇、3 個 skill
+  updated?: string;        // ISO 日期
+}
+
+interface Props {
+  kinds: ProjectKind[];
+  items: ProjectRow[];
+  lang?: PtLang;
+}
+const { kinds, items, lang = 'zh' } = Astro.props;
+const L = ptLabels(lang);
+const isEn = lang === 'en';
+const STATUS = {
+  'in-progress': isEn ? 'In progress' : '進行中',
+  planned: isEn ? 'Planned' : '規劃中',
+  archived: isEn ? 'Archived' : '已封存',
+} as const;
+const kindLabel = (id: string) => kinds.find((k) => k.id === id)?.label ?? id;
+const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
+---
+<div class="pt-projects" data-pt-projects data-total={items.length}>
+  <div class="pt-filter" hidden>
+    <div class="pt-filter-group" role="group" aria-label={L.filterKind}>
+      <button type="button" class="pt-chip" data-kind="" aria-pressed="true">{L.all}</button>
+      {kinds.map((k) => (
+        <button type="button" class="pt-chip" data-kind={k.id} aria-pressed="false">
+          {k.label}<span class="pt-chip-n">{items.filter((i) => i.kind === k.id).length}</span>
+        </button>
+      ))}
+    </div>
+    <button type="button" class="pt-chip pt-chip-toggle" data-active aria-pressed="false">{L.onlyActive}</button>
+  </div>
+  <p class="pt-result" aria-live="polite" data-result>{L.showing(items.length, items.length)}</p>
+
+  <div class="pt-proj-head" aria-hidden="true">
+    <span>{L.colProject}</span><span>{L.colKind}</span><span>{L.colScale}</span><span>{L.colUpdated}</span>
+  </div>
+  <ul class="pt-proj-list" aria-label={L.projectList}>
+    {items.map((p) => (
+      <li class="pt-proj" data-kind={p.kind} data-active={p.status === 'in-progress' ? '' : undefined}>
+        <div class="pt-proj-main">
+          <a class="pt-proj-title" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            {p.title}{p.external && <span aria-hidden="true"> ↗</span>}{p.external && <span class="pt-sr">{L.external}</span>}
+          </a>
+          {p.status && <span class={`pt-status pt-status--${p.status}`}>{STATUS[p.status]}</span>}
+          <p class="pt-proj-desc">{p.desc}</p>
+        </div>
+        <dl class="pt-proj-meta">
+          <div><dt>{L.colKind}</dt><dd>{kindLabel(p.kind)}</dd></div>
+          <div class:list={[{ 'pt-none': !p.scale }]}><dt>{L.colScale}</dt><dd>{p.scale ?? '—'}</dd></div>
+          <div class:list={[{ 'pt-none': !p.updated }]}><dt>{L.colUpdated}</dt><dd>{p.updated ? <time datetime={p.updated}>{fmt(p.updated)}</time> : '—'}</dd></div>
+        </dl>
+      </li>
+    ))}
+  </ul>
+  <div class="pt-empty" data-empty hidden>
+    <p>{L.empty}</p>
+    <button type="button" class="pt-chip" data-clear>{L.clear}</button>
+  </div>
+</div>
+
+<script>
+  import { PT_LABELS } from './labels';
+
+  document.querySelectorAll<HTMLElement>('[data-pt-projects]').forEach((root) => {
+    const L = PT_LABELS[document.documentElement.lang.startsWith('en') ? 'en' : 'zh'];
+    const bar = root.querySelector<HTMLElement>('.pt-filter')!;
+    const kindBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-kind]')].filter((b) => b.tagName === 'BUTTON');
+    const activeBtn = root.querySelector<HTMLButtonElement>('button[data-active]')!;
+    const rows = [...root.querySelectorAll<HTMLElement>('.pt-proj')];
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const list = root.querySelector<HTMLElement>('.pt-proj-list')!;
+    const head = root.querySelector<HTMLElement>('.pt-proj-head')!;
+    const kinds = new Set(kindBtns.map((b) => b.dataset.kind).filter(Boolean));
+
+    const read = () => {
+      const q = new URLSearchParams(location.search);
+      const type = q.get('type') ?? '';
+      return { type: kinds.has(type) ? type : '', active: q.get('status') === 'active' };
+    };
+    const apply = ({ type, active }: { type: string; active: boolean }) => {
+      kindBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === type)));
+      activeBtn.setAttribute('aria-pressed', String(active));
+      let n = 0;
+      rows.forEach((r) => {
+        const show = (!type || r.dataset.kind === type) && (!active || r.hasAttribute('data-active'));
+        r.hidden = !show;
+        if (show) n++;
+      });
+      result.textContent = L.showing(n, rows.length);
+      empty.hidden = n > 0;
+      list.hidden = head.hidden = n === 0;
+    };
+    const go = (next: { type: string; active: boolean }) => {
+      const q = new URLSearchParams(location.search);
+      next.type ? q.set('type', next.type) : q.delete('type');
+      next.active ? q.set('status', 'active') : q.delete('status');
+      const qs = q.toString();
+      history.pushState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+      apply(next);
+    };
+
+    kindBtns.forEach((b) => b.addEventListener('click', () => go({ ...read(), type: b.dataset.kind ?? '' })));
+    activeBtn.addEventListener('click', () => go({ ...read(), active: !read().active }));
+    root.querySelector('[data-clear]')!.addEventListener('click', () => {
+      go({ type: '', active: false });
+      kindBtns[0].focus();
+    });
+    addEventListener('popstate', () => apply(read()));
+
+    bar.hidden = false;
+    apply(read());
+  });
+</script>

@@ -10,13 +10,14 @@ const templates = [
   { title: '3. 活動／專案紀錄', href: '/templates/event/', desc: '分類與日期、大標、引言、標籤、活動資訊卡、照片、收穫。以 futures-thinking-yc 的頁首為藍本。', meta: '示範：AI 時代的前瞻設計思考' },
   { title: '4. 資料／證據', href: '/templates/evidence/', desc: '結論先行，頁籤切換各組資料，方法與來源可展開。研究整理與 YMYL 內容。', meta: '示範：ETF 與定期定額（0050 扣款日等三組資料）' },
   { title: '5. 系列入口', href: '/templates/series/', desc: '系列介紹、從哪裡開始、全部單元。各系列首頁。', meta: '示範：給家人的投資課' },
+  { title: '6. 專案總覽', href: '/templates/projects/', desc: '類型篩選＋固定欄位的清單列（名稱與一句話、類型、規模、最近更新），整列可點。', meta: '示範：現在 /projects/ 的 12 個項目' },
 ];
 ---
 <TemplateShell
-  title="頁面版型：五種固定版面"
-  description="mattye.dev 的五種固定版型樣板，審閱用。"
+  title="頁面版型：六種固定版面"
+  description="mattye.dev 的六種固定版型樣板，審閱用。"
   kicker="審閱用 · #342"
-  lede="新內容先選一種版型，再填內容。五種版型共用同一個骨架，差別只在內文區的結構。"
+  lede="新內容先選一種版型，再填內容。六種版型共用同一個骨架，差別只在內文區的結構。"
   breadcrumbs={[{ label: '首頁', href: '/' }, { label: '頁面版型' }]}
   width="wide"
   noindex
@@ -40,9 +41,13 @@ const templates = [
         <tr><td class="pt-nowrap">教材</td><td class="pt-num">36</td><td>投資課週次 27、marketing 5、ga4-guide、boppps、lemon-squeezy、agent-skills 工作坊講義（workshop.html）</td></tr>
         <tr><td class="pt-nowrap">活動／專案紀錄</td><td class="pt-num">5</td><td>冬夜來信（winter-visit）、futures-thinking-yc、atcc-judges、aw32、daniels-talk</td></tr>
         <tr><td class="pt-nowrap">資料／證據</td><td class="pt-num">10</td><td>quantum-photonics、investment-notes、「寫給家人的投資入門」專欄 8 篇（待決定）</td></tr>
-        <tr><td class="pt-nowrap">系列入口</td><td class="pt-num">6</td><td>投資課樞紐、marketing 樞紐、One More Step 樞紐、agent-skills、寫作列表、專案總覽</td></tr>
-        <tr><td class="pt-nowrap">不套版型</td><td class="pt-num">9</td><td>首頁、about、coaching、speeches、sponsor、privacy、diet-calculator、dashboard、404（站台功能頁，各有自己的版面，只共用頁首頁尾）</td></tr>
+        <tr><td class="pt-nowrap">系列入口</td><td class="pt-num">4</td><td>投資課樞紐、marketing 樞紐、One More Step 樞紐、agent-skills</td></tr>
+        <tr><td class="pt-nowrap">專案總覽</td><td class="pt-num">1</td><td>/projects/（原本歸在系列入口，現在獨立）</td></tr>
+        <tr><td class="pt-nowrap">不套版型</td><td class="pt-num">10</td><td>首頁、about、coaching、speeches、sponsor、privacy、diet-calculator、dashboard、404（站台功能頁，各有自己的版面，只共用頁首頁尾）；寫作列表 /writing/（見下）</td></tr>
       </tbody>
     </table>
+
+    <h2>寫作列表要不要共用「專案總覽」？</h2>
+    <p>建議不要整頁共用。/writing/ 是按時間排的文章流，讀者要的是「最近寫了什麼」，日期是主角；專案總覽是少量項目並排比較，類型與規模是主角，兩者的欄位不同。/writing/ 現在的平鋪列表是站上最成熟的版面，維持原樣；它已有的系列篩選（<code>?series=</code>）之後可以換成專案總覽這套篩選列的寫法（按下狀態、結果數播報、返回鍵還原），兩頁的篩選操作就會一致。</p>
   </SeriesBody>
 </TemplateShell>
