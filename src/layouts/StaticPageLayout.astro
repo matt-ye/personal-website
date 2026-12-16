@@ -93,6 +93,14 @@ const langLink =
   hasEn && !hasOwnLangBtn && !hasToolbar(fragments[fragPath])
     ? { href: isEn ? zhPath : `/en${zhPath}`, hreflang: isEn ? 'zh-TW' : 'en' }
     : undefined;
+/*
+ * 深色模式與站台共用 localStorage 的 theme 鍵（#342）。
+ * 原本 9 頁各記各的（oms_theme、ga4_theme、aw32-theme、mtheme…），
+ * 從主站切深色、進子頁就失效。判準看片段有沒有自己的主題鈕，不維護清單；
+ * 固定淺色或固定深色的頁沒有那顆鈕，不受影響。
+ * 值與預設邏輯必須和 BaseLayout 的防閃爍腳本一致：有存就用，沒存看系統偏好。
+ */
+const hasThemeToggle = /id="theme(Btn|Toggle)"/.test(fragments[fragPath]);
 const title = isEn ? (meta.titleEn ?? meta.title) : meta.title;
 const description = isEn ? (meta.descriptionEn ?? meta.description) : meta.description;
 const ogTitle = isEn ? (meta.ogTitleEn ?? meta.ogTitle) : meta.ogTitle;
@@ -160,6 +168,15 @@ const alternates = hasEn
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {hasThemeToggle && (
+      <script is:inline>
+        (function () {
+          var t = null;
+          try { t = localStorage.getItem('theme'); } catch (e) {}
+          document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        })();
+      </script>
+    )}
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />

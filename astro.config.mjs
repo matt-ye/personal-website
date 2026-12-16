@@ -5,6 +5,7 @@ import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSy
 import { join, relative, sep, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { htmlToMarkdown } from './scripts/lib/html-to-markdown.mjs';
+import { scanTwins, locateInSource } from './scripts/lib/check-placeholders.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const SITE = 'https://mattye.dev';
@@ -625,6 +626,38 @@ function verifyIconFonts() {
   };
 }
 
+/*
+ * 未填文字（#342）：「0.x 個百分點」「TODO：」「（需作者補充」這類寫稿佔位字串
+ * 出現在要發佈的頁面就讓 build 失敗。規則與為什麼掃 markdown 分身，見
+ * scripts/lib/check-placeholders.mjs；改規則後跑 `node scripts/lib/check-placeholders.mjs` 自我檢查。
+ * 必須排在 emitMarkdownTwins 之後——掃的就是它的產出。
+ */
+function verifyNoPlaceholders() {
+  return {
+    name: 'verify-no-placeholders',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const { files, hits } = scanTwins(root);
+        /* 0 個檔案代表分身沒產出或換了位置——這時「沒有命中」不代表內容乾淨 */
+        if (!files) throw new Error('verify-no-placeholders：dist/md 沒有任何分身可掃，請確認 emitMarkdownTwins 仍在且排在前面');
+        if (hits.length) {
+          const lines = hits.map((h) => {
+            const src = locateInSource(__dirname, h.match);
+            const where = src.length ? src.slice(0, 3).join('、') : `dist/${h.file}:${h.line}（原始檔找不到同一字串，可能來自 Google Sheet）`;
+            return `${where}　[${h.rule}]「${h.match}」\n      ${h.text}`;
+          });
+          throw new Error(
+            `發現 ${hits.length} 處未填的文字，不能發佈：\n  ${lines.join('\n  ')}\n` +
+              '  → 補上實際內容，或刪掉這句。教學舉例要提到 TODO，請放進 `程式碼` 格式',
+          );
+        }
+        logger.info(`placeholders verified: ${files} markdown twin(s), none unfilled`);
+      },
+    },
+  };
+}
+
 function verifyI18nPrerendered() {
   return {
     name: 'verify-i18n-prerendered',
@@ -1024,5 +1057,6 @@ export default defineConfig({
     verifyNotFoundPage(),
     verifyIconFonts(),
     verifyI18nPrerendered(),
+    verifyNoPlaceholders(),
   ],
 });
