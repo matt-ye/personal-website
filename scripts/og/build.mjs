@@ -3,7 +3,7 @@
 //   node scripts/og/build.mjs                 全部專案
 //   node scripts/og/build.mjs opengsa marketing   只做這幾個
 //   node scripts/og/build.mjs --alternates <資料夾>   另外輸出 projects.mjs 裡的備選畫法
-//   node scripts/og/build.mjs --capture dreamcatcher|exposome|opengsa   重抓外部專案的畫面素材
+//   node scripts/og/build.mjs --capture dreamcatcher|exposome   重抓外部專案的畫面素材
 //
 // 輸出到 public/images/projects/<slug>/：
 //   share.jpg / share-en.jpg   1200×630，主視覺＋站台藍名稱條，給 og:image（JPG：Facebook 文件只列 JPEG/PNG/GIF）
@@ -129,22 +129,6 @@ const captures = {
     await b.eval(`(() => { const s = document.createElement('style'); s.textContent = '#globe-stage>*:not(canvas){visibility:hidden!important}'; document.head.append(s); })()`);
     // 地球會自轉：每 2.5 秒存一格，挑轉到亞洲的那張（記得同步 projects.mjs 的 width/cx/cy/r）
     for (let i = 0; i < 10; i++) { await sleep(2500); const f = join(tmpdir(), `og-globe-${i}.png`); await b.shot(f, { clip: await b.rect('#globe-stage') }); console.log(f); }
-  },
-  async opengsa(b) {
-    await b.viewport(1400, 1000, 1);
-    await b.goto('https://opengsa.mattye.dev/', 3000);
-    await b.eval(`(() => { const s = document.querySelector('#range-mode'); s.value = 'fit'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`); await sleep(1500);
-    console.log(await b.eval(`JSON.stringify((() => {
-      let today = null; const rows = [];
-      for (const plot of [...document.querySelectorAll('.gantt-row:not(.gantt-top) .gantt-plot')].slice(0, 40)) {
-        const P = plot.getBoundingClientRect(), rel = (e) => { const r = e.getBoundingClientRect(); return [+((r.x - P.x) / P.width).toFixed(4), +(r.width / P.width).toFixed(4)]; };
-        const t = plot.querySelector('[class*=today]'); if (t && today === null) { const [x, w] = rel(t); today = +(x + w / 2).toFixed(4); }
-        const row = [...plot.querySelectorAll('.gantt-bar, .gantt-marker.end')].map((e) => {
-          const c = e.className, [x, w] = rel(e);
-          return [c.includes('marker') ? 'end' : c.includes('baseline') ? 'base' : c.includes('notice') ? 'est' : 'bar', x, c.includes('marker') ? 0 : w]; });
-        if (row.length) rows.push(row);
-      } return { today, rows }; })())`));
-    console.log('↑ 挑近期、互不重複的 8 列貼回 projects.mjs 的 opengsa.args（window 設成這些長條的範圍）');
   },
 };
 

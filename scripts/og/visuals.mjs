@@ -93,26 +93,19 @@ export const visuals = {
     }).join(''), SURF);
   },
 
-  // 甘特圖：照 OpenGSA 實際畫面的長條樣式重畫（不含名稱與日期）
-  gantt(w, h, { rows, window: [a, b], today }) {
-    const W = w * 0.88, H = h * 0.84, x0 = (w - W) / 2, y0 = (h - H) / 2, rh = H / rows.length;
-    const X = (v) => x0 + (W * (v - a)) / (b - a);
-    let s = `<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#d97706" fill-opacity=".22"/></pattern></defs>`;
-    for (let i = 0; i <= 12; i++) s += `<line x1="${x0 + (W * i) / 12}" y1="${y0}" x2="${x0 + (W * i) / 12}" y2="${y0 + H}" stroke="${LINE}" stroke-width="1.5"/>`;
-    rows.forEach((row, r) => {
-      const cy = y0 + r * rh + rh / 2, bh = rh * 0.36;
-      s += `<line x1="${x0}" y1="${y0 + (r + 1) * rh}" x2="${x0 + W}" y2="${y0 + (r + 1) * rh}" stroke="${LINE}" stroke-width="1.5"/>`;
-      for (const [t, x, bw] of row) {
-        if (t === 'base') s += `<rect x="${X(x)}" y="${cy - bh}" width="${Math.max(6, (W * bw) / (b - a))}" height="${bh * 2}" rx="4" fill="${BLUE}" fill-opacity=".08" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 4"/>`;
-        if (t === 'est') s += `<rect x="${X(x)}" y="${cy - bh / 2}" width="${(W * bw) / (b - a)}" height="${bh}" rx="4" fill="url(#hatch)" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>`;
-        if (t === 'bar') s += `<rect x="${X(x)}" y="${cy - bh / 2}" width="${Math.max(8, (W * bw) / (b - a))}" height="${bh}" rx="4" fill="${BLUE}"/>`;
-        if (t === 'end') s += `<rect x="${X(x) - 3}" y="${cy - bh * 0.75}" width="6" height="${bh * 1.5}" rx="2" fill="${NAVY}"/>`;
-      }
-    });
-    s += `<line x1="${X(today)}" y1="${y0 - 6}" x2="${X(today)}" y2="${y0 + H}" stroke="#dc2626" stroke-width="4"/><rect x="${X(today) - 14}" y="${y0 - 16}" width="28" height="16" rx="3" fill="#dc2626"/>`;
-    return svg(w, h, s, '#ffffff');
+  // 三個圖示並排：學生（學士帽）、錢（硬幣）、研究（架上的學術海報）。每個畫在 100×100 的格子裡
+  studentMoneyResearch(w, h) {
+    const cap = `<path d="M22 47V68C22 78 78 78 78 68V47L50 60Z" fill="${NAVY}"/><path d="M50 20L96 41L50 62L4 41Z" fill="${BLUE}"/>
+      <path d="M50 41L88 47V70" fill="none" stroke="${AMBER}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="75" r="5.5" fill="${AMBER}"/>`;
+    const coin = `<circle cx="50" cy="50" r="40" fill="#f59e0b"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <text x="50" y="66" text-anchor="middle" font-size="45" font-weight="900" fill="#fff">$</text>`;
+    const poster = `<path d="M34 78L26 95M66 78L74 95" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <rect x="12" y="8" width="76" height="72" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="4"/><rect x="20" y="16" width="60" height="11" rx="2" fill="${BLUE}"/>
+      <path d="M22 38H44M22 48H44M22 58H44M22 68H37" stroke="#a9bdf0" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M57 71V56M66 71V46M75 71V36" stroke="${BLUE}" stroke-width="7"/>`;
+    const s = Math.min(h * 0.6, w * 0.25), gap = s * 0.3, x0 = (w - s * 3 - gap * 2) / 2, y = (h - s) / 2;
+    return svg(w, h, [cap, coin, poster].map((g, i) => `<g transform="translate(${x0 + i * (s + gap)} ${y}) scale(${s / 100})">${g}</g>`).join(''), SURF);
   },
-
   // 關鍵字直排當主視覺
   words(w, h, { words }) {
     const fs = Math.min((h * 0.8) / (words.length * 1.12), (w * 0.8) / Math.max(...words.map(em))), lh = fs * 1.12;

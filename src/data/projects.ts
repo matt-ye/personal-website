@@ -157,7 +157,7 @@ export const projects: Project[] = [
     url: 'https://opengsa.mattye.dev',
     internal: false,
     kind: 'tools',
-    image: projectImage('opengsa', '甘特圖：多列藍色申請期間長條與截止標記，右側一條紅色今天線', 'A Gantt chart: rows of blue application windows with deadline marks and a red today line'),
+    image: projectImage('opengsa', '三個圖示：學士帽、硬幣、研究海報', 'Three icons: a graduation cap, a coin, and a research poster'),
   },
 ];
 

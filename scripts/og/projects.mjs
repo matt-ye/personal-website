@@ -53,25 +53,10 @@ export const ogProjects = [
     args: { file: 'scripts/og/assets/exposome-globe.webp', width: 1168, cx: 585, cy: 462, r: 430 },
   },
   {
-    // opengsa.mattye.dev 甘特圖（時間範圍「涵蓋所有已知日期」），2026-12-16 擷取前 40 列中落在近期的 8 列：
-    // 長條相對位置與種類照實際畫面（bar 申請期間、base 往年底帶、est 估計區間、end 截止標記），
-    // 不畫名稱與日期。`--capture opengsa` 會印出新的資料
-    slug: 'opengsa', visual: 'gantt', title: 'OpenGSA 碩博士獎助資訊',
-    args: {
-      window: [0.64, 0.95], today: 0.936,
-      rows: [
-        [['est', 0.8614, 0.0243], ['end', 0.8825, 0]],
-        [['base', 0.8089, 0.0133], ['bar', 0.8097, 0.0157], ['end', 0.8222, 0]],
-        [['bar', 0.7338, 0.1903], ['end', 0.9209, 0]],
-        [['bar', 0.7917, 0.0204], ['end', 0.8089, 0]],
-        [['base', 0.6742, 0.0532], ['bar', 0.6633, 0.0595], ['end', 0.7197, 0]],
-        [['bar', 0.8309, 0.0438], ['end', 0.8716, 0]],
-        [['est', 0.7032, 0.0243]],
-        [['bar', 0.7807, 0.0478], ['end', 0.8254, 0]],
-      ],
-    },
-    // 備選：網站品牌副標的三個字（頁面原文 "Grant Scholarships Award"）
-    alternates: [{ name: 'words', visual: 'words', args: { words: ['Grant', 'Scholarships', 'Award'] } }],
+    // 學生、錢、研究三個圖示：說明這個工具給誰用、做什麼（owner 指定，2026-12-16）
+    slug: 'opengsa', visual: 'studentMoneyResearch', title: 'OpenGSA 碩博士獎助資訊', args: {},
+    // 備選：純文字版
+    alternates: [{ name: 'words', visual: 'words', args: { words: ['Grants', 'Scholarships', 'Awards'] } }],
   },
   {
     // src/data/agentSkills.ts 三個 skill 的 slug
