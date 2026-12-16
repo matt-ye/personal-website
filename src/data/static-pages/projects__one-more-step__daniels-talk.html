@@ -67,27 +67,12 @@
 .evp-dn .formula-card--lead .formula-card__eq { color: var(--lead-fg); }
 .evp-dn .formula-card--leg  .formula-card__eq { color: var(--leg-fg); }
 .evp-dn .formula-card__zh { font-size: .82rem; color: var(--on-surface-variant); }
-.evp-dn .accordion { display: flex; flex-direction: column; gap: 10px; }
-.evp-dn .accordion-item { background: var(--surface-container); border-radius: 8px; border: 1px solid var(--outline-variant); overflow: hidden; }
-.evp-dn .accordion-btn { width: 100%; border: none; background: transparent; padding: 16px 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; font: inherit; color: var(--on-surface); }
-.evp-dn .accordion-btn:hover { background: var(--surface-container-high); }
-.evp-dn .accordion-btn__dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
-.evp-dn .accordion-btn--perf .accordion-btn__dot { background: var(--perf-icon); }
-.evp-dn .accordion-btn--net  .accordion-btn__dot { background: var(--net-icon); }
-.evp-dn .accordion-btn--lead .accordion-btn__dot { background: var(--lead-icon); }
-.evp-dn .accordion-btn--leg  .accordion-btn__dot { background: var(--leg-icon); }
-.evp-dn .accordion-btn__label { flex: 1; font-size: .97rem; font-weight: 600; }
-.evp-dn .accordion-btn__chevron { color: var(--on-surface-variant); }
-.evp-dn .accordion-item.open .accordion-btn__chevron { transform: rotate(180deg); }
-.evp-dn .accordion-body { max-height: 0; overflow: hidden; }
-.evp-dn .accordion-item.open .accordion-body { max-height: 2400px; }
-.evp-dn .accordion-content { padding: 4px 18px 20px; color: var(--on-surface-variant); line-height: 1.8; font-size: .92rem; }
-.evp-dn .accordion-content p { margin-bottom: 12px; }
-.evp-dn .accordion-content p:last-child { margin-bottom: 0; }
-.evp-dn .accordion-content strong { color: var(--on-surface); font-weight: 600; }
-.evp-dn .callout { background: var(--surface-container-high); border-radius: 8px; padding: 13px 16px; margin: 14px 0; border: 1px solid var(--primary); font-size: .9rem; line-height: 1.7; }
-.evp-dn .tags-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-.evp-dn .acc-tag { background: var(--secondary-container); color: var(--on-secondary-container); border-radius: 8px; padding: 3px 10px; font-size: .77rem; font-weight: 600; }
+.evp-dn .dn-article h3 { font-size: 1.2rem; line-height: 1.4; margin: 36px 0 12px; }
+.evp-dn .dn-article h3:first-child { margin-top: 0; }
+.evp-dn :is(.dn-article, .hero__intro) p { line-height: 1.85; margin: 0 0 16px; }
+.evp-dn .hero__intro p:last-child { margin-bottom: 0; }
+.evp-dn .dn-article ol { margin: 0 0 16px; padding-left: 1.5em; line-height: 1.85; }
+.evp-dn .dn-article a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .evp-dn .bvl-box { background: var(--surface-container-high); border-radius: 8px; overflow: hidden; margin: 14px 0; }
 .evp-dn .bvl-compare { display: grid; grid-template-columns: 1fr 1fr; }
 .evp-dn .bvl-col { padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; }
@@ -97,8 +82,6 @@
 .evp-dn .bvl-col--leader .bvl-col__title { color: var(--color-good); }
 .evp-dn .bvl-col__item { font-size: .8rem; color: var(--on-surface-variant); display: flex; align-items: flex-start; gap: 6px; }
 .evp-dn .bvl-col__item::before { content: '•'; flex: 0 0 auto; }
-.evp-dn .stat-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--tertiary-container); color: var(--on-tertiary-container); border-radius: 8px; padding: 4px 10px; font-size: .77rem; font-weight: 600; margin: 6px 4px 4px 0; }
-.evp-dn .stat-chip .material-symbols-rounded { font-size: 15px; }
 .evp-dn .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .evp-dn .tip-card { background: var(--surface-container); border-radius: 8px; padding: 22px; border: 1px solid var(--outline-variant); display: flex; flex-direction: column; gap: 10px; }
 .evp-dn .tip-card__num { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; font-size: .95rem; font-weight: 700; flex: 0 0 auto; }
@@ -181,7 +164,7 @@
 
 <div class="evp-page">
 
-  <div class="hero__intro" data-i18n-html="heroIntro">各位好，我是 SLC 的淨維！很高興這次能在課程中，聽到<strong>康寧科技大中華區總裁 曾崇凱 Daniel</strong>，和我們分享他在康寧 23 年的職涯，以及 AI 無法取代的 Soft Skill。Daniel 將職涯分成三加一階段以英文單字總結，並給出<strong>四條公式</strong>統整影響各階段的因素，這四條公式共同組成人的<strong>才幹（Competence）</strong>。</div>
+  <div class="hero__intro" data-i18n-html="heroIntro"><p>各位好，我是SLC的淨維！很高興這次能在課程中，聽到<strong>康寧科技大中華區總裁 曾崇凱 Daniel</strong>，和我們分享他在康寧23年的職涯，以及AI無法取代的Soft Skill。這篇文章中我會綜整Daniel的分享，也補充我想額外補充給大家的資源和知識點。</p><p>Daniel 將他過去的職涯分成三加一階段以英文單字總結，並給我們<strong>四條公式</strong>統整影響著各階段的因素，而這四條公式共同組成人的<strong>才幹 (Competence)</strong>。</p></div>
 
   <!-- Section 1: 才幹四公式 -->
   <section class="section" id="formulas">
@@ -191,7 +174,6 @@
         <span data-i18n="sec1Label">核心架構</span>
       </div>
       <h2 class="section-title" data-i18n="sec1Title">才幹四公式</h2>
-      <p class="section-desc" data-i18n="sec1Desc">Daniel 用四個英文單詞，提煉了從個人績效到留下傳承的完整職涯框架。這四條公式共同組成才幹（Competence）。</p>
     </div>
     <div class="formulas-grid">
       <div class="formula-card formula-card--perf">
@@ -229,49 +211,18 @@
         <span data-i18n="sec2Label">逐章解讀</span>
       </div>
       <h2 class="section-title" data-i18n="sec2Title">深度解說</h2>
-      <p class="section-desc" data-i18n="sec2Desc">點擊每個公式展開詳細說明，包含 Daniel 的故事、延伸概念，以及編者補充的資源。</p>
     </div>
-    <div class="accordion">
-      <div class="accordion-item open">
-        <button class="accordion-btn accordion-btn--perf" type="button">
-          <span class="accordion-btn__dot"></span>
-          <span class="accordion-btn__label" data-i18n="acc1Title">Performance — 個人績效</span>
-          <span class="material-symbols-rounded accordion-btn__chevron" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-content" data-i18n-html="acc1Body"><p>提升個人工作表現，要<strong>對齊主管的目標願景（Alignment）</strong>，<strong>提早思考可能的問題和解方（Initiation）</strong>，而這些能<strong>提升個人能見度（Visibility）</strong>，讓自己成為被拔擢的人選。</p><div class="callout">💡 Daniel 觀察，下屬最常遇到的困難是缺乏「換位思考」與「同理心」。EMBA 學長郭家齊的著作《至少努力當上主管一次吧》提供了培養「老闆思維」的方法——讓自己的努力更接近老闆的需求。</div><p>每一次的工作成果，會逐漸在老闆心中的<strong>信用存摺</strong>累積，也正是未來拔擢自己的依據。</p><div class="tags-row"><span class="acc-tag">老闆思維</span><span class="acc-tag">Alignment</span><span class="acc-tag">Initiation</span><span class="acc-tag">Visibility</span></div></div>
-        </div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-btn accordion-btn--net" type="button">
-          <span class="accordion-btn__dot"></span>
-          <span class="accordion-btn__label" data-i18n="acc2Title">Networking — 人脈經營</span>
-          <span class="material-symbols-rounded accordion-btn__chevron" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-content" data-i18n-html="acc2Body"><p>在工作上個人常不只一位需要匯報的上司，要<strong>針對不同上司的特質（Targeted Audience）</strong>，採用<strong>適切的方式（Right Engagement）</strong>，並以<strong>真誠的心態互動（Sincerity）</strong>。</p><div class="callout">☕ Daniel 的小故事：他從和主管一起買杯咖啡的機會，了解對方對咖啡的偏好，並在隔天回送對方點的咖啡。從這些日常小地方開始觀察他人的習慣，能讓主管留下印象。</div><p>Daniel 建議以 <strong>DISC 人格測驗</strong>了解自己的特質，並推測對方特質後選擇適當的溝通模式。<strong>PAC 溝通模型</strong>（Parents / Adults / Child）也能幫助我們判斷當前溝通情境，調整自己的回應，達到對雙方都有利的結果。</p><div class="tags-row"><span class="acc-tag">DISC</span><span class="acc-tag">PAC 溝通模型</span><span class="acc-tag">Targeted Audience</span><span class="acc-tag">Sincerity</span></div></div>
-        </div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-btn accordion-btn--lead" type="button">
-          <span class="accordion-btn__dot"></span>
-          <span class="accordion-btn__label" data-i18n="acc3Title">Leadership — 領導力</span>
-          <span class="material-symbols-rounded accordion-btn__chevron" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-content" data-i18n-html="acc3Body"><p>身為主管面對工作可能的失誤與風險時，要<strong>和下屬與同事一起承擔責任（Carry Responsibility）</strong>。在工作成果良好時，<strong>依照貢獻給予認可和獎勵（Share Credibility）</strong>。在績效與薪資之外，還要看見每個人的狀況，給予適切的協助和關懷（<strong>Personal Touch</strong>）。</p><p>Daniel 提到 <strong>Power 和 Influence</strong> 的差別：只有在直屬的上下關係中可以稍微使用 Power 給予指令；在面對其他部門、朋友或是家庭時，應以 Influence 的方式帶領他人。</p><div class="bvl-box"><div class="bvl-compare"><div class="bvl-col bvl-col--boss"><div class="bvl-col__title">Boss 👆</div><div class="bvl-col__item">坐在巨石上發號施令</div><div class="bvl-col__item">由員工拖著他前進</div><div class="bvl-col__item">以 Power 驅動行動</div></div><div class="bvl-col bvl-col--leader"><div class="bvl-col__title">Leader 🫱</div><div class="bvl-col__item">站在隊伍最前頭</div><div class="bvl-col__item">和員工們一起拖著巨石</div><div class="bvl-col__item">以 Influence 啟發追隨</div></div></div></div><span class="stat-chip"><span class="material-symbols-rounded" aria-hidden="true">play_circle</span>Simon Sinek TED Talk · 2,211 萬次觀看 · 2014</span><div class="tags-row"><span class="acc-tag">Power vs Influence</span><span class="acc-tag">Carry Responsibility</span><span class="acc-tag">Personal Touch</span></div></div>
-        </div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-btn accordion-btn--leg" type="button">
-          <span class="accordion-btn__dot"></span>
-          <span class="accordion-btn__label" data-i18n="acc4Title">Legacy — 傳承</span>
-          <span class="material-symbols-rounded accordion-btn__chevron" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-content" data-i18n-html="acc4Body"><p>從台灣區總經理到大中華區總裁，對 Daniel 而言是巨大的挑戰。他認為面對這樣的改變，應該：<strong>接受他（Accept the change）→ 放下他（Move On）→ 處理他（Create New Chapter）</strong>，才能達成自己的願景。</p><div class="callout">🧭 Daniel 的北極星問題：「10 年後，你想成為什麼樣的你？你的決定會讓你離 10 年後的你更遠還是更近？」這呼應了三個問題：我是誰？我要去哪？要怎麼去？</div><p>這些概念與美國教授 <strong>Joseph Campbell</strong> 提出的英雄旅程（Hero's Journey）高度吻合：英雄脫離日常 → 得到新力量取得勝利 → 帶著新能力歸來，與同胞分享成果。這個模型後來被廣泛應用於心理諮商。</p><p>每一次面對新挑戰，就像開啟新一輪英雄之旅。每次完成旅程，累積的能力將形成我們獨特的價值與個人品牌。</p><div class="tags-row"><span class="acc-tag">北極星</span><span class="acc-tag">Hero's Journey</span><span class="acc-tag">Accept the Change</span><span class="acc-tag">Create New Chapter</span></div></div>
-        </div>
-      </div>
+    <div class="dn-article">
+      <h3 data-i18n="acc1Title">Performance — 個人績效</h3>
+      <div data-i18n-html="acc1Body"><p>由提升個人工作表現 (Performance) 開始，要對齊主管的目標願景 (Alignment)，提早思考可能的問題和解方 (Initiation)，而這些能提升個人能見度 (Visibility)，讓自己成為被拔擢的人選。</p><p>在午餐交流會之前，我詢問Daniel一個我很好奇的問題：「在過去您培養後進時，他們最常遇到的困難是什麼？」。Daniel回答，是缺乏「換位思考」與「同理心」，他也補充這是希望員工能具備和他相近的思維決策模式。</p><p>從Daniel的分享，我聯想到EMBA學長郭家齊的著作<a href="#readings">《至少努力當上主管一次吧》</a>。這本書中提到多種讓我們能跳出當前任務，站在老闆角度去理解指派此任務的原因，開始培養「老闆思維」。當我們具備老闆思維，我們所做的努力與成果會更接近老闆的需求，而我們每一次的工作成果，會逐漸在老闆心中的信用存摺累積，也正是未來拔擢自己的依據。</p><p>而這裡最常有的困惑便是「我又不是老闆，怎麼知道他怎麼想？」，這個問題除了從與主管的頻繁互動和提問中學習外，也能從學長的書中得到解答。</p></div>
+      <h3 data-i18n="acc2Title">Networking — 人脈經營</h3>
+      <div data-i18n-html="acc2Body"><p>接下來是經營人脈 (Networking)。在工作上個人常不只一位需要匯報工作狀況的上司，要能針對不同上司的特質 (Targeted Audience)，採用適切的方式 (Right Engagement)，並以真誠的心態互動 (Sincerity)，是對人、對事又對心成功經營人脈的關鍵。</p><p>Daniel分享他從和主管一起買杯咖啡的機會，了解對方對咖啡的偏好，並在隔天回送對方點的咖啡。從這些日常的小地方開始觀察他人的習慣，能讓主管留下印象，也是展現自己有潛力能理解主管思考和決策模式的機會。</p><p>而針對Networking，現場同學們最常有的問題是「我要如何知道對方的特質，還有應該用什麼方法去溝通？」。Daniel提到能從<a href="#readings">DISC人格測驗</a>去了解自己的特質，還有推測對方特質後，選擇適當的溝通模式。而另一個在溝通上常用的<a href="#readings">PAC模型</a>，也能幫助我們發現當前溝通情境，並調整自己在情境中應該如何回應，才能達到對雙方都有利的結果。</p></div>
+      <h3 data-i18n="acc3Title">Leadership — 領導力</h3>
+      <div data-i18n-html="acc3Body"><p>而後是領導力 (Leadership)。身為主管在面對工作上可能的失誤與風險時，要和下屬與同事一起承擔責任 (Carry Responsibility)。在工作成果良好時，能依照貢獻給予團隊成員認可和獎勵 (Share Credibility)。而且在工作績效、薪資和配股獎勵之外，還是要回到人本，看見每一個人的狀況和可能面對的困境，給予適切的協助和關懷 (Personal Touch)。這些努力，才是在團隊中讓他人願意「挺你」的關鍵。</p><p>這段落中Daniel 提到了 Power 和 Influence的差別和使用的時機。Daniel 建議只有在直屬的上下關係中可以稍微使用Power給予指令；在面對其他部門、朋友或是家庭時，應該以Influence的方式來帶領他人。</p><p>這裡我聯想到一個流傳甚廣的網路迷因圖<a href="https://www.memedroid.com/memes/detail/543652" target="_blank" rel="noopener">《Boss Leader》</a>。Boss 像是坐在一顆巨石上發號施令，由所有的員工拖著他前進；而Leader是站在隊伍最前頭，和員工們一起拖著巨石前進。</p><div class="bvl-box"><div class="bvl-compare"><div class="bvl-col bvl-col--boss"><div class="bvl-col__title">Boss 👆</div><div class="bvl-col__item">坐在巨石上發號施令</div><div class="bvl-col__item">由員工拖著他前進</div><div class="bvl-col__item">以 Power 驅動行動</div></div><div class="bvl-col bvl-col--leader"><div class="bvl-col__title">Leader 🫱</div><div class="bvl-col__item">站在隊伍最前頭</div><div class="bvl-col__item">和員工們一起拖著巨石</div><div class="bvl-col__item">以 Influence 啟發追隨</div></div></div></div><p>這裡推薦 Simon Sinek 的 TED Talk <a href="https://www.youtube.com/watch?v=lmyZMtPVodo" target="_blank" rel="noopener">《Why good leaders make you feel safe》</a>，討論了Leader如何進行讓員工們「挺他」的決策。希望我們都能成為身體力行的Leader，讓下屬願意跟著自己前進。</p></div>
+      <h3 data-i18n="acc4Title">Legacy — 傳承</h3>
+      <div data-i18n-html="acc4Body"><p>Daniel 最後以Legacy代表了當前發展中的偉業。從台灣區總經理到大中華區總裁，對他而言也是巨大的挑戰，Daniel 認為面對這樣的改變，應該接受當下發生的事 (接受他-Accept the change)，放下對這些事件的懼怕和懷疑 (放下他-Move On)，並開始處理這些事帶來的變化 (處理他-Create New Chapter)，才能達成自己的願景。</p><p>聽到這段，讓我想起演講最前段Daniel分享主管曾問他：「10年後，你想成為什麼樣的你？你的決定會讓你離10年後的你更遠還是更近？」。這些問題幫助Daniel釐清自己真正應該要採取的行動，也連結到本次演講中Daniel提到的三個問題：</p><ol><li>我是誰？(Who am I?)</li><li>我要去哪？(Where am I going?)</li><li>要怎麼去？(How to go?)</li></ol><p>這也呼應到William老師在課堂中對大家的提問：「我們是在跑馬拉松，還是在航海？」以及接續的問題：</p><ol><li>我們能知道什麼？(What can we know?)</li><li>我們該做什麼？(What ought we to do?)</li><li>我們可以期盼什麼？(What may we hope?)</li></ol></div>
+      <h3 data-i18n="acc5Title">北極星與英雄之旅</h3>
+      <div data-i18n-html="acc5Body"><p>這些問題能幫助我們，找出為人生導航的北極星 (Northstar)，開始能用更高的視野檢視當前的自己。在沒有北極星時，若只看見當下，遇到的障礙是挫折，讓人失去動力。但若有北極星作為長遠目標，遇到的障礙變成了一次次學習的機會，能讓自己成長茁壯。</p><p>而這些概念與電影、小說、漫畫中常見的英雄之旅 (Hero's Journey) 模型非常吻合。英雄之旅由美國Joseph Campbell教授，分析了各文化中流傳的神話後提出一個共通的故事模型：「英雄脫離日常，冒險進入非常世界—得到新力量並取得勝利—英雄帶著新能力從冒險中歸來，並與他的同胞分享成果」。這樣的故事模型後來被廣泛應用於心理諮商，用來幫助人將自己當前面對的問題，比喻成故事中的困境，從不同的敘事角度重新檢視當下，並從中思考全新面對問題的方法。</p><p>推薦大家觀看TED-Ed 影片 <a href="https://www.youtube.com/watch?v=Hhk4N9A0oCA" target="_blank" rel="noopener">《What Makes a Hero?》</a>，並嘗試思考自己現在正在故事中的哪一個階段？而自己又將從這次的冒險中獲得什麼樣的收穫？</p><p>這些問題也與創造個人價值 (Value) 或個人品牌 (Brand yourself) 息息相關。當我們每一次面對新挑戰，就像是開啟新一輪英雄之旅。每一次，面對達成目標的差距 (Gap)，我們都要再次自問：我是誰、我要去哪、該怎麼做。每一次完成挑戰、完成一次旅程，我們會從中獲得新的能力。而這些我們曾面對的挑戰，以及獲得的能力，將逐漸累積，形成我們的價值。我們獨特的價值，源自於獨特的經歷和能力組合，讓他人「在處理某事時，會想到自己」。</p></div>
     </div>
   </section>
 
@@ -283,29 +234,28 @@
         <span data-i18n="sec3Label">實用技巧</span>
       </div>
       <h2 class="section-title" data-i18n="sec3Title">三大演講技巧</h2>
-      <p class="section-desc" data-i18n="sec3Desc">編者觀察 Daniel 演講後整理的三個實用技巧，希望大家能利用這些技巧優化簡報和短講。</p>
+      <p class="section-desc" data-i18n="sec3Desc">最後，我想從這次Daniel的演講中，分享我觀察到的實用演講技巧，希望大家也能利用這些技巧優化簡報和短講：</p>
     </div>
     <div class="tips-grid">
       <div class="tip-card">
         <div class="tip-card__num">1</div>
         <div class="tip-card__title" data-i18n="tip1Title">關鍵字</div>
         <div class="tip-card__sub"   data-i18n="tip1Sub">Key Word — 濃縮概念</div>
-        <div class="tip-card__desc"  data-i18n="tip1Desc">將複雜繁瑣的概念，濃縮為一個單詞，再逐一闡述。人類傾向把複雜的概念簡化，來降低認知負擔並幫助快速決策。</div>
-        <div class="tip-card__example" data-i18n="tip1Example">例：Daniel 將職涯四個階段各用一個英文單詞概括，讓聽眾先掌握演講骨幹，再逐漸將枝葉補齊。</div>
+        <div class="tip-card__desc"  data-i18n="tip1Desc">將複雜繁瑣的概念，濃縮為一個單詞，再逐一闡述。人類傾向把複雜的概念簡化，來降低認知負擔並幫助快速決策。較少的詞彙能讓聽眾先掌握演講骨幹，再逐漸依照後續內容將枝葉補齊。</div>
+        <div class="tip-card__example" data-i18n="tip1Example">例：Daniel 將職涯四個階段各用一個英文單詞概括。</div>
       </div>
       <div class="tip-card">
         <div class="tip-card__num">2</div>
         <div class="tip-card__title" data-i18n="tip2Title">三數法則</div>
         <div class="tip-card__sub"   data-i18n="tip2Sub">Rule of 3 — 組塊記憶</div>
-        <div class="tip-card__desc"  data-i18n="tip2Desc">將想要論述的概念，以三為單位進行組合，設計口訣或諧音梗。人腦傾向以組塊（Chunking）方式記憶。</div>
-        <div class="tip-card__example" data-i18n="tip2Example">例：手機號碼 09XX-XXX-XXX 就是三的分組；Daniel 的「接受他、放下他、處理他」也是。</div>
+        <div class="tip-card__desc"  data-i18n="tip2Desc">將想要論述的概念，以三為單位進行組合，設計口訣或諧音梗。人類傾向以組塊 (Chunking) 的方式來記憶，像是：手機號碼 09XX-XXX-XXX、三字經等等案例。</div>
+        <div class="tip-card__example" data-i18n="tip2Example">例：Daniel 的「接受他、放下他、處理他」。</div>
       </div>
       <div class="tip-card">
         <div class="tip-card__num">3</div>
         <div class="tip-card__title" data-i18n="tip3Title">短講結構</div>
         <div class="tip-card__sub"   data-i18n="tip3Sub">過去 ｜ 現在 ｜ 未來</div>
-        <div class="tip-card__desc"  data-i18n="tip3Desc">利用「過去 → 現在 → 未來」三段式結構，向主管快速匯報工作，也適用於自我介紹。是 Networking 中常用的模式。</div>
-        <div class="tip-card__example" data-i18n="tip3Example">例：「上周做了 X；這周正在 Y；下周將要 Z，需要 A 協助。」</div>
+        <div class="tip-card__desc"  data-i18n="tip3Desc">Daniel利用此結構向主管快速匯報工作（上周做了…；這周正在…；下周將要…，需要…協助），這樣的結構也適用在自我介紹（我曾是…；現在是…；未來要…），是Networking中常用的模式。</div>
       </div>
     </div>
   </section>
@@ -319,7 +269,7 @@
       </div>
       <h2 class="section-title" data-i18n="sec4Title">延伸閱讀</h2>
     </div>
-    <div class="readings-grid" id="readingsGrid"><a class="reading-item" href="https://www.books.com.tw/booksComment/getCommemt/E050158862" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">menu_book</span><div class="reading-item__body"><div class="reading-item__title">《至少努力當上主管一次吧》— 博客來讀者書評</div><div class="reading-item__desc">培養「老闆思維」，從下屬角度理解主管的決策邏輯</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.managertoday.com.tw/glossary/view/183" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">psychology</span><div class="reading-item__body"><div class="reading-item__title">DISC 人格行為模式分析 — 經理人</div><div class="reading-item__desc">簡單測驗，秒懂 4 種性格模式和個性特質</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.gamify-urlife.tw/pac%e6%ba%9d%e9%80%9a%e5%88%86%e6%9e%90%e6%b8%ac%e9%a9%97/" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">PAC 溝通分析測驗 — 宇教泥樂</div><div class="reading-item__desc">判斷當下對話狀態（父母、成人、兒童）的好用工具</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.youtube.com/watch?v=lmyZMtPVodo" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">play_circle</span><div class="reading-item__body"><div class="reading-item__title">Why Good Leaders Make You Feel Safe — Simon Sinek TED Talk</div><div class="reading-item__desc">2,211 萬次觀看 · 2014 · 探討 Leader 如何讓員工願意「挺他」</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.youtube.com/watch?v=Hhk4N9A0oCA" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">auto_stories</span><div class="reading-item__body"><div class="reading-item__title">英雄旅程 — What Makes a Hero? TED-Ed</div><div class="reading-item__desc">Joseph Campbell 英雄旅程模型的動畫解說</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://zh.wikipedia.org/wiki/%E8%8B%B1%E9%9B%84%E6%97%85%E7%A8%8B" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">language</span><div class="reading-item__body"><div class="reading-item__title">英雄旅程 — 維基百科</div><div class="reading-item__desc">Joseph Campbell 英雄旅程理論與各文化神話共通模型的完整介紹</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a></div>
+    <div class="readings-grid" id="readingsGrid"><a class="reading-item" href="https://www.books.com.tw/booksComment/getCommemt/E050158862" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">menu_book</span><div class="reading-item__body"><div class="reading-item__title">《至少努力當上主管一次吧》— 博客來讀者書評</div><div class="reading-item__desc">培養「老闆思維」，從下屬角度理解主管的決策邏輯</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.managertoday.com.tw/glossary/view/183" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">psychology</span><div class="reading-item__body"><div class="reading-item__title">DISC 人格行為模式分析 — 經理人</div><div class="reading-item__desc">簡單測驗，秒懂 4 種性格模式和個性特質</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://newsveg.tw/blog/75175" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">psychology</span><div class="reading-item__body"><div class="reading-item__title">DiSC是什麼？剖析4大性格特質，提升職場與人際關係的溝通！ — 生鮮時書</div><div class="reading-item__desc">Dominance（支配）、Influence（影響）、Steady（穩健）、Compliance（服從）</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.gamify-urlife.tw/pac%e6%ba%9d%e9%80%9a%e5%88%86%e6%9e%90%e6%b8%ac%e9%a9%97/" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">PAC 溝通分析測驗 — 宇教泥樂</div><div class="reading-item__desc">判斷當下對話狀態（父母、成人、兒童）的好用工具</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.bnext.com.tw/article/24738/BN-ARTICLE-24738" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">順著對方的個性說話，溝通才能順暢有效 — 數位時代</div><div class="reading-item__desc">PAC (Parents, Adults, Child) 溝通模型</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://ai.bnext.com.tw/answer/pac%E6%A8%A1%E5%9E%8B%E4%B8%AD-4-354718" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">PAC模型中的「父母」、「成人」和「兒童」分別代表什麼樣的溝通角色？ — 數位時代</div><div class="reading-item__desc">PAC 三種溝通角色</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://pansci.asia/archives/79199" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">從溝通分析學派談有效的溝通 — PanSci 泛科學</div><div class="reading-item__desc">溝通分析學派</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://huangleon.com/blog/transactional-analysis" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">判斷當下對話狀態的好用工具：溝通分析 Transactional Analysis</div><div class="reading-item__desc">溝通分析</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://wiki.mbalib.com/zh-tw/%E4%BC%AF%E6%81%A9%E7%9A%84PAC%E4%BA%BA%E6%A0%BC%E7%BB%93%E6%9E%84%E7%90%86%E8%AE%BA" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">forum</span><div class="reading-item__body"><div class="reading-item__title">伯恩的PAC人格結構理論 — MBA智庫百科</div><div class="reading-item__desc">PAC 人格結構理論</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.memedroid.com/memes/detail/543652" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">image</span><div class="reading-item__body"><div class="reading-item__title">Boss Leader 迷因圖 — ryan-the-great，2013-08-20</div><div class="reading-item__desc">文中提到的迷因圖</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.youtube.com/watch?v=lmyZMtPVodo" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">play_circle</span><div class="reading-item__body"><div class="reading-item__title">Why Good Leaders Make You Feel Safe — Simon Sinek TED Talk</div><div class="reading-item__desc">2,211 萬次觀看 · 2014 · 探討 Leader 如何讓員工願意「挺他」</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://www.youtube.com/watch?v=Hhk4N9A0oCA" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">auto_stories</span><div class="reading-item__body"><div class="reading-item__title">英雄旅程 — What Makes a Hero? TED-Ed</div><div class="reading-item__desc">Joseph Campbell 英雄旅程模型的動畫解說</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a><a class="reading-item" href="https://zh.wikipedia.org/wiki/%E8%8B%B1%E9%9B%84%E6%97%85%E7%A8%8B" target="_blank" rel="noopener"><span class="material-symbols-rounded reading-item__icon" aria-hidden="true">language</span><div class="reading-item__body"><div class="reading-item__title">英雄旅程 — 維基百科</div><div class="reading-item__desc">Joseph Campbell 英雄旅程理論與各文化神話共通模型的完整介紹</div></div><span class="material-symbols-rounded reading-item__ext" aria-hidden="true">open_in_new</span></a></div>
   </section>
 
   <!-- Section 5: 總表 -->
@@ -395,35 +345,34 @@
       heroSubtitle: "整理康寧科技大中華區總裁 曾崇凱 Daniel 的演講精華，以及AI無法取代的 Soft Skill",
       metaAuthor:   "文 / 葉淨維 Ching-Wei Ye",
       metaSpeaker:  "講者：曾崇凱 Daniel（康寧科技大中華區總裁）",
-      heroIntro:    "各位好，我是 SLC 的淨維！很高興這次能在課程中，聽到<strong>康寧科技大中華區總裁 曾崇凱 Daniel</strong>，和我們分享他在康寧 23 年的職涯，以及 AI 無法取代的 Soft Skill。Daniel 將職涯分成三加一階段以英文單字總結，並給出<strong>四條公式</strong>統整影響各階段的因素，這四條公式共同組成人的<strong>才幹（Competence）</strong>。",
+      heroIntro:"<p>各位好，我是SLC的淨維！很高興這次能在課程中，聽到<strong>康寧科技大中華區總裁 曾崇凱 Daniel</strong>，和我們分享他在康寧23年的職涯，以及AI無法取代的Soft Skill。這篇文章中我會綜整Daniel的分享，也補充我想額外補充給大家的資源和知識點。</p><p>Daniel 將他過去的職涯分成三加一階段以英文單字總結，並給我們<strong>四條公式</strong>統整影響著各階段的因素，而這四條公式共同組成人的<strong>才幹 (Competence)</strong>。</p>",
       tab1:"才幹公式", tab2:"深度解說", tab3:"演講技巧", tab4:"延伸閱讀", tab5:"總表", tab6:"測驗",
       sec1Label:"核心架構", sec1Title:"才幹四公式",
-      sec1Desc:"Daniel 用四個英文單詞，提煉了從個人績效到留下傳承的完整職涯框架。這四條公式共同組成才幹（Competence）。",
       fPerfName:"個人績效", fPerfZh:"對齊目標 × 主動提案 × 提升能見度",
       fNetName: "人脈經營", fNetZh: "了解對象 × 適切互動 × 真誠以待",
       fLeadName:"領導力",   fLeadZh:"承擔責任 × 分享功勞 × 人本關懷",
       fLegName: "傳承",     fLegZh: "接受改變 × 放下懷疑 × 開創新章",
       sec2Label:"逐章解讀", sec2Title:"深度解說",
-      sec2Desc:"點擊每個公式展開詳細說明，包含 Daniel 的故事、延伸概念，以及編者補充的資源。",
       acc1Title:"Performance — 個人績效",
-      acc1Body:'<p>提升個人工作表現，要<strong>對齊主管的目標願景（Alignment）</strong>，<strong>提早思考可能的問題和解方（Initiation）</strong>，而這些能<strong>提升個人能見度（Visibility）</strong>，讓自己成為被拔擢的人選。</p><div class="callout">💡 Daniel 觀察，下屬最常遇到的困難是缺乏「換位思考」與「同理心」。EMBA 學長郭家齊的著作《至少努力當上主管一次吧》提供了培養「老闆思維」的方法——讓自己的努力更接近老闆的需求。</div><p>每一次的工作成果，會逐漸在老闆心中的<strong>信用存摺</strong>累積，也正是未來拔擢自己的依據。</p><div class="tags-row"><span class="acc-tag">老闆思維</span><span class="acc-tag">Alignment</span><span class="acc-tag">Initiation</span><span class="acc-tag">Visibility</span></div>',
+      acc1Body:"<p>由提升個人工作表現 (Performance) 開始，要對齊主管的目標願景 (Alignment)，提早思考可能的問題和解方 (Initiation)，而這些能提升個人能見度 (Visibility)，讓自己成為被拔擢的人選。</p><p>在午餐交流會之前，我詢問Daniel一個我很好奇的問題：「在過去您培養後進時，他們最常遇到的困難是什麼？」。Daniel回答，是缺乏「換位思考」與「同理心」，他也補充這是希望員工能具備和他相近的思維決策模式。</p><p>從Daniel的分享，我聯想到EMBA學長郭家齊的著作<a href=\"#readings\">《至少努力當上主管一次吧》</a>。這本書中提到多種讓我們能跳出當前任務，站在老闆角度去理解指派此任務的原因，開始培養「老闆思維」。當我們具備老闆思維，我們所做的努力與成果會更接近老闆的需求，而我們每一次的工作成果，會逐漸在老闆心中的信用存摺累積，也正是未來拔擢自己的依據。</p><p>而這裡最常有的困惑便是「我又不是老闆，怎麼知道他怎麼想？」，這個問題除了從與主管的頻繁互動和提問中學習外，也能從學長的書中得到解答。</p>",
       acc2Title:"Networking — 人脈經營",
-      acc2Body:'<p>在工作上個人常不只一位需要匯報的上司，要<strong>針對不同上司的特質（Targeted Audience）</strong>，採用<strong>適切的方式（Right Engagement）</strong>，並以<strong>真誠的心態互動（Sincerity）</strong>。</p><div class="callout">☕ Daniel 的小故事：他從和主管一起買杯咖啡的機會，了解對方對咖啡的偏好，並在隔天回送對方點的咖啡。從這些日常小地方開始觀察他人的習慣，能讓主管留下印象。</div><p>Daniel 建議以 <strong>DISC 人格測驗</strong>了解自己的特質，並推測對方特質後選擇適當的溝通模式。<strong>PAC 溝通模型</strong>（Parents / Adults / Child）也能幫助我們判斷當前溝通情境，調整自己的回應，達到對雙方都有利的結果。</p><div class="tags-row"><span class="acc-tag">DISC</span><span class="acc-tag">PAC 溝通模型</span><span class="acc-tag">Targeted Audience</span><span class="acc-tag">Sincerity</span></div>',
+      acc2Body:"<p>接下來是經營人脈 (Networking)。在工作上個人常不只一位需要匯報工作狀況的上司，要能針對不同上司的特質 (Targeted Audience)，採用適切的方式 (Right Engagement)，並以真誠的心態互動 (Sincerity)，是對人、對事又對心成功經營人脈的關鍵。</p><p>Daniel分享他從和主管一起買杯咖啡的機會，了解對方對咖啡的偏好，並在隔天回送對方點的咖啡。從這些日常的小地方開始觀察他人的習慣，能讓主管留下印象，也是展現自己有潛力能理解主管思考和決策模式的機會。</p><p>而針對Networking，現場同學們最常有的問題是「我要如何知道對方的特質，還有應該用什麼方法去溝通？」。Daniel提到能從<a href=\"#readings\">DISC人格測驗</a>去了解自己的特質，還有推測對方特質後，選擇適當的溝通模式。而另一個在溝通上常用的<a href=\"#readings\">PAC模型</a>，也能幫助我們發現當前溝通情境，並調整自己在情境中應該如何回應，才能達到對雙方都有利的結果。</p>",
       acc3Title:"Leadership — 領導力",
-      acc3Body:'<p>身為主管面對工作可能的失誤與風險時，要<strong>和下屬與同事一起承擔責任（Carry Responsibility）</strong>。在工作成果良好時，<strong>依照貢獻給予認可和獎勵（Share Credibility）</strong>。在績效與薪資之外，還要看見每個人的狀況，給予適切的協助和關懷（<strong>Personal Touch</strong>）。</p><p>Daniel 提到 <strong>Power 和 Influence</strong> 的差別：只有在直屬的上下關係中可以稍微使用 Power 給予指令；在面對其他部門、朋友或是家庭時，應以 Influence 的方式帶領他人。</p><div class="bvl-box"><div class="bvl-compare"><div class="bvl-col bvl-col--boss"><div class="bvl-col__title">Boss 👆</div><div class="bvl-col__item">坐在巨石上發號施令</div><div class="bvl-col__item">由員工拖著他前進</div><div class="bvl-col__item">以 Power 驅動行動</div></div><div class="bvl-col bvl-col--leader"><div class="bvl-col__title">Leader 🫱</div><div class="bvl-col__item">站在隊伍最前頭</div><div class="bvl-col__item">和員工們一起拖著巨石</div><div class="bvl-col__item">以 Influence 啟發追隨</div></div></div></div><span class="stat-chip"><span class="material-symbols-rounded" aria-hidden="true">play_circle</span>Simon Sinek TED Talk · 2,211 萬次觀看 · 2014</span><div class="tags-row"><span class="acc-tag">Power vs Influence</span><span class="acc-tag">Carry Responsibility</span><span class="acc-tag">Personal Touch</span></div>',
+      acc3Body:"<p>而後是領導力 (Leadership)。身為主管在面對工作上可能的失誤與風險時，要和下屬與同事一起承擔責任 (Carry Responsibility)。在工作成果良好時，能依照貢獻給予團隊成員認可和獎勵 (Share Credibility)。而且在工作績效、薪資和配股獎勵之外，還是要回到人本，看見每一個人的狀況和可能面對的困境，給予適切的協助和關懷 (Personal Touch)。這些努力，才是在團隊中讓他人願意「挺你」的關鍵。</p><p>這段落中Daniel 提到了 Power 和 Influence的差別和使用的時機。Daniel 建議只有在直屬的上下關係中可以稍微使用Power給予指令；在面對其他部門、朋友或是家庭時，應該以Influence的方式來帶領他人。</p><p>這裡我聯想到一個流傳甚廣的網路迷因圖<a href=\"https://www.memedroid.com/memes/detail/543652\" target=\"_blank\" rel=\"noopener\">《Boss Leader》</a>。Boss 像是坐在一顆巨石上發號施令，由所有的員工拖著他前進；而Leader是站在隊伍最前頭，和員工們一起拖著巨石前進。</p><div class=\"bvl-box\"><div class=\"bvl-compare\"><div class=\"bvl-col bvl-col--boss\"><div class=\"bvl-col__title\">Boss 👆</div><div class=\"bvl-col__item\">坐在巨石上發號施令</div><div class=\"bvl-col__item\">由員工拖著他前進</div><div class=\"bvl-col__item\">以 Power 驅動行動</div></div><div class=\"bvl-col bvl-col--leader\"><div class=\"bvl-col__title\">Leader 🫱</div><div class=\"bvl-col__item\">站在隊伍最前頭</div><div class=\"bvl-col__item\">和員工們一起拖著巨石</div><div class=\"bvl-col__item\">以 Influence 啟發追隨</div></div></div></div><p>這裡推薦 Simon Sinek 的 TED Talk <a href=\"https://www.youtube.com/watch?v=lmyZMtPVodo\" target=\"_blank\" rel=\"noopener\">《Why good leaders make you feel safe》</a>，討論了Leader如何進行讓員工們「挺他」的決策。希望我們都能成為身體力行的Leader，讓下屬願意跟著自己前進。</p>",
       acc4Title:"Legacy — 傳承",
-      acc4Body:'<p>從台灣區總經理到大中華區總裁，對 Daniel 而言是巨大的挑戰。他認為面對這樣的改變，應該：<strong>接受他（Accept the change）→ 放下他（Move On）→ 處理他（Create New Chapter）</strong>，才能達成自己的願景。</p><div class="callout">🧭 Daniel 的北極星問題：「10 年後，你想成為什麼樣的你？你的決定會讓你離 10 年後的你更遠還是更近？」這呼應了三個問題：我是誰？我要去哪？要怎麼去？</div><p>這些概念與美國教授 <strong>Joseph Campbell</strong> 提出的英雄旅程（Hero\'s Journey）高度吻合：英雄脫離日常 → 得到新力量取得勝利 → 帶著新能力歸來，與同胞分享成果。這個模型後來被廣泛應用於心理諮商。</p><p>每一次面對新挑戰，就像開啟新一輪英雄之旅。每次完成旅程，累積的能力將形成我們獨特的價值與個人品牌。</p><div class="tags-row"><span class="acc-tag">北極星</span><span class="acc-tag">Hero\'s Journey</span><span class="acc-tag">Accept the Change</span><span class="acc-tag">Create New Chapter</span></div>',
+      acc4Body:"<p>Daniel 最後以Legacy代表了當前發展中的偉業。從台灣區總經理到大中華區總裁，對他而言也是巨大的挑戰，Daniel 認為面對這樣的改變，應該接受當下發生的事 (接受他-Accept the change)，放下對這些事件的懼怕和懷疑 (放下他-Move On)，並開始處理這些事帶來的變化 (處理他-Create New Chapter)，才能達成自己的願景。</p><p>聽到這段，讓我想起演講最前段Daniel分享主管曾問他：「10年後，你想成為什麼樣的你？你的決定會讓你離10年後的你更遠還是更近？」。這些問題幫助Daniel釐清自己真正應該要採取的行動，也連結到本次演講中Daniel提到的三個問題：</p><ol><li>我是誰？(Who am I?)</li><li>我要去哪？(Where am I going?)</li><li>要怎麼去？(How to go?)</li></ol><p>這也呼應到William老師在課堂中對大家的提問：「我們是在跑馬拉松，還是在航海？」以及接續的問題：</p><ol><li>我們能知道什麼？(What can we know?)</li><li>我們該做什麼？(What ought we to do?)</li><li>我們可以期盼什麼？(What may we hope?)</li></ol>",
+      acc5Title:"北極星與英雄之旅",
+      acc5Body:"<p>這些問題能幫助我們，找出為人生導航的北極星 (Northstar)，開始能用更高的視野檢視當前的自己。在沒有北極星時，若只看見當下，遇到的障礙是挫折，讓人失去動力。但若有北極星作為長遠目標，遇到的障礙變成了一次次學習的機會，能讓自己成長茁壯。</p><p>而這些概念與電影、小說、漫畫中常見的英雄之旅 (Hero's Journey) 模型非常吻合。英雄之旅由美國Joseph Campbell教授，分析了各文化中流傳的神話後提出一個共通的故事模型：「英雄脫離日常，冒險進入非常世界—得到新力量並取得勝利—英雄帶著新能力從冒險中歸來，並與他的同胞分享成果」。這樣的故事模型後來被廣泛應用於心理諮商，用來幫助人將自己當前面對的問題，比喻成故事中的困境，從不同的敘事角度重新檢視當下，並從中思考全新面對問題的方法。</p><p>推薦大家觀看TED-Ed 影片 <a href=\"https://www.youtube.com/watch?v=Hhk4N9A0oCA\" target=\"_blank\" rel=\"noopener\">《What Makes a Hero?》</a>，並嘗試思考自己現在正在故事中的哪一個階段？而自己又將從這次的冒險中獲得什麼樣的收穫？</p><p>這些問題也與創造個人價值 (Value) 或個人品牌 (Brand yourself) 息息相關。當我們每一次面對新挑戰，就像是開啟新一輪英雄之旅。每一次，面對達成目標的差距 (Gap)，我們都要再次自問：我是誰、我要去哪、該怎麼做。每一次完成挑戰、完成一次旅程，我們會從中獲得新的能力。而這些我們曾面對的挑戰，以及獲得的能力，將逐漸累積，形成我們的價值。我們獨特的價值，源自於獨特的經歷和能力組合，讓他人「在處理某事時，會想到自己」。</p>",
       sec3Label:"實用技巧", sec3Title:"三大演講技巧",
-      sec3Desc:"編者觀察 Daniel 演講後整理的三個實用技巧，希望大家能利用這些技巧優化簡報和短講。",
+      sec3Desc:"最後，我想從這次Daniel的演講中，分享我觀察到的實用演講技巧，希望大家也能利用這些技巧優化簡報和短講：",
       tip1Title:"關鍵字", tip1Sub:"Key Word — 濃縮概念",
-      tip1Desc:"將複雜繁瑣的概念，濃縮為一個單詞，再逐一闡述。人類傾向把複雜的概念簡化，來降低認知負擔並幫助快速決策。",
-      tip1Example:"例：Daniel 將職涯四個階段各用一個英文單詞概括，讓聽眾先掌握演講骨幹，再逐漸將枝葉補齊。",
+      tip1Desc:"將複雜繁瑣的概念，濃縮為一個單詞，再逐一闡述。人類傾向把複雜的概念簡化，來降低認知負擔並幫助快速決策。較少的詞彙能讓聽眾先掌握演講骨幹，再逐漸依照後續內容將枝葉補齊。",
+      tip1Example:"例：Daniel 將職涯四個階段各用一個英文單詞概括。",
       tip2Title:"三數法則", tip2Sub:"Rule of 3 — 組塊記憶",
-      tip2Desc:"將想要論述的概念，以三為單位進行組合，設計口訣或諧音梗。人腦傾向以組塊（Chunking）方式記憶。",
-      tip2Example:"例：手機號碼 09XX-XXX-XXX 就是三的分組；Daniel 的「接受他、放下他、處理他」也是。",
+      tip2Desc:"將想要論述的概念，以三為單位進行組合，設計口訣或諧音梗。人類傾向以組塊 (Chunking) 的方式來記憶，像是：手機號碼 09XX-XXX-XXX、三字經等等案例。",
+      tip2Example:"例：Daniel 的「接受他、放下他、處理他」。",
       tip3Title:"短講結構", tip3Sub:"過去 ｜ 現在 ｜ 未來",
-      tip3Desc:"利用「過去 → 現在 → 未來」三段式結構，向主管快速匯報工作，也適用於自我介紹。是 Networking 中常用的模式。",
-      tip3Example:"例：「上周做了 X；這周正在 Y；下周將要 Z，需要 A 協助。」",
+      tip3Desc:"Daniel利用此結構向主管快速匯報工作（上周做了…；這周正在…；下周將要…，需要…協助），這樣的結構也適用在自我介紹（我曾是…；現在是…；未來要…），是Networking中常用的模式。",
       sec4Label:"學習資源", sec4Title:"延伸閱讀",
       sec5Label:"全覽", sec5Title:"總覽表",
       sec5Desc:"以「我是誰、我要去哪、要怎麼做」三個問題，對照四條才幹公式、人際交叉面，以及避免職涯失敗的警示。",
@@ -440,35 +389,34 @@
       heroSubtitle: "Key takeaways from Daniel Tseng's talk at SLC — President, Corning Technology Greater China",
       metaAuthor:   "By Ching-Wei (Matt) Ye",
       metaSpeaker:  "Speaker: Daniel Tseng (President, Corning Technology Greater China)",
-      heroIntro:    "Hi, I\'m Ching-Wei (Matt) from SLC. In this article I summarize <strong>Daniel Tseng\'s</strong> 23-year career journey at Corning — including the soft skills that AI cannot replace. Daniel distilled his experience into <strong>four formulas</strong> that together form a complete framework of human <strong>Competence</strong>.",
+      heroIntro:"<p>Hi everyone, I'm Ching-Wei (Matt) from SLC. In this session I had the pleasure of hearing <strong>Daniel Tseng, President of Corning Technology Greater China</strong>, talk about his 23-year career at Corning and the soft skills that AI cannot replace. This article pulls together what Daniel shared, along with some resources and ideas I would like to add.</p><p>Daniel divides his career into three-plus-one stages, sums up each one in a single English word, and gives us <strong>four formulas</strong> for the factors that shape each stage. Together, the four formulas make up a person's <strong>Competence</strong>.</p>",
       tab1:"Formulas", tab2:"Deep Dive", tab3:"Presentation Tips", tab4:"Readings", tab5:"Summary", tab6:"Quiz",
       sec1Label:"Core Framework", sec1Title:"Four Competence Formulas",
-      sec1Desc:"Daniel used four words to distill a complete career framework — from individual performance all the way to leaving a legacy.",
       fPerfName:"Performance", fPerfZh:"Align goals × Initiate solutions × Gain visibility",
       fNetName: "Networking",  fNetZh: "Know your audience × Right engagement × Sincerity",
       fLeadName:"Leadership",  fLeadZh:"Carry responsibility × Share credibility × Personal touch",
       fLegName: "Legacy",      fLegZh: "Accept the change × Move on × Create new chapter",
       sec2Label:"Chapter by Chapter", sec2Title:"Deep Dive",
-      sec2Desc:"Click each formula to expand its explanation, including Daniel\'s stories, extended frameworks, and the author\'s notes.",
       acc1Title:"Performance",
-      acc1Body:'<p><strong>Align with your manager\'s vision (Alignment)</strong>, <strong>proactively identify problems and solutions (Initiation)</strong>, and let your work <strong>raise your visibility</strong> — making you a natural candidate for promotion.</p><div class="callout">💡 Daniel observed that the most common challenge for junior employees is a lack of empathy and perspective-taking. The book <em>At Least Try to Be a Manager Once</em> offers frameworks for developing a "boss mindset" — so your effort lands closer to what your manager actually needs.</div><p>Every deliverable quietly builds <strong>credit</strong> in your manager\'s mental ledger — the foundation for future promotion.</p><div class="tags-row"><span class="acc-tag">Boss Mindset</span><span class="acc-tag">Alignment</span><span class="acc-tag">Initiation</span><span class="acc-tag">Visibility</span></div>',
+      acc1Body:"<p>It starts with raising your own Performance. Align with your manager's goals and vision (Alignment), and think ahead about likely problems and solutions (Initiation). Both raise your Visibility and make you a candidate for promotion.</p><p>Before the lunch session, I asked Daniel something I was curious about: “When you developed younger colleagues, what difficulty did they run into most often?” His answer was a lack of perspective-taking and empathy. He added that he hopes his people can think and make decisions in a way close to his own.</p><p>This reminded me of <a href=\"#readings\"><em>At Least Try to Be a Manager Once</em></a>, a book by Kuo Chia-Chi, a senior from the EMBA program. It describes several ways to step outside the task in front of you, understand from the boss's side why it was assigned, and begin to develop a “boss mindset”. With that mindset, our effort and results land closer to what the boss needs. Each piece of work gradually adds to the credit we hold in the boss's mind, and that credit becomes the basis for a future promotion.</p><p>The most common doubt here is, “I'm not the boss, so how would I know what they think?” You can learn it by interacting with your manager often and asking questions, and the book offers answers too.</p>",
       acc2Title:"Networking",
-      acc2Body:'<p>You may report to more than one superior. Know <strong>each person\'s personality (Targeted Audience)</strong>, choose <strong>the right approach (Right Engagement)</strong>, and always engage with <strong>genuine sincerity</strong>.</p><div class="callout">☕ Daniel\'s story: He once bought coffee with his manager and learned the manager\'s preference — then surprised him with that exact order the next day. Small observations leave a lasting impression.</div><p>Daniel recommends the <strong>DISC personality model</strong> to understand both your own and others\' communication styles. The <strong>PAC model</strong> (Parent / Adult / Child) also helps you read the current conversational state and adjust your response for mutual benefit.</p><div class="tags-row"><span class="acc-tag">DISC</span><span class="acc-tag">PAC Model</span><span class="acc-tag">Targeted Audience</span><span class="acc-tag">Sincerity</span></div>',
+      acc2Body:"<p>Next comes Networking. Most of us report to more than one superior. The key to building relationships that work for the person, the task and the heart is to read each superior's traits (Targeted Audience), choose a fitting approach (Right Engagement), and interact sincerely (Sincerity).</p><p>Daniel told us how buying coffee with his manager gave him the chance to learn what the manager liked, and the next day he returned the favor with that same order. Noticing people's habits in small everyday moments leaves an impression. It also shows that you have the potential to understand how your manager thinks and decides.</p><p>The question classmates asked most about Networking was, “How do I find out what someone is like, and how should I communicate with them?” Daniel suggested using the <a href=\"#readings\">DISC personality test</a> to understand your own traits, then inferring the other person's and choosing a suitable way to communicate. Another common tool, the <a href=\"#readings\">PAC model</a>, helps us recognize the current communication situation and adjust our response so that the result is good for both sides.</p>",
       acc3Title:"Leadership",
-      acc3Body:'<p>When things go wrong, <strong>carry responsibility alongside your team (Carry Responsibility)</strong>. When things go right, <strong>share credit according to contribution (Share Credibility)</strong>. Beyond KPIs and pay, see each person\'s challenges and offer genuine care (<strong>Personal Touch</strong>).</p><p>Daniel distinguishes <strong>Power</strong> from <strong>Influence</strong>: Power is only appropriate in a direct reporting relationship. For peers, other departments, friends, and family — lead through Influence.</p><div class="bvl-box"><div class="bvl-compare"><div class="bvl-col bvl-col--boss"><div class="bvl-col__title">Boss 👆</div><div class="bvl-col__item">Sits on top, issues orders</div><div class="bvl-col__item">Team pulls him forward</div><div class="bvl-col__item">Drives action through Power</div></div><div class="bvl-col bvl-col--leader"><div class="bvl-col__title">Leader 🫱</div><div class="bvl-col__item">Stands at the front of the line</div><div class="bvl-col__item">Pulls together with the team</div><div class="bvl-col__item">Inspires through Influence</div></div></div></div><span class="stat-chip"><span class="material-symbols-rounded" aria-hidden="true">play_circle</span>Simon Sinek TED Talk · 22.1M views · March 2014</span><div class="tags-row"><span class="acc-tag">Power vs Influence</span><span class="acc-tag">Carry Responsibility</span><span class="acc-tag">Personal Touch</span></div>',
+      acc3Body:"<p>Then comes Leadership. When mistakes and risks appear at work, a manager should carry the responsibility together with the team and colleagues (Carry Responsibility). When the results are good, recognize and reward members according to their contribution (Share Credibility). Beyond performance, salary and stock awards, it still comes back to people: see each person's situation and the difficulties they may be facing, and offer the right help and care (Personal Touch). These efforts are what make people on a team willing to stand behind you.</p><p>Daniel also talked about the difference between Power and Influence, and when to use each. He suggests using a little Power to give instructions only within a direct reporting line. With other departments, friends or family, lead through Influence.</p><p>This made me think of a widely shared meme, <a href=\"https://www.memedroid.com/memes/detail/543652\" target=\"_blank\" rel=\"noopener\">“Boss / Leader”</a>. The Boss sits on a huge rock giving orders while all the employees drag him forward. The Leader stands at the very front and pulls the rock together with them.</p><div class=\"bvl-box\"><div class=\"bvl-compare\"><div class=\"bvl-col bvl-col--boss\"><div class=\"bvl-col__title\">Boss 👆</div><div class=\"bvl-col__item\">Sits on the rock giving orders</div><div class=\"bvl-col__item\">Is dragged forward by the employees</div><div class=\"bvl-col__item\">Drives action through Power</div></div><div class=\"bvl-col bvl-col--leader\"><div class=\"bvl-col__title\">Leader 🫱</div><div class=\"bvl-col__item\">Stands at the very front</div><div class=\"bvl-col__item\">Pulls the rock with the team</div><div class=\"bvl-col__item\">Inspires through Influence</div></div></div></div><p>I recommend Simon Sinek's TED Talk <a href=\"https://www.youtube.com/watch?v=lmyZMtPVodo\" target=\"_blank\" rel=\"noopener\"><em>Why good leaders make you feel safe</em></a>, which discusses how leaders make the decisions that lead people to stand behind them. I hope we can all become leaders who act on what we say, so that our teams are willing to move forward with us.</p>",
       acc4Title:"Legacy",
-      acc4Body:'<p>Moving from Taiwan GM to Greater China President was a huge leap for Daniel. His three-step approach: <strong>Accept the change → Move On → Create a New Chapter</strong>.</p><div class="callout">🧭 Daniel\'s north-star question: "In 10 years, who do you want to be? Will this decision bring you closer or farther from that person?" This maps to three questions: Who am I? Where am I going? How do I get there?</div><p>This closely mirrors <strong>Joseph Campbell\'s Hero\'s Journey</strong>: the hero leaves the ordinary world → gains new powers and wins → returns with those powers to share with others. This model is now widely applied in counseling and personal development.</p><p>Every new challenge is a new Hero\'s Journey. Each time you face the gap between now and your goal, ask again: Who am I? Where am I going? How do I get there? Each completed journey adds to your unique combination of abilities — your personal brand.</p><div class="tags-row"><span class="acc-tag">North Star</span><span class="acc-tag">Hero\'s Journey</span><span class="acc-tag">Accept Change</span><span class="acc-tag">Create New Chapter</span></div>',
+      acc4Body:"<p>Daniel closed with Legacy, the work he is building now. Moving from General Manager of Taiwan to President of Greater China was a huge challenge for him too. Facing a change like this, he believes we should accept what is happening (Accept the Change), let go of our fear and doubt about it (Move On), and start working with the changes it brings (Create New Chapter). Only then can we reach our own vision.</p><p>This took me back to the beginning of the talk, when Daniel shared what a manager once asked him: “Who do you want to be in 10 years? Will your decision take you farther from that person, or closer?” These questions helped Daniel work out what he really needed to do. They also connect to the three questions he raised in this talk:</p><ol><li>Who am I?</li><li>Where am I going?</li><li>How to go?</li></ol><p>They echo what our teacher William asked us in class, “Are we running a marathon, or sailing the sea?”, and the questions that followed:</p><ol><li>What can we know?</li><li>What ought we to do?</li><li>What may we hope?</li></ol>",
+      acc5Title:"The North Star and the Hero's Journey",
+      acc5Body:"<p>These questions help us find the North Star that guides our lives and look at our present selves from a higher vantage point. Without a North Star, when we see only the present, obstacles are setbacks that drain our motivation. With one as a long-term goal, obstacles become chances to learn, again and again, and help us grow.</p><p>These ideas fit closely with the Hero's Journey, a model often seen in films, novels and comics. The American professor Joseph Campbell analyzed myths passed down in different cultures and proposed a shared story pattern: the hero leaves everyday life and ventures into an extraordinary world, gains new power and wins, then returns from the adventure with new abilities and shares the results with their people. The model was later widely used in counseling. It helps people compare the problem they are facing to a predicament in a story, look at the present from a different narrative angle, and find new ways to face it.</p><p>I recommend the TED-Ed video <a href=\"https://www.youtube.com/watch?v=Hhk4N9A0oCA\" target=\"_blank\" rel=\"noopener\"><em>What Makes a Hero?</em></a>. Try asking yourself which stage of the story you are in now, and what you will gain from this adventure.</p><p>These questions are also closely tied to creating personal Value and building a personal brand (Brand yourself). Every new challenge is like starting another Hero's Journey. Each time we face the Gap between us and a goal, we have to ask again: who am I, where am I going, and what should I do? Each time we complete a challenge, we finish a journey and gain new abilities. The challenges we have faced and the abilities we have gained gradually add up to our value. That unique value comes from a unique combination of experience and ability, and it makes others think of us when they need something done.</p>",
       sec3Label:"Practical Skills", sec3Title:"3 Presentation Tips",
-      sec3Desc:"Observed from Daniel\'s talk — practical techniques to sharpen your presentations and elevator pitches.",
+      sec3Desc:"Finally, here are some practical speaking techniques I noticed in Daniel's talk. I hope you can use them to improve your presentations and short talks:",
       tip1Title:"Key Word", tip1Sub:"Compress complexity into one word",
-      tip1Desc:"Condense a complex idea into a single keyword, then elaborate. This reduces cognitive load and helps the audience grasp the skeleton before filling in the details.",
-      tip1Example:"e.g. Daniel used one English word per career stage — Performance, Networking, Leadership, Legacy — so the audience grasped the structure first.",
+      tip1Desc:"Condense a complicated idea into a single word, then explain it piece by piece. People tend to simplify complex ideas to lower their cognitive load and decide quickly. Fewer words let the audience grasp the backbone of the talk first, then fill in the branches and leaves as it goes on.",
+      tip1Example:"e.g. Daniel summed up each of the four career stages in one English word.",
       tip2Title:"Rule of 3", tip2Sub:"Humans remember in threes",
-      tip2Desc:"Group your key points into sets of three. The brain naturally encodes information through chunking — three items form the most memorable unit.",
-      tip2Example:"e.g. 'Accept → Move On → Create New Chapter' or phone numbers split into groups of three.",
+      tip2Desc:"Group the ideas you want to present in threes, and turn them into a mnemonic or a play on words. People tend to remember through chunking, as with Taiwanese mobile numbers (09XX-XXX-XXX) or the Three Character Classic.",
+      tip2Example:"e.g. Daniel's “Accept the Change, Move On, Create New Chapter”.",
       tip3Title:"Report Structure", tip3Sub:"Past ｜ Present ｜ Future",
-      tip3Desc:"Use the past / present / future framework for status updates and introductions. It\'s structured, easy to follow, and works well in networking contexts.",
-      tip3Example:"e.g. 'Last week I did X; this week I\'m working on Y; next week I\'ll tackle Z and need help with A.'",
+      tip3Desc:"Daniel uses this structure to report to his manager quickly (last week I did…; this week I'm doing…; next week I will…, and I need help with…). It also works for introducing yourself (I used to be…; now I am…; in the future I will…), and it is a common pattern in Networking.",
       sec4Label:"Resources", sec4Title:"Extended Readings",
       sec5Label:"Overview", sec5Title:"Summary Table",
       sec5Desc:"The three big career questions mapped to the four competence formulas, cross factors, and career pitfalls to avoid.",
@@ -494,12 +442,19 @@
       descZh:"簡單測驗，秒懂 4 種性格模式和個性特質",
       descEn:"A quick test to understand 4 personality patterns and their communication traits",
       url:"https://www.managertoday.com.tw/glossary/view/183" },
+    {"icon": "psychology", "titleZh": "DiSC是什麼？剖析4大性格特質，提升職場與人際關係的溝通！ — 生鮮時書", "titleEn": "What Is DiSC? Four Personality Traits — newsveg (zh)", "descZh": "Dominance（支配）、Influence（影響）、Steady（穩健）、Compliance（服從）", "descEn": "Dominance, Influence, Steady, Compliance", "url": "https://newsveg.tw/blog/75175"},
     { icon:"forum",
       titleZh:"PAC 溝通分析測驗 — 宇教泥樂",
       titleEn:"PAC Communication Analysis Test",
       descZh:"判斷當下對話狀態（父母、成人、兒童）的好用工具",
       descEn:"Identify the current state of a conversation (Parent / Adult / Child) and adjust accordingly",
       url:"https://www.gamify-urlife.tw/pac%e6%ba%9d%e9%80%9a%e5%88%86%e6%9e%90%e6%b8%ac%e9%a9%97/" },
+    {"icon": "forum", "titleZh": "順著對方的個性說話，溝通才能順暢有效 — 數位時代", "titleEn": "Speak to the Other Person's Personality — Business Next (zh)", "descZh": "PAC (Parents, Adults, Child) 溝通模型", "descEn": "The PAC (Parent, Adult, Child) model", "url": "https://www.bnext.com.tw/article/24738/BN-ARTICLE-24738"},
+    {"icon": "forum", "titleZh": "PAC模型中的「父母」、「成人」和「兒童」分別代表什麼樣的溝通角色？ — 數位時代", "titleEn": "What Do Parent, Adult and Child Mean in the PAC Model? — Business Next (zh)", "descZh": "PAC 三種溝通角色", "descEn": "The three communication roles in PAC", "url": "https://ai.bnext.com.tw/answer/pac%E6%A8%A1%E5%9E%8B%E4%B8%AD-4-354718"},
+    {"icon": "forum", "titleZh": "從溝通分析學派談有效的溝通 — PanSci 泛科學", "titleEn": "Effective Communication from Transactional Analysis — PanSci (zh)", "descZh": "溝通分析學派", "descEn": "The transactional analysis school", "url": "https://pansci.asia/archives/79199"},
+    {"icon": "forum", "titleZh": "判斷當下對話狀態的好用工具：溝通分析 Transactional Analysis", "titleEn": "Transactional Analysis: A Tool for Reading a Conversation (zh)", "descZh": "溝通分析", "descEn": "Transactional analysis", "url": "https://huangleon.com/blog/transactional-analysis"},
+    {"icon": "forum", "titleZh": "伯恩的PAC人格結構理論 — MBA智庫百科", "titleEn": "Berne's PAC Theory of Personality — MBAlib (zh)", "descZh": "PAC 人格結構理論", "descEn": "The PAC theory of personality structure", "url": "https://wiki.mbalib.com/zh-tw/%E4%BC%AF%E6%81%A9%E7%9A%84PAC%E4%BA%BA%E6%A0%BC%E7%BB%93%E6%9E%84%E7%90%86%E8%AE%BA"},
+    {"icon": "image", "titleZh": "Boss Leader 迷因圖 — ryan-the-great，2013-08-20", "titleEn": "Boss / Leader meme — ryan-the-great, 2013-08-20", "descZh": "文中提到的迷因圖", "descEn": "The meme mentioned in the article", "url": "https://www.memedroid.com/memes/detail/543652"},
     { icon:"play_circle",
       titleZh:"Why Good Leaders Make You Feel Safe — Simon Sinek TED Talk",
       titleEn:"Why Good Leaders Make You Feel Safe — Simon Sinek TED Talk",
@@ -699,21 +654,6 @@
     if (fillEl)  fillEl.style.width  = Math.round((correct / total) * 100) + "%";
   }
 
-  /* ── accordions ── */
-  function wireAccordions() {
-    [].forEach.call(document.querySelectorAll(".accordion-item"), function(item) {
-      var btn = item.querySelector(".accordion-btn");
-      if (!btn) return;
-      btn.addEventListener("click", function() {
-        var wasOpen = item.classList.contains("open");
-        [].forEach.call(document.querySelectorAll(".accordion-item"), function(i) {
-          i.classList.remove("open");
-        });
-        if (!wasOpen) item.classList.add("open");
-      });
-    });
-  }
-
   /* ── section nav ── */
   function wireSectionNav() {
     var tabs = document.querySelectorAll(".nav-tab");
@@ -740,7 +680,6 @@
   /* ── boot ── */
   function init() {
     applyLang();
-    wireAccordions();
     wireSectionNav();
 
     /* 語言與深淺色改由站台頁首切換（#342），頁內不再有這兩顆鈕 */
