@@ -99,7 +99,7 @@ const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
       { label: 'One More Step', href: localeHref('/projects/one-more-step/', locale) },
       { label: doc ? docTitle(doc) : pageTitle },
     ]}
-    related={related}
+    related={slug === 'daniels-talk' ? [] : related /* 這頁內文已經有「延伸閱讀」一節 */}
     ogType="article"
   >
     {meta.headLinks?.map((l) => (

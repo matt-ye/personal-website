@@ -56,7 +56,7 @@ export async function getProjectRows(locale: string | undefined): Promise<{ kind
       status: p.status === 'live' ? undefined : p.status,
       scale: extra.scale,
       updated: p.updated ?? extra.updated,
-      img: { src: p.image.src, alt: en ? p.image.altEn : p.image.alt },
+      img: { src: en ? p.image.srcEn : p.image.src, alt: en ? p.image.altEn : p.image.alt },
     });
   }
 

@@ -52,6 +52,8 @@
 .evp-aw .tl-item__title { font-size: 1.05rem; font-weight: 700; color: var(--on-surface); margin-bottom: 6px; }
 .evp-aw .tl-item__desc { font-size: .88rem; color: var(--on-surface-variant); line-height: 1.6; }
 .evp-aw .tl-item__deadline { display: inline-block; margin-top: 8px; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+/* 時間軸標籤的顏色寫在行內，深色底上太暗，整體提亮 */
+:root[data-theme="dark"] :is(.evp-aw .tl-item__urgency, .evp-aw .tl-item__deadline) { filter: brightness(1.8); }
 .evp-aw .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
 .evp-aw .stat-tile { background: var(--surface-container); border-radius: 8px; padding: 18px; border: 1px solid var(--outline-variant); text-align: center; }
 .evp-aw .stat-tile__value { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }

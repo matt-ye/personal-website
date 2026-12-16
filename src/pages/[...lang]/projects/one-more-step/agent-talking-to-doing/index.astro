@@ -90,6 +90,20 @@ const figures = {
   },
 };
 
+// 用到的技術：說明都出自投影片（page＝頁碼，也是 slides/ 的錨點）與 ot-ai-resources 的 README
+const techniques = [
+  { names: [['GitHub Actions', 'https://docs.github.com/actions']], page: 18,
+    use: t('每月1號自動檢索新論文，跑完開一張工作單', 'Searches for new papers on the 1st of every month, then opens a ticket') },
+  { names: [['NVIDIA NIM', 'https://build.nvidia.com'], ['Groq', 'https://console.groq.com'], ['Cloudflare Workers AI', 'https://developers.cloudflare.com/workers-ai/']], page: 35,
+    use: t('用免費額度先篩一輪候選論文，三家互相備援', 'Do a first round of screening on their free tiers, backing each other up') },
+  { names: [['Zotero', 'https://www.zotero.org']], page: 30,
+    use: t('放文獻條目和PDF', 'Holds references and PDFs') },
+  { names: [['Obsidian', 'https://obsidian.md']], page: 31,
+    use: t('放整理好的知識卡，AI先提議，我核准才建', 'Holds the knowledge cards: the AI proposes, and a card is only made once I approve it') },
+  { names: [['Google Drive', 'https://workspace.google.com/products/drive/']], page: 30,
+    use: t('備份簡報、錄影這類原始大檔', 'Backs up large originals such as slides and recordings') },
+];
+
 const resources = [
   { goal: t('補基礎、分清楚Chat和Agent', 'Cover the basics and tell chat apart from agents'), start: t('資源手冊', 'Resource handbook'), path: 'handbook/README.md' },
   { goal: t('每月自動追新論文', 'Track new papers automatically every month'), start: t('文獻雷達', 'Literature radar'), path: '1-literature-radar/README.md' },
@@ -256,16 +270,51 @@ const resources = [
         <p>Before you start, read the data classification in the resource handbook: patient data, student grades and unpublished research should not go into cloud AI.</p>
         <p>If you haven’t started yet, pick one thing you repeat every week, download a coding agent, and tell it about that task. If you don’t know how to put it, ask it first.</p>
 
-        <h2>Stuck? Come talk to me</h2>
-        <p>If you’re stuck on a step, or want to use this in your own project, feel free to email me, or find me on Instagram or LinkedIn. If your department or team would like a hands-on course of about four weeks like this one, or something more advanced, we can also <a href={L('/coaching/')}>work out the design together</a>.</p>
+        <h2>The tools behind it, and where it goes next</h2>
+        <p>On the surface this project tracks papers, but the same tools work for other topics too.</p>
       </>
     ) : (
       <>
         <p>動手之前請先看資源手冊的資料分級：病人資料、學生成績和未發表的研究，不要放進雲端AI。</p>
         <p>還沒開始的話，可以先挑一件每週都在重複做的事，下載一個Coding Agent，把這件事講給它聽。不知道怎麼講，就先問它。</p>
 
+        <h2>用到的技術和接下來的方向</h2>
+        <p>這個專案看起來是在追論文，但背後用到的技術，換個題目也能用。</p>
+      </>
+    )}
+
+    <table>
+      <thead>
+        <tr><th>{t('技術', 'Tool')}</th><th>{t('在這個專案裡做什麼', 'What it does here')}</th><th>{t('投影片', 'Slide')}</th></tr>
+      </thead>
+      <tbody>
+        {techniques.map((r) => (
+          <tr><td>{r.names.map(([name, href], i) => <>{i > 0 && t('、', ', ')}<a href={href}>{name}</a></>)}</td><td>{r.use}</td><td class="otr-page"><a href={`${SLIDES}#${r.page}`}>{t(`第${r.page}頁`, `Slide ${r.page}`)}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    {isEn ? (
+      <>
+        <p>Obsidian, Zotero and Google Drive each look after one kind of material. A card keeps only the main point and links back to the original when something needs checking.</p>
+        <p>Next I’d like to turn this set of resources, made for occupational therapy, into a version any field can use. It will include a playbook for beginners: once an agent has read it, it can walk a person through each step, including which accounts and services to sign up for.</p>
+        <p>The existing parts will broaden too. The literature radar could become a radar for exploring information of any kind, not only papers. The extraction pipeline, besides pulling numbers out of papers, could also help write knowledge cards, design skills, or organize the prompts you use most.</p>
+        <p>I’d also like to include things I use myself: the skills I’ve collected, the core prompts I’ve refined, and how several agents can share one body of knowledge. My knowledge base has many MOCs (maps of content), each built up slowly, one at a time. How to turn your own voice and your own field into MOCs, so that an agent gradually becomes your own, is another part I want to share.</p>
+        <p>This version is still being planned. I’ll share it when it’s ready.</p>
+
+        <h2>Stuck? Come talk to me</h2>
+        <p>If you’re stuck on a step, or want to use this in your own project, feel free to email me, or find me on Instagram or LinkedIn. If your department or team would like a hands-on course of about four weeks like this one, or something more advanced, have a look at <a href={L('/speeches/')}>the talks and courses I’ve taught</a> and we can work out the design together.</p>
+      </>
+    ) : (
+      <>
+        <p>Obsidian、Zotero和Google Drive各管一種資料。卡片只留重點，需要查證時再連回原檔。</p>
+        <p>接下來我想把這份職能治療專屬的資源，整理成各個領域都能用的版本。裡面會有一份給初學者的playbook，Agent讀過以後，就能帶著人一步一步操作，包括需要註冊哪些帳號和服務。</p>
+        <p>原本的幾個部分也會跟著放寬。文獻雷達可以變成資料探索雷達，追的東西不限於論文。萃取管線除了從論文抽數字，也可以拿來寫知識卡、設計skill，或整理常用的prompt。</p>
+        <p>我也想放進自己平常在用的東西，像是收集的skill清單、調整過的核心prompt，還有多個Agent怎麼共用同一套知識。我的知識庫裡有很多MOC（主題地圖），都是一張一張慢慢建起來的。怎麼把自己的語感和專業領域整理成MOC，讓Agent越來越像自己的Agent，也是我想分享的部分。</p>
+        <p>這個版本還在規劃，準備好了再跟大家分享。</p>
+
         <h2>卡住了，來找我聊</h2>
-        <p>如果你卡在某一步，或想把它用在自己的專案，歡迎寫信給我，也可以到IG或LinkedIn找我。系所或團隊想安排像這樣四週左右的實作課程，或更進階的內容，也可以<a href={L('/coaching/')}>一起討論怎麼設計</a>。</p>
+        <p>如果你卡在某一步，或想把它用在自己的專案，歡迎寫信給我，也可以到IG或LinkedIn找我。系所或團隊想安排像這樣四週左右的實作課程，或更進階的內容，可以先看看我的<a href={L('/speeches/')}>演講和授課經歷</a>，再一起討論怎麼設計。</p>
       </>
     )}
     <p class="otr-contact">
@@ -287,6 +336,7 @@ const resources = [
   .otr-btn:hover { border-color: var(--color-text-muted); text-decoration: none; }
   .otr-btn--main { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg); }
   .otr-btn--main:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-fg); }
+  .otr-page { white-space: nowrap; }
   .otr-figure a { display: block; }
   .otr-figure img { border: 1px solid var(--color-border); }
   /* 截圖是直式長圖，桌面上不撐滿欄寬 */
