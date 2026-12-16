@@ -1,0 +1,125 @@
+---
+// 審閱用樣板頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 資料全部讀現有檔案：projects.ts、agentSkills.ts、oneMoreStep.ts、marketing.ts、
+// familyInvestingCourse.ts 與寫作專欄的 frontmatter。資料裡沒有的欄位顯示「—」，
+// 並在說明框列為「需要 owner 補」。
+//
+// 唯一不是現有資料的是「類型」（kind）：projects.ts 沒有這個欄位，這裡依各專案現有的
+// 標籤與它在正式頁的卡片種類暫分四類，正式套用前要 owner 確認後寫進 projects.ts。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import ProjectsBody, { type ProjectRow } from '../../components/page-templates/ProjectsBody.astro';
+import ReviewNote from '../../components/page-templates/ReviewNote.astro';
+import { projects } from '../../data/projects';
+import { agentSkills } from '../../data/agentSkills';
+import { oneMoreStep } from '../../data/oneMoreStep';
+import { marketingUnits } from '../../data/marketing';
+import { familyInvestingCourseUnits } from '../../data/familyInvestingCourse';
+import { getPostsByLocale } from '../../lib/writing';
+
+const kinds = [
+  { id: 'tools', label: '工具' },
+  { id: 'notes', label: '教材與筆記' },
+  { id: 'serial', label: '寫作連載' },
+  { id: 'works', label: '作品與實驗' },
+];
+// 暫定分類（需要 owner 確認）
+const KIND: Record<string, string> = {
+  'winter-visit': 'works', dreamcatcher: 'works',
+  'one-more-step': 'notes', marketing: 'notes', 'family-investing-course': 'notes',
+  'diet-calculator': 'tools', 'dementia-exposome': 'tools', opengsa: 'tools',
+};
+
+// 縮圖：public/images/projects/<key>.webp，800×500。來源與挑選理由見 PR #346
+const IMG_ALT: Record<string, string> = {
+  'winter-visit': '雪夜的小木屋前，圍著紅圍巾的狐狸握著鋼筆坐在雪地上',
+  dreamcatcher: '設計器畫面：左邊選圖樣，中間是青綠色的蓮花網紋，右邊調整顏色與線寬',
+  'one-more-step': '筆記索引頁，標題下方並排著各篇筆記的摘要卡片',
+  marketing: '週次頁的青綠色標題區「行銷基礎與 2025-26 趨勢」，下方是可展開的主題段落',
+  'family-investing-course': '互動圖表：調整通膨率與投資年數，比較名目價值與實質購買力兩條曲線',
+  'diet-calculator': '計算結果：三種公式算出的基礎代謝率，約 1,550 到 1,670 大卡',
+  'dementia-exposome': '風險因子問卷的第一步「基本資料」，上方分成問卷、地圖、文獻三個分頁',
+  opengsa: '首頁主視覺：標語「把時間留給研究，把獎助檢索交給 OpenGSA」與讀書的插畫人物',
+  'agent-skills': '頁面標題與第一個 skill（YAEO）的說明卡',
+  'hardcore-presentation': 'PEOP 文氏圖：人、環境、職能三圈交集處是「表現」',
+  'family-investing': '三張財報各回答一個問題：損益表、資產負債表、現金流量表',
+  'management-3r': '3R 矩陣表：天時、地利、人和分別對應策略、營運、組織',
+};
+const img = (key: string, file = key) => ({ src: `/images/projects/${file}.webp`, alt: IMG_ALT[key] });
+
+const latest = (dates: (string | undefined)[]) => dates.filter(Boolean).sort().at(-1);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+// 可比較的「規模」與「最近更新」：只填資料裡算得出來的
+const extra: Record<string, Pick<ProjectRow, 'scale' | 'updated'>> = {
+  'winter-visit': { updated: oneMoreStep.find((d) => d.slug === 'winter-visit')?.date },
+  'one-more-step': { scale: `${oneMoreStep.length} 篇`, updated: latest(oneMoreStep.map((d) => d.date)) },
+  // marketing.ts 的 date 是倒推的週次節奏，不是實際更新日，所以不拿來當最近更新
+  marketing: { scale: `${marketingUnits.length} 個單元` },
+  'family-investing-course': {
+    scale: `${familyInvestingCourseUnits.length} / 52 週`,
+    updated: latest(familyInvestingCourseUnits.map((u) => u.published)),
+  },
+};
+
+const rows: ProjectRow[] = projects.map((p) => ({
+  title: p.title,
+  href: p.url,
+  external: !p.internal,
+  desc: p.description,
+  kind: KIND[p.slug] ?? 'works',
+  status: p.status === 'live' ? undefined : p.status,
+  ...extra[p.slug],
+  img: img(p.slug),
+}));
+
+rows.push({
+  title: 'AI Agent Skills',
+  href: '/projects/agent-skills/',
+  desc: `開源的 AI agent skill：${agentSkills.map((s) => s.title).join('、')}。`,
+  kind: 'tools',
+  scale: `${agentSkills.length} 個 skill`,
+  img: img('agent-skills'),
+});
+
+// 三個寫作連載：說明文字照正式 /projects/ 卡片，篇數與日期由文章 frontmatter 算
+const series = [
+  { key: 'hardcore-presentation', q: '硬核簡報', title: '人、環境、職能：硬核簡報的科學', desc: '從認知科學、語言學到表演藝術，拆解「簡報表達」這項職能。' },
+  { key: 'family-investing', q: '投資專欄', title: '寫給家人：投資心態', desc: '從基礎金融知識到價值投資心法，寫給我的家人。' },
+  { key: 'management-3r', q: '管理專欄', title: '天時、地利、人和：現代管理者的 3R 實踐指南', desc: '用「天時、地利、人和」對接策略、營運、組織三大管理面向。' },
+];
+for (const s of series) {
+  const posts = await getPostsByLocale('zh-TW', (d) => d.series === s.key);
+  rows.push({
+    title: s.title,
+    href: `/writing/?series=${s.q}`,
+    desc: s.desc,
+    kind: 'serial',
+    status: 'in-progress',
+    scale: `${posts.length} 篇`,
+    updated: latest(posts.map((p) => iso(p.data.pubDate))),
+    img: img(s.key, `series-${s.key}`),
+  });
+}
+---
+<TemplateShell
+  title="專案"
+  description="葉淨維 Matt Ye 的 Side Projects — 互動工具、開源 AI agent skills、實驗性作品，以及 One More Step 學習筆記。"
+  kicker="專案總覽"
+  lede="正在做的東西。實驗性質，持續演進。"
+  breadcrumbs={[{ label: '首頁', href: '/' }, { label: '專案' }]}
+  related={[
+    { title: '寫作', href: '/writing/', note: '所有文章與專欄' },
+    { title: '關於我', href: '/about/' },
+  ]}
+  width="wide"
+  ads="preview"
+  noindex
+>
+  <ReviewNote slot="notice"
+    fit="站上所有專案的總覽：讀者要一眼掃完、依類型找到想看的那一個。預設圖卡，靠截圖一眼看出專案在做什麼；切到清單則每列資訊位置固定，方便比較。檢視與篩選都寫進網址，並記住讀者上次選的檢視。新專案要準備一張縮圖：16:10、寬 800px（800×500）、webp、約 60KB 以內，放 public/images/projects/，用真實畫面不用示意插圖。"
+    notFit="單一系列的單元清單（用「系列入口」）；按時間排列的文章流（/writing/ 維持現在的平鋪列表）。"
+    appliesTo="/projects/。需要 owner 補：① 每個專案的「類型」（這頁是暫分，正式要寫進 projects.ts）② 捕夢網、體態計算機、Exposome、OpenGSA、Agent Skills 的上線或更新日期 ③ 行銷專欄的實際更新日（現有日期是倒推的週次）。"
+  />
+
+  <ProjectsBody kinds={kinds} items={rows} />
+</TemplateShell>

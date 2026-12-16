@@ -1032,7 +1032,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       // keep unlinked prototype/lab pages out of the sitemap (also noindex'd)
-      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard'),
+      // /templates/ 是版型審閱頁（#342），noindex，不進 sitemap
+      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard') && !page.includes('/templates/'),
       serialize(item) {
         const d = lastmodByUrl.get(item.url);
         if (d) item.lastmod = new Date(`${d}T00:00:00+08:00`).toISOString();

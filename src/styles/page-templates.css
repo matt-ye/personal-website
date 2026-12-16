@@ -1,0 +1,406 @@
+/* =====================================================================
+   頁面版型（issue #342）——五種版型共用的樣式
+   ---------------------------------------------------------------------
+   只被 layouts/TemplateShell.astro 引入。class 一律 pt- 前綴，
+   顏色全部走 global.css 的 --color-* 變數，所以 data-theme 深色模式自動生效。
+
+   規格（改這裡之前先看 #342 的決定）
+     內文     16px；行高中文 1.8、英文 1.65；輔助字 14px，最低 13px
+     標題     H1 28–38px（隨螢幕縮放）、H2 24px、H3 20px；粗細上限 700
+     寬度     文章 680px（--max-width）、寬版 960px（--max-width-wide）
+     斷點     480／640／960（媒體查詢不能用變數，只能照這三個寫）
+     圓角     容器 8px、膠囊 999px，只有這兩種
+   刻意不用：漸層、單字上色、單邊色條提示框、hover 上浮、進場動畫
+   ===================================================================== */
+
+.pt-page {
+  --pt-radius: 8px;
+  --pt-pill: 999px;
+  --pt-small: 0.875rem;
+  --pt-tiny: 0.8125rem;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+.pt-page--wide { max-width: var(--max-width-wide); padding: 0 clamp(1rem, 4vw, 2rem); }
+.pt-page:lang(en) { line-height: 1.65; }
+
+.pt-page :is(h1, h2, h3) { font-weight: 700; line-height: 1.3; color: var(--color-text); }
+.pt-page :is(h2, h3, section)[id] { scroll-margin-top: 5rem; }
+.pt-page a:focus-visible,
+.pt-page summary:focus-visible,
+.pt-page [tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- 麵包屑 ---------- */
+.pt-crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  font-size: var(--pt-small);
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+.pt-crumbs li + li::before { content: '›'; margin: 0 0.5rem; color: var(--color-text-muted); }
+.pt-crumbs a { color: var(--color-text-muted); }
+.pt-crumbs a:hover { color: var(--color-accent); }
+.pt-crumbs [aria-current] { color: var(--color-text); }
+
+/* ---------- 審閱說明條（只在 /templates/） ---------- */
+.pt-review {
+  border: 1px solid var(--color-border);
+  border-radius: var(--pt-radius);
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  font-size: var(--pt-small);
+  line-height: 1.7;
+}
+.pt-review dl > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 0.75rem; }
+.pt-review dl > div + div { margin-top: 0.25rem; }
+.pt-review dt { color: var(--color-text-muted); font-weight: 600; }
+
+/* ---------- 標題區 ---------- */
+.pt-head { margin-bottom: 2rem; }
+.pt-kicker { font-size: var(--pt-small); color: var(--color-text-muted); margin-bottom: 0.5rem; }
+.pt-title { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.375rem); letter-spacing: 0; }
+.pt-lede { font-size: 1.125rem; color: var(--color-text-muted); margin-top: 0.75rem; max-width: 42em; }
+.pt-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.pt-tag {
+  font-size: var(--pt-tiny);
+  line-height: 1.5;
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--pt-pill);
+  background: var(--color-tag-bg);
+  color: var(--color-text-muted);
+}
+.pt-byline { margin-top: 1rem; font-size: var(--pt-small); color: var(--color-text-muted); }
+.pt-byline > * + *::before { content: '·'; margin: 0 0.5rem; }
+
+/* ---------- 內文排版（五種版型共用） ---------- */
+.pt-prose > * + * { margin-top: 1rem; }
+.pt-prose h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+.pt-prose h3 { font-size: 1.25rem; margin-top: 2rem; }
+.pt-prose :is(h2, h3) + * { margin-top: 0.75rem; }
+.pt-prose a { text-decoration: underline; text-underline-offset: 2px; }
+.pt-prose :is(ul, ol) { padding-left: 1.5rem; }
+.pt-prose li + li { margin-top: 0.35rem; }
+.pt-prose blockquote { padding-left: 1.25rem; color: var(--color-text-muted); font-size: 1.0625rem; }
+.pt-prose img { border-radius: var(--pt-radius); height: auto; }
+.pt-prose code { font-family: var(--font-mono); font-size: 0.875em; background: var(--color-surface); padding: 0.1em 0.35em; border-radius: 4px; }
+.pt-prose pre { overflow-x: auto; background: var(--color-surface); padding: 1rem; border-radius: var(--pt-radius); font-size: var(--pt-small); line-height: 1.6; }
+.pt-prose pre code { background: none; padding: 0; }
+/* 表格自己橫向捲動，不把整頁撐寬（#343 修過的同一類破版） */
+.pt-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--pt-small); line-height: 1.6; }
+.pt-prose :is(th, td) { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.pt-prose th { font-weight: 600; white-space: nowrap; }
+.pt-prose .pt-nowrap { white-space: nowrap; }
+.pt-prose td.pt-num, .pt-prose th.pt-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pt-prose hr { border: 0; border-top: 1px solid var(--color-border); margin: 2.5rem 0; }
+
+.pt-callout {
+  border: 1px solid var(--color-border);
+  border-radius: var(--pt-radius);
+  background: var(--color-surface);
+  padding: 1rem 1.25rem;
+}
+.pt-callout > * + * { margin-top: 0.5rem; }
+.pt-source { display: block; font-size: var(--pt-tiny); color: var(--color-text-muted); }
+
+/* ---------- 延伸閱讀 ---------- */
+.pt-related { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
+.pt-related h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.pt-related ul { list-style: none; }
+.pt-related li { padding: 0.6rem 0; }
+.pt-related li + li { border-top: 1px solid var(--color-border); }
+.pt-related a { font-weight: 600; }
+.pt-related-note { display: block; font-size: var(--pt-small); color: var(--color-text-muted); }
+
+/* ---------- 廣告位 ---------- */
+.pt-ad {
+  margin: 2.5rem 0;
+  min-height: 90px;
+  border-radius: var(--pt-radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pt-ad--preview {
+  border: 1px dashed var(--color-text-muted);
+  color: var(--color-text-muted);
+  font-size: var(--pt-tiny);
+  text-align: center;
+  padding: 1rem;
+}
+.pt-ad-label { font-size: 0.75rem; color: var(--color-text-muted); align-self: flex-start; }
+
+/* ---------- 版型 2｜教材 ---------- */
+.pt-course-side { margin-bottom: 2rem; }
+.pt-progress { margin-bottom: 1rem; }
+.pt-progress-text { font-size: var(--pt-small); color: var(--color-text-muted); margin-bottom: 0.35rem; }
+.pt-progress-track { height: 6px; border-radius: var(--pt-pill); background: var(--color-border); overflow: hidden; }
+.pt-progress-fill { height: 100%; border-radius: var(--pt-pill); background: var(--color-accent); min-width: 6px; }
+
+.pt-toc { border: 1px solid var(--color-border); border-radius: var(--pt-radius); }
+.pt-toc summary { cursor: pointer; padding: 0.6rem 1rem; font-weight: 600; font-size: var(--pt-small); }
+.pt-toc ol { list-style: none; padding: 0 1rem 0.75rem; font-size: var(--pt-small); line-height: 1.5; }
+.pt-toc li + li { margin-top: 0.15rem; }
+.pt-toc a { display: block; padding: 0.35rem 0; color: var(--color-text-muted); }
+.pt-toc a:hover { color: var(--color-accent); text-decoration: none; }
+.pt-toc a[aria-current] { color: var(--color-accent); font-weight: 600; }
+.pt-course-side-ad { display: none; }
+
+.pt-course-main { min-width: 0; max-width: var(--max-width); }
+.pt-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+.pt-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--pt-radius);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+.pt-pager-link:hover { border-color: var(--color-accent); text-decoration: none; color: var(--color-text); }
+.pt-pager-next { text-align: right; grid-column: 2; }
+.pt-pager-dir { font-size: var(--pt-small); color: var(--color-accent); }
+.pt-pager-title { font-weight: 600; }
+
+@media (min-width: 960px) {
+  .pt-course { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .pt-course-side { position: sticky; top: 5rem; margin-bottom: 0; }
+  .pt-toc { border: 0; }
+  .pt-toc summary { list-style: none; cursor: default; padding: 0 0 0.5rem; color: var(--color-text-muted); }
+  .pt-toc summary::-webkit-details-marker { display: none; }
+  .pt-toc ol { padding: 0; }
+  .pt-course-side-ad { display: block; }
+  .pt-course-side-ad .pt-ad { margin: 1.5rem 0 0; min-height: 250px; }
+}
+@media (max-width: 480px) {
+  .pt-pager { display: flex; flex-direction: column; }
+  .pt-pager > span:empty { display: none; }
+}
+@media (max-width: 959px) {
+  .pt-toc a { padding: 0.55rem 0; }
+}
+
+/* ---------- 版型 3｜活動／專案紀錄 ---------- */
+.pt-info {
+  border: 1px solid var(--color-border);
+  border-radius: var(--pt-radius);
+  padding: 0.5rem 1.25rem;
+  font-size: var(--pt-small);
+  line-height: 1.7;
+}
+.pt-info-row { display: grid; grid-template-columns: 6.5em 1fr; gap: 1rem; padding: 0.5rem 0; }
+.pt-info-row + .pt-info-row { border-top: 1px solid var(--color-border); }
+.pt-info dt { color: var(--color-text-muted); }
+.pt-figure { margin: 2rem 0; }
+.pt-figure img { width: 100%; height: auto; border-radius: var(--pt-radius); }
+.pt-figure figcaption { margin-top: 0.5rem; font-size: var(--pt-small); color: var(--color-text-muted); line-height: 1.6; }
+.pt-credit { display: block; font-size: var(--pt-tiny); }
+.pt-takeaways { margin-top: 2.5rem; padding-top: 0.5rem; }
+.pt-takeaways h2 { margin-top: 0; }
+@media (max-width: 480px) {
+  .pt-info-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- 版型 4｜資料／證據 ---------- */
+.pt-conclusion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--pt-radius);
+  background: var(--color-surface);
+  padding: 1rem 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.pt-page .pt-conclusion-label { font-size: var(--pt-small); color: var(--color-text-muted); font-weight: 600; margin-bottom: 0.35rem; }
+.pt-conclusion-body { font-size: 1.125rem; line-height: 1.7; }
+.pt-conclusion-body > * + * { margin-top: 0.5rem; }
+
+.pt-tabs { margin-bottom: 2rem; scroll-margin-top: 5rem; }
+/* 網址直達頁籤時，瀏覽器會自己捲到面板；多留一段，讓上方的頁籤列不被固定頁首蓋住 */
+.pt-page .pt-tabs section[id] { scroll-margin-top: 10rem; }
+.pt-tablist {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.5rem;
+  font-size: var(--pt-small);
+}
+.pt-tab {
+  flex: none;
+  padding: 0.6rem 0.9rem;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.pt-tab:hover { color: var(--color-text); text-decoration: none; }
+.pt-tab[aria-selected='true'] { color: var(--color-accent); border-bottom-color: var(--color-accent); font-weight: 600; }
+.pt-tabpanel + .pt-tabpanel { margin-top: 2rem; }
+.pt-tabpanel-title { font-size: 1.25rem; }
+/* JS 接手後只顯示一個面板；面板標題與頁籤重複，改成只給螢幕閱讀器 */
+.pt-tabs[data-ready] .pt-tabpanel + .pt-tabpanel { margin-top: 0; }
+.pt-tabs[data-ready] .pt-tabpanel-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.pt-tabs[data-ready] .pt-tabpanel-title + * { margin-top: 0; }
+
+.pt-details { border-top: 1px solid var(--color-border); }
+.pt-details:last-child { border-bottom: 1px solid var(--color-border); }
+.pt-details + .pt-details { border-top: 1px solid var(--color-border); }
+.pt-details summary { cursor: pointer; padding: 0.85rem 0; font-weight: 600; }
+.pt-details > .pt-prose { padding-bottom: 1rem; font-size: var(--pt-small); line-height: 1.7; }
+
+/* ---------- 版型 5｜系列入口 ---------- */
+.pt-series-intro { max-width: var(--max-width); }
+.pt-start { margin-top: 2.5rem; }
+.pt-start h2, .pt-units h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.pt-start ol { padding-left: 1.5rem; display: grid; gap: 1rem; }
+.pt-start li::marker { font-weight: 700; color: var(--color-text-muted); }
+.pt-start a { font-weight: 600; }
+.pt-start p { color: var(--color-text-muted); font-size: var(--pt-small); line-height: 1.7; }
+
+.pt-units { margin-top: 3rem; }
+.pt-count { font-size: var(--pt-small); font-weight: 400; color: var(--color-text-muted); margin-left: 0.5rem; }
+.pt-units-group { font-size: 1.25rem; margin: 2rem 0 0.25rem; }
+.pt-units ul { list-style: none; }
+.pt-units li { padding: 0.85rem 0; border-bottom: 1px solid var(--color-border); }
+.pt-units a { font-weight: 600; }
+.pt-units p { font-size: var(--pt-small); color: var(--color-text-muted); line-height: 1.7; margin-top: 0.15rem; }
+.pt-units-meta { display: block; font-size: var(--pt-tiny); color: var(--color-text-muted); margin-top: 0.15rem; }
+@media (min-width: 640px) {
+  .pt-units ul { columns: 2; column-gap: 2.5rem; }
+  .pt-units li { break-inside: avoid; }
+}
+
+/* ---------- 版型 6｜專案總覽 ---------- */
+/* 元件會用 hidden 切換列與區塊；這條讓 hidden 永遠贏過下面的 display 設定 */
+.pt-page [hidden] { display: none !important; }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pt-filter { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.pt-filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pt-chip {
+  font: inherit;
+  font-size: var(--pt-small);
+  line-height: 1.4;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--pt-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.pt-chip:hover { border-color: var(--color-accent); }
+.pt-chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.pt-chip[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg); }
+.pt-chip-n { margin-left: 0.4rem; font-size: var(--pt-tiny); opacity: 0.75; font-variant-numeric: tabular-nums; }
+.pt-chip-toggle[aria-pressed='false']::before { content: '○ '; }
+.pt-chip-toggle[aria-pressed='true']::before { content: '● '; }
+.pt-result { margin: 1rem 0 0.5rem; font-size: var(--pt-small); color: var(--color-text-muted); }
+
+/* 檢視切換：篩選列右側，手機上自動換到下一行靠右 */
+.pt-view { display: flex; margin-left: auto; border: 1px solid var(--color-border); border-radius: var(--pt-pill); padding: 2px; }
+.pt-view-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font: inherit; font-size: var(--pt-small); line-height: 1.4;
+  min-height: 2rem; padding: 0.25rem 0.8rem;
+  border: 0; border-radius: var(--pt-pill);
+  background: transparent; color: var(--color-text-muted); cursor: pointer;
+}
+.pt-view-btn svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.pt-view-btn:hover { color: var(--color-text); }
+.pt-view-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.pt-view-btn[aria-pressed='true'] { background: var(--color-surface); color: var(--color-text); font-weight: 700; }
+
+/* 兩種檢視共用 */
+.pt-proj-list { list-style: none; }
+.pt-proj { position: relative; }
+.pt-proj-title { font-weight: 700; color: var(--color-text); }
+.pt-proj-title::after { content: ''; position: absolute; inset: 0; }   /* 整個項目可點 */
+.pt-proj:hover .pt-proj-title { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.pt-proj-title:focus-visible { outline: none; }
+.pt-proj-title:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: -2px; border-radius: var(--pt-radius); }
+.pt-status {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0 0.55rem;
+  border-radius: var(--pt-pill);
+  border: 1px solid currentColor;
+  color: var(--color-warn);
+  vertical-align: 0.1em;
+}
+.pt-status--archived { color: var(--color-neutral); }
+.pt-proj-desc {
+  margin-top: 0.2rem;
+  font-size: var(--pt-small);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* 資訊排成一行小字，順序固定（圖卡全寬度、清單的手機版都用這個） */
+.pt-proj-meta { display: flex; flex-wrap: wrap; margin-top: 0.35rem; font-size: var(--pt-tiny); color: var(--color-text-muted); line-height: 1.6; }
+.pt-proj-meta > div { display: flex; }
+.pt-proj-meta > div:not(:first-child)::before { content: '·'; margin: 0 0.45rem; }
+.pt-proj-meta > .pt-none { display: none; }   /* 沒有值的欄位不佔位 */
+.pt-proj-meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pt-proj-meta dd { font-variant-numeric: tabular-nums; }
+.pt-proj-head { display: none; }
+
+/* 圖卡（預設，沒有 JS 也是這個）：1／2／3 欄，同列等高，圖片比例一致 */
+.pt-projects:not([data-view='list']) .pt-proj-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 0.25rem; }
+.pt-projects:not([data-view='list']) .pt-proj {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--color-border); border-radius: var(--pt-radius);
+  overflow: hidden; background: var(--color-bg);
+}
+.pt-projects:not([data-view='list']) .pt-proj:hover { border-color: var(--color-accent); }
+.pt-projects:not([data-view='list']) .pt-proj:hover .pt-proj-title { text-decoration: none; }
+.pt-proj-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.pt-projects:not([data-view='list']) .pt-proj-main { padding: 0.85rem 1rem 0; }
+.pt-projects:not([data-view='list']) .pt-proj-meta { margin-top: auto; padding: 0.5rem 1rem 0.9rem; }
+.pt-projects:not([data-view='list']) .pt-meta-updated { display: none; }   /* 圖卡只放類型與規模 */
+@media (min-width: 640px) {
+  .pt-projects:not([data-view='list']) .pt-proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .pt-projects:not([data-view='list']) .pt-proj-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 清單：圖片不顯示（lazy＋display:none，瀏覽器不會下載） */
+.pt-projects[data-view='list'] .pt-proj-img { display: none; }
+.pt-projects[data-view='list'] .pt-proj-list { border-top: 1px solid var(--color-border); }
+.pt-projects[data-view='list'] .pt-proj { padding: 0.9rem 0.5rem; border-bottom: 1px solid var(--color-border); }
+.pt-projects[data-view='list'] .pt-proj:hover { background: var(--color-surface); }
+
+/* 清單的桌機版：四欄對齊，往下掃同一欄就能比較 */
+@media (min-width: 640px) {
+  .pt-projects[data-view='list'] .pt-proj-head,
+  .pt-projects[data-view='list'] .pt-proj { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7.5rem 6.5rem; gap: 1.25rem; align-items: start; }
+  .pt-projects[data-view='list'] .pt-proj-head { padding: 0 0.5rem 0.4rem; font-size: var(--pt-tiny); color: var(--color-text-muted); }
+  .pt-projects[data-view='list'] .pt-proj-meta { display: contents; }
+  .pt-projects[data-view='list'] .pt-proj-meta > div,
+  .pt-projects[data-view='list'] .pt-proj-meta > .pt-none { display: block; font-size: var(--pt-small); padding-top: 0.15rem; }
+  .pt-projects[data-view='list'] .pt-proj-meta > div:not(:first-child)::before { content: none; }
+}
+
+.pt-empty { padding: 2.5rem 1rem; text-align: center; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--pt-radius); color: var(--color-text-muted); }
+.pt-empty p { margin-bottom: 1rem; }

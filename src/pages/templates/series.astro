@@ -1,0 +1,56 @@
+---
+// 審閱用樣板頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 示範內容是「給家人的投資課」樞紐頁：介紹文字照 projects/family-investing-course/index.astro，
+// 單元清單直接讀 src/data/familyInvestingCourse.ts，和正式頁同一份資料。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import SeriesBody from '../../components/page-templates/SeriesBody.astro';
+import ReviewNote from '../../components/page-templates/ReviewNote.astro';
+import { familyInvestingCourseUnits as units } from '../../data/familyInvestingCourse';
+
+const href = (u: (typeof units)[number]) => u.url ?? `/projects/family-investing-course/${u.slug}/`;
+const bySlug = (slug: string) => units.find((u) => u.slug === slug)!;
+const w1 = bySlug('week-01-tvm');
+const w14 = bySlug('week-14-asset-allocation');
+---
+<TemplateShell
+  title="給家人的投資課"
+  description="一年 52 週的投資學習地圖——每週一個單元：講義、練習、互動工具，和一段講給家人聽的腳本。"
+  kicker="系列 · 專案"
+  lede="一年 52 週的投資學習地圖——每週一個單元：講義、練習、互動工具，和一段講給家人聽的腳本。"
+  breadcrumbs={[
+    { label: '首頁', href: '/' },
+    { label: '專案', href: '/projects/' },
+    { label: '給家人的投資課' },
+  ]}
+  related={[
+    { title: '寫給家人的投資入門（專欄）', href: '/writing/', note: '專欄是講給家人聽的成果，這裡是每週學習的過程' },
+  ]}
+  width="wide"
+  ads="preview"
+  noindex
+>
+  <ReviewNote slot="notice"
+    fit="一個系列的首頁：介紹這個系列在做什麼、新讀者從哪裡開始、全部單元的清單。"
+    notFit="單篇內容；全站的專案總覽（用「專案總覽」）；按時間排的寫作列表（/writing/ 維持現行）。"
+    appliesTo="投資課樞紐、marketing 樞紐、One More Step 樞紐、agent-skills。"
+  />
+  <p slot="meta" class="pt-byline"><span>{units.length} / 52 週已上線</span></p>
+
+  <SeriesBody
+    start={[
+      { title: w1.title, href: href(w1), why: '從零開始：所有金融計算的第一塊磚。複利與折現、72 法則，附互動複利計算機。' },
+      { title: w14.title, href: href(w14), why: 'Q2 投資人季的起點：已經看得懂財報，想直接進入資產配置的人從這裡開始。' },
+      { title: '為什麼要投資？讓時間成為你的資產', href: '/writing/family-investing-01-why-invest/', why: '還不確定要不要學：先讀專欄第一篇，專欄是講給家人聽的版本。' },
+    ]}
+    units={units.map((u) => ({
+      title: u.title,
+      href: href(u),
+      desc: u.description,
+      meta: u.tags.slice(1).join(' · '),
+      group: u.tags[0],
+    }))}
+  >
+    <p>這是「寫給家人的投資入門」專欄的姊妹計畫：專欄是講給家人聽的成果，這裡是每週學習的過程。單元陸續上線中。</p>
+    <p class="pt-source">本課程為個人學習紀錄與家人教育素材，非投資建議；內容涉及之制度與稅率以主管機關現行公告為準。</p>
+  </SeriesBody>
+</TemplateShell>
