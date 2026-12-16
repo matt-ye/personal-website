@@ -11,7 +11,17 @@
 import { ptLabels, type PtLang } from './labels';
 
 export interface StartStep { title: string; href: string; why: string }
-export interface Unit { title: string; href: string; desc?: string; meta?: string; group?: string }
+export interface UnitLink { label: string; href: string }
+export interface Unit {
+  title: string; href: string; desc?: string; meta?: string; group?: string;
+  /** 說明文字的語言和頁面不同時才傳（英文頁退回中文的說明要標 lang="zh-TW"） */
+  descLang?: string;
+  /** 錨點：其他頁會深連結到這一列（例如 /projects/ 卡片連到 agent-skills#slug） */
+  id?: string;
+  /** 外部連結（title 的 href 是外部網址時自動開新分頁） */
+  links?: UnitLink[];
+}
+const ext = (href: string) => /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
 interface Props {
   start?: StartStep[];
@@ -48,10 +58,15 @@ const groups = [...new Set(units.map((u) => u.group ?? ''))];
         {g && <h3 class="pt-units-group">{g}</h3>}
         <ul>
           {units.filter((u) => (u.group ?? '') === g).map((u) => (
-            <li>
-              <a href={u.href}>{u.title}</a>
-              {u.desc && <p>{u.desc}</p>}
+            <li id={u.id}>
+              <a href={u.href} {...ext(u.href)}>{u.title}</a>
+              {u.desc && <p lang={u.descLang}>{u.desc}</p>}
               {u.meta && <span class="pt-units-meta">{u.meta}</span>}
+              {u.links && u.links.length > 0 && (
+                <span class="pt-units-links">
+                  {u.links.map((l) => <a href={l.href} {...ext(l.href)}>{l.label} <span aria-hidden="true">↗</span></a>)}
+                </span>
+              )}
             </li>
           ))}
         </ul>
