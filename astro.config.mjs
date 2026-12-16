@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
 import { join, relative, sep, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { htmlToMarkdown } from './scripts/lib/html-to-markdown.mjs';
@@ -27,8 +27,6 @@ function autoLinkWeekRefs() {
   const COURSE = 'projects/family-investing-course';
   // 點連結會與原本的互動行為衝突、或本來就不該動的容器
   const SKIP = new Set(['script', 'style', 'title', 'a', 'summary', 'button', 'label']);
-  const WREF_CSS =
-    'a.wref{color:var(--pine);text-decoration:none}a.wref:hover{text-decoration:underline}';
 
   return {
     name: 'auto-link-week-refs',
@@ -116,13 +114,7 @@ function autoLinkWeekRefs() {
             }).join('');
 
             if (pageLinks > 0) {
-              // 連結樣式跟頁面的 a.srclink 一致；規則附掛在頁面既有 <style> 尾端
-              // （第一個 </style> 是內容片段自帶的頁面專屬樣式，中英文頁結構相同）。
-              // 先檢查再插入，重跑同一份 dist 也不會重複。
-              const styled = out.includes(WREF_CSS)
-                ? out
-                : out.replace('</style>', WREF_CSS + '</style>');
-              writeFileSync(file, styled);
+              writeFileSync(file, out);
               pages++;
               links += pageLinks;
             }
@@ -1021,6 +1013,32 @@ function emitMarkdownTwins() {
   };
 }
 
+/*
+ * 檔名是 x.html.astro 的頁，產物攤平成單一檔案。
+ *
+ * Astro 的目錄格式會把它寫成 x.html/index.html；那一頁原本是 public/ 的靜態檔，
+ * 網址就是 /…/x.html（工作坊發出去的連結），所以搬回同名的單一檔案。
+ * 排在其他改寫外掛之前：它們只掃 index.html，原本就不處理這種檔案。
+ */
+function flattenHtmlRoutes() {
+  return {
+    name: 'flatten-html-routes',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        for (const rel of readdirSync(root, { recursive: true })) {
+          if (!/\.html[\\/]index\.html$/.test(rel)) continue;
+          const folder = dirname(join(root, rel));
+          const html = readFileSync(join(root, rel));
+          rmSync(folder, { recursive: true });
+          writeFileSync(folder, html);
+          logger.info(`flattened ${rel}`);
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE,
   output: 'static',
@@ -1042,13 +1060,14 @@ export default defineConfig({
     sitemap({
       // keep unlinked prototype/lab pages out of the sitemap (also noindex'd)
       // /templates/ 是版型審閱頁（#342），noindex，不進 sitemap
-      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard') && !page.includes('/templates/'),
+      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard') && !page.includes('/templates/') && !page.includes('/agent-skills/workshop'),
       serialize(item) {
         const d = lastmodByUrl.get(item.url);
         if (d) item.lastmod = new Date(`${d}T00:00:00+08:00`).toISOString();
         return item;
       },
     }),
+    flattenHtmlRoutes(),
     autoLinkWeekRefs(),
     /* 這兩個都在 astro:build:done 改寫 dist 的 HTML。
        datePublished 用的是與 sitemap lastmod 同一份日期資料（src/data/*.ts 的 date），

@@ -383,7 +383,9 @@ if (localized) {
       BTN,
       `<a class="icon-btn" id="langBtn" href="${target}" hreflang="${hreflang}">${isEn ? '🌐 中' : '🌐 EN'}</a>`,
     );
-  } else if (!tablePath) {
+  } else if (!tablePath && !/class="[^"]*\ben-only\b/.test(fragment)) {
+    /* 機制 A 的頁套上站台版型（#342）後沒有自己的頂欄，也就沒有 #langBtn，
+       語言切換改用站台頁首的中／EN；只要片段裡還有成對的 en-only 就成立。 */
     /* 三種機制都不成立。這裡不能安靜通過——localized 有值代表這頁**應該**
        有兩個語言網址，卻找不到任何切換方式，讀者會卡在單一語言裡。 */
     throw new Error(

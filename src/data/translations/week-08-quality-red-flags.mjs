@@ -31,16 +31,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  '單元導航': 'Section navigation',
-  '切換深淺主題': 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q1 共同地基 · Week 08':
     'Family Investing Course · Q1 Common Ground · Week 08',
@@ -422,9 +412,6 @@ export const MAP = {
     ' — the last piece of the Q1 toolkit. Break ROE into five factors and you can see how two companies with "the same 15% ROE" can be one that earns it and one that borrows its way there. The 20-minute financial health check in week 13 assembles everything from weeks 5–9.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：現金流量表深讀': 'Previous week: reading the cash flow statement',
-  '專欄文章': 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

@@ -1,0 +1,213 @@
+/* =====================================================================
+   手刻教材頁的內文樣式：marketing 5 頁與 ga4-guide（boppps、lemon-squeezy 共用變數與底部幾條）
+   ---------------------------------------------------------------------
+   只被 components/page-templates/CourseGuide.astro 引入，規則一律收在 .guide 裡。
+   各頁獨有的元件樣式留在片段自己的 <style>，同樣以 .guide 開頭。
+
+   下面的變數是片段沿用的舊名稱，這裡對應到站台色票；
+   深淺色因此跟著 data-theme 走，各頁原本的主色統一成站台藍（#342）。
+   ===================================================================== */
+.guide {
+  --bg: var(--color-bg);
+  --card: var(--color-surface);
+  --border: var(--color-border);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --light-text: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --accent-bg: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));
+  --accent-fg: var(--color-accent-fg);
+  --blue: var(--color-accent);
+  --blue-bg: var(--accent-bg);
+  --green: var(--color-good);
+  --green-bg: color-mix(in srgb, var(--color-good) 7%, var(--color-bg));
+  --orange: var(--color-warn);
+  --orange-bg: color-mix(in srgb, var(--color-warn) 6%, var(--color-bg));
+  --red: var(--color-danger);
+  --red-bg: color-mix(in srgb, var(--color-danger) 7%, var(--color-bg));
+  --small: 0.875rem;
+  --tiny: 0.8125rem;
+}
+.guide *, .guide *::before, .guide *::after { box-sizing: border-box; }
+
+/* 中文頁的片段是雙 DOM（zh-only／en-only 成對），用 <html lang> 判斷，不等 JavaScript。
+   英文頁在建置期已經剝掉中文半邊（StaticPageContent）。標題區在 .guide 外，所以不加前綴。 */
+html[lang^='zh'] .en-only { display: none !important; }
+
+/* ---------- 搜尋與術語鈕 ---------- */
+.guide .guide-tools {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  background: var(--bg);
+}
+.guide #searchWrap { flex: 1; position: relative; min-width: 0; }
+.guide #searchBox, .guide #gpSearch {
+  width: 100%;
+  font: inherit;
+  font-size: var(--small);
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+}
+.guide #searchBox { padding-left: 2.25rem; padding-right: 2.25rem; }
+.guide #searchClear {
+  position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
+  display: none; padding: 0.25rem 0.5rem;
+  background: none; border: 0; color: var(--muted); cursor: pointer;
+}
+.guide .icon-btn {
+  flex: none;
+  font: inherit;
+  font-size: var(--small);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  cursor: pointer;
+}
+.guide .icon-btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.guide :is(button, input, summary, .topic-chevron):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guide .hidden-by-search { display: none; }
+.guide mark { background: color-mix(in srgb, var(--orange) 25%, transparent); color: inherit; border-radius: 2px; }
+@media (min-width: 960px) {
+  /* 桌機上黏在站台頁首下方，讀到一半也查得到術語 */
+  .guide .guide-tools { position: sticky; top: 4.125rem; z-index: 5; }
+}
+
+/* ---------- 單元總覽 ---------- */
+.guide section[id] { scroll-margin-top: 8rem; }
+.guide .hero-goals { font-size: 0.9375rem; line-height: 1.7; }
+.guide .hero-goals strong { display: block; }
+.guide .note { margin-top: 0.75rem; font-size: var(--tiny); color: var(--muted); }
+.guide .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+.guide .hero-stat { padding: 0.75rem; text-align: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.guide .hero-stat .num { font-size: 1.5rem; font-weight: 700; line-height: 1.3; color: var(--accent); }
+.guide .hero-stat .lbl { font-size: var(--tiny); line-height: 1.4; color: var(--muted); }
+
+/* ---------- 章節卡 ---------- */
+.guide .topic-section { margin-top: 1.25rem; }
+.guide .topic-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.guide .topic-header { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem 1.25rem; cursor: pointer; background: var(--card); }
+.guide .topic-header:hover { background: var(--accent-bg); }
+.guide .topic-icon { font-size: 1.375rem; line-height: 1.3; }
+.guide .topic-title-wrap { flex: 1; min-width: 0; }
+.guide .topic-title { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.guide .topic-subtitle { margin-top: 0.15rem; font-size: var(--small); line-height: 1.5; color: var(--muted); }
+.guide .topic-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.guide .tag { font-size: var(--tiny); font-weight: 600; line-height: 1.5; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); }
+.guide .tag-green { background: var(--green-bg); color: var(--green); }
+.guide .tag-orange { background: var(--orange-bg); color: var(--orange); }
+.guide .tag-red { background: var(--red-bg); color: var(--red); }
+.guide .topic-chevron { flex: none; padding: 0 0.25rem; font-size: 1.25rem; line-height: 1.35; color: var(--muted); transition: transform 0.2s; }
+.guide .topic-card.open .topic-chevron { transform: rotate(180deg); }
+.guide .topic-body { display: none; border-top: 1px solid var(--border); }
+.guide .topic-card.open .topic-body { display: block; }
+
+.guide .sub-section + .sub-section { border-top: 1px solid var(--border); }
+.guide .sub-section > summary { display: flex; gap: 0.5rem; align-items: center; list-style: none; padding: 0.8rem 1.25rem; font-weight: 600; cursor: pointer; }
+.guide .sub-section > summary::-webkit-details-marker { display: none; }
+.guide .sub-section > summary::after { content: '›'; margin-left: auto; font-size: 1.25rem; line-height: 1; color: var(--muted); transition: transform 0.2s; }
+.guide .sub-section[open] > summary::after { transform: rotate(90deg); }
+.guide .sub-section > summary:hover { color: var(--accent); }
+.guide .summary-heading { display: inline; margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.guide .sub-content { padding: 0.25rem 1.25rem 1.25rem; }
+.guide .sub-content > * + * { margin-top: 1rem; }
+.guide .sub-content p { line-height: inherit; }
+
+/* ---------- 內文元件 ---------- */
+.guide :is(.bullet-list, .step-list) { padding-left: 0; list-style: none; }
+.guide .bullet-list > li { position: relative; padding-left: 1.25rem; }
+.guide .bullet-list > li::before { content: '•'; position: absolute; left: 0.25rem; color: var(--accent); }
+.guide .step-list > li { display: flex; gap: 0.75rem; }
+.guide .step-list > li > :last-child { min-width: 0; }
+.guide .step-num {
+  flex: none; width: 1.6rem; height: 1.6rem; margin-top: 0.1rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--accent); color: var(--accent-fg);
+  font-size: var(--tiny); font-weight: 700;
+}
+.guide :is(.warning-box, .ban-box, .practice-box, .case-box) { padding: 0.85rem 1rem; border: 1px solid; border-radius: var(--radius); font-size: 0.9375rem; line-height: 1.7; }
+.guide .warning-box { display: flex; gap: 0.6rem; background: var(--orange-bg); border-color: color-mix(in srgb, var(--orange) 45%, var(--bg)); }
+.guide .warning-box::before { content: '⚠️'; }
+.guide .ban-box { display: flex; gap: 0.6rem; background: var(--red-bg); border-color: color-mix(in srgb, var(--red) 45%, var(--bg)); }
+.guide .ban-box::before { content: '🚫'; }
+.guide .practice-box { background: var(--green-bg); border-color: color-mix(in srgb, var(--green) 45%, var(--bg)); }
+.guide .practice-box > strong { display: block; color: var(--green); margin-bottom: 0.35rem; }
+.guide .case-box { background: var(--accent-bg); border-color: color-mix(in srgb, var(--accent) 35%, var(--bg)); }
+.guide .case-box strong { color: var(--accent); }
+
+.guide :is(.hook-grid, .type-grid, .fw-grid, .framework-grid, .resources-grid, .notice-grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; }
+.guide :is(.hook-card, .type-card, .fw-card, .resource-card, .notice-card) {
+  display: block; padding: 0.85rem 1rem; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: none;
+}
+.guide :is(.hook-card, .type-card, .fw-card, .resource-card, .notice-card) h3 { margin: 0 0 0.35rem; font-size: 1rem; line-height: 1.45; }
+.guide :is(.hook-card, .type-card, .notice-card) p { margin: 0; font-size: var(--small); line-height: 1.65; color: var(--muted); }
+.guide .fw-row { display: flex; gap: 0.5rem; font-size: var(--small); line-height: 1.6; }
+.guide .fw-row + .fw-row { margin-top: 0.35rem; }
+.guide .fw-label { flex: none; min-width: 6rem; font-weight: 600; }
+.guide .fw-desc { color: var(--muted); }
+.guide .stat-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.guide .stat-chip { padding: 0.4rem 0.85rem; border-radius: var(--radius); background: var(--accent-bg); color: var(--accent); font-size: var(--small); font-weight: 600; }
+
+.guide .table-wrap { overflow-x: auto; }
+.guide .data-table { display: table; width: 100%; }
+.guide .data-table tr:last-child td { border-bottom: 0; }
+
+.guide .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.85rem; border-radius: var(--radius); background: var(--card); }
+.guide .pipeline-step { padding: 0.4rem 0.75rem; border-radius: var(--radius); background: var(--accent-bg); color: var(--accent); font-size: var(--small); font-weight: 600; line-height: 1.5; }
+.guide .pipeline-arrow { color: var(--muted); }
+
+.guide .code-label { font-size: var(--tiny); color: var(--muted); }
+.guide .code-block { margin-top: 0.5rem; }
+
+.guide .links-grid { display: grid; gap: 0.4rem; }
+.guide .link-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: var(--small); line-height: 1.5; text-decoration: none; }
+.guide .link-item:hover { border-color: var(--accent); color: var(--accent); }
+.guide .link-tag { flex: none; padding: 0 0.5rem; border-radius: 999px; font-size: var(--tiny); font-weight: 600; background: var(--accent-bg); color: var(--accent); }
+.guide .link-official { background: var(--green-bg); color: var(--green); }
+.guide .link-title { flex: 1; min-width: 0; }
+.guide .link-arrow { color: var(--muted); }
+.guide .resource-list { padding: 0; list-style: none; font-size: var(--small); line-height: 1.6; }
+
+/* ---------- 術語面板：按了才從右側滑出 ---------- */
+.guide #glossaryOverlay { display: none; position: fixed; inset: 0; z-index: 300; background: rgb(0 0 0 / 0.45); cursor: pointer; }
+.guide #glossaryOverlay.open { display: block; }
+.guide #glossaryPanel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 301;
+  width: min(24rem, 100vw);
+  display: flex; flex-direction: column;
+  margin: 0; background: var(--bg); border-left: 1px solid var(--border);
+  visibility: hidden; transform: translateX(100%); transition: transform 0.25s, visibility 0.25s;
+}
+.guide #glossaryPanel.open { visibility: visible; transform: none; }
+.guide .gp-header { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+.guide .gp-header h2 { flex: 1; margin: 0; font-size: 1.125rem; }
+.guide .gp-close { padding: 0.35rem 0.7rem; font: inherit; background: none; border: 0; border-radius: var(--radius); color: var(--muted); cursor: pointer; }
+.guide .gp-close:hover { color: var(--text); background: var(--card); }
+.guide #gpSearch { width: auto; margin: 0.85rem 1rem; }
+.guide #gpList { flex: 1; overflow-y: auto; padding: 0 1rem 1rem; }
+.guide .gp-item { border: 1px solid var(--border); border-radius: var(--radius); }
+.guide .gp-item + .gp-item { margin-top: 0.5rem; }
+.guide .gp-term { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.85rem; font-size: var(--small); font-weight: 600; cursor: pointer; }
+.guide .gp-term:hover { color: var(--accent); }
+.guide .gp-def { display: none; padding: 0.6rem 0.85rem; border-top: 1px solid var(--border); background: var(--card); font-size: var(--small); line-height: 1.6; color: var(--muted); }
+.guide .gp-item.open .gp-def { display: block; }
+.guide .gp-def .en { margin-top: 0.35rem; }
+
+@media (max-width: 640px) {
+  .guide .hero-stats { grid-template-columns: 1fr 1fr; }
+  .guide .topic-header { padding: 0.9rem 1rem; }
+  .guide .sub-section > summary { padding: 0.75rem 1rem; }
+  .guide .sub-content { padding: 0.25rem 1rem 1rem; }
+  .guide .fw-row { flex-direction: column; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide #glossaryPanel, .guide .topic-chevron, .guide summary::after { transition: none; }
+}

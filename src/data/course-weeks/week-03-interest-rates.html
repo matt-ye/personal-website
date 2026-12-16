@@ -1,211 +1,83 @@
-<!-- 由 scripts/extract-course-weeks.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
-<style is:global>
-:root, :root[data-theme="light"]{
-    --paper:#F7F6F2; --card:#FFFFFF; --ink:#1A2620; --ink-2:#4A5A52; --ink-3:#7A867F;
-    --pine:#17573F; --pine-soft:#E3EDE7; --coin:#8F6A1B; --coin-soft:#F4ECDA;
-    --line:#DCE2DC; --line-soft:#E9EDE8;
-    --d-fv:#1F8A5F; --d-pv:#A87B1F; --on-pine:#FFFFFF; --warn:#B4552D;
-    --ok:#1F7A4D; --shadow:0 1px 2px rgba(23,38,31,.05),0 8px 28px -12px rgba(23,38,31,.14);
-  }
-  :root[data-theme="dark"]{
-    --paper:#101713; --card:#17211B; --ink:#E7ECE7; --ink-2:#A9B6AD; --ink-3:#76837B;
-    --pine:#7FC0A4; --pine-soft:#1B2C24; --coin:#D0A544; --coin-soft:#2A2415;
-    --line:#28332B; --line-soft:#1F2922;
-    --d-fv:#35A878; --d-pv:#BA8A25; --on-pine:#0D1410; --warn:#E08054;
-    --ok:#4CAF7D; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -12px rgba(0,0,0,.5);
-  }
-  *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
-  body{
-    background:var(--paper); color:var(--ink);
-    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-    font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased;
-  }
-  .num, .fx{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+<!-- 由 scripts/extract-course-weeks.mjs 從 public/ 的手刻頁轉出；#342 起改用教材版型，頁首與導覽由 CourseWeekLayout 產生。 -->
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker">給家人的投資課 · Q1 共同地基 · Week 03</p>
+  <h1 class="pt-title">利率與殖利率曲線</h1>
+  <p class="pt-lede">利率是所有資產的地心引力——看懂它，等於看懂資產定價的重力場。</p>
+  <ul class="pt-tags">
+    <li class="pt-tag">⏱ 預估 3–5 小時</li>
+    <li class="pt-tag">前置：<a href="/projects/family-investing-course/week-01-tvm/">第 1 週</a></li>
+    <li class="pt-tag">52 週 · 第 3 週</li>
+  </ul>
+</header>
+<!--/pt:head-->
 
-  #topnav{
-    position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--paper) 88%,transparent);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
-  }
-  #progress{height:2px;background:var(--pine);width:0%;transition:width .1s linear}
-  .navrow{max-width:52rem;margin:0 auto;padding:.55rem 1.2rem;display:flex;gap:.35rem;align-items:center;overflow-x:auto}
-  .navrow .back{font-size:.8rem;color:var(--ink-3);text-decoration:none;white-space:nowrap;margin-right:.3rem}
-  .navrow .back:hover{color:var(--pine)}
-  .navrow .brand{font-weight:900;font-size:.8rem;color:var(--pine);letter-spacing:.08em;white-space:nowrap;margin-right:.4rem}
-  .navrow a.sec{font-size:.8rem;color:var(--ink-2);text-decoration:none;padding:.28rem .7rem;border-radius:99px;white-space:nowrap}
-  .navrow a.sec:hover{background:var(--pine-soft);color:var(--pine)}
-  .navrow a:focus-visible,#themeToggle:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
-  #themeToggle{margin-left:auto;flex:none;font:inherit;font-size:.85rem;line-height:1;cursor:pointer;background:none;border:1px solid var(--line);border-radius:99px;padding:.32rem .6rem;color:var(--ink-2)}
-  #themeToggle:hover{border-color:var(--pine);color:var(--pine)}
-
-  main{max-width:52rem;margin:0 auto;padding:0 1.2rem 5rem}
-  .prose{max-width:40rem}
-  section{padding-top:1rem}
-  h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;line-height:1.3;letter-spacing:.01em;text-wrap:balance}
-  h2{font-size:1.35rem;font-weight:900;margin:3.2rem 0 1rem;letter-spacing:.02em}
-  h3{font-size:1.05rem;font-weight:700;margin:2.2rem 0 .7rem}
-  p{margin:.8rem 0;color:var(--ink)}
-  strong{font-weight:700}
-  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--coin);text-transform:uppercase}
-  .blocknum{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--pine)}
-  .blocknum::before{content:"";width:1.6rem;height:1px;background:var(--pine)}
-  .lead{color:var(--ink-2)}
-  .muted{color:var(--ink-3);font-size:.85rem}
-
-  header.unit{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line)}
-  .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
-  .chip{font-size:.75rem;padding:.22rem .7rem;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);background:var(--card)}
-  .chip a{color:var(--pine);text-decoration:none}
-  .chip a:hover{text-decoration:underline}
-  .position{margin-top:1.3rem;padding:.9rem 1.1rem;background:var(--pine-soft);border-radius:10px;font-size:.92rem;color:var(--ink-2);border-left:3px solid var(--pine)}
-  .position b{color:var(--pine)}
-  .recall{margin-top:.8rem;padding:.7rem 1.1rem;background:var(--coin-soft);border-radius:10px;font-size:.88rem;color:var(--ink-2)}
-  .recall b{color:var(--coin)}
-
-  .hero{margin:2.2rem 0 0;padding:1.6rem 1.5rem 1.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .hero .q{font-size:1.12rem;font-weight:700;line-height:1.7;text-wrap:balance}
-  .guessrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .3rem}
-  .guessrow button{font:inherit;font-size:.9rem;padding:.5rem 1rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-  .guessrow button:hover{border-color:var(--pine);color:var(--pine)}
-  .guessrow button.picked{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  #reveal{display:none;margin-top:1.2rem;border-top:1px dashed var(--line);padding-top:1.1rem}
-  #reveal.show{display:block}
-  .versus{display:flex;gap:1rem;flex-wrap:wrap;align-items:stretch}
-  .vcard{flex:1;min-width:150px;padding:1rem 1.1rem;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
-  .vcard .vlabel{font-size:.82rem;color:var(--ink-2);font-weight:700}
-  .vcard .vnum{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:800;letter-spacing:-.01em;line-height:1.2}
-  .vcard.mild .vnum{color:var(--coin)} .vcard.harsh .vnum{color:var(--warn)}
-  .vcard .vsub{font-size:.8rem;color:var(--ink-3)}
-  #verdict{margin-top:.9rem;font-size:.95rem;color:var(--ink-2)}
-
-  .chartwrap{position:relative;margin-top:1.2rem}
-  .legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2);margin-bottom:.4rem}
-  .legend .k{display:inline-flex;align-items:center;gap:.4rem}
-  .legend .sw{width:16px;height:3px;border-radius:2px}
-  svg.chart{width:100%;height:auto;display:block}
-  .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.75rem;line-height:1.5;padding:.4rem .6rem;border-radius:7px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
-  .tip .num{font-weight:700}
-
-  .calc{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .calc h3{margin-top:0}
-  .sl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2);font-weight:700}
-  .sl label output{color:var(--pine);font-weight:800}
-  .sl input[type=range]{width:100%;accent-color:var(--pine);margin-top:.3rem}
-  .bondrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line)}
-  .bondcard{text-align:center}
-  .bondcard .bl{font-size:.8rem;color:var(--ink-2);font-weight:700}
-  .bondcard .bp{font-size:1.25rem;font-weight:800;color:var(--ink);margin-top:.15rem}
-  .bondcard .bd{font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums}
-  .bondcard .bd.up{color:var(--d-fv)} .bondcard .bd.down{color:var(--warn)} .bondcard .bd.flat{color:var(--ink-3)}
-
-  .formula{margin:1.1rem 0;padding:.9rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:1.02rem;text-align:center}
-  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.35}
-  .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
-  .frac>span:last-child{padding:0 .3em}
-  sup{font-size:.72em}
-
-  .chain{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-  .chain ol{list-style:none;padding:0;margin:0;counter-reset:c}
-  .chain li{position:relative;padding:.5rem 0 .5rem 2.2rem;font-size:.92rem;color:var(--ink);border-left:2px solid var(--line);margin-left:.6rem}
-  .chain li:last-child{border-left-color:transparent}
-  .chain li::before{counter-increment:c;content:counter(c);position:absolute;left:-.85rem;top:.5rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--pine-soft);color:var(--pine);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace}
-  .chain li b{color:var(--pine)}
-  .chain li .who{font-size:.78rem;color:var(--ink-3);display:block}
-
-  .example{margin:1.3rem 0;padding:1.1rem 1.3rem;background:var(--coin-soft);border-radius:12px}
-  .example .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--coin)}
-  .example p{margin:.5rem 0 0}
-  .tablewrap{overflow-x:auto;margin:1.1rem 0}
-  table.data{border-collapse:collapse;width:100%;font-size:.92rem}
-  table.data th{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-align:right;padding:.45rem .8rem;border-bottom:1.5px solid var(--line)}
-  table.data td{padding:.5rem .8rem;text-align:right;border-bottom:1px solid var(--line-soft)}
-  table.data th:first-child,table.data td:first-child{text-align:left}
-  table.data td.hi{font-weight:800;color:var(--pine)}
-  table.data td.warn{font-weight:800;color:var(--warn)}
-  table.data tr:last-child td{border-bottom:none}
-
+<!--pt:main-->
+<div class="crs">
+<style>
+  .crs .fx{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+  .crs .versus{display:flex;gap:1rem;flex-wrap:wrap;align-items:stretch}
+  .crs .vcard{flex:1;min-width:150px;padding:1rem 1.1rem;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line)}
+  .crs .vcard .vlabel{font-size:.82rem;color:var(--ink-2);font-weight:700}
+  .crs .vcard .vnum{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:700;line-height:1.2}
+  .crs .vcard.mild .vnum{color:var(--coin)}
+  .crs .vcard.harsh .vnum{color:var(--warn)}
+  .crs .vcard .vsub{font-size:.8125rem;color:var(--ink-3)}
+  .crs .chartwrap{position:relative;margin-top:1.2rem}
+  .crs .legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.8125rem;color:var(--ink-2);margin-bottom:.4rem}
+  .crs .legend .k{display:inline-flex;align-items:center;gap:.4rem}
+  .crs .legend .sw{width:16px;height:3px;border-radius:2px}
+  .crs svg.chart{width:100%;height:auto;display:block}
+  .crs .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.8125rem;line-height:1.5;padding:.4rem .6rem;border-radius:var(--radius);white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+  .crs .tip .num{font-weight:700}
+  .crs .calc{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .calc h3{margin-top:0}
+  .crs .sl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2);font-weight:700}
+  .crs .sl label output{color:var(--pine);font-weight:700}
+  .crs .sl input[type=range]{width:100%;accent-color:var(--pine);margin-top:.3rem}
+  .crs .bondrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line)}
+  .crs .bondcard{text-align:center}
+  .crs .bondcard .bl{font-size:.8125rem;color:var(--ink-2);font-weight:700}
+  .crs .bondcard .bp{font-size:1.25rem;font-weight:700;color:var(--ink);margin-top:.15rem}
+  .crs .bondcard .bd{font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .crs .bondcard .bd.up{color:var(--d-fv)}
+  .crs .bondcard .bd.down{color:var(--warn)}
+  .crs .bondcard .bd.flat{color:var(--ink-3)}
+  .crs .formula{text-align:center}
+  .crs .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.35}
+  .crs .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .3em}
+  .crs .frac>span:last-child{padding:0 .3em}
+  .crs sup{font-size:.72em}
+  .crs .chain{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto}
+  .crs .chain ol{list-style:none;padding:0;margin:0;counter-reset:c}
+  .crs .chain li{position:relative;padding:.5rem 0 .5rem 2.2rem;font-size:.92rem;color:var(--ink);border-left:2px solid var(--line);margin-left:.6rem}
+  .crs .chain li:last-child{border-left-color:transparent}
+  .crs .chain li::before{counter-increment:c;content:counter(c);position:absolute;left:-.85rem;top:.5rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--pine-soft);color:var(--pine);font-weight:700;font-size:.8125rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono)}
+  .crs .chain li b{color:var(--pine)}
+  .crs .chain li .who{font-size:.8125rem;color:var(--ink-3);display:block}
+  .crs table.data th{text-align:right}
+  .crs table.data td{text-align:right}
+  .crs table.data th:first-child,.crs table.data td:first-child{text-align:left}
+  .crs table.data td.hi{font-weight:700;color:var(--pine)}
+  .crs table.data td.warn{font-weight:700;color:var(--warn)}
   /* 殖利率曲線切換 */
-  .curvebox{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .curvetabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
-  .curvetabs button{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2)}
-  .curvetabs button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  .curvedesc{font-size:.92rem;color:var(--ink-2);margin-top:.6rem;min-height:3em}
-  .curvedesc b{color:var(--pine)}
-
-  .myth{margin:1rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .myth .say{font-weight:700}
-  .myth .say::before{content:"✕ ";color:var(--warn);font-weight:900}
-  .myth p{margin:.4rem 0 0;font-size:.95rem;color:var(--ink-2)}
-  .readitem{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-  .readitem:last-child{border-bottom:none}
-  .readitem .t{font-size:.72rem;font-weight:800;color:var(--coin);white-space:nowrap;letter-spacing:.06em}
-  .readitem .body b{font-weight:700}
-  .readitem .body p{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-2)}
-  a.srclink{color:var(--pine);text-decoration:none}
-  a.srclink:hover{text-decoration:underline}
-  .script{margin:1.1rem 0;padding:1.1rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .script .who{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--pine)}
-  .script p{margin:.45rem 0 0;font-size:.97rem}
-  .script p.aside{font-size:.85rem;color:var(--ink-3)}
-  .qa{margin:.8rem 0 0;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem}
-  .qa b{color:var(--coin)}
-
-  ol.tasks{padding-left:1.3rem}
-  ol.tasks li{margin:.7rem 0}
-  .verify{background:var(--pine-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0;font-size:.95rem}
-  .verify b{color:var(--pine)}
-  .checks{list-style:none;padding:0;margin:1rem 0}
-  .checks li{margin:.3rem 0}
-  .checks label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .8rem;border-radius:10px;cursor:pointer;font-size:.95rem}
-  .checks label:hover{background:var(--pine-soft)}
-  .checks input{margin-top:.35rem;accent-color:var(--pine);width:1.05rem;height:1.05rem;flex:none}
-  .checks input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
-  #checkdone{font-size:.85rem;color:var(--ok);font-weight:700;min-height:1.4em}
-  details.bonus{margin:1.2rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  details.bonus summary{cursor:pointer;font-weight:700}
-  details.bonus .ans{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.95rem}
-  details.bonus .ans p{margin:.4rem 0}
-  .qalabel{margin:1.3rem 0 .5rem;font-size:.92rem;font-weight:700;color:var(--ink-2)}
-  .qagroup details.bonus{margin:.5rem 0}
-  .qagroup summary b{color:var(--coin);margin-right:.25rem}
-
-  footer.unit{margin-top:4rem;padding:1.4rem 1.5rem;background:var(--pine-soft);border-radius:14px;font-size:.95rem;color:var(--ink-2)}
-  footer.unit b{color:var(--pine)}
-  footer.site{max-width:52rem;margin:0 auto;padding:0 1.2rem 3rem;font-size:.82rem;color:var(--ink-3)}
-  footer.site a{color:var(--pine);text-decoration:none}
-  footer.site a:hover{text-decoration:underline}
+  .crs .curvebox{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .curvetabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+  .crs .curvetabs button{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+  .crs .curvetabs button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+  .crs .curvedesc{font-size:.92rem;color:var(--ink-2);margin-top:.6rem;min-height:3em}
+  .crs .curvedesc b{color:var(--pine)}
 </style>
-
-<nav id="topnav" aria-label="單元導航">
-  <div id="progress"></div>
-  <div class="navrow">
-    <a class="back" href="/projects/family-investing-course/">← 課程首頁</a>
-    <span class="brand">WEEK 03</span>
-    <a class="sec" href="#lecture">① 講義</a><a class="sec" href="#reading">② 導讀</a><a class="sec" href="#practice">③ 練習</a><a class="sec" href="#family">④ 分享</a><a class="sec" href="#checklist">⑤ 檢核</a>
-    <button id="themeToggle" aria-label="切換深淺主題">◐</button>
-  </div>
-</nav>
-
-<div>
-<header class="unit">
-  <p class="eyebrow">給家人的投資課 · Q1 共同地基 · Week 03</p>
-  <h1>利率與殖利率曲線</h1>
-  <p class="lead" style="margin-top:.5rem">利率是所有資產的地心引力——看懂它，等於看懂資產定價的重力場。</p>
-  <div class="meta">
-    <span class="chip">⏱ 預估 3–5 小時</span><span class="chip">前置：<a href="/projects/family-investing-course/week-01-tvm/">第 1 週</a></span><span class="chip">52 週 · 第 3 週</span>
-  </div>
-  <div class="position">
+<div class="pt-callout">
     <b>本週在三個角色中的定位：</b>利率決定折現率的底（Q2 估值）、債券部位的漲跌（Q3 組合）、公司借錢的成本（Q4 WACC）。它是所有資產定價的地心引力。
   </div>
-  <div class="recall">
+<div class="pt-callout">
     <b>開始前 10 分鐘：</b>回顧上週分享「口袋破洞」時對方卡住的點——是費雪的名目 vs 實質，還是購買力半衰期？先用自己的話再講一次。
   </div>
-</header>
 
 <!-- Hero：猜謎 -->
 <div class="hero" id="hero">
-  <p class="eyebrow" style="color:var(--pine)">開始之前，先猜一題</p>
+  <p class="eyebrow">開始之前，先猜一題</p>
   <p class="q">市場利率從 3% 升到 4%。你手上有兩張債券——一張 2 年到期、一張 10 年到期，票息都是 3%。哪張跌得比較慘？各跌多少？</p>
   <div class="guessrow" id="guesses" role="group" aria-label="猜一個答案">
     <button data-g="same">兩張差不多</button>
@@ -231,9 +103,9 @@
 
 <!-- ① 講義 -->
 <section id="lecture">
-  <p class="blocknum" style="margin-top:2.6rem">區塊 ① ／ 講義 · 約 2 小時</p>
+  <p class="blocknum">區塊 ① ／ 講義 · 約 2 小時</p>
 
-  <div class="prose">
+  <div>
   <h2>1. 利率從哪裡來：政策利率的傳導鏈</h2>
   <p>利率不是一個數字，是一整條鏈。央行只直接控制最上游；越往下游，市場力量佔比越大：</p>
   </div>
@@ -247,7 +119,7 @@
       <li><b>股票折現率</b> ＝ 無風險利率 ＋ 股權風險溢酬</li>
     </ol>
   </div>
-  <div class="prose">
+  <div>
   <p>所以「央行升息一碼（0.25%），房貸利率大概跟著走，但十年期公債殖利率不一定」——長端利率反映的是市場對<strong>未來多年</strong>通膨與成長的預期，不是央行的當下動作。</p>
 
   <h2>2. 利率跟債券為什麼反向：折現數學的必然</h2>
@@ -283,7 +155,7 @@
     </div>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>3. 存續期間：2022 年的慘案</h2>
   <p>同樣升息 1%，10 年債的跌幅是 2 年債的四倍多。<strong>現金流離現在越遠，被折現率的指數效果放大越多。</strong>這個敏感度的正式度量叫存續期間（duration），粗略記法：「利率變 1%，價格反向變幾 %」。</p>
   <p>這解釋了 2022 年的慘案：美國暴力升息，「安全」的長天期公債基金跌了兩成——<strong>「安全」指的是違約風險低，不是價格不會跌</strong>。</p>
@@ -301,7 +173,7 @@
     <p class="curvedesc" id="curvedesc"></p>
   </div>
 
-  <div class="prose">
+  <div>
   <p>看曲線最快的地方：FRED 代碼 <span class="fx">T10Y2Y</span>（10 年減 2 年利差，一條線就看得到倒掛與否）。<strong>歷史上美國 10 年期減 2 年期利差倒掛，多次領先衰退 12–18 個月</strong>——是有效的領先指標，但時點不精確，也曾拉長延遲。</p>
 
   <h2>5. 利率與股票：地心引力的三條路</h2>
@@ -343,8 +215,8 @@
 
 <!-- ② 導讀 -->
 <section id="reading">
-  <p class="blocknum" style="margin-top:3rem">區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插</p>
+  <div>
   <h2>讀什麼、抓什麼</h2>
   <div class="readitem">
     <span class="t num">15 分</span>
@@ -371,8 +243,8 @@
 
 <!-- ③ 練習 -->
 <section id="practice">
-  <p class="blocknum" style="margin-top:3rem">區塊 ③ ／ 練習 · 約 1 小時</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ③ ／ 練習 · 約 1 小時</p>
+  <div>
   <h2>三個任務</h2>
   <h3>任務 A｜FRED 三線疊圖（35 分鐘）</h3>
   <ol class="tasks">
@@ -413,10 +285,10 @@
 
 <!-- ④ 分享這個概念（費曼學習法） -->
 <section id="family">
-  <p class="blocknum" style="margin-top:3rem">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
+  <div>
   <h2>用房貸切入</h2>
-  <p class="muted" style="margin-top:-.3rem">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
+  <p class="muted">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
   <div class="script">
     <p class="who">開場（用房貸切入）</p>
     <p>「如果我們家房貸 1,000 萬，銀行利率從 2% 升到 2.5%，你猜 30 年總共多付多少利息？」</p>
@@ -445,8 +317,8 @@
 
 <!-- ⑤ 檢核 -->
 <section id="checklist">
-  <p class="blocknum" style="margin-top:3rem">區塊 ⑤ ／ 完成檢核</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ⑤ ／ 完成檢核</p>
+  <div>
   <h2>本週完成的定義</h2>
   <ul class="checks" data-key="w3-final">
     <li><label><input type="checkbox"><span>能畫出利率傳導鏈（央行→市場→股債）</span></label></li>
@@ -457,35 +329,19 @@
   </ul>
   <p id="checkdone" aria-live="polite"></p>
   </div>
-  <footer class="unit">
+  <div class="pt-callout crs-next">
     <b>下週預告 · Week 04：借貸法則與應計制</b>——從「錢的時間價值」轉向「公司怎麼記帳」。你會開一家虛擬飲料店，用真實的分錄理解借貸法則——這條故事線會一路貫穿到財報三表。
-  </footer>
+  </div>
+</section>
+<p class="pt-disclaimer">本頁為個人學習教材，非投資建議。© Matt Ye</p>
 </div>
-
-<footer class="site">
-  <a href="/projects/family-investing-course/">← 給家人的投資課</a> ·
-  <a href="/projects/family-investing-course/week-02-inflation/">上一週：通膨與實質報酬</a> ·
-  <a href="/writing/">專欄文章</a> ·
-  本頁為個人學習教材，非投資建議。© Matt Ye
-</footer>
 
 <script>
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.getElementById("themeToggle").addEventListener("click", function(){
-    var html = document.documentElement;
-    var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch(e){}
-  });
 
-  var prog = document.getElementById("progress");
-  addEventListener("scroll", function(){
-    var h = document.documentElement;
-    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  }, {passive:true});
 
   /* ---------- Hero 猜謎 ---------- */
   var reveal = document.getElementById("reveal");
@@ -637,3 +493,4 @@
   });
 })();
 </script>
+<!--/pt:main-->

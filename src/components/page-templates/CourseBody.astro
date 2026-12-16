@@ -11,7 +11,12 @@
 import AdSlot from './AdSlot.astro';
 import { ptLabels, type PtLang } from './labels';
 
-export interface TocItem { id: string; label: string }
+export interface TocItem {
+  id: string;
+  label: string;
+  /** 第二層（縮排顯示），跟在所屬的第一層後面 */
+  sub?: boolean;
+}
 export interface PagerLink { title: string; href: string }
 
 interface Props {
@@ -41,7 +46,7 @@ const pct = unit ? Math.round((unit.n / unit.total) * 100) : 0;
       <summary>{L.toc}</summary>
       <nav aria-label={L.toc}>
         <ol>
-          {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+          {toc.map((t) => <li class={t.sub ? 'pt-toc-sub' : undefined}><a href={`#${t.id}`}>{t.label}</a></li>)}
         </ol>
       </nav>
     </details>

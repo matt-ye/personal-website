@@ -19,18 +19,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 27':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 27',
   '報酬衡量——TWR/MWR 與模擬組合上線':
@@ -433,18 +421,8 @@ export const MAP = {
     'Next week · Week 28: measuring risk — volatility, drawdown, and the risk dashboard',
   '——組合會賺還不夠，要知道它「晃得多兇、最深摔多深」。下週你會給模擬組合裝上第一組風險儀表。':
     '— a portfolio that makes money isn\'t enough; you need to know how hard it swings and how deep it can fall. Next week you\'ll fit the paper portfolio with its first set of risk instruments.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：Q2 Capstone 投資論文':
-    'Previous week: the Q2 capstone investment thesis',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
   '猜一個答案':
     'Pick a guess',
   '波動幅度':
