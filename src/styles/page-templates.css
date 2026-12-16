@@ -280,6 +280,9 @@
 .pt-units a { font-weight: 600; }
 .pt-units p { font-size: var(--pt-small); color: var(--color-text-muted); line-height: 1.7; margin-top: 0.15rem; }
 .pt-units-meta { display: block; font-size: var(--pt-tiny); color: var(--color-text-muted); margin-top: 0.15rem; }
+.pt-units-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.4rem; font-size: var(--pt-small); }
+.pt-units-links a { font-weight: 400; }
+.pt-units li[id] { scroll-margin-top: 5rem; }
 @media (min-width: 640px) {
   .pt-units ul { columns: 2; column-gap: 2.5rem; }
   .pt-units li { break-inside: avoid; }
