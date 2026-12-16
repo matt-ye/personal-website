@@ -85,6 +85,22 @@
 - 已知待修：英文 title 超過 60 字元（L1-TITLE-LONG）。2026-12-15 實測為 8 頁——投資課 5 篇在 #335、
   其餘 3 頁在 #325。新頁的英文 title 控制在 60 字元內，不要再加長這個名單
 
+### 新頁上線前要做 OG 圖
+
+- **何時做**：新專案（`src/data/projects.ts` 加一筆）一定要做；專案頁、專案索引頁上線前接上。
+  一般文章頁目前沿用預設的 `/og-logo.png`，不在此列
+- **規格**：每個專案一組，產在 `public/images/projects/<slug>/`——`share.jpg`／`share-en.jpg`
+  （1200×630，主視覺＋站台藍名稱條，給 og:image）、`card.webp`（800×500，只有主視覺，給 /projects/ 圖卡）；
+  主視覺裡有中文就另出 `card-en.webp`。share 用 JPG（Facebook 文件只列 JPEG/PNG/GIF），單張盡量 100KB 內
+- **怎麼做**：`scripts/og/projects.mjs` 加一筆（畫法＋真實內容＋出處註解），`projects.ts` 用 `projectImage()`，
+  頁面以 `projectShareImage(slug, isEn)` 傳 `image`／`imageAlt` 給 BaseLayout，再跑
+  `node scripts/og/build.mjs <slug>`（要本機 Chrome 與 Noto Sans TC）
+- **放什麼**：名稱條上的專案名是唯一的說明文字；主視覺用專案真實畫面、既有主題圖，或用專案真實內容
+  畫的圖形（數字、字樣都要查得到出處）。**不放**：為了 OG 圖另外用 AI 生成的圖（專案本身既有的 AI 插畫，經 owner 同意可用，例：冬夜來信的狐狸）、人臉照片、自編數據、縮小後讀不到的小字、
+  漸層／紫色／發光／玻璃效果
+- **自查**：打開 share 與 card 逐張看——字沒被切、沒有方框缺字、繁體字形；縮到 290px 寬還認得出是哪個專案；
+  build 後確認 `dist/` 裡 og:image 指到的檔案存在
+
 ### 頁面指紋清單 `data/page-manifest.json`（跨 session 的內容變更帳本）
 
 每頁 markdown 分身的內容指紋，**進版控**。用途不只提交給搜尋引擎——它是
