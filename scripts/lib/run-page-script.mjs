@@ -13,9 +13,9 @@
  * 這正是 prerender-i18n.mjs 註解裡「不要在外掛複製一份，兩套實作會漂移」的要求。
  *
  * ── 語言怎麼指定 ────────────────────────────────────────────
- * 這兩頁的 state.lang 都是 `store.get("<something>-lang") || "zh"`，
- * 所以 shim 的 localStorage.getItem 回傳什麼就渲染成什麼語言，
- * 完全不必改寫頁面程式碼。
+ * 這兩頁的 state.lang 寫死 `lang: "zh"`（#342 拿掉了 localStorage 的語言記憶），
+ * 所以執行前把它換成要的語言，跟 StaticPageContent 處理英文路由的做法一致。
+ * 找不到就直接丟錯：少了這一步，英文版會安靜地產出中文。
  */
 
 /** 一個假元素：記錄被寫入的 innerHTML／textContent，其餘操作當作互動用途忽略 */
@@ -47,6 +47,10 @@ function makeEl(id) {
  * @returns {Record<string,string>} id → 該容器最後被寫入的 innerHTML
  */
 export function renderPage(js, lang) {
+  const LANG_STATE = /\blang:\s*"zh"/;
+  if (!LANG_STATE.test(js)) throw new Error('找不到 state.lang 的初始化（lang: "zh"）');
+  js = js.replace(LANG_STATE, `lang: "${lang}"`);
+
   const els = new Map();
   const el = (id) => {
     if (!els.has(id)) els.set(id, makeEl(id));
@@ -78,8 +82,7 @@ export function renderPage(js, lang) {
   };
 
   const localStorageStub = {
-    /* 鍵名含 lang 就回傳指定語言，其餘（主題等）回 null 走頁面預設 */
-    getItem: (k) => (/lang/i.test(k) ? lang : null),
+    getItem: () => null,
     setItem() {},
   };
 
