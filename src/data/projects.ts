@@ -1,6 +1,24 @@
-// 首頁與 /projects 共用的專案清單。抽出來的原因：首頁需要直接連到各個
+// 首頁與 /projects/ 共用的專案清單。抽出來的原因：首頁需要直接連到各個
 // 子 hub（縮短點擊深度），但清單只能有一份，不然兩邊會各自漂移。
 // `internal: true` 代表站內路徑，外部連結要另外加 target/rel。
+//
+// - `projects`：首頁與 /projects/ 都列的 8 個專案
+// - `moreProjects`：只在 /projects/ 列的 Agent Skills 與三個寫作連載
+// 兩份合起來就是 /projects/ 的全部項目（組裝在 src/lib/projectRows.ts，
+// /templates/projects/ 也讀同一份）。
+//
+// 縮圖（image）：圖卡檢視用，800×500 webp，放 public/images/projects/。
+// 換圖只改這裡的 src。之後若改用 1200×630 的專屬 OG 圖，也是改這裡。
+
+export type ProjectKind = 'tools' | 'notes' | 'serial' | 'works';
+
+/** /projects/ 的類型篩選，順序即篩選鈕順序 */
+export const projectKinds: { id: ProjectKind; label: string; labelEn: string }[] = [
+  { id: 'tools', label: '工具', labelEn: 'Tools' },
+  { id: 'notes', label: '教材與筆記', labelEn: 'Courses & notes' },
+  { id: 'serial', label: '寫作連載', labelEn: 'Series' },
+  { id: 'works', label: '作品與實驗', labelEn: 'Works & experiments' },
+];
 
 export interface Project {
   slug: string;
@@ -8,11 +26,17 @@ export interface Project {
   titleEn: string;
   description: string;
   descriptionEn: string;
-  status: 'live' | 'in-progress' | 'planned' | 'archived';  // 只有 live 以外的狀態會在 /projects/ 卡片上標示
+  status: 'live' | 'in-progress' | 'planned' | 'archived';  // 只有 live 以外的狀態會在 /projects/ 上標示
   url: string;
-  tags: string[];
-  tagsEn: string[];
   internal?: boolean;
+  kind: ProjectKind;
+  /** 最近更新（ISO 日期）。沒填就顯示「—」，不推測。
+      有內容清單的專案（One More Step、投資課、寫作連載）由 projectRows.ts 從清單算，不用填 */
+  updated?: string;
+  /** 寫作連載的 frontmatter series 值；有填就由文章數算規模與最近更新 */
+  series?: string;
+  /** alt 說明畫面內容，不重複專案名稱 */
+  image: { src: string; alt: string; altEn: string };
 }
 
 export const projects: Project[] = [
@@ -24,9 +48,9 @@ export const projects: Project[] = [
     descriptionEn: 'I reused my dreamcatcher postcard for the Christmas gift. The workshop warm-up was the project I kept building, from a 2D card to a 3D visit.',
     status: 'live',
     url: '/writing/winter-visit/',
-    tags: ['工作坊', 'NFC', '互動名片'],
-    tagsEn: ['Workshop', 'NFC', 'Digital Card'],
     internal: true,
+    kind: 'works',
+    image: { src: '/images/projects/winter-visit.webp', alt: '雪夜的小木屋前，圍著紅圍巾的狐狸握著鋼筆坐在雪地上', altEn: 'A fox in a red scarf holding a fountain pen in the snow, a lit cabin behind it' },
   },
   {
     slug: 'dreamcatcher',
@@ -34,12 +58,12 @@ export const projects: Project[] = [
     titleEn: 'Dreamcatcher Generator',
     description: '根據使用者設定，即時繪製專屬的捕夢網圖案。探索幾何之美與個人化創作。',
     descriptionEn: 'Renders a personalized dreamcatcher pattern in real time based on user input — exploring geometric beauty and generative design.',
-    status: 'live', // 'live' | 'in-progress' | 'archived'
+    status: 'live',
     /* 原本指向 a0972210123.github.io/dreamcatcher/，但那個 GitHub Pages 路徑
        早就 404（帳號改名前後都是）。捕夢網真正上線的位置是 telaaurealab.com。 */
     url: 'https://telaaurealab.com/',
-    tags: ['互動工具', 'Generative Art'],
-    tagsEn: ['Interactive Tool', 'Generative Art'],
+    kind: 'works',
+    image: { src: '/images/projects/dreamcatcher.webp', alt: '設計器畫面：左邊選圖樣，中間是青綠色的蓮花網紋，右邊調整顏色與線寬', altEn: 'The designer: pattern picker on the left, a teal lotus web in the middle, color and line-width controls on the right' },
   },
   {
     slug: 'one-more-step',
@@ -52,9 +76,9 @@ export const projects: Project[] = [
     descriptionEn: 'Understanding complex topics, then writing them down — a collection of learning notes spanning IP governance, e-commerce entrepreneurship, and more.',
     status: 'live',
     url: '/projects/one-more-step/',
-    tags: ['學習筆記'],
-    tagsEn: ['Learning Notes'],
     internal: true,
+    kind: 'notes',
+    image: { src: '/images/projects/one-more-step.webp', alt: '筆記索引頁，標題下方並排著各篇筆記的摘要卡片', altEn: 'The notes index, with summary cards for each note under the title' },
   },
   {
     slug: 'marketing',
@@ -64,9 +88,9 @@ export const projects: Project[] = [
     descriptionEn: 'Public notes from a 52-week marketing learning roadmap — platform algorithms, short video, developer marketing, and brand strategy, one actionable unit at a time.',
     status: 'in-progress',
     url: '/projects/marketing/',
-    tags: ['行銷', '學習筆記'],
-    tagsEn: ['Marketing', 'Learning Notes'],
     internal: true,
+    kind: 'notes',
+    image: { src: '/images/projects/marketing.webp', alt: '週次頁的青綠色標題區「行銷基礎與 2025-26 趨勢」，下方是可展開的主題段落', altEn: 'A weekly unit page: a teal header for marketing fundamentals and 2025–26 trends, with expandable topic sections below' },
   },
   {
     slug: 'family-investing-course',
@@ -76,9 +100,9 @@ export const projects: Project[] = [
     descriptionEn: 'Weekly units from a 52-week investing curriculum — compounding, financial statements, valuation, and asset allocation, with interactive calculators and family-teaching scripts. Companion to the Family Investing column.',
     status: 'in-progress',
     url: '/projects/family-investing-course/',
-    tags: ['投資', '學習筆記', '互動工具'],
-    tagsEn: ['Investing', 'Learning Notes', 'Interactive Tool'],
     internal: true,
+    kind: 'notes',
+    image: { src: '/images/projects/family-investing-course.webp', alt: '互動圖表：調整通膨率與投資年數，比較名目價值與實質購買力兩條曲線', altEn: 'Interactive chart: sliders for inflation and years compare nominal value with real purchasing power' },
   },
   {
     slug: 'diet-calculator',
@@ -88,9 +112,9 @@ export const projects: Project[] = [
     descriptionEn: 'BMR, TDEE, macro, and carb-cycling calculator grounded in Taiwan DRIs 8th ed., ISSN, and ACSM literature. Fully client-side — nothing is uploaded or stored.',
     status: 'live',
     url: '/projects/diet-calculator/',
-    tags: ['健康工具', '文獻實證'],
-    tagsEn: ['Health Tool', 'Evidence-Based'],
     internal: true,
+    kind: 'tools',
+    image: { src: '/images/projects/diet-calculator.webp', alt: '計算結果：三種公式算出的基礎代謝率，約 1,550 到 1,670 大卡', altEn: 'Results: basal metabolic rate from three formulas, about 1,550 to 1,670 kcal' },
   },
   {
     slug: 'dementia-exposome',
@@ -100,9 +124,9 @@ export const projects: Project[] = [
     descriptionEn: 'An educational brain-health self-check based on the 2024 Lancet Commission’s 14 modifiable risk factors and lifelong PM2.5 exposure, giving an educational "brain-age acceleration" estimate. Fully client-side — nothing uploaded or stored.',
     status: 'live',
     url: 'https://brain-exposome.mattye.dev',
-    tags: ['健康工具', '文獻實證'],
-    tagsEn: ['Health Tool', 'Evidence-Based'],
     internal: false,
+    kind: 'tools',
+    image: { src: '/images/projects/dementia-exposome.webp', alt: '風險因子問卷的第一步「基本資料」，上方分成問卷、地圖、文獻三個分頁', altEn: 'Step one of the risk-factor questionnaire, with tabs for the questionnaire, a map and references' },
   },
   {
     slug: 'opengsa',
@@ -112,8 +136,63 @@ export const projects: Project[] = [
     descriptionEn: 'An open-source guide to grants and rights for graduate students in Taiwan. See deadlines on a single Gantt chart, with unclear details linked back to official sources.',
     status: 'live',
     url: 'https://opengsa.mattye.dev',
-    tags: ['開源', '研究生資源'],
-    tagsEn: ['Open Source', 'Grad Students'],
     internal: false,
+    kind: 'tools',
+    image: { src: '/images/projects/opengsa.webp', alt: '首頁主視覺：標語「把時間留給研究，把獎助檢索交給 OpenGSA」與讀書的插畫人物', altEn: 'Home page banner with the OpenGSA tagline and an illustration of a student reading' },
+  },
+];
+
+export const moreProjects: Project[] = [
+  {
+    slug: 'agent-skills',
+    title: 'AI Agent Skills',
+    titleEn: 'AI Agent Skills',
+    description: '開源的 AI agent skill：把重複的工作流程包成 agent 能直接執行的 skill，採通用 SKILL.md 格式。',
+    descriptionEn: 'Open-source AI agent skills that package repeatable workflows in the universal SKILL.md format.',
+    status: 'live',
+    url: '/projects/agent-skills/',
+    internal: true,
+    kind: 'tools',
+    image: { src: '/images/projects/agent-skills.webp', alt: '頁面標題與第一個 skill（YAEO）的說明卡', altEn: 'The page title and the card for the first skill, YAEO' },
+  },
+  {
+    slug: 'hardcore-presentation',
+    title: '人、環境、職能：硬核簡報的科學',
+    titleEn: 'Hardcore Presentation',
+    description: '從認知科學、語言學到表演藝術，拆解「簡報表達」這項職能。',
+    descriptionEn: 'Deconstructing presentation as an occupation, from cognitive science and linguistics to the performing arts.',
+    status: 'in-progress',
+    /* ?series= 的值必須與 /writing 卡片的 data-category 完全相同（中文），篩選是直接字串比對 */
+    url: '/writing/?series=硬核簡報',
+    internal: true,
+    kind: 'serial',
+    series: 'hardcore-presentation',
+    image: { src: '/images/projects/series-hardcore-presentation.webp', alt: 'PEOP 文氏圖：人、環境、職能三圈交集處是「表現」', altEn: 'PEOP Venn diagram: performance sits where person, environment and occupation overlap' },
+  },
+  {
+    slug: 'family-investing',
+    title: '寫給家人：投資心態',
+    titleEn: 'Letters to Family: An Investing Mindset',
+    description: '從基礎金融知識到價值投資心法，寫給我的家人。',
+    descriptionEn: 'From financial fundamentals to value-investing principles, written for my family.',
+    status: 'in-progress',
+    url: '/writing/?series=投資專欄',
+    internal: true,
+    kind: 'serial',
+    series: 'family-investing',
+    image: { src: '/images/projects/series-family-investing.webp', alt: '三張財報各回答一個問題：損益表、資產負債表、現金流量表', altEn: 'Three financial statements, each answering one question: income statement, balance sheet, cash flow' },
+  },
+  {
+    slug: 'management-3r',
+    title: '天時、地利、人和：現代管理者的 3R 實踐指南',
+    titleEn: 'Right Time, Right Place, Right People',
+    description: '用「天時、地利、人和」對接策略、營運、組織三大管理面向。',
+    descriptionEn: 'Mapping strategy, operations and organization onto Right Time, Right Place, Right People.',
+    status: 'in-progress',
+    url: '/writing/?series=管理專欄',
+    internal: true,
+    kind: 'serial',
+    series: 'management-3r',
+    image: { src: '/images/projects/series-management-3r.webp', alt: '3R 矩陣表：天時、地利、人和分別對應策略、營運、組織', altEn: 'The 3R matrix: Right Time, Right Place and Right People mapped to strategy, operations and organization' },
   },
 ];

@@ -15,6 +15,8 @@
  *   - 清單檢視下圖片是 display:none，加上 loading="lazy"，瀏覽器不會去下載
  *   - 按鈕都是 <button aria-pressed>；結果數在 aria-live 區塊，變動時螢幕閱讀器會讀出
  *   - 沒有 JavaScript：篩選列不出現（hidden），以圖卡顯示全部專案
+ *   - 頁首的語言切換連結會帶上目前的查詢字串（類型 id 與 view 兩種語言共用），換語言不會丟掉篩選
+ *   - 專案名稱是 h2（頁面 h1 之下的清單項標題），整張卡可點靠標題連結的 ::after
  *
  * 新專案的圖片規格：16:10、寬 800px（800×500）、webp、約 60KB 以內，
  * 放 public/images/projects/<slug>.webp。用真實畫面（截圖或專案既有主題圖），不用示意插圖。
@@ -23,6 +25,7 @@ import { ptLabels, type PtLang } from './labels';
 
 export interface ProjectKind { id: string; label: string }
 export interface ProjectRow {
+  id?: string;             // 輸出成 li 的 id，供 /projects/#agent-skills 這類深連結
   title: string;
   href: string;
   external?: boolean;
@@ -39,7 +42,7 @@ interface Props {
   items: ProjectRow[];
   lang?: PtLang;
 }
-const { kinds, items, lang = 'zh' } = Astro.props;
+const { kinds, items, lang = Astro.currentLocale === 'en' ? 'en' : 'zh' } = Astro.props;
 const L = ptLabels(lang);
 const isEn = lang === 'en';
 const STATUS = {
@@ -96,14 +99,14 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
   </div>
   <ul class="pt-proj-list" aria-label={L.projectList}>
     {items.map((p) => (
-      <li class="pt-proj" data-kind={p.kind} data-active={p.status === 'in-progress' ? '' : undefined}>
+      <li class="pt-proj" id={p.id} data-kind={p.kind} data-active={p.status === 'in-progress' ? '' : undefined}>
         {p.img
           ? <img class="pt-proj-img" src={p.img.src} alt={p.img.alt} width="800" height="500" loading="lazy" decoding="async" />
           : <div class="pt-proj-img pt-proj-img--none" aria-hidden="true"></div>}
         <div class="pt-proj-main">
-          <a class="pt-proj-title" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+          <h2 class="pt-proj-name"><a class="pt-proj-title" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             {p.title}{p.external && <span aria-hidden="true"> ↗</span>}{p.external && <span class="pt-sr">{L.external}</span>}
-          </a>
+          </a></h2>
           {p.status && <span class={`pt-status pt-status--${p.status}`}>{STATUS[p.status]}</span>}
           <p class="pt-proj-desc">{p.desc}</p>
         </div>
@@ -138,6 +141,7 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
     const list = root.querySelector<HTMLElement>('.pt-proj-list')!;
     const head = root.querySelector<HTMLElement>('.pt-proj-head')!;
     const kinds = new Set(kindBtns.map((b) => b.dataset.kind).filter(Boolean));
+    const langLink = document.querySelector<HTMLAnchorElement>('a#lang-toggle');
 
     type State = { type: string; active: boolean; view: 'grid' | 'list' };
     // inline script 已經把記憶中的檢視補進網址，所以這裡只需要讀網址
@@ -164,6 +168,8 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
       result.textContent = L.showing(n, rows.length);
       empty.hidden = n > 0;
       list.hidden = head.hidden = n === 0;
+      // 語言切換連結帶上同一組查詢字串：篩選與檢視在另一個語言的同一頁照樣成立
+      if (langLink) langLink.search = location.search;
     };
     const go = (next: State) => {
       const q = new URLSearchParams(location.search);

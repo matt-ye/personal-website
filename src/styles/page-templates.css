@@ -290,14 +290,14 @@
 .pt-page [hidden] { display: none !important; }
 .pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.pt-filter { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
-.pt-filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pt-filter { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+.pt-filter-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .pt-chip {
   font: inherit;
   font-size: var(--pt-small);
   line-height: 1.4;
   min-height: 2.25rem;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.8rem;
   border-radius: var(--pt-pill);
   border: 1px solid var(--color-border);
   background: var(--color-bg);
@@ -317,7 +317,7 @@
 .pt-view-btn {
   display: inline-flex; align-items: center; gap: 0.35rem;
   font: inherit; font-size: var(--pt-small); line-height: 1.4;
-  min-height: 2rem; padding: 0.25rem 0.8rem;
+  min-height: 2rem; padding: 0.25rem 0.7rem;
   border: 0; border-radius: var(--pt-pill);
   background: transparent; color: var(--color-text-muted); cursor: pointer;
 }
@@ -329,6 +329,7 @@
 /* 兩種檢視共用 */
 .pt-proj-list { list-style: none; }
 .pt-proj { position: relative; }
+.pt-proj-name { display: inline; font-size: inherit; line-height: inherit; font-weight: 700; margin: 0; }
 .pt-proj-title { font-weight: 700; color: var(--color-text); }
 .pt-proj-title::after { content: ''; position: absolute; inset: 0; }   /* 整個項目可點 */
 .pt-proj:hover .pt-proj-title { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
