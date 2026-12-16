@@ -329,6 +329,7 @@
 /* 兩種檢視共用 */
 .pt-proj-list { list-style: none; }
 .pt-proj { position: relative; }
+.pt-proj-name { display: inline; font-size: inherit; line-height: inherit; font-weight: 700; margin: 0; }
 .pt-proj-title { font-weight: 700; color: var(--color-text); }
 .pt-proj-title::after { content: ''; position: absolute; inset: 0; }   /* 整個項目可點 */
 .pt-proj:hover .pt-proj-title { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }

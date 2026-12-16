@@ -1,11 +1,20 @@
 ---
 /*
- * 五種版型共用的骨架。位置固定，由上而下：
+ * 六種版型共用的骨架。位置固定，由上而下：
  *   站台頁首（BaseLayout）→ 麵包屑 → 標題區 → 內文 → 延伸閱讀 → 站台頁尾（BaseLayout）
  * 六種版型的差別只在「內文」這一格，由 components/page-templates/ 底下的
  * ArticleBody／CourseBody／EventBody／EvidenceBody／SeriesBody／ProjectsBody 決定。
  *
  * 樣式在 styles/page-templates.css，class 一律 pt- 前綴，不依賴也不覆寫 global.css 的版面 class。
+ *
+ * 雙語與 SEO 全部交給 BaseLayout，這裡不另寫一套：
+ *   - <title>／description／canonical／hreflang／og:*／twitter:*／og:locale／Person 與 WebSite JSON-LD
+ *     都由 BaseLayout 產生；title 同時是頁面 h1 與 <title>（BaseLayout 自動加站名後綴）
+ *   - lang 預設跟著路由（Astro.currentLocale）：[...lang] 頁面不必傳，中文 zh、/en/ 底下 en
+ *   - hreflang 只在 lib/i18n.ts 的 MIGRATED_PATHS 有登記時輸出（BaseLayout 判斷），新頁面要記得登記
+ *   - BreadcrumbList JSON-LD 由 astro.config.mjs 的 inject-breadcrumbs 從網址與各層 <title> 推導，
+ *     這裡的 breadcrumbs 只負責畫面上的麵包屑；兩者靠「各層 title 就是該層名稱」對齊
+ *   - 站內連結（breadcrumbs、related）請先過 localeHref，英文頁才會指向 /en/
  *
  * Slots：
  *   notice   最上方的說明條（只有審閱頁用）
@@ -21,9 +30,13 @@ export interface Crumb { label: string; href?: string }
 export interface RelatedLink { title: string; href: string; note?: string }
 
 interface Props {
+  /** 頁面 h1，也是 <title>（BaseLayout 加站名後綴） */
   title: string;
   description: string;
+  /** 省略時跟著路由：/en/ 底下是 en，其餘 zh */
   lang?: PtLang;
+  /** 分享圖（og:image），省略時用 BaseLayout 的預設站台圖 */
+  image?: string;
   /** 標題上方一行：分類 · 日期這類定位資訊 */
   kicker?: string;
   /** ISO 日期，會附在 kicker 後面並輸出 <time> */
@@ -32,15 +45,17 @@ interface Props {
   tags?: string[];
   breadcrumbs?: Crumb[];
   related?: RelatedLink[];
-  /** article＝680px 單欄；wide＝960px（教材、系列入口） */
+  /** article＝680px 單欄；wide＝960px（教材、系列入口、專案總覽） */
   width?: 'article' | 'wide';
+  /** off（預設）不輸出任何東西、不佔空間；preview 只給審閱頁畫虛線框 */
   ads?: 'off' | 'preview' | 'on';
+  /** 只給審閱頁；正式頁不要帶 */
   noindex?: boolean;
   ogType?: 'website' | 'article';
 }
 
 const {
-  title, description, lang = 'zh', kicker, date, lede, tags = [],
+  title, description, lang = Astro.currentLocale === 'en' ? 'en' : 'zh', image, kicker, date, lede, tags = [],
   breadcrumbs = [], related = [], width = 'article', ads = 'off',
   noindex = false, ogType = 'website',
 } = Astro.props;
@@ -52,7 +67,7 @@ const dateText = date
     })
   : '';
 ---
-<BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType}>
+<BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType} image={image}>
   {noindex && <meta slot="head" name="robots" content="noindex, nofollow" />}
 
   <div slot="full-width" class:list={['pt-page', `pt-page--${width}`]}>
