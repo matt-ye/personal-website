@@ -25,8 +25,10 @@ export const MAP = {
   'Deep Tech · 2026/6/25（2026/6 更新：光互連物理層）':
     'Deep tech · 25 June 2026 (updated June 2026: the optical-interconnect physical layer)',
   '矽光子 × 量子電腦 ×': 'Silicon photonics × quantum computing ×',
-  '從 AppWorks AW#32、AW#33 的 PQC 與矽光子議題，加上與業界矽光子晶片專家交流趨勢時延伸整理出的觀念地圖：光、量子、密碼學如何在下一個十年交織成一個產業賽道，以及台股、美股的對應投資標的。':
-    'A concept map built out of the PQC and silicon-photonics threads at AppWorks AW#32 and AW#33, extended through conversations with silicon-photonics chip specialists: how light, quantum and cryptography braid into a single industry track over the next decade, and which Taiwanese and US listings sit on it.',
+  "從":
+    "A concept map built out of the PQC and silicon-photonics threads at",
+  "、AW#33 的 PQC 與矽光子議題，加上與業界矽光子晶片專家交流趨勢時延伸整理出的觀念地圖：光、量子、密碼學如何在下一個十年交織成一個產業賽道，以及台股、美股的對應投資標的。":
+    " and AW#33, extended through conversations with silicon-photonics chip specialists: how light, quantum and cryptography braid into a single industry track over the next decade, and which Taiwanese and US listings sit on it.",
   '矽光子 Silicon Photonics': 'Silicon photonics',
   '量子電腦 Quantum Computing': 'Quantum computing',
   '後量子密碼 PQC': 'Post-quantum cryptography (PQC)',

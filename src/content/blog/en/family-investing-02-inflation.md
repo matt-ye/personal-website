@@ -9,7 +9,7 @@ draft: false
 lang: en
 ---
 
-Last time I said that money left in a drawer shrinks over time. Now let me spell out why — the reason is called **inflation**.
+[Last time](/en/writing/family-investing-01-why-invest/) I said that money left in a drawer shrinks over time. Now let me spell out why — the reason is called **inflation**.
 
 ---
 
@@ -137,4 +137,4 @@ Inflation is not a distant concept that only shows up in the news. It erodes the
 
 Understanding it isn't meant to alarm you. It's meant to give you a reason to put your money to work — to hold assets that create real value, rather than leaving it lying in an account.
 
-Next: **interest rates**. Why does a central bank raising or cutting rates move the stock market? Why do investors tense up the moment mortgage rates shift? The logic behind both is more intuitive than you'd expect.
+[Next](/en/writing/family-investing-03-interest-rate/): **interest rates**. Why does a central bank raising or cutting rates move the stock market? Why do investors tense up the moment mortgage rates shift? The logic behind both is more intuitive than you'd expect.

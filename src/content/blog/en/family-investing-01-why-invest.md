@@ -78,4 +78,4 @@ There are no shortcuts in investing. But it isn't hard either — the hard part 
 
 This series exists to build that calm.
 
-Next: **inflation** — what it is, why you need to understand it, and how it shapes every financial decision you make.
+[Next](/en/writing/family-investing-02-inflation/): **inflation** — what it is, why you need to understand it, and how it shapes every financial decision you make.

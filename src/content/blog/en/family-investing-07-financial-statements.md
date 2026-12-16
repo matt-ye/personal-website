@@ -406,7 +406,7 @@ ROIC = NOPAT ÷ invested capital<br><br>
 (Analysts usually use the average of opening and closing invested capital as the denominator, to reflect the level across the whole year)
 </div>
 
-ROIC sustained above 15% usually indicates a moat — the central argument of the previous piece.
+ROIC sustained above 15% usually indicates a moat — the central argument of [the previous piece](/en/writing/family-investing-06-economic-moat/).
 
 ---
 
@@ -478,7 +478,7 @@ Note that FCF (about NT$290bn = operating cash flow of NT$1.24tn − CapEx of ro
 - ROIC above 15% over time usually means a moat; high, stable FCF is the most reliable sign of one
 - EV/EBITDA and P/B are useful valuation angles beyond P/E, each suited to different situations
 
-Next: **a first-pass health check for stock selection** — with these tools in hand, how do you run a basic diagnostic on a company's accounts in twenty minutes?
+[Next](/en/writing/family-investing-08-capital-allocation-intro/): **allocating your money** — four decisions to make before you choose what to buy.
 
 ---
 

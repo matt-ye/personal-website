@@ -18,7 +18,7 @@ export interface Unit {
   descLang?: string;
   /** 錨點：其他頁會深連結到這一列（例如 /projects/ 卡片連到 agent-skills#slug） */
   id?: string;
-  /** 外部連結（title 的 href 是外部網址時自動開新分頁） */
+  /** 附加連結：外部網址開新分頁，站內網址請先過 localeHref */
   links?: UnitLink[];
 }
 const ext = (href: string) => /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -64,7 +64,7 @@ const groups = [...new Set(units.map((u) => u.group ?? ''))];
               {u.meta && <span class="pt-units-meta">{u.meta}</span>}
               {u.links && u.links.length > 0 && (
                 <span class="pt-units-links">
-                  {u.links.map((l) => <a href={l.href} {...ext(l.href)}>{l.label} <span aria-hidden="true">↗</span></a>)}
+                  {u.links.map((l) => <a href={l.href} {...ext(l.href)}>{l.label} <span aria-hidden="true">{/^https?:/.test(l.href) ? '↗' : '→'}</span></a>)}
                 </span>
               )}
             </li>

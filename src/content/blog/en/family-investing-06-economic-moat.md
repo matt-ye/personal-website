@@ -9,7 +9,7 @@ draft: false
 lang: en
 ---
 
-Last time we covered ETFs and monthly contributions — sidestepping single-stock risk by holding the market as a whole.
+[Last time](/en/writing/family-investing-05-etf-dca/) we covered ETFs and monthly contributions — sidestepping single-stock risk by holding the market as a whole.
 
 But if you want to understand *why* certain companies are still alive and still profitable ten years later, you need one concept: the **economic moat**.
 
@@ -273,7 +273,7 @@ If you want to hold a few individual names alongside your ETF, "is there a moat,
 - Moats aren't permanent — technological change can drain them, and brand is the one most often misjudged
 - Even if you only buy ETFs, understanding moats tells you what you actually own
 
-Next we get into the financial statements: **the income statement, the balance sheet, and the cash flow statement — how do you read all three?** That is the last foundational piece for applying moat analysis to an individual company.
+[Next](/en/writing/family-investing-07-financial-statements/) we get into the financial statements: **the income statement, the balance sheet, and the cash flow statement — how do you read all three?** That is the last foundational piece for applying moat analysis to an individual company.
 
 ---
 

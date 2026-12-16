@@ -48,7 +48,7 @@ const unitList = agentSkills.map((s) => ({
   href: s.repoUrl,
   desc: t(s.descriptionLong, s.descriptionLongEn),
   meta: s.tags.map((tag, i) => t(tag, s.tagsEn[i])).join(' · '),
-  links: [{ label: 'GitHub', href: s.repoUrl }, ...s.links.map((l) => ({ label: t(l.label, l.labelEn), href: l.url }))],
+  links: [{ label: 'GitHub', href: s.repoUrl }, ...s.links.map((l) => ({ label: t(l.label, l.labelEn), href: l.url.startsWith('/') ? localeHref(l.url, loc) : l.url }))],
 }));
 ---
 <TemplateShell

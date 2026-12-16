@@ -9,7 +9,7 @@ draft: false
 lang: en
 ---
 
-Last time: a stock is ownership of a company — but picking the right company means digging into financial statements, industries, competitive advantages. For most people that bar is simply too high.
+[Last time](/en/writing/family-investing-04-what-is-stock/): a stock is ownership of a company — but picking the right company means digging into financial statements, industries, competitive advantages. For most people that bar is simply too high.
 
 The arrival of the ETF made all of that unnecessary.
 
@@ -326,7 +326,7 @@ A pragmatic starting point: **get comfortable with a Taiwanese ETF (0050 or 0062
   <strong>Three: buy more on dips, but by rule rather than by feel</strong> (set the trigger in advance and execute mechanically when the market panics)
 </div>
 
-Next: **the three core numbers in a company's financial statements** — the income statement, the balance sheet, and the cash flow statement. Reading those is what lets you judge whether a company is worth holding for the long run.
+[Next](/en/writing/family-investing-06-economic-moat/): **economic moats** — which companies are worth holding for the long run? After that come [the three financial statements](/en/writing/family-investing-07-financial-statements/).
 
 ---
 
