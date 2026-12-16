@@ -10,7 +10,7 @@ const templates = [
   { title: '3. 活動／專案紀錄', href: '/templates/event/', desc: '分類與日期、大標、引言、標籤、活動資訊卡、照片、收穫。以 futures-thinking-yc 的頁首為藍本。', meta: '示範：AI 時代的前瞻設計思考' },
   { title: '4. 資料／證據', href: '/templates/evidence/', desc: '結論先行，頁籤切換各組資料，方法與來源可展開。研究整理與 YMYL 內容。', meta: '示範：ETF 與定期定額（0050 扣款日等三組資料）' },
   { title: '5. 系列入口', href: '/templates/series/', desc: '系列介紹、從哪裡開始、全部單元。各系列首頁。', meta: '示範：給家人的投資課' },
-  { title: '6. 專案總覽', href: '/templates/projects/', desc: '類型篩選＋固定欄位的清單列（名稱與一句話、類型、規模、最近更新），整列可點。', meta: '示範：現在 /projects/ 的 12 個項目' },
+  { title: '6. 專案總覽', href: '/templates/projects/', desc: '類型篩選＋兩種檢視：圖卡（預設，截圖＋一句話）與清單（固定欄位：名稱與一句話、類型、規模、最近更新）。整張卡／整列可點。', meta: '示範：現在 /projects/ 的 12 個項目' },
 ];
 ---
 <TemplateShell
@@ -29,6 +29,7 @@ const templates = [
       <li>整站同一風格：強調色只用站台藍，不另設系列色；跟隨站台的深色模式。</li>
       <li>字級：內文 16px，中文行高 1.8、英文 1.65；H1 28–38px、H2 24px、H3 20px，粗細上限 700。</li>
       <li>廣告：元件預設關閉，關閉時不留空白。樣板頁用虛線框標出建議位置，每種版型最多兩處，不放在內文開頭。</li>
+      <li>專案縮圖（給專案總覽的圖卡）：16:10、寬 800px（800×500）、webp、約 60KB 以內，放 <code>public/images/projects/&lt;slug&gt;.webp</code>。用真實畫面——專案既有的主題圖或 OG 圖，否則截一張最能說明專案的畫面（固定淺色模式）；不用生成圖或示意插圖，避開人臉特寫。alt 寫畫面內容，不重複專案名稱。</li>
       <li>樣式在 <code>src/styles/page-templates.css</code>（<code>pt-</code> 前綴），元件在 <code>src/components/page-templates/</code>，骨架是 <code>src/layouts/TemplateShell.astro</code>。</li>
     </ul>
 

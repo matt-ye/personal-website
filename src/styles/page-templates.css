@@ -312,11 +312,25 @@
 .pt-chip-toggle[aria-pressed='true']::before { content: '● '; }
 .pt-result { margin: 1rem 0 0.5rem; font-size: var(--pt-small); color: var(--color-text-muted); }
 
-.pt-proj-list { list-style: none; border-top: 1px solid var(--color-border); }
-.pt-proj { position: relative; padding: 0.9rem 0.5rem; border-bottom: 1px solid var(--color-border); }
-.pt-proj:hover { background: var(--color-surface); }
+/* 檢視切換：篩選列右側，手機上自動換到下一行靠右 */
+.pt-view { display: flex; margin-left: auto; border: 1px solid var(--color-border); border-radius: var(--pt-pill); padding: 2px; }
+.pt-view-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font: inherit; font-size: var(--pt-small); line-height: 1.4;
+  min-height: 2rem; padding: 0.25rem 0.8rem;
+  border: 0; border-radius: var(--pt-pill);
+  background: transparent; color: var(--color-text-muted); cursor: pointer;
+}
+.pt-view-btn svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.pt-view-btn:hover { color: var(--color-text); }
+.pt-view-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.pt-view-btn[aria-pressed='true'] { background: var(--color-surface); color: var(--color-text); font-weight: 700; }
+
+/* 兩種檢視共用 */
+.pt-proj-list { list-style: none; }
+.pt-proj { position: relative; }
 .pt-proj-title { font-weight: 700; color: var(--color-text); }
-.pt-proj-title::after { content: ''; position: absolute; inset: 0; }   /* 整列可點 */
+.pt-proj-title::after { content: ''; position: absolute; inset: 0; }   /* 整個項目可點 */
 .pt-proj:hover .pt-proj-title { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
 .pt-proj-title:focus-visible { outline: none; }
 .pt-proj-title:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: -2px; border-radius: var(--pt-radius); }
@@ -342,24 +356,50 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* 手機：三項資訊排成一行小字，順序固定 */
+/* 資訊排成一行小字，順序固定（圖卡全寬度、清單的手機版都用這個） */
 .pt-proj-meta { display: flex; flex-wrap: wrap; margin-top: 0.35rem; font-size: var(--pt-tiny); color: var(--color-text-muted); line-height: 1.6; }
 .pt-proj-meta > div { display: flex; }
 .pt-proj-meta > div:not(:first-child)::before { content: '·'; margin: 0 0.45rem; }
-.pt-proj-meta > .pt-none { display: none; }   /* 手機上沒有值的欄位不佔位 */
+.pt-proj-meta > .pt-none { display: none; }   /* 沒有值的欄位不佔位 */
 .pt-proj-meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .pt-proj-meta dd { font-variant-numeric: tabular-nums; }
 .pt-proj-head { display: none; }
 
-/* 桌機：四欄對齊，往下掃同一欄就能比較 */
+/* 圖卡（預設，沒有 JS 也是這個）：1／2／3 欄，同列等高，圖片比例一致 */
+.pt-projects:not([data-view='list']) .pt-proj-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 0.25rem; }
+.pt-projects:not([data-view='list']) .pt-proj {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--color-border); border-radius: var(--pt-radius);
+  overflow: hidden; background: var(--color-bg);
+}
+.pt-projects:not([data-view='list']) .pt-proj:hover { border-color: var(--color-accent); }
+.pt-projects:not([data-view='list']) .pt-proj:hover .pt-proj-title { text-decoration: none; }
+.pt-proj-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.pt-projects:not([data-view='list']) .pt-proj-main { padding: 0.85rem 1rem 0; }
+.pt-projects:not([data-view='list']) .pt-proj-meta { margin-top: auto; padding: 0.5rem 1rem 0.9rem; }
+.pt-projects:not([data-view='list']) .pt-meta-updated { display: none; }   /* 圖卡只放類型與規模 */
 @media (min-width: 640px) {
-  .pt-proj-head,
-  .pt-proj { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7.5rem 6.5rem; gap: 1.25rem; align-items: start; }
-  .pt-proj-head { padding: 0 0.5rem 0.4rem; font-size: var(--pt-tiny); color: var(--color-text-muted); }
-  .pt-proj-meta { display: contents; }
-  .pt-proj-meta > div,
-  .pt-proj-meta > .pt-none { display: block; font-size: var(--pt-small); padding-top: 0.15rem; }
-  .pt-proj-meta > div:not(:first-child)::before { content: none; }
+  .pt-projects:not([data-view='list']) .pt-proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .pt-projects:not([data-view='list']) .pt-proj-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 清單：圖片不顯示（lazy＋display:none，瀏覽器不會下載） */
+.pt-projects[data-view='list'] .pt-proj-img { display: none; }
+.pt-projects[data-view='list'] .pt-proj-list { border-top: 1px solid var(--color-border); }
+.pt-projects[data-view='list'] .pt-proj { padding: 0.9rem 0.5rem; border-bottom: 1px solid var(--color-border); }
+.pt-projects[data-view='list'] .pt-proj:hover { background: var(--color-surface); }
+
+/* 清單的桌機版：四欄對齊，往下掃同一欄就能比較 */
+@media (min-width: 640px) {
+  .pt-projects[data-view='list'] .pt-proj-head,
+  .pt-projects[data-view='list'] .pt-proj { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7.5rem 6.5rem; gap: 1.25rem; align-items: start; }
+  .pt-projects[data-view='list'] .pt-proj-head { padding: 0 0.5rem 0.4rem; font-size: var(--pt-tiny); color: var(--color-text-muted); }
+  .pt-projects[data-view='list'] .pt-proj-meta { display: contents; }
+  .pt-projects[data-view='list'] .pt-proj-meta > div,
+  .pt-projects[data-view='list'] .pt-proj-meta > .pt-none { display: block; font-size: var(--pt-small); padding-top: 0.15rem; }
+  .pt-projects[data-view='list'] .pt-proj-meta > div:not(:first-child)::before { content: none; }
 }
 
 .pt-empty { padding: 2.5rem 1rem; text-align: center; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--pt-radius); color: var(--color-text-muted); }

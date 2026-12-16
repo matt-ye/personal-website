@@ -34,6 +34,9 @@ export const PT_LABELS = {
     colUpdated: '最近更新',
     external: '（外部網站）',
     projectList: '專案清單',
+    view: '檢視方式',
+    viewGrid: '圖卡',
+    viewList: '清單',
   },
   en: {
     breadcrumb: 'Breadcrumb',
@@ -66,6 +69,9 @@ export const PT_LABELS = {
     colUpdated: 'Last update',
     external: ' (external site)',
     projectList: 'Projects',
+    view: 'View',
+    viewGrid: 'Gallery',
+    viewList: 'List',
   },
 } as const;
 

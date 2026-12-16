@@ -1,16 +1,23 @@
 ---
 /*
- * 版型 6｜專案總覽：篩選列＋固定欄位的清單列。給 /projects/。
+ * 版型 6｜專案總覽：篩選列＋兩種檢視（圖卡／清單）。給 /projects/。
  *
- * 呈現選清單列，不選卡片格：每列欄位位置固定（名稱與一句話、類型、規模、最近更新），
- * 讀者往下掃同一欄就能比較；卡片格會因描述長短而高低不一，視線要左右來回。
- * 整列可點（標題連結延伸到整列），狀態只標例外（進行中、規劃中、已封存）。
+ * 兩種檢視共用同一份 HTML，只靠根元素的 data-view 切換樣式，12 個專案不輸出兩次：
+ *   - 圖卡（預設）：截圖在上，名稱、一句話、類型與規模。一眼看出專案在做什麼
+ *   - 清單：欄位位置固定（名稱與一句話、類型、規模、最近更新），往下掃同一欄就能比較
+ * 整張卡／整列可點（標題連結延伸到整個項目），狀態只標例外（進行中、規劃中、已封存）。
  *
- * 篩選：
- *   - 類型單選（全部／各類型），加一個「只看進行中」開關；兩者可同時用，所以會有零筆的情況
- *   - 狀態寫進網址（?type=tools&status=active），pushState，返回鍵與重新整理都會還原
- *   - 篩選鈕是 <button aria-pressed>；結果數在 aria-live 區塊，變動時螢幕閱讀器會讀出
- *   - 沒有 JavaScript：篩選列不出現（hidden），全部專案照常顯示
+ * 篩選與檢視：
+ *   - 類型單選＋「只看進行中」開關；兩者可同時用，所以會有零筆的情況
+ *   - 狀態寫進網址（?type=tools&status=active&view=list），pushState，返回鍵與重新整理都會還原
+ *   - 檢視另外記在 localStorage；網址有 view 就照網址，沒有才用記憶，都沒有就用圖卡
+ *   - 判斷檢視的 inline script 緊接在根元素開頭，清單在它之後才被解析，所以不會先閃出圖卡
+ *   - 清單檢視下圖片是 display:none，加上 loading="lazy"，瀏覽器不會去下載
+ *   - 按鈕都是 <button aria-pressed>；結果數在 aria-live 區塊，變動時螢幕閱讀器會讀出
+ *   - 沒有 JavaScript：篩選列不出現（hidden），以圖卡顯示全部專案
+ *
+ * 新專案的圖片規格：16:10、寬 800px（800×500）、webp、約 60KB 以內，
+ * 放 public/images/projects/<slug>.webp。用真實畫面（截圖或專案既有主題圖），不用示意插圖。
  */
 import { ptLabels, type PtLang } from './labels';
 
@@ -24,6 +31,7 @@ export interface ProjectRow {
   status?: 'in-progress' | 'planned' | 'archived';  // 上線中不標
   scale?: string;          // 可比較的量：27 / 52 週、8 篇、3 個 skill
   updated?: string;        // ISO 日期
+  img?: { src: string; alt: string };  // 800×500 webp；alt 說明畫面內容，不重複專案名稱
 }
 
 interface Props {
@@ -42,7 +50,24 @@ const STATUS = {
 const kindLabel = (id: string) => kinds.find((k) => k.id === id)?.label ?? id;
 const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
 ---
-<div class="pt-projects" data-pt-projects data-total={items.length}>
+<div class="pt-projects" data-pt-projects data-view="grid">
+  <script is:inline>
+    // 先決定檢視再讓瀏覽器解析清單：網址 > localStorage > 圖卡
+    (function () {
+      var root = document.currentScript.parentElement;
+      var q = new URLSearchParams(location.search);
+      var v = q.get('view');
+      if (v !== 'list' && v !== 'grid') {
+        try { v = localStorage.getItem('pt-projects-view'); } catch (e) { v = null; }
+        if (v === 'list') {
+          // 讓網址反映實際檢視，返回鍵才能正確還原
+          q.set('view', 'list');
+          history.replaceState(null, '', location.pathname + '?' + q + location.hash);
+        }
+      }
+      root.dataset.view = v === 'list' ? 'list' : 'grid';
+    })();
+  </script>
   <div class="pt-filter" hidden>
     <div class="pt-filter-group" role="group" aria-label={L.filterKind}>
       <button type="button" class="pt-chip" data-kind="" aria-pressed="true">{L.all}</button>
@@ -53,6 +78,16 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
       ))}
     </div>
     <button type="button" class="pt-chip pt-chip-toggle" data-active aria-pressed="false">{L.onlyActive}</button>
+    <div class="pt-view" role="group" aria-label={L.view}>
+      <button type="button" class="pt-view-btn" data-view-btn="grid" aria-pressed="true">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" /><rect x="9" y="1.5" width="5.5" height="5.5" rx="1" /><rect x="1.5" y="9" width="5.5" height="5.5" rx="1" /><rect x="9" y="9" width="5.5" height="5.5" rx="1" /></svg>
+        {L.viewGrid}
+      </button>
+      <button type="button" class="pt-view-btn" data-view-btn="list" aria-pressed="false">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 3.5h13M1.5 8h13M1.5 12.5h13" /></svg>
+        {L.viewList}
+      </button>
+    </div>
   </div>
   <p class="pt-result" aria-live="polite" data-result>{L.showing(items.length, items.length)}</p>
 
@@ -62,6 +97,9 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
   <ul class="pt-proj-list" aria-label={L.projectList}>
     {items.map((p) => (
       <li class="pt-proj" data-kind={p.kind} data-active={p.status === 'in-progress' ? '' : undefined}>
+        {p.img
+          ? <img class="pt-proj-img" src={p.img.src} alt={p.img.alt} width="800" height="500" loading="lazy" decoding="async" />
+          : <div class="pt-proj-img pt-proj-img--none" aria-hidden="true"></div>}
         <div class="pt-proj-main">
           <a class="pt-proj-title" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             {p.title}{p.external && <span aria-hidden="true"> ↗</span>}{p.external && <span class="pt-sr">{L.external}</span>}
@@ -72,7 +110,7 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
         <dl class="pt-proj-meta">
           <div><dt>{L.colKind}</dt><dd>{kindLabel(p.kind)}</dd></div>
           <div class:list={[{ 'pt-none': !p.scale }]}><dt>{L.colScale}</dt><dd>{p.scale ?? '—'}</dd></div>
-          <div class:list={[{ 'pt-none': !p.updated }]}><dt>{L.colUpdated}</dt><dd>{p.updated ? <time datetime={p.updated}>{fmt(p.updated)}</time> : '—'}</dd></div>
+          <div class:list={['pt-meta-updated', { 'pt-none': !p.updated }]}><dt>{L.colUpdated}</dt><dd>{p.updated ? <time datetime={p.updated}>{fmt(p.updated)}</time> : '—'}</dd></div>
         </dl>
       </li>
     ))}
@@ -86,11 +124,14 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
 <script>
   import { PT_LABELS } from './labels';
 
+  const KEY = 'pt-projects-view';
+
   document.querySelectorAll<HTMLElement>('[data-pt-projects]').forEach((root) => {
     const L = PT_LABELS[document.documentElement.lang.startsWith('en') ? 'en' : 'zh'];
     const bar = root.querySelector<HTMLElement>('.pt-filter')!;
-    const kindBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-kind]')].filter((b) => b.tagName === 'BUTTON');
+    const kindBtns = [...root.querySelectorAll<HTMLButtonElement>('button[data-kind]')];
     const activeBtn = root.querySelector<HTMLButtonElement>('button[data-active]')!;
+    const viewBtns = [...root.querySelectorAll<HTMLButtonElement>('button[data-view-btn]')];
     const rows = [...root.querySelectorAll<HTMLElement>('.pt-proj')];
     const result = root.querySelector<HTMLElement>('[data-result]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
@@ -98,12 +139,20 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
     const head = root.querySelector<HTMLElement>('.pt-proj-head')!;
     const kinds = new Set(kindBtns.map((b) => b.dataset.kind).filter(Boolean));
 
-    const read = () => {
+    type State = { type: string; active: boolean; view: 'grid' | 'list' };
+    // inline script 已經把記憶中的檢視補進網址，所以這裡只需要讀網址
+    const read = (): State => {
       const q = new URLSearchParams(location.search);
       const type = q.get('type') ?? '';
-      return { type: kinds.has(type) ? type : '', active: q.get('status') === 'active' };
+      return {
+        type: kinds.has(type) ? type : '',
+        active: q.get('status') === 'active',
+        view: q.get('view') === 'list' ? 'list' : 'grid',
+      };
     };
-    const apply = ({ type, active }: { type: string; active: boolean }) => {
+    const apply = ({ type, active, view }: State) => {
+      root.dataset.view = view;
+      viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === view)));
       kindBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === type)));
       activeBtn.setAttribute('aria-pressed', String(active));
       let n = 0;
@@ -116,10 +165,11 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
       empty.hidden = n > 0;
       list.hidden = head.hidden = n === 0;
     };
-    const go = (next: { type: string; active: boolean }) => {
+    const go = (next: State) => {
       const q = new URLSearchParams(location.search);
       next.type ? q.set('type', next.type) : q.delete('type');
       next.active ? q.set('status', 'active') : q.delete('status');
+      next.view === 'list' ? q.set('view', 'list') : q.delete('view');
       const qs = q.toString();
       history.pushState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
       apply(next);
@@ -127,8 +177,13 @@ const fmt = (d?: string) => (d ? d.replaceAll('-', '/') : '—');
 
     kindBtns.forEach((b) => b.addEventListener('click', () => go({ ...read(), type: b.dataset.kind ?? '' })));
     activeBtn.addEventListener('click', () => go({ ...read(), active: !read().active }));
+    viewBtns.forEach((b) => b.addEventListener('click', () => {
+      const view = b.dataset.viewBtn === 'list' ? 'list' : 'grid';
+      try { localStorage.setItem(KEY, view); } catch { /* 無痕或被封鎖時照常運作，只是不記住 */ }
+      if (view !== read().view) go({ ...read(), view });
+    }));
     root.querySelector('[data-clear]')!.addEventListener('click', () => {
-      go({ type: '', active: false });
+      go({ ...read(), type: '', active: false });
       kindBtns[0].focus();
     });
     addEventListener('popstate', () => apply(read()));
