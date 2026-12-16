@@ -32,7 +32,8 @@ const {
 } = Astro.props;
 
 const siteURL = Astro.site ?? 'https://mattye.dev';
-const canonicalURL = new URL(Astro.url.pathname, siteURL);
+/* 檔名帶 .html 的路由（agent-skills/workshop.html）網址後面沒有斜線 */
+const canonicalURL = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), siteURL);
 
 /* hreflang：只有真的有英文網址的頁面才輸出。指向不存在的網址比不輸出更糟——
    Google 會把互指不成立的 hreflang 整組忽略，還會在 Search Console 報錯。
