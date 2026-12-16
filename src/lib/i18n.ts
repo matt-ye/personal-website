@@ -63,6 +63,9 @@ export const MIGRATED_PATHS = [
   '/projects/one-more-step/daniels-talk/',
   /* atcc-judges 原本由 StaticPageLayout 依 meta 輸出 hreflang；改走 TemplateShell 後由這裡判斷 */
   '/projects/one-more-step/atcc-judges/',
+  /* 同上（#342 套用資料與證據版型） */
+  '/projects/one-more-step/quantum-photonics-investing/',
+  '/projects/one-more-step/investment-notes/',
   '/projects/one-more-step/ga4-guide/',
   '/projects/one-more-step/futures-thinking-yc/',
   /* 課後回顧有英文版；投影片子頁 slides/ 只有中文，不登記 */

@@ -4,6 +4,7 @@ description: 損益表、資產負債表、現金流量表的結構與關聯；�
 pubDate: 2026-06-20
 series: family-investing
 ymyl: true
+template: evidence
 tags: [財務報表, 損益表, 資產負債表, 現金流量表, 杜邦分析]
 draft: false
 lang: zh
@@ -51,15 +52,15 @@ lang: zh
 
 先一張一張看清楚每張表的重要科目，最後一個頁籤再看三表如何串成一個閉環。切換頁籤查看：
 
-<div class="dtabs">
-<div class="dtab-nav">
-  <button class="dtab-btn dtab-active" data-panel="panel-is">📊 損益表</button>
-  <button class="dtab-btn" data-panel="panel-bs">⚖️ 資產負債表</button>
-  <button class="dtab-btn" data-panel="panel-cf">💧 現金流量表</button>
-  <button class="dtab-btn" data-panel="panel-flow">🔗 三表關聯圖</button>
+<div class="pt-tabs" data-pt-tabs>
+<div class="pt-tablist" aria-label="資料切換">
+  <a class="pt-tab" href="#panel-is">📊 損益表</a>
+  <a class="pt-tab" href="#panel-bs">⚖️ 資產負債表</a>
+  <a class="pt-tab" href="#panel-cf">💧 現金流量表</a>
+  <a class="pt-tab" href="#panel-flow">🔗 三表關聯圖</a>
 </div>
 
-<div class="dtab-panel dtab-active" id="panel-is">
+<div class="pt-tabpanel" id="panel-is">
 <div class="sdetail">
   <div class="sdetail-row key">
     <div class="sdetail-term"><span class="sdetail-zh">營業收入</span><span class="sdetail-en">Revenue</span></div>
@@ -93,7 +94,7 @@ lang: zh
 <p class="mermaid-note"><b>EBITDA</b>＝EBIT＋折舊攤銷，併購估值時常用，因為它不受各家折舊政策差異影響。</p>
 </div><!-- end panel-is -->
 
-<div class="dtab-panel" id="panel-bs">
+<div class="pt-tabpanel" id="panel-bs">
 <div class="sdetail">
   <div class="sdetail-row">
     <div class="sdetail-term"><span class="sdetail-zh">總資產</span><span class="sdetail-en">Total Assets</span></div>
@@ -111,7 +112,7 @@ lang: zh
 <p class="mermaid-note"><b>會計恆等式：資產 = 負債 + 股東權益。</b> 這是資產負債表永遠「平衡」的原因——左邊列「有什麼」，右邊列「錢從哪來」。</p>
 </div><!-- end panel-bs -->
 
-<div class="dtab-panel" id="panel-cf">
+<div class="pt-tabpanel" id="panel-cf">
 <div class="sdetail">
   <div class="sdetail-row key">
     <div class="sdetail-term"><span class="sdetail-zh">營業活動現金流</span><span class="sdetail-en">Operating CF · OCF</span></div>
@@ -133,7 +134,7 @@ lang: zh
 <p class="mermaid-note">三大活動現金流加總 = 當期現金淨變動；<b>期末現金餘額會等於資產負債表的現金科目</b>，這就是三表勾稽的閉環。</p>
 </div><!-- end panel-cf -->
 
-<div class="dtab-panel" id="panel-flow">
+<div class="pt-tabpanel" id="panel-flow">
 <p style="font-size:0.85rem;color:var(--color-text-muted);margin:0 0 0.9rem;">三大報表為主節點（藍=損益表、橙=資產負債表、綠=現金流量表），跨表箭頭顯示數字的實際流向，底部為衍生指標。設計概念參考林明樟（MJ Lin）財報圖示化教學法。</p>
 <div class="sflow-wrap">
   <div class="sflow-stmts">
@@ -208,7 +209,7 @@ lang: zh
 </div>
 </div><!-- end panel-flow -->
 
-</div><!-- end .dtabs -->
+</div><!-- end .pt-tabs -->
 
 ### 損益表：獲利的階梯
 

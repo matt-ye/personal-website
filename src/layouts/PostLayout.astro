@@ -13,6 +13,7 @@
  */
 import TemplateShell from './TemplateShell.astro';
 import ArticleBody from '../components/page-templates/ArticleBody.astro';
+import EvidenceBody from '../components/page-templates/EvidenceBody.astro';
 import { tagLabel } from '../lib/tagLabels';
 import { localeHref } from '../lib/i18n';
 import { getPostsByLocale } from '../lib/writing';
@@ -27,9 +28,10 @@ interface Props {
   tags?: string[];
   ymyl?: boolean;
   series?: string;
+  template?: 'evidence';
 }
 
-const { title, description, pubDate, updatedDate, lang = 'zh', tags, ymyl = false, series } = Astro.props;
+const { title, description, pubDate, updatedDate, lang = 'zh', tags, ymyl = false, series, template } = Astro.props;
 
 const isEn = lang === 'en';
 const t = (zh: string, en: string) => (isEn ? en : zh);
@@ -109,9 +111,14 @@ const related = (await getPostsByLocale(lang))
     )}
   </p>
 
-  <ArticleBody>
-    <slot />
-  </ArticleBody>
+  {template === 'evidence' ? (
+    /* 「資料與證據」版型：內文裡的 data-pt-tabs 頁籤由 EvidenceBody 的腳本接手 */
+    <article class="pt-article"><EvidenceBody lang={lang}><slot /></EvidenceBody></article>
+  ) : (
+    <ArticleBody>
+      <slot />
+    </ArticleBody>
+  )}
 
   {/* YMYL 免責聲明：措辭沿用課程頁既有的那句，定性為「個人學習紀錄」而非專家建議。
       放在 </article> 之外是刻意的：它不是文章內容，是關於這篇文章的聲明。 */}

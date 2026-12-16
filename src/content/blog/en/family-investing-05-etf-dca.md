@@ -4,6 +4,7 @@ description: "What an ETF is, why 80% of active funds lag the index over the lon
 pubDate: 2026-06-16
 series: family-investing
 ymyl: true
+template: evidence
 tags: [ETF, 定期定額, 指數投資, 投資心理]
 draft: false
 lang: en

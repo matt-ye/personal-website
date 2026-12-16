@@ -16,6 +16,11 @@ interface Props {
    * 尚未遷移的靜態頁不傳，行為一個字都不變。
    */
   localized?: { zhPath: string; enPath: string };
+  /**
+   * 只輸出片段裡 <!--pt:名稱--> … <!--/pt:名稱--> 之間的一段（套「資料與證據」版型的頁，
+   * 各段要放進 EvidenceBody 的不同 slot）。翻譯與語言處理照樣對整份片段做完才切。
+   */
+  part?: string;
 }
 
 import { localeHref } from '../lib/i18n';
@@ -23,7 +28,7 @@ import { readI18nDict, escapeHtml } from '../lib/objectLiteral.mjs';
 import { translateFragment } from '../lib/translateFragment.mjs';
 import { injectLangButton } from '../lib/langButton.mjs';
 
-const { pageKey, localized } = Astro.props;
+const { pageKey, localized, part } = Astro.props;
 const isEn = Astro.currentLocale === 'en';
 
 /* eager: true 讓內容在建置時併進來——這些是靜態頁，沒有動態載入的必要 */
@@ -395,6 +400,13 @@ if (localized) {
   if (tablePath) {
     fragment = injectLangButton(fragment, { href: target, hreflang, isEn });
   }
+}
+
+if (part) {
+  const m = fragment.match(new RegExp(`<!--pt:${part}-->([\\s\\S]*?)<!--/pt:${part}-->`));
+  /* 找不到就讓建置失敗：少一段不會有人發現，例如頁籤整個空掉 */
+  if (!m) throw new Error(`${pageKey}：片段裡找不到 <!--pt:${part}--> 區段`);
+  fragment = m[1];
 }
 ---
 

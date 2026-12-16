@@ -906,7 +906,11 @@ function injectModalSources() {
             items.map((x) => `<li><a href="${x.href}" target="_blank" rel="noopener noreferrer">${x.label}</a></li>`).join('') +
             `</ul></section>`;
 
-          writeFileSync(file, html.slice(0, closeMain) + section + html.slice(closeMain), 'utf8');
+          /* 套站台版型（TemplateShell）的頁，</main> 前已經是版型欄寬之外；改插在「延伸閱讀」之前，
+             才會留在內容欄裡。沒有延伸閱讀的頁照舊插在 </main> 前。 */
+          const related = html.indexOf('<section class="pt-related"');
+          const at = related !== -1 && related < closeMain ? related : closeMain;
+          writeFileSync(file, html.slice(0, at) + section + html.slice(at), 'utf8');
           injectedPages++;
           injectedLinks += items.length;
         }
