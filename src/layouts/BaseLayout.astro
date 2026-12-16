@@ -11,6 +11,8 @@ interface Props {
   lang?: string;
   ogType?: 'website' | 'article';
   image?: string;
+  /** og:image:alt；省略時用頁面標題。頁面有專屬分享圖時應寫圖的內容 */
+  imageAlt?: string;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   /* 預設分享圖用捕夢網 LOGO，不用本人照片——只有首頁需要把臉放在分享卡上，
      子頁面全部是自己的臉會很奇怪。首頁自行傳 image="/OG.png" 覆寫。 */
   image = '/og-logo.png',
+  imageAlt,
 } = Astro.props;
 
 const siteURL = Astro.site ?? 'https://mattye.dev';
@@ -150,7 +153,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [personLd, websiteL
     <meta property="og:image" content={imageURL} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:image:alt" content={imageAlt ?? fullTitle} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

@@ -71,7 +71,7 @@
 /* ---------- 標題區 ---------- */
 .pt-head { margin-bottom: 2rem; }
 .pt-kicker { font-size: var(--pt-small); color: var(--color-text-muted); margin-bottom: 0.5rem; }
-.pt-title { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.375rem); letter-spacing: 0; }
+.pt-title { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.375rem); letter-spacing: 0; text-wrap: balance; }
 .pt-lede { font-size: 1.125rem; color: var(--color-text-muted); margin-top: 0.75rem; max-width: 42em; }
 .pt-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .pt-tag {
@@ -405,3 +405,6 @@
 
 .pt-empty { padding: 2.5rem 1rem; text-align: center; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--pt-radius); color: var(--color-text-muted); }
 .pt-empty p { margin-bottom: 1rem; }
+
+/* ---------- 文章頁尾的聲明（YMYL 免責等）：比內文弱一階，四邊細框 ---------- */
+.pt-disclaimer { margin-top: 2.5rem; font-size: var(--pt-small); line-height: 1.7; color: var(--color-text-muted); }

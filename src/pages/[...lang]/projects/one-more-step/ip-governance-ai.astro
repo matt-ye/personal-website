@@ -1,13 +1,15 @@
 ---
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import TemplateShell from '../../../../layouts/TemplateShell.astro';
+import ArticleBody from '../../../../components/page-templates/ArticleBody.astro';
 import { localeHref } from '../../../../lib/i18n';
 
 /*
  * 智慧財產權治理學習筆記。同時產出 /projects/one-more-step/ip-governance-ai/
  * 與 /en/ 版（i18n 遷移頁，見 [...lang]/writing/symbolic-reminder.astro）。
  *
- * 版面與 class 完全沿用遷移前的手刻頁，只把文字換成 t(zh, en)——
- * 這頁的 CSS 有 240 行自己的變數與斷點，動 HTML 結構的風險遠大於收益。
+ * 2026-12 套「文章」版型（#342）：頁首、麵包屑、標題區交給 TemplateShell，
+ * 內文排版交給 ArticleBody；卡片、步驟、術語表、自我測驗這些筆記專屬元件保留，
+ * 只把顏色、字級、圓角換成站台規格（拿掉漸層、單邊色條與寫死的色碼）。
  *
  * ⚠ 人名、刊名與公司中文名保留原文並標 lang="zh-TW"。
  *   《全國律師》與「安卓樂資本」查不到官方英文名，音譯過去等於自己發明一個
@@ -48,31 +50,34 @@ const articleLd = {
   "image": ogImage
 };
 ---
-<BaseLayout
+<TemplateShell
   title={pageTitle}
+  heading={t('智慧財產權對企業與治理的重要性', 'Why IP Decides the Fate of a Company')}
   description={pageDescription}
-  lang={isEn ? 'en' : 'zh-TW'}
+  kicker={`📚 ${t('學習筆記 · 智慧財產管理', 'Study notes · IP management')}`}
+  breadcrumbs={[
+    { label: t('首頁', 'Home'), href: localeHref('/', Astro.currentLocale) },
+    { label: t('個人專案', 'Side Projects'), href: localeHref('/projects/', Astro.currentLocale) },
+    { label: 'One More Step', href: localeHref('/projects/one-more-step/', Astro.currentLocale) },
+    { label: t('智慧財產權對企業與治理的重要性', 'IP Governance in the Age of AI') },
+  ]}
   ogType="article"
 >
-
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
 
-<!-- Full-width: hero + sticky TOC -->
-<div slot="full-width" class="ip-fw">
-  <div class="hero">
-    <div class="hero-label">📚 {t('學習筆記 · 智慧財產管理', 'Study notes · IP management')}</div>
-    <h1>{t('智慧財產權對企業與治理的重要性', 'Why IP Decides the Fate of a Company')}</h1>
-    <p class="hero-sub">
-      {t('從私募基金的角度談起　｜　作者：林家振', 'A private-equity perspective　｜　by ')}{isEn && <span lang="zh-TW">林家振</span>}
-    </p>
-    <div class="hero-meta">
-      <span>{t('來源：《全國律師》2026年5月號', 'Source: ')}{isEn && <><span lang="zh-TW">全國律師</span>, May 2026</>}</span>
-      <span>{t('10頁精華摘要', '10-page digest')}</span>
-      <span>{t('5大章節', '5 chapters')}</span>
-      <span>{t('AI時代必讀', 'Essential in the AI era')}</span>
-    </div>
-  </div>
+<div slot="meta">
+  <p class="pt-lede">
+    {t('從私募基金的角度談起　｜　作者：林家振', 'A private-equity perspective　｜　by ')}{isEn && <span lang="zh-TW">林家振</span>}
+  </p>
+  <p class="pt-byline">
+    <span>{t('來源：《全國律師》2026年5月號', 'Source: ')}{isEn && <><span lang="zh-TW">全國律師</span>, May 2026</>}</span>
+    <span>{t('10頁精華摘要', '10-page digest')}</span>
+    <span>{t('5大章節', '5 chapters')}</span>
+    <span>{t('AI時代必讀', 'Essential in the AI era')}</span>
+  </p>
+</div>
 
+<ArticleBody>
   <nav class="toc-bar">
     <ul>
       <li><a href="#overview">{t('總覽', 'Overview')}</a></li>
@@ -85,10 +90,6 @@ const articleLd = {
       <li><a href="#quiz">{t('自我測驗', 'Self-check')}</a></li>
     </ul>
   </nav>
-</div>
-
-<!-- Main content -->
-<div class="ip-doc">
 
   <!-- OVERVIEW -->
   <section class="ip-section" id="overview">
@@ -760,7 +761,7 @@ const articleLd = {
   <!-- KEY TERMS -->
   <section class="ip-section" id="terms">
     <div class="ip-sec-header">
-      <div class="ip-sec-num" style="background:#7c3aed;">{t('術', 'A–Z')}</div>
+      <div class="ip-sec-num">{t('術', 'A–Z')}</div>
       <h2>{t('關鍵術語速查', 'Glossary')}</h2>
     </div>
     <div class="glossary-grid">
@@ -786,7 +787,7 @@ const articleLd = {
   <!-- QUIZ -->
   <section class="ip-section" id="quiz">
     <div class="ip-sec-header">
-      <div class="ip-sec-num" style="background:#059669;">{t('測', '?')}</div>
+      <div class="ip-sec-num">{t('測', '?')}</div>
       <h2>{t('自我測驗 — 確認學習成效', 'Self-check — did it land?')}</h2>
     </div>
 
@@ -903,13 +904,13 @@ const articleLd = {
           : <>智慧財產權對企業與治理的重要性（全國律師雜誌 PDF）</>}
       </a>
     </p>
-    <p style="margin-top:6px;font-size:.78rem;color:#94a3b8;">{isEn
+    <p class="page-footer-fine">{isEn
       ? <>These notes are compiled from the article above. Copyright in the original remains with the author, <span lang="zh-TW">林家振</span>, and with <span lang="zh-TW">全國律師</span>.</>
       : <>本頁學習筆記係參考上述原文整理製作，內容著作權歸原作者林家振及全國律師雜誌所有。</>}</p>
     <p style="margin-top:10px;"><a href={localeHref('/projects/one-more-step/', Astro.currentLocale)}>{t('← 返回 One More Step', '← Back to One More Step')}</a></p>
   </footer>
 
-</div><!-- /ip-doc -->
+</ArticleBody>
 
 <script is:inline>
   function answer(el, qid, correct) {
@@ -929,241 +930,160 @@ const articleLd = {
 </script>
 
 <style>
-  /* ── Variables ── */
-  .ip-fw, .ip-doc {
-    --ip-primary: #1a56db;
-    --ip-primary-dark: #1e40af;
-    --ip-accent: #f59e0b;
-    --ip-accent-light: #fef3c7;
-    --ip-success-light: #d1fae5;
-    --ip-danger: #ef4444;
-    --ip-danger-light: #fee2e2;
-    --ip-card: #ffffff;
-    --ip-border: #e2e8f0;
-    --ip-text: #1e293b;
-    --ip-text-muted: #64748b;
-    --ip-tag-bg: #eff6ff;
-    --ip-tag-color: #1d4ed8;
-    font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", sans-serif;
-  }
+  /* 筆記專屬元件。顏色全部走 global.css 的 --color-*，深色模式自動跟著換；
+     圓角只用 8px／999px，提示框四邊同色細框（#342 規格）。 */
 
-  /* ── Hero ── */
-  .hero {
-    background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 60%, #2563eb 100%);
-    color: #fff;
-    padding: 60px 24px 48px;
-    text-align: center;
-  }
-  .hero-label {
-    display: inline-block;
-    background: rgba(255,255,255,.2);
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 999px;
-    padding: 4px 14px;
-    font-size: 13px;
-    letter-spacing: .05em;
-    margin-bottom: 18px;
-  }
-  .hero h1 {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: 800;
-    line-height: 1.3;
-    margin: 0 0 10px;
-    color: #fff;
-  }
-  .hero-sub { font-size: 1rem; opacity: .85; margin-bottom: 28px; }
-  .hero-meta {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-    font-size: .85rem;
-    opacity: .8;
-  }
-  .hero-meta span::before { content: "• "; }
-
-  /* ── TOC ── */
+  /* ── 頁內目錄：黏在站台頁首下方，太長時自己橫向捲動 ── */
   .toc-bar {
-    background: #fff;
-    border-bottom: 1px solid var(--ip-border);
-    padding: 0 24px;
     position: sticky;
-    top: 60px;
-    z-index: 50;
+    top: 3.5rem;
+    z-index: 5;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
     overflow-x: auto;
+    margin-bottom: 2rem;
   }
-  .toc-bar ul {
-    display: flex;
-    list-style: none;
-    white-space: nowrap;
-    margin: 0;
-    padding: 0;
-  }
+  .toc-bar ul { display: flex; list-style: none; white-space: nowrap; margin: 0; padding: 0; }
+  .toc-bar li + li { margin-top: 0; }
   .toc-bar a {
     display: block;
-    padding: 14px 16px;
+    margin: 0;   /* global.css 的手機版 nav a 有負 margin（給站台頁首用），這裡不要 */
+    padding: 0.6rem 0.75rem;
     text-decoration: none;
-    color: var(--ip-text-muted);
-    font-size: .85rem;
-    font-weight: 500;
-    border-bottom: 3px solid transparent;
-    transition: all .2s;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    border-bottom: 2px solid transparent;
   }
-  .toc-bar a:hover { color: var(--ip-primary); border-bottom-color: var(--ip-primary); }
+  .toc-bar a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 
-  /* ── Doc wrapper ── */
-  .ip-doc {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 40px 0 80px;
-  }
-
-  /* ── Sections ── */
-  .ip-section { margin-bottom: 56px; }
-  .ip-sec-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  /* ── 章節 ── */
+  .ip-section { margin-top: 3rem; scroll-margin-top: 7rem; }
+  .ip-section > * + * { margin-top: 1rem; }
+  .ip-sec-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
   .ip-sec-num {
-    width: 42px; height: 42px;
-    background: var(--ip-primary);
-    color: #fff;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 1.1rem;
+    width: 2.25rem; height: 2.25rem;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .ip-sec-header h2 { font-size: 1.35rem; font-weight: 700; margin: 0; }
-  .sub-title { margin: 20px 0 12px; font-size: 1rem; color: var(--ip-primary-dark); }
-  .table-note { font-size: .85rem; color: var(--ip-text-muted); margin-top: 6px; }
+  .ip-sec-header h2 { margin: 0; }
+  .ip-section > .sub-title { font-size: 1.125rem; margin: 2rem 0 0.75rem; }
+  .table-note { font-size: 0.875rem; color: var(--color-text-muted); }
 
-  /* ── Cards ── */
+  /* ── 卡片與格線 ── */
   .ip-card {
-    background: var(--ip-card);
-    border: 1px solid var(--ip-border);
-    border-radius: 14px;
-    padding: 22px 24px;
-    margin-bottom: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
   }
-  .ip-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--ip-primary-dark); }
-  .ip-card p, .ip-card li { font-size: .95rem; color: #374151; }
-  .ip-card ul { padding-left: 18px; margin: 0; }
-  .ip-card li { margin-bottom: 6px; }
+  .ip-card > * + * { margin-top: 0.5rem; }
+  .ip-card h3 { font-size: 1rem; margin: 0; }
+  .ip-card p, .ip-card li { font-size: 0.9375rem; }
+  .ip-card ul { padding-left: 1.25rem; margin: 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 
-  /* ── Grid ── */
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  /* ── 提示框：重點、摘要、警示三種，靠標題字色區分，不靠底色色塊 ── */
+  .highlight, .info-box, .warn-box {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    padding: 1rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .highlight strong { color: var(--color-warn); }
+  .info-box strong { color: var(--color-accent); }
+  .warn-box strong { color: var(--color-danger); }
 
-  /* ── Boxes ── */
-  .highlight {
-    border-left: 4px solid var(--ip-accent);
-    background: var(--ip-accent-light);
-    border-radius: 0 10px 10px 0;
-    padding: 16px 20px; margin: 18px 0; font-size: .95rem;
-  }
-  .highlight strong { color: #92400e; }
-  .info-box {
-    border-left: 4px solid var(--ip-primary);
-    background: #eff6ff;
-    border-radius: 0 10px 10px 0;
-    padding: 16px 20px; margin: 18px 0; font-size: .95rem;
-  }
-  .warn-box {
-    border-left: 4px solid var(--ip-danger);
-    background: var(--ip-danger-light);
-    border-radius: 0 10px 10px 0;
-    padding: 16px 20px; margin: 18px 0; font-size: .95rem;
-  }
-  .warn-box strong { color: #991b1b; }
-
-  /* ── Tags ── */
+  /* ── 標籤 ── */
   .tag {
-    display: inline-block; background: var(--ip-tag-bg); color: var(--ip-tag-color);
-    border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 600;
-    margin-right: 6px; margin-bottom: 4px;
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0 0.6rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-accent);
+    margin: 0 0.35rem 0.25rem 0;
   }
-  .tag.green { background: var(--ip-success-light); color: #065f46; }
-  .tag.amber { background: var(--ip-accent-light); color: #78350f; }
-  .tag.red { background: var(--ip-danger-light); color: #7f1d1d; }
+  .tag.green { color: var(--color-good); }
+  .tag.amber { color: var(--color-warn); }
+  .tag.red { color: var(--color-danger); }
 
-  /* ── Table ── */
-  .table-wrap { overflow-x: auto; margin: 16px 0; }
-  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-  th { background: #1e3a8a; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
-  td { padding: 10px 14px; border-bottom: 1px solid var(--ip-border); color: var(--ip-text); }
-  tr:last-child td { border-bottom: none; }
-  tr:nth-child(even) td { background: #f8fafc; }
+  /* ── 表格：外框自己橫向捲動；表格本身恢復成真的表格（pt-prose 預設會把 table 變成 block） ── */
+  .table-wrap { overflow-x: auto; }
+  .table-wrap table { display: table; width: 100%; }
+  .table-wrap th { background: var(--color-surface); white-space: normal; }
 
-  /* ── Steps ── */
-  .steps { margin: 0; }
-  .step { display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start; }
+  /* ── 步驟 ── */
+  .step { display: flex; gap: 0.85rem; align-items: flex-start; }
+  .step + .step { margin-top: 1rem; }
   .step-num {
-    width: 34px; height: 34px; background: var(--ip-primary); color: #fff;
-    border-radius: 50%; font-weight: 700; font-size: .9rem;
+    width: 1.75rem; height: 1.75rem;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    border-radius: 999px;
+    font-weight: 700; font-size: 0.875rem;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .step-body h4 { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
-  .step-body p { font-size: .9rem; color: var(--ip-text-muted); margin: 0; }
+  .step-body h4 { font-size: 1rem; font-weight: 700; margin: 0 0 0.15rem; }
+  .step-body p { font-size: 0.9375rem; color: var(--color-text-muted); margin: 0; }
 
-  /* ── Details ── */
-  details {
-    background: var(--ip-card); border: 1px solid var(--ip-border);
-    border-radius: 10px; margin-bottom: 10px; overflow: hidden;
-  }
+  /* ── 展開區塊 ── */
+  details { border: 1px solid var(--color-border); border-radius: 8px; }
+  details + details { margin-top: 0.5rem; }
   summary {
-    padding: 14px 18px; cursor: pointer; font-weight: 600; font-size: .95rem;
-    list-style: none; display: flex; justify-content: space-between;
-    align-items: center; user-select: none;
+    padding: 0.75rem 1rem; cursor: pointer; font-weight: 600;
+    list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center;
   }
-  summary::after { content: "＋"; color: var(--ip-primary); font-size: 1.1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; color: var(--color-accent); }
   details[open] summary::after { content: "－"; }
-  .details-body { padding: 0 18px 16px; font-size: .92rem; }
-  .details-body ul { padding-left: 18px; margin: 0; }
-  .details-body li { margin-bottom: 6px; color: #374151; }
+  .details-body { padding: 0 1rem 1rem; font-size: 0.9375rem; }
+  .details-body ul { padding-left: 1.25rem; margin: 0; }
 
-  /* ── Glossary ── */
-  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-  .glossary-item { background: var(--ip-card); border: 1px solid var(--ip-border); border-radius: 10px; padding: 14px 16px; }
-  .term { font-weight: 700; color: var(--ip-primary-dark); font-size: .9rem; }
-  .def { font-size: .82rem; color: var(--ip-text-muted); margin-top: 4px; }
+  /* ── 術語表 ── */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; }
+  .glossary-item { border: 1px solid var(--color-border); border-radius: 8px; padding: 0.75rem 1rem; }
+  .term { font-weight: 700; font-size: 0.9375rem; }
+  .def { font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.25rem; line-height: 1.6; }
 
-  /* ── Quiz ── */
+  /* ── 自我測驗 ── */
   .quiz-card {
-    background: linear-gradient(135deg, #1e3a8a, #1a56db);
-    color: #fff; border-radius: 14px; padding: 28px 26px; margin-bottom: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    padding: 1.25rem;
   }
-  .quiz-card .q { font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+  .quiz-card .q { font-weight: 700; margin-bottom: 0.75rem; }
   .quiz-options { list-style: none; padding: 0; margin: 0; }
   .quiz-options li {
-    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
-    border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
-    cursor: pointer; font-size: .9rem; transition: background .2s;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.9375rem;
   }
-  .quiz-options li:hover { background: rgba(255,255,255,.22); }
-  .quiz-options li.correct { background: rgba(16,185,129,.35); border-color: #6ee7b7; }
-  .quiz-options li.wrong { background: rgba(239,68,68,.35); border-color: #fca5a5; }
-  .quiz-feedback { margin-top: 12px; font-size: .88rem; opacity: .9; display: none; }
-  .quiz-wrong-fb { color: #fca5a5; }
+  .quiz-options li + li { margin-top: 0.5rem; }
+  .quiz-options li:hover { border-color: var(--color-accent); }
+  .quiz-options li.correct { border-color: var(--color-good); color: var(--color-good); font-weight: 600; }
+  .quiz-options li.wrong { border-color: var(--color-danger); color: var(--color-danger); }
+  .quiz-feedback { margin-top: 0.75rem; font-size: 0.9375rem; display: none; }
+  .quiz-wrong-fb { color: var(--color-danger); }
 
-  /* ── Page footer ── */
+  /* ── 出處與著作權聲明（原本的頁尾，文字不動） ── */
   .page-footer {
-    text-align: center; padding: 32px 20px; font-size: .82rem;
-    color: var(--ip-text-muted); border-top: 1px solid var(--ip-border); margin-top: 40px;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
   }
-  .page-footer a { color: var(--ip-primary); text-decoration: none; }
-  .page-footer a:hover { text-decoration: underline; }
-
-  /* ── Dark mode ── */
-  [data-theme="dark"] .toc-bar { background: var(--color-surface); border-bottom-color: var(--color-border); }
-  [data-theme="dark"] .toc-bar a { color: var(--color-text-muted); }
-  [data-theme="dark"] .ip-card { background: var(--color-surface); border-color: var(--color-border); }
-  [data-theme="dark"] .ip-card h3 { color: #93c5fd; }
-  [data-theme="dark"] .ip-card p, [data-theme="dark"] .ip-card li { color: var(--color-text-muted); }
-  [data-theme="dark"] .glossary-item { background: var(--color-surface); border-color: var(--color-border); }
-  [data-theme="dark"] details { background: var(--color-surface); border-color: var(--color-border); }
-  [data-theme="dark"] .details-body li { color: var(--color-text-muted); }
-  [data-theme="dark"] tr:nth-child(even) td { background: rgba(255,255,255,.03); }
-  [data-theme="dark"] td { color: var(--color-text); }
-  [data-theme="dark"] .highlight { background: rgba(245,158,11,.1); }
-  [data-theme="dark"] .info-box { background: rgba(26,86,219,.1); }
-  [data-theme="dark"] .warn-box { background: rgba(239,68,68,.1); }
-  [data-theme="dark"] .page-footer { border-top-color: var(--color-border); }
+  .page-footer > * + * { margin-top: 0.5rem; }
+  .page-footer-fine { font-size: 0.8125rem; }
 </style>
-</BaseLayout>
+</TemplateShell>

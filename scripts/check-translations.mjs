@@ -45,7 +45,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.mjs'))) {
   /* ADDED 宣告「這幾條原文頁沒有，是英文版刻意新增的」（例如譯文來源標示）。
      不宣告的話會被當成「原文改過、翻譯已過期」——那是完全不同的問題，
      混在一起會讓真正過期的條目被忽略。 */
-  const { MAP, KEEP = [], ADDED = [], INCOMPLETE = false, MODALS_EN = null } = await import(
+  const { MAP, KEEP = [], ADDED = [], ARCHIVE_ONLY = [], INCOMPLETE = false, MODALS_EN = null } = await import(
     `file://${join(DIR, file)}`
   );
   const found = extractStrings(page);
@@ -74,7 +74,8 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.mjs'))) {
     keys.has(s) || (modalBodies.has(s) && Object.hasOwn(MODALS_EN ?? {}, modalBodies.get(s)));
 
   const missing = [...all].filter((s) => !covered(s));
-  const stale = [...keys].filter((s) => !all.has(s) && !ADDED.includes(s));
+  /* ARCHIVE_ONLY：頁面已經沒有、但同一份 MAP 還要拿去翻別處（紀念頁的封存 repo）的條目 */
+  const stale = [...keys].filter((s) => !all.has(s) && !ADDED.includes(s) && !ARCHIVE_ONLY.includes(s));
   /* 空字串是刻意的（片段重新分配時把某一段清空），不算沒翻。
      KEEP 裡的詞先挖掉再判斷——挖完還有中文，就是清單沒涵蓋到的東西。 */
   const stripKeep = (v) => KEEP.reduce((s, w) => s.split(w).join(''), v);
