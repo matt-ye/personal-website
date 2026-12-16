@@ -1,586 +1,87 @@
 <!-- 由 scripts/extract-static-pages.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
-<style is:global>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --color-bg: #ffffff;
-      --color-surface: #f7f8fa;
-      --color-text: #111111;
-      --color-text-muted: #666666;
-      --color-border: #e8e8e8;
-      --color-accent: #1d4ed8;
-      --color-accent-hover: #1e40af;
-      --color-tag-bg: #f0f4f8;
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker">教學設計手冊</p>
+  <h1 class="pt-title">用 <span>BOPPPS</span> 設計<br>有效的工作坊與課程</h1>
+  <p class="pt-lede">基於 ISW（教學技能工作坊）的學習者中心教學框架，適用於各年齡層的線上課程與工作坊設計。</p>
+  <ul class="pt-tags">
+    <li class="pt-tag">ISW · 1979 起源於 UBC</li>
+    <li class="pt-tag">建構主義學習理論</li>
+    <li class="pt-tag">50% 參與式學習</li>
+    <li class="pt-tag">44 項研究 Meta-analysis 驗證</li>
+  </ul>
+</header>
+<!--/pt:head-->
 
-      --card-bg: #ffffff;
-      --card-border: #e8e8e8;
-      --card-shadow: 0 1px 4px rgba(0,0,0,.06);
-      --card-shadow-hover: 0 8px 24px rgba(0,0,0,.1);
-
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      --font-mono: 'SF Mono', 'Fira Code', Consolas, monospace;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-
-      /* BOPPPS letter accent colors (adjusted for light bg) */
-      --B: #6d5ce8;
-      --O: #0d9488;
-      --P1: #d97706;
-      --P2: #059669;
-      --P3: #db2777;
-      --S: #2563eb;
-    }
-
-    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
-
-    body {
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: var(--font-sans);
-      line-height: 1.75;
-      min-height: 100vh;
-    }
-
-    a { color: var(--color-accent); text-decoration: none; }
-    a:hover { color: var(--color-accent-hover); text-decoration: underline; }
-
-    /* ── LAYOUT ── */
-    .wrapper { max-width: 860px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 1.5rem); }
-
-    /* ── SITE NAV ── */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
-      padding: 0.75rem 0;
-    }
-    .site-nav .wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.85rem;
-      color: var(--color-text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.15s;
-      white-space: nowrap;
-    }
-    .back-link:hover { color: var(--color-accent); text-decoration: none; }
-
-    .page-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      flex-wrap: wrap;
-    }
-    .page-nav-link {
-      color: var(--color-text-muted);
-      font-size: 0.78rem;
-      text-decoration: none;
-      padding: 0.2rem 0.55rem;
-      border-radius: var(--radius-sm);
-      transition: color 0.15s, background 0.15s;
-    }
-    .page-nav-link:hover { color: var(--color-text); background: var(--color-surface); text-decoration: none; }
-
-    /* ── HERO ── */
-    .hero {
-      padding: 4rem 0 2.5rem;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(29,78,216,0.08);
-      border: 1px solid rgba(29,78,216,0.2);
-      color: var(--color-accent);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border-radius: 99px;
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-    .hero h1 span { color: var(--color-accent); }
-    .hero p {
-      font-size: 1rem;
-      color: var(--color-text-muted);
-      max-width: 560px;
-      margin: 0 auto 2rem;
-      line-height: 1.7;
-    }
-    .hero-tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-    .hero-tag {
-      background: var(--color-tag-bg);
-      border: 1px solid var(--color-border);
-      color: var(--color-text-muted);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 99px;
-    }
-
-    /* ── SECTION ── */
-    section { padding: 3rem 0; border-top: 1px solid var(--color-border); }
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 0.4rem;
-    }
-    h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
-      line-height: 1.3;
-    }
-    h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      margin-top: 1.25rem;
-      color: var(--color-text);
-    }
-    .lead {
-      color: var(--color-text-muted);
-      margin-bottom: 1.75rem;
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    /* ── BOPPPS ACRONYM ── */
-    .boppps-grid { display: grid; gap: 0.75rem; }
-
-    .boppps-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.5rem;
-      display: grid;
-      grid-template-columns: 3rem 1fr;
-      gap: 1rem;
-      align-items: start;
-      box-shadow: var(--card-shadow);
-      transition: box-shadow 0.2s, border-color 0.2s;
-    }
-    .boppps-card:hover {
-      box-shadow: var(--card-shadow-hover);
-      border-color: var(--color-accent);
-    }
-
-    .boppps-letter {
-      width: 3rem;
-      height: 3rem;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .boppps-card h3 { margin-top: 0; }
-    .boppps-card p { color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.65; margin-top: 0.3rem; }
-    .boppps-card ul {
-      margin-top: 0.6rem;
-      padding-left: 1.25rem;
-      color: var(--color-text-muted);
-      font-size: 0.88rem;
-      line-height: 1.65;
-    }
-    .boppps-card ul li { margin-bottom: 0.3rem; }
-
-    .boppps-meta { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
-
-    .chip {
-      background: var(--color-tag-bg);
-      border: 1px solid var(--color-border);
-      color: var(--color-text-muted);
-      font-size: 0.72rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      font-family: var(--font-sans);
-    }
-    .chip.highlight {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-      background: rgba(29,78,216,0.07);
-      font-weight: 600;
-    }
-
-    /* Letter badge colors (light bg friendly) */
-    .letter-B { background: rgba(109,92,232,0.1); color: var(--B); }
-    .letter-O { background: rgba(13,148,136,0.1); color: var(--O); }
-    .letter-P1 { background: rgba(217,119,6,0.1); color: var(--P1); }
-    .letter-P2 { background: rgba(5,150,105,0.1); color: var(--P2); }
-    .letter-P3 { background: rgba(219,39,119,0.1); color: var(--P3); }
-    .letter-S { background: rgba(37,99,235,0.1); color: var(--S); }
-
-    /* ── FRAMEWORK DETAILS (expandable) ── */
-    .frameworks-section { margin-top: 1.75rem; }
-    .frameworks-heading {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-text-muted);
-      margin-bottom: 0.6rem;
-    }
-    .fw-detail {
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background: var(--card-bg);
-      margin-bottom: 0.5rem;
-      box-shadow: var(--card-shadow);
-      overflow: hidden;
-    }
-    .fw-detail summary {
-      padding: 0.7rem 1rem;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--color-text);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      list-style: none;
-      user-select: none;
-      transition: background 0.15s;
-    }
-    .fw-detail summary::-webkit-details-marker { display: none; }
-    .fw-detail summary:hover { background: var(--color-surface); }
-    .fw-detail[open] > summary { border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
-    .fw-arrow { font-size: 0.7rem; color: var(--color-text-muted); transition: transform 0.2s; margin-left: auto; }
-    .fw-detail[open] .fw-arrow { transform: rotate(90deg); }
-    .fw-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(29,78,216,0.08);
-      color: var(--color-accent);
-      border: 1px solid rgba(29,78,216,0.15);
-      flex-shrink: 0;
-    }
-    .fw-body {
-      padding: 1rem 1.25rem;
-      font-size: 0.87rem;
-      color: var(--color-text-muted);
-      line-height: 1.75;
-    }
-    .fw-body h4 {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin: 1rem 0 0.5rem;
-    }
-    .fw-body h4:first-child { margin-top: 0; }
-    .fw-rows { display: flex; flex-direction: column; gap: 0.4rem; }
-    .fw-row {
-      display: grid;
-      grid-template-columns: 10rem 1fr;
-      gap: 0.75rem;
-      align-items: baseline;
-      font-size: 0.85rem;
-    }
-    .fw-row-key {
-      font-weight: 600;
-      color: var(--color-text);
-      font-size: 0.85rem;
-    }
-    .fw-row-key em { font-style: normal; color: var(--color-accent); }
-    .fw-levels { display: flex; flex-direction: column; gap: 0.3rem; }
-    .fw-level {
-      display: grid;
-      grid-template-columns: 1.4rem 9rem 1fr;
-      gap: 0.5rem;
-      align-items: baseline;
-      font-size: 0.84rem;
-    }
-    .fw-lv-num { font-weight: 700; color: var(--color-accent); font-family: var(--font-mono); font-size: 0.75rem; }
-    .fw-lv-name { font-weight: 600; color: var(--color-text); }
-    .fw-lv-desc { color: var(--color-text-muted); }
-    .fw-example {
-      background: rgba(29,78,216,0.05);
-      border: 1px solid rgba(29,78,216,0.14);
-      border-radius: 6px;
-      padding: 0.65rem 0.9rem;
-      margin-top: 0.85rem;
-      font-size: 0.83rem;
-      line-height: 1.65;
-    }
-    .fw-example strong { color: var(--color-accent); }
-    .fw-source { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem; font-style: italic; }
-    @media (max-width: 600px) {
-      .fw-row { grid-template-columns: 1fr; gap: 0.15rem; }
-      .fw-level { grid-template-columns: 1.4rem 1fr; }
-      .fw-lv-desc { grid-column: 2; }
-    }
-
-    /* ── TIME TABLE ── */
-    .time-table-wrap { overflow-x: auto; margin-top: 1.5rem; -webkit-overflow-scrolling: touch; }
-    table {
-      width: 100%;
-      min-width: 540px;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-    thead th {
-      background: var(--color-surface);
-      color: var(--color-text-muted);
-      text-align: left;
-      padding: 0.6rem 1rem;
-      border-bottom: 1px solid var(--color-border);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    tbody td {
-      padding: 0.6rem 1rem;
-      border-bottom: 1px solid var(--color-border);
-      color: var(--color-text-muted);
-      white-space: nowrap;
-    }
-    tbody td:last-child { white-space: normal; min-width: 80px; }
-    tbody tr:hover td { background: var(--color-surface); }
-    tbody td:first-child { color: var(--color-text); font-weight: 500; }
-    .td-highlight { color: var(--color-accent) !important; font-weight: 600 !important; }
-
-    /* ── CALLOUT ── */
-    .callout {
-      background: rgba(29,78,216,0.05);
-      border: 1px solid rgba(29,78,216,0.18);
-      border-radius: var(--radius-sm);
-      padding: 1rem 1.25rem;
-      font-size: 0.88rem;
-      color: var(--color-text-muted);
-      line-height: 1.7;
-      margin: 1.5rem 0;
-    }
-    .callout strong { color: var(--color-accent); }
-    .callout.amber {
-      background: rgba(217,119,6,0.05);
-      border-color: rgba(217,119,6,0.2);
-    }
-    .callout.amber strong { color: var(--P1); }
-    .callout.teal {
-      background: rgba(13,148,136,0.05);
-      border-color: rgba(13,148,136,0.2);
-    }
-    .callout.teal strong { color: var(--O); }
-
-    /* ── TIMELINE ── */
-    .timeline { position: relative; padding-left: 1.5rem; margin-top: 1.5rem; }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 1px;
-      background: var(--color-border);
-    }
-    .tl-item { position: relative; margin-bottom: 1.5rem; }
-    .tl-dot {
-      position: absolute;
-      left: -1.875rem;
-      top: 0.35rem;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--color-accent);
-      border: 2px solid var(--color-bg);
-      outline: 1px solid var(--color-border);
-    }
-    .tl-year {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--color-accent);
-      letter-spacing: 0.05em;
-      margin-bottom: 0.2rem;
-      font-family: var(--font-mono);
-    }
-    .tl-text { font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.65; }
-
-    /* ── EXAMPLE APPLICATION ── */
-    .example-block {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      margin-top: 1.5rem;
-      box-shadow: var(--card-shadow);
-    }
-    .example-header {
-      background: var(--color-surface);
-      border-bottom: 1px solid var(--color-border);
-      padding: 0.75rem 1.25rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--color-text-muted);
-      letter-spacing: 0.04em;
-    }
-    .example-row {
-      display: grid;
-      grid-template-columns: 8.5rem 1fr;
-      border-bottom: 1px solid var(--color-border);
-    }
-    .example-row:last-child { border-bottom: none; }
-    .example-label {
-      background: var(--color-surface);
-      padding: 1rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-right: 1px solid var(--color-border);
-      display: flex;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .example-label-sub {
-      font-size: 0.72rem;
-      font-weight: 400;
-      color: var(--color-text-muted);
-    }
-    .example-content {
-      padding: 0.9rem 1.25rem;
-      font-size: 0.85rem;
-      color: var(--color-text-muted);
-      line-height: 1.65;
-    }
-    .example-content strong { color: var(--color-text); }
-    .example-content ul {
-      margin-top: 0.4rem;
-      padding-left: 1.2rem;
-    }
-    .example-content ul li { margin-bottom: 0.25rem; }
-
-    /* ── TOOLS GRID ── */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-    .tool-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-sm);
-      padding: 1rem;
-      box-shadow: var(--card-shadow);
-      transition: box-shadow 0.2s;
-    }
-    .tool-card:hover { box-shadow: var(--card-shadow-hover); }
-    .tool-phase {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-    .tool-tools { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.6; }
-
-    /* ── REFERENCES ── */
-    .ref-list { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
-    .ref-item {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 1rem;
-      font-size: 0.82rem;
-      color: var(--color-text-muted);
-      box-shadow: var(--card-shadow);
-      line-height: 1.6;
-    }
-    .ref-title { color: var(--color-text); font-weight: 600; margin-bottom: 0.2rem; }
-    .ref-meta { color: var(--color-text-muted); font-size: 0.75rem; margin-top: 0.2rem; }
-    .ref-item a { color: var(--color-accent); font-size: 0.78rem; font-weight: 500; }
-    .ref-item a:hover { text-decoration: underline; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--color-border);
-      padding: 2rem 0 3rem;
-      text-align: center;
-      color: var(--color-text-muted);
-      font-size: 0.8rem;
-      margin-top: 2rem;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      .example-row { grid-template-columns: 7rem 1fr; }
-    }
-    @media (max-width: 600px) {
-      .boppps-card { grid-template-columns: 2.5rem 1fr; gap: 0.75rem; }
-      .example-row { grid-template-columns: 1fr; }
-      .example-label {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-        flex-direction: row;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .tools-grid { grid-template-columns: 1fr; }
-      .page-nav-links { display: none; }
-    }
+<!--pt:main-->
+<style>
+  .guide .section-label{font-size:var(--small);color:var(--muted);margin-top:3rem}
+  .guide section:first-of-type .section-label{margin-top:0}
+  .guide section h2{margin-top:.15rem}
+  .guide .lead{margin:.5rem 0 1.5rem;color:var(--muted)}
+  .guide .pt-callout{margin-top:1.5rem;font-size:.9375rem;line-height:1.7}
+  .guide .boppps-grid{display:grid;gap:.75rem}
+  .guide .boppps-card{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.25rem;border:1px solid var(--border);border-radius:var(--radius)}
+  .guide .boppps-letter{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:var(--radius);background:var(--accent-bg);color:var(--accent);font-size:1.3rem;font-weight:700}
+  .guide .boppps-card h3{margin:0}
+  .guide .boppps-card :is(p,ul){margin-top:.5rem}
+  .guide .boppps-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}
+  .guide .chip{padding:.1rem .6rem;border:0;border-radius:999px;background:var(--color-tag-bg);color:var(--muted);font-size:var(--tiny);line-height:1.5;cursor:default}
+  .guide .chip.highlight{background:var(--accent-bg);color:var(--accent);font-weight:600}
+  .guide .frameworks-section{margin-top:1.25rem}
+  .guide .boppps-card .frameworks-heading{margin-bottom:.5rem;font-size:var(--small);font-weight:600;color:var(--muted)}
+  .guide .fw-detail{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .guide .fw-detail + .fw-detail{margin-top:.5rem}
+  .guide .fw-detail summary{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.65rem .9rem;font-size:var(--small);font-weight:600;line-height:1.5;list-style:none;cursor:pointer}
+  .guide .fw-detail summary::-webkit-details-marker{display:none}
+  .guide .fw-detail summary:hover,.guide .fw-detail[open] > summary{background:var(--card)}
+  .guide .fw-detail[open] > summary{border-bottom:1px solid var(--border)}
+  .guide .fw-arrow{margin-left:auto;font-size:.75em;color:var(--muted);transition:transform .2s}
+  .guide .fw-detail[open] .fw-arrow{transform:rotate(90deg)}
+  .guide .fw-detail .fw-label{min-width:0;padding:0 .5rem;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:var(--tiny)}
+  .guide .fw-body{padding:.9rem 1rem;font-size:var(--small);line-height:1.7}
+  .guide .fw-body h4{margin:1rem 0 .4rem;font-size:var(--small);color:var(--muted)}
+  .guide .fw-body > :first-child{margin-top:0}
+  .guide :is(.fw-rows,.fw-levels){display:grid;gap:.45rem}
+  .guide .fw-body .fw-row{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.75rem;margin:0}
+  .guide .fw-row-key{font-weight:600}
+  .guide .fw-row-key em{font-style:normal;color:var(--accent)}
+  .guide .fw-level{display:grid;grid-template-columns:1.4rem 8rem minmax(0,1fr);gap:.5rem}
+  .guide .fw-lv-num{font-weight:700;color:var(--accent);font-family:var(--font-mono)}
+  .guide .fw-lv-name{font-weight:600}
+  .guide .fw-lv-desc{color:var(--muted)}
+  .guide .fw-example{margin-top:.85rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--accent-bg)}
+  .guide .fw-source{margin-top:.75rem;font-size:var(--tiny);color:var(--muted)}
+  .guide .time-table-wrap{overflow-x:auto}
+  .guide .time-table-wrap table{display:table;width:100%;min-width:540px}
+  .guide .td-highlight{color:var(--accent);font-weight:600}
+  .guide .timeline{border-top:1px solid var(--border)}
+  .guide .tl-item{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border)}
+  .guide .tl-dot{display:none}
+  .guide .tl-year{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .guide .example-block{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .guide .example-header{padding:.75rem 1rem;background:var(--card);font-size:var(--small);font-weight:600}
+  .guide .example-row{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:1rem;border-top:1px solid var(--border)}
+  .guide .example-label{font-size:var(--small);font-weight:600;color:var(--accent)}
+  .guide .example-label-sub{display:block;font-weight:400;font-size:var(--tiny);color:var(--muted)}
+  .guide .example-content{font-size:.9375rem;line-height:1.7}
+  .guide .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.75rem}
+  .guide .tool-card{padding:.85rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+  .guide .tool-phase{font-weight:600;color:var(--accent)}
+  .guide .tool-tools{margin-top:.25rem;font-size:var(--small);line-height:1.65}
+  .guide .ref-item{padding:.85rem 0;border-bottom:1px solid var(--border);font-size:var(--small);line-height:1.6}
+  .guide .ref-title{font-size:1rem;font-weight:600}
+  .guide .ref-meta{color:var(--muted)}
+  @media (max-width:640px){
+    .guide .boppps-card{grid-template-columns:1fr;gap:.75rem;padding:1rem}
+    .guide .fw-body .fw-row,.guide .tl-item,.guide .example-row{grid-template-columns:1fr;gap:.15rem}
+    .guide .fw-level{grid-template-columns:1.4rem minmax(0,1fr)}
+    .guide .fw-lv-desc{grid-column:2}
+  }
 </style>
 
-<!-- SITE NAV -->
-<nav class="site-nav">
-  <div class="wrapper">
-    <a class="back-link" href="/projects/one-more-step/">← One More Step</a>
-    <div class="page-nav-links">
-      <a class="page-nav-link" href="#boppps">模型</a>
-      <a class="page-nav-link" href="#timing">時間</a>
-      <a class="page-nav-link" href="#isw">ISW</a>
-      <a class="page-nav-link" href="#online">線上工具</a>
-      <a class="page-nav-link" href="#example">課程範例</a>
-      <a class="page-nav-link" href="#references">文獻</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<div class="wrapper">
-  <div class="hero">
-    <div class="hero-badge">教學設計手冊</div>
-    <h1>用 <span>BOPPPS</span> 設計<br>有效的工作坊與課程</h1>
-    <p>基於 ISW（教學技能工作坊）的學習者中心教學框架，適用於各年齡層的線上課程與工作坊設計。</p>
-    <div class="hero-tags">
-      <span class="hero-tag">ISW · 1979 起源於 UBC</span>
-      <span class="hero-tag">建構主義學習理論</span>
-      <span class="hero-tag">50% 參與式學習</span>
-      <span class="hero-tag">44 項研究 Meta-analysis 驗證</span>
-    </div>
-  </div>
-</div>
-
-<!-- BOPPPS -->
-<div class="wrapper">
-  <section id="boppps">
+<section id="boppps">
     <div class="section-label">核心模型</div>
     <h2>BOPPPS 六大模組</h2>
     <p class="lead">BOPPPS 是一個閉環教學設計框架：前測確認起點 → 參與式學習推進 → 後測驗收，每個模組相互呼應。</p>
@@ -588,7 +89,7 @@
     <div class="boppps-grid">
 
       <div class="boppps-card">
-        <div class="boppps-letter letter-B">B</div>
+        <div class="boppps-letter">B</div>
         <div>
           <h3>Bridge-in　暖身 / 導言</h3>
           <p>吸引注意、建立動機、讓學習者知道「為什麼這堂課對我重要」。</p>
@@ -607,7 +108,7 @@
       </div>
 
       <div class="boppps-card">
-        <div class="boppps-letter letter-O">O</div>
+        <div class="boppps-letter">O</div>
         <div>
           <h3>Objective　學習目標</h3>
           <p>明確告知學習者「這堂課結束後你能做到什麼」。用可觀察、可衡量的行為動詞描述。</p>
@@ -672,7 +173,7 @@
                   </div>
                   <div class="fw-row">
                     <span class="fw-row-key"><em>B</em>ehavior 行為</span>
-                    <span>使用可觀察的行動動詞（描述、計算、示範、分析）。<strong style="color:var(--color-text);">禁用「了解」「知道」「欣賞」</strong>等無法觀察的內隱動詞。</span>
+                    <span>使用可觀察的行動動詞（描述、計算、示範、分析）。<strong>禁用「了解」「知道」「欣賞」</strong>等無法觀察的內隱動詞。</span>
                   </div>
                   <div class="fw-row">
                     <span class="fw-row-key"><em>C</em>ondition 條件</span>
@@ -698,7 +199,7 @@
                 <span class="fw-arrow">▶</span>
               </summary>
               <div class="fw-body">
-                <p>Elizabeth Jane Simpson（1966）延伸 Bloom 的分類系統，專門描述<strong style="color:var(--color-text);">動作技能的習得歷程</strong>——從觀察模仿到自動化，最終能獨創新動作。適用於實驗操作、樂器演奏、手術技能、體育運動等領域的目標撰寫。</p>
+                <p>Elizabeth Jane Simpson（1966）延伸 Bloom 的分類系統，專門描述<strong>動作技能的習得歷程</strong>——從觀察模仿到自動化，最終能獨創新動作。適用於實驗操作、樂器演奏、手術技能、體育運動等領域的目標撰寫。</p>
                 <div class="fw-levels" style="margin-top:0.75rem;">
                   <div class="fw-level">
                     <span class="fw-lv-num">1</span>
@@ -751,7 +252,7 @@
                 <span class="fw-arrow">▶</span>
               </summary>
               <div class="fw-body">
-                <p>由 Krathwohl、Bloom 與 Masia 於《Taxonomy of Educational Objectives, Handbook II: Affective Domain》（1964）提出。描述<strong style="color:var(--color-text);">態度、價值觀、情感的內化歷程</strong>，從被動接受到形成穩定的人格特質。情意目標通常較難評量，但在品格教育、醫學倫理、環境教育中至關重要。</p>
+                <p>由 Krathwohl、Bloom 與 Masia 於《Taxonomy of Educational Objectives, Handbook II: Affective Domain》（1964）提出。描述<strong>態度、價值觀、情感的內化歷程</strong>，從被動接受到形成穩定的人格特質。情意目標通常較難評量，但在品格教育、醫學倫理、環境教育中至關重要。</p>
                 <div class="fw-levels" style="margin-top:0.75rem;">
                   <div class="fw-level">
                     <span class="fw-lv-num">1</span>
@@ -796,7 +297,7 @@
       </div>
 
       <div class="boppps-card">
-        <div class="boppps-letter letter-P1">P</div>
+        <div class="boppps-letter">P</div>
         <div>
           <h3>Pre-assessment　前測</h3>
           <p>診斷學習者的起點，讓講師即時校準深度與節奏。<strong>不是考試</strong>，是讀取先備知識。</p>
@@ -815,7 +316,7 @@
       </div>
 
       <div class="boppps-card">
-        <div class="boppps-letter letter-P2">P</div>
+        <div class="boppps-letter">P</div>
         <div>
           <h3>Participatory Learning　參與式學習</h3>
           <p>課程的核心。學習者主動操作、討論、實作——講師是引導者，不是舞台主角。</p>
@@ -835,7 +336,7 @@
       </div>
 
       <div class="boppps-card">
-        <div class="boppps-letter letter-P3">P</div>
+        <div class="boppps-letter">P</div>
         <div>
           <h3>Post-assessment　後測</h3>
           <p>確認目標是否達成，關閉學習回饋迴圈。通常是形成性評量（促進學習），不是總結性評量（打分數）。</p>
@@ -854,7 +355,7 @@
       </div>
 
       <div class="boppps-card">
-        <div class="boppps-letter letter-S">S</div>
+        <div class="boppps-letter">S</div>
         <div>
           <h3>Summary　總結</h3>
           <p>鞏固學習、提供收尾感，並連接到下一個學習段落。<strong>讓學習者自己說</strong>比講師複誦更有效。</p>
@@ -874,7 +375,7 @@
 
     </div>
 
-    <div class="callout" style="margin-top:1.5rem;">
+    <div class="pt-callout">
       <strong>巢狀 BOPPPS（Nested BOPPPS）：</strong>長工作坊可在宏觀層（整場）與微觀層（每個模組）各跑一套 BOPPPS，一個模組的 Summary 即是下一個模組的 Bridge-in。適合 90 分鐘以上的課程設計。
     </div>
   </section>
@@ -958,7 +459,7 @@
       </table>
     </div>
 
-    <div class="callout amber" style="margin-top:1rem;">
+    <div class="pt-callout">
       <strong>10–20 分鐘微課程做法：</strong>只設 1 個目標、Bridge-in 壓縮到一個問題（1 min）、Pre-assessment 用舉手（1 min）、Participatory 做一個 Think-Pair-Share（8–10 min）、Post-assessment 用一個 chat 問題（1 min）、Summary 30 秒一句話。
     </div>
   </section>
@@ -993,13 +494,13 @@
     </div>
 
     <h3>ISW 的格式</h3>
-    <p style="color:var(--color-text-muted); font-size:0.9rem; margin-top:0.5rem; line-height:1.7;">
-      傳統 ISW 是 <strong style="color:var(--color-text);">24 小時密集工作坊</strong>（通常 3 天），每組約 1 位 Facilitator 對 5 位學員。
-      學員設計並實施 <strong style="color:var(--color-text);">3 次 Mini-lesson</strong>，每次後都收到同儕和 Facilitator 的言語、書面、影像回饋。
+    <p>
+      傳統 ISW 是 <strong>24 小時密集工作坊</strong>（通常 3 天），每組約 1 位 Facilitator 對 5 位學員。
+      學員設計並實施 <strong>3 次 Mini-lesson</strong>，每次後都收到同儕和 Facilitator 的言語、書面、影像回饋。
       整個 ISW 本身就是一個大型 BOPPPS——設計→實施→回饋→重新設計的閉環。
     </p>
 
-    <div class="callout teal" style="margin-top:1.25rem;">
+    <div class="pt-callout">
       <strong>理論根基：</strong>建構主義（學習者主動建構知識）＋成人學習理論 Andragogy（Knowles）——自主導向、與先備經驗連結、問題中心、立即應用。這些原則同樣適用於國小高年級學童：從自身經驗出發、做中學、即時看到成果。
     </div>
   </section>
@@ -1012,32 +513,32 @@
 
     <div class="tools-grid">
       <div class="tool-card">
-        <div class="tool-phase" style="color:var(--B)">Bridge-in</div>
+        <div class="tool-phase">Bridge-in</div>
         <div class="tool-tools">短影片、Zoom Poll「請問你有沒有試過…」、聊天室投問題、meme / 數據圖</div>
       </div>
       <div class="tool-card">
-        <div class="tool-phase" style="color:var(--O)">Objective</div>
+        <div class="tool-phase">Objective</div>
         <div class="tool-tools">投影片一句話、共享頁面、口頭陳述 + 聊天室文字留存</div>
       </div>
       <div class="tool-card">
-        <div class="tool-phase" style="color:var(--P1)">Pre-assessment</div>
+        <div class="tool-phase">Pre-assessment</div>
         <div class="tool-tools">Mentimeter、Slido、Zoom Poll、Google Form（課前發送，課中秀結果）</div>
       </div>
       <div class="tool-card">
-        <div class="tool-phase" style="color:var(--P2)">Participatory</div>
+        <div class="tool-phase">Participatory</div>
         <div class="tool-tools">Zoom 分組討論室、Miro / Jamboard、Padlet、協作 Google Docs</div>
       </div>
       <div class="tool-card">
-        <div class="tool-phase" style="color:var(--P3)">Post-assessment</div>
+        <div class="tool-phase">Post-assessment</div>
         <div class="tool-tools">聊天室水瀑（Chat Waterfall）、Mentimeter Exit Ticket、Google Form、一句話總結投票</div>
       </div>
       <div class="tool-card">
-        <div class="tool-phase" style="color:var(--S)">Summary</div>
+        <div class="tool-phase">Summary</div>
         <div class="tool-tools">學員在聊天室打總結、共筆文件、兩人互相告知「你學到什麼」、下堂課預告</div>
       </div>
     </div>
 
-    <div class="callout" style="margin-top:1.5rem;">
+    <div class="pt-callout">
       <strong>線上設計 5 個原則：</strong>①Bridge-in 要更吸睛（競爭更多干擾）②前測秀統計創造社會認同感 ③參與式學習要明確鷹架（不然學員會靜音潛水）④後測要在模組內完成（不要課後再發問卷）⑤Summary 加上「接下來你會做什麼」延伸學習動機。
     </div>
   </section>
@@ -1052,7 +553,7 @@
       <div class="example-header">範例課程：40 min「我的 AI 小幫手——和 AI Agent 說話的第一堂課」　｜　適合：國小 4–5 年級</div>
 
       <div class="example-row">
-        <div class="example-label" style="color:var(--B)">Bridge-in<span class="example-label-sub">~4 min</span></div>
+        <div class="example-label">Bridge-in<span class="example-label-sub">~4 min</span></div>
         <div class="example-content">
           播放一段 15 秒短片：AI agent 用中文回答一道小學生的問題（例如「為什麼天空是藍色的？」）。<br><br>
           接著老師問：「<strong>你覺得剛才在說話的是人還是電腦？</strong>」——用 Mentimeter 或舉手投票，秀出結果引發討論。<br><br>
@@ -1061,7 +562,7 @@
       </div>
 
       <div class="example-row">
-        <div class="example-label" style="color:var(--O)">Objective<span class="example-label-sub">&lt;2 min</span></div>
+        <div class="example-label">Objective<span class="example-label-sub">&lt;2 min</span></div>
         <div class="example-content">
           「這 40 分鐘結束後，你能夠：<br>
           ① <strong>說出 AI agent 是什麼</strong>、它能幫你做哪些事<br>
@@ -1071,7 +572,7 @@
       </div>
 
       <div class="example-row">
-        <div class="example-label" style="color:var(--P1)">Pre-assess<span class="example-label-sub">~4 min</span></div>
+        <div class="example-label">Pre-assess<span class="example-label-sub">~4 min</span></div>
         <div class="example-content">
           舉手投票（或白板貼紙）：<br>
           「你有用過 AI 嗎？」（用過 ／ 沒有 ／ 不確定）<br>
@@ -1081,7 +582,7 @@
       </div>
 
       <div class="example-row">
-        <div class="example-label" style="color:var(--P2)">Participatory<span class="example-label-sub">★ 20 min</span></div>
+        <div class="example-label">Participatory<span class="example-label-sub">★ 20 min</span></div>
         <div class="example-content">
           <strong>5 min — 老師示範：</strong>老師在大螢幕上操作 AI agent，輸入一個任務卡問題（例如「幫我想三個有趣的班遊活動」）。學生大聲喊出他們想問的下一句，老師照著輸入，觀察 AI 如何回應。<br><br>
           <strong>10 min — 分組實作：</strong>每組 2–3 人，共用一台平板或電腦，從「任務卡」中選一張：
@@ -1097,7 +598,7 @@
       </div>
 
       <div class="example-row">
-        <div class="example-label" style="color:var(--P3)">Post-assess<span class="example-label-sub">~5 min</span></div>
+        <div class="example-label">Post-assess<span class="example-label-sub">~5 min</span></div>
         <div class="example-content">
           每人完成一張「<strong>我的 AI 任務卡</strong>」（紙本或 Google 表單）：<br>
           ・我問 AI 的問題是：＿＿＿＿<br>
@@ -1108,7 +609,7 @@
       </div>
 
       <div class="example-row">
-        <div class="example-label" style="color:var(--S)">Summary<span class="example-label-sub">~3 min</span></div>
+        <div class="example-label">Summary<span class="example-label-sub">~3 min</span></div>
         <div class="example-content">
           邀請 2–3 位學生說「今天你學到什麼」，老師補充一句話收尾：<br><br>
           「<strong>AI agent 像一個超級助手——你問得愈清楚，它幫你愈好。</strong>它不會每次都對，但它永遠不會生氣、不會累，而且等你來問。」<br><br>
@@ -1117,7 +618,7 @@
       </div>
     </div>
 
-    <div class="callout amber" style="margin-top:1.25rem;">
+    <div class="pt-callout">
       <strong>為什麼 BOPPPS 特別適合這個年齡層：</strong>
       Bridge-in 用影片和投票立刻抓住注意力，降低「科技恐懼」；Pre-assessment 快速找出哪些學生已有 AI 使用經驗，讓老師即時調整；50% 的參與時間讓學生<strong>真正摸到 AI</strong>，而非只看示範；「我的 AI 任務卡」後測把抽象的「學了嗎」轉化為具體行動，帶出教室繼續用。
     </div>
@@ -1200,11 +701,5 @@
     </div>
   </section>
 
-</div><!-- /.wrapper -->
-
-<footer>
-  <div class="wrapper">
-    <p>整理自 ISW 文獻與學術 Meta-analysis · 基於 BOPPPS 教學設計框架</p>
-    <p style="margin-top:0.5rem;">最後更新：2026-06-11 · <a href="/projects/one-more-step/">← One More Step</a></p>
-  </div>
-</footer>
+<p class="pt-disclaimer">整理自 ISW 文獻與學術 Meta-analysis · 基於 BOPPPS 教學設計框架<br>最後更新：2026-06-11</p>
+<!--/pt:main-->

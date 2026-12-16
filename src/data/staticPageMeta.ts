@@ -59,7 +59,9 @@ export interface StaticPageMeta {
    * 套用站台版型（#342）。有填的頁改走 TemplateShell：站台頁首頁尾、麵包屑、延伸閱讀，
    * 片段自己的頂欄與頁尾拿掉、樣式收進容器。沒填的頁照舊走 StaticPageLayout。
    */
-  template?: 'event' | 'evidence';
+  template?: 'event' | 'evidence' | 'course';
+  /** template: 'course' 的頁：側邊目錄，id 對應片段裡的錨點 */
+  toc?: { id: string; label: string; labelEn: string }[];
   /** template: 'evidence' 的頁：頁籤（id 同片段裡的 <!--pt:id--> 區段）與有哪些固定區段 */
   evidence?: {
     tabs: { id: string; label: string; labelEn: string }[];
@@ -95,6 +97,20 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__faceless-pipeline",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-types","label":"五種 Faceless 類型","labelEn":"5 Faceless Types"},
+      {"id":"topic-tts","label":"AI 語音（中文選型）","labelEn":"AI Voice (Chinese)"},
+      {"id":"topic-visuals","label":"畫面來源","labelEn":"Visual Sources"},
+      {"id":"topic-automation","label":"n8n 自動化管線","labelEn":"n8n Automation"},
+      {"id":"topic-policy","label":"平台 AI 政策紅線","labelEn":"AI Policy Red Lines"},
+      {"id":"topic-process","label":"手作 Process Video","labelEn":"Process Video"},
+      {"id":"topic-cases","label":"成功案例","labelEn":"Success Cases"},
+      {"id":"topic-budget","label":"免費/低成本方案","labelEn":"Budget Stack"},
+      {"id":"topic-blueprint","label":"自動化工程藍圖","labelEn":"Automation Blueprint"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/faceless-pipeline/",
     "title": "不露臉短影音 Pipeline — Faceless Video | Marketing Column · Matt Ye",
     "description": "Faceless 頻道類型、中文 TTS 選型、n8n 自動化管線、YouTube/TikTok 的 AI 內容政策紅線，與手作 process video 實戰。",
@@ -119,6 +135,16 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__marketing-foundations",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-funnels","label":"漏斗演進三部曲","labelEn":"Funnel Evolution"},
+      {"id":"topic-content-ads","label":"內容 vs 廣告","labelEn":"Content vs Ads"},
+      {"id":"topic-trends","label":"2025-26 趨勢","labelEn":"2025-26 Trends"},
+      {"id":"topic-frameworks","label":"三個必學框架","labelEn":"3 Key Frameworks"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"},
+      {"id":"resources","label":"參考資源","labelEn":"Resources"}
+    ],
     "route": "/projects/marketing/marketing-foundations/",
     "title": "行銷基礎與 2026 趨勢 — Marketing Foundations | Marketing Column · Matt Ye",
     "description": "行銷漏斗演進（AIDA→AARRR→Flywheel）、AEO/GEO、zero-click content、JTBD/StoryBrand/Hook Model。中英雙語行銷學習單元 W1-2。",
@@ -143,6 +169,18 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__short-video",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-structure","label":"四段式框架","labelEn":"4-Part Framework"},
+      {"id":"topic-hooks","label":"Hook 公式庫","labelEn":"Hook Formulas"},
+      {"id":"topic-specs","label":"規格與 Safe Zone","labelEn":"Specs & Safe Zones"},
+      {"id":"topic-tools","label":"剪輯工具選型","labelEn":"Tool Selection"},
+      {"id":"topic-captions","label":"字幕與封面","labelEn":"Captions & Covers"},
+      {"id":"topic-repurpose","label":"一源多用","labelEn":"Repurposing"},
+      {"id":"topic-publish","label":"發布策略","labelEn":"Publishing"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/short-video/",
     "title": "短影音製作方法 — Short-Form Video | Marketing Column · Matt Ye",
     "description": "Hook 公式、三平台規格與 safe zone、剪輯工具選型、一源多用 repurposing 系統，以及 social SEO 發布策略。",
@@ -167,6 +205,19 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__social-platforms-2026",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-tiktok","label":"TikTok","labelEn":"TikTok"},
+      {"id":"topic-instagram","label":"Instagram","labelEn":"Instagram"},
+      {"id":"topic-youtube","label":"YouTube","labelEn":"YouTube"},
+      {"id":"topic-threads-x","label":"Threads / X","labelEn":"Threads / X"},
+      {"id":"topic-linkedin","label":"LinkedIn","labelEn":"LinkedIn"},
+      {"id":"topic-red","label":"小紅書","labelEn":"RED"},
+      {"id":"topic-pinterest","label":"Pinterest","labelEn":"Pinterest"},
+      {"id":"topic-facebook","label":"Facebook","labelEn":"Facebook"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/social-platforms-2026/",
     "title": "社交平台 2026 生態 — Social Platforms | Marketing Column · Matt Ye",
     "description": "TikTok/Reels/Shorts 演算法、Threads/X/LinkedIn、小紅書/Pinterest/Facebook 完整生態解析。中英雙語行銷學習單元 W3-5。",
@@ -191,6 +242,19 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__tech-publishing",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-chain","label":"Launch 鏈路總圖","labelEn":"Launch Chain"},
+      {"id":"topic-hn","label":"Hacker News","labelEn":"Hacker News"},
+      {"id":"topic-ph","label":"Product Hunt","labelEn":"Product Hunt"},
+      {"id":"topic-reddit","label":"Reddit","labelEn":"Reddit"},
+      {"id":"topic-devto","label":"dev.to / Medium","labelEn":"dev.to / Medium"},
+      {"id":"topic-substack","label":"Substack","labelEn":"Substack"},
+      {"id":"topic-bip","label":"Build in Public","labelEn":"Build in Public"},
+      {"id":"topic-github","label":"GitHub","labelEn":"GitHub"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/tech-publishing/",
     "title": "技術人發文平台 — Tech Publishing | Marketing Column · Matt Ye",
     "description": "Hacker News、Product Hunt、Reddit、dev.to、Substack、build in public、GitHub 行銷的文化與禁忌。中英雙語行銷學習單元 W6-7。",
@@ -265,6 +329,15 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__boppps",
+    "template": "course",
+    "toc": [
+      {"id":"boppps","label":"模型","labelEn":"The model"},
+      {"id":"timing","label":"時間","labelEn":"Timing"},
+      {"id":"isw","label":"ISW","labelEn":"ISW"},
+      {"id":"online","label":"線上工具","labelEn":"Online tools"},
+      {"id":"example","label":"課程範例","labelEn":"Worked example"},
+      {"id":"references","label":"文獻","labelEn":"References"}
+    ],
     "route": "/projects/one-more-step/boppps/",
     "title": "BOPPPS × ISW — 教學設計手冊 · One More Step",
     "description": "BOPPPS 六大模組（暖身、目標、前測、參與式學習、後測、總結）與其 ISW 起源，44 項研究驗證的建構主義教學框架。",
@@ -315,6 +388,18 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__ga4-guide",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"概覽","labelEn":"Overview"},
+      {"id":"topic-1","label":"GA4 基礎","labelEn":"Fundamentals"},
+      {"id":"topic-2","label":"漏斗分析","labelEn":"Funnels"},
+      {"id":"topic-3","label":"使用者行為","labelEn":"User Behavior"},
+      {"id":"topic-4","label":"行銷應用","labelEn":"Marketing"},
+      {"id":"topic-5","label":"爬蟲偵測","labelEn":"Bot Detection"},
+      {"id":"topic-6","label":"進階功能","labelEn":"Advanced"},
+      {"id":"resources","label":"資源清單","labelEn":"Resources"},
+      {"id":"notices","label":"跨主題注意","labelEn":"Key Notes"}
+    ],
     "route": "/projects/one-more-step/ga4-guide/",
     "title": "GA4 全攻略",
     "description": "GA4 完整教學：漏斗分析、使用者行為、行銷應用、爬蟲偵測、進階功能。中英雙語。",
@@ -361,6 +446,14 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__lemon-squeezy",
+    "template": "course",
+    "toc": [
+      {"id":"ch1","label":"創作者經濟","labelEn":"Creator Economy"},
+      {"id":"ch2","label":"數位產品大全","labelEn":"Digital Products"},
+      {"id":"ch3","label":"開設商店","labelEn":"Open a Store"},
+      {"id":"ch4","label":"開始賺錢","labelEn":"Start Earning"},
+      {"id":"checklist","label":"行動清單","labelEn":"Action List"}
+    ],
     "route": "/projects/one-more-step/lemon-squeezy/",
     "title": "Lemon Squeezy 數位創業學習指南",
     "description": "從創作者經濟到開第一間網路商店：數位產品類型、平台功能全覽、結帳設定，以及互動測驗與行動清單。",

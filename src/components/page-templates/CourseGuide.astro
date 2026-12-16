@@ -1,0 +1,59 @@
+---
+/*
+ * 手刻教材頁（marketing 5 頁、ga4-guide、boppps、lemon-squeezy）接到「教材」版型的轉接層。
+ *
+ * 片段用 <!--pt:head--> 與 <!--pt:main--> 切成標題區與內文，目錄寫在 staticPageMeta 的 toc。
+ * 共用樣式在 styles/course-guides.css，規則一律收在 .guide 裡。
+ * 外層的 TemplateShell（head、麵包屑、延伸閱讀）由各路由檔自己帶。
+ */
+import type { StaticPageMeta } from '../../data/staticPageMeta';
+import CourseBody, { type PagerLink } from './CourseBody.astro';
+import StaticPageContent from '../StaticPageContent.astro';
+import '../../styles/course-guides.css';
+
+interface Props {
+  meta: StaticPageMeta;
+  localized?: { zhPath: string; enPath: string };
+  unit?: { n: number; total: number };
+  prev?: PagerLink;
+  next?: PagerLink;
+}
+const { meta, localized, unit, prev, next } = Astro.props;
+const isEn = Astro.currentLocale === 'en';
+/* 沒有目錄就讓建置失敗：側欄整個空掉不會有人發現 */
+if (!meta.toc?.length) throw new Error(`${meta.key}：template 是 course，但 staticPageMeta 沒有 toc`);
+const toc = meta.toc.map((t) => ({ id: t.id, label: isEn ? t.labelEn : t.label }));
+---
+{/* JSON-LD 宣告 Article，內容就要包在 <article> 裡 */}
+<article>
+  <StaticPageContent pageKey={meta.key} localized={localized} part="head" />
+  <CourseBody toc={toc} unit={unit} prev={prev} next={next} lang={isEn ? 'en' : 'zh'}>
+    <div class="guide"><StaticPageContent pageKey={meta.key} localized={localized} part="main" /></div>
+  </CourseBody>
+</article>
+
+<script>
+  // 可收合的章節卡：從目錄或網址錨點跳過來時自動展開，否則只會看到一條收著的標題
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const card = id && document.getElementById(id)?.querySelector('.topic-card');
+    if (card) { card.classList.add('open'); sync(); }
+  };
+  // 箭頭做成可用鍵盤操作的按鈕；點擊仍由片段自己的 .topic-header onclick 處理
+  const chevrons = [...document.querySelectorAll<HTMLElement>('.guide .topic-chevron')];
+  const sync = () => chevrons.forEach((c) =>
+    c.setAttribute('aria-expanded', String(!!c.closest('.topic-card')?.classList.contains('open'))));
+  chevrons.forEach((c) => {
+    c.tabIndex = 0;
+    c.setAttribute('role', 'button');
+    c.setAttribute('aria-label', c.parentElement?.querySelector<HTMLElement>('.topic-title-wrap > :first-child')?.innerText ?? '');
+    c.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
+    });
+  });
+  document.querySelector('.guide')?.addEventListener('click', () => sync());
+  document.querySelector('[data-pt-toc]')?.addEventListener('click', () => setTimeout(openTarget));
+  window.addEventListener('hashchange', openTarget);
+  sync();
+  openTarget();
+</script>

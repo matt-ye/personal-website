@@ -23,6 +23,7 @@
  */
 import StaticPageLayout from '../../../../layouts/StaticPageLayout.astro';
 import EvidenceBody from '../../../../components/page-templates/EvidenceBody.astro';
+import CourseGuide from '../../../../components/page-templates/CourseGuide.astro';
 import TemplateShell from '../../../../layouts/TemplateShell.astro';
 import StaticPageContent from '../../../../components/StaticPageContent.astro';
 import { staticPageMeta } from '../../../../data/staticPageMeta';
@@ -102,7 +103,7 @@ const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
     ]}
     related={slug === 'daniels-talk' ? [] : related /* 這頁內文已經有「延伸閱讀」一節 */}
     ogType="article"
-    width={meta.template === 'evidence' ? 'wide' : 'article'}
+    width={meta.template === 'event' ? 'article' : 'wide'}
   >
     {meta.headLinks?.map((l) => (
       <link slot="head" rel={l.rel} href={l.href} {...(l.crossorigin ? { crossorigin: true } : {})} />
@@ -121,6 +122,8 @@ const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
           <StaticPageContent pageKey={meta.key} localized={localized} part="main" />
         </EvidenceBody>
       </article>
+    ) : meta.template === 'course' ? (
+      <CourseGuide meta={meta} localized={localized} />
     ) : (
       <article><StaticPageContent pageKey={meta.key} localized={localized} /></article>
     )}
