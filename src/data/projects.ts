@@ -8,7 +8,7 @@ export interface Project {
   titleEn: string;
   description: string;
   descriptionEn: string;
-  status: 'live' | 'in-progress' | 'archived';
+  status: 'live' | 'in-progress' | 'planned' | 'archived';  // 只有 live 以外的狀態會在 /projects/ 卡片上標示
   url: string;
   tags: string[];
   tagsEn: string[];

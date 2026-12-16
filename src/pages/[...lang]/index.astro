@@ -232,24 +232,25 @@ const awards = getPersonalAwards();
     <!-- ④ Experience Roles (dynamic from Sheet: experience_roles) -->
     <section style="margin-bottom: var(--spacing-xl)">
       <h2 class="section-heading"><T zh="經歷 & 角色" en="Experience & Roles" /></h2>
-      <div class="roles-list" id="roles-list">
+      {/* 與 /about/ 共用 .about-roles 平鋪清單（#342）：同一份資料不再一頁卡片、一頁清單 */}
+      <ul class="about-roles" id="roles-list">
         {roles.map((r) => (
-          <div class="role-item">
-            <div class="role-icon">{r.icon}</div>
-            <div class="role-body">
-              <div class="role-title">{pick(r.title.zh, r.title.en)}</div>
-              <div class="role-org">{pick(r.org.zh, r.org.en)}{r.period && `　${r.period}`}</div>
+          <li class="about-role-item">
+            <span class="about-role-icon" aria-hidden="true">{r.icon}</span>
+            <div>
+              <h3 class="about-role-title">{pick(r.title.zh, r.title.en)}</h3>
+              <div class="about-role-org">{pick(r.org.zh, r.org.en)}{r.period && <span class="about-period">　{r.period}</span>}</div>
               {/* set:html 而非插值：這些描述有 5 筆含 <a> 連結，用 {} 會被轉義成字面文字
                   ——遷移前的 build 產物確實有 9 處 &lt;a href=...，那些外連對爬蟲等於
                   不存在（使用者看得到是因為 JS 載入後重繪過）。
                   資料來源是自己維護的 Sheet，不是使用者輸入。 */}
               {pick(r.description.zh, r.description.en) && (
-                <p class="role-desc" set:html={pick(r.description.zh, r.description.en)} />
+                <p class="about-role-desc" set:html={pick(r.description.zh, r.description.en)} />
               )}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <!-- ④½ Personal Awards (dynamic from Sheet: personal_awards) -->
@@ -577,20 +578,20 @@ function loadRoles() {
       rolesRender = function() {
         list.innerHTML = '';
         data.forEach(function(r) {
-          var card = document.createElement('div');
-          card.className = 'role-card';
-          var orgZh  = (r[iOrgZh]  || '').trim();
-          var orgEn  = (r[iOrgEn]  || '').trim();
+          /* 標記與 build 期輸出（上方模板）一致，切換語言時只換文字、不換版型 */
+          var item = document.createElement('li');
+          item.className = 'about-role-item';
+          var org    = pick((r[iOrgZh] || '').trim(), (r[iOrgEn] || '').trim());
           var period = (r[iPeriod] || '').trim();
-          card.innerHTML =
-            '<div class="role-icon-box">' + (r[iIcon] || '') + '</div>' +
-            '<div class="role-body">' +
-              '<div class="role-org">' + orgZh + (orgEn ? ' <span class="role-org-en">· ' + orgEn + '</span>' : '') + '</div>' +
-              '<div class="role-title">' + pick(r[iTitle], iTitleEn >= 0 ? r[iTitleEn] : '') + '</div>' +
-              '<div class="role-desc">'  + pick(r[iDesc], iDescEn >= 0 ? r[iDescEn] : '') + '</div>' +
-            '</div>' +
-            (period ? '<div class="role-period">' + period + '</div>' : '');
-          list.appendChild(card);
+          var desc   = pick(r[iDesc], iDescEn >= 0 ? r[iDescEn] : '');
+          item.innerHTML =
+            '<span class="about-role-icon" aria-hidden="true">' + (r[iIcon] || '') + '</span>' +
+            '<div>' +
+              '<h3 class="about-role-title">' + pick(r[iTitle], iTitleEn >= 0 ? r[iTitleEn] : '') + '</h3>' +
+              '<div class="about-role-org">' + org + (period ? '<span class="about-period">　' + period + '</span>' : '') + '</div>' +
+              (desc ? '<p class="about-role-desc">' + desc + '</p>' : '') +
+            '</div>';
+          list.appendChild(item);
         });
       };
       rolesRender();
