@@ -416,17 +416,17 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__agent-talking-to-doing",
-    "route": "/projects/one-more-step/agent-talking-to-doing/",
-    "title": "讓你的 Agent 從會說到會做 · One More Step",
+    "route": "/projects/one-more-step/agent-talking-to-doing/slides/",
+    "title": "讓你的 Agent 從會說到會做｜投影片 · One More Step",
     "description": "臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。",
-    "ogTitle": "讓你的 Agent 從會說到會做",
+    "ogTitle": "讓你的 Agent 從會說到會做｜投影片",
     "ogDescription": "臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。",
     "ogType": "article",
     "ogImage": "https://mattye.dev/og-logo.png",
-    "canonical": "https://mattye.dev/projects/one-more-step/agent-talking-to-doing/",
+    "canonical": "https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/",
     "articlePublishedTime": "2026-11-30T00:00:00+08:00",
     "jsonLd": [
-      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"讓你的 Agent 從會說到會做\",\n  \"description\": \"臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。\",\n  \"url\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/\",\n  \"datePublished\": \"2026-11-30\"\n}"
+      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"讓你的 Agent 從會說到會做\",\n  \"description\": \"臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。\",\n  \"url\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/\",\n  \"datePublished\": \"2026-11-30\"\n}"
     ]
   }
 ];

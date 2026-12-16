@@ -31,6 +31,10 @@ export function getStaticPaths() {
   const prefix = 'projects__one-more-step__';
   return staticPageMeta
     .filter((m) => m.key.startsWith(prefix))
+    /* 網址不是 /projects/one-more-step/<slug>/ 的頁另有自己的路由檔：
+       agent-talking-to-doing 的投影片搬到 agent-talking-to-doing/slides/，
+       原網址改成課後回顧（見 agent-talking-to-doing/ 資料夾）。 */
+    .filter((m) => new URL(m.canonical).pathname === `/projects/one-more-step/${m.key.slice(prefix.length)}/`)
     .flatMap((m) => {
       const slug = m.key.slice(prefix.length);
       /* 中文版一律產生；英文版只產「有填英文 meta」的頁——判準與

@@ -23,6 +23,7 @@ export const TAG_EN: Record<string, string> = {
   表達: 'Communication',
   // 其他
   關於: 'About', 隨筆: 'Essays', 管理思維: 'Management', 發刊詞: 'Introduction',
+  文獻回顧: 'Literature Review', 課程設計: 'Course Design',
 };
 
 /** 英文情境下取英文標籤；沒有對照的（ETF 這類）原樣回傳。 */
