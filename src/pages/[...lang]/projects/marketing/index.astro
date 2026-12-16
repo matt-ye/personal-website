@@ -14,6 +14,7 @@
  * 那份清單一定會和 MIGRATED_PATHS 走岔，而且走岔時沒有人會發現。
  */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { projectShareImage } from '../../../../data/projects';
 import T from '../../../../components/T.astro';
 import { marketingUnits } from '../../../../data/marketing';
 import { staticPageMeta } from '../../../../data/staticPageMeta';
@@ -24,6 +25,7 @@ export function getStaticPaths() {
 }
 
 const isEn = Astro.currentLocale === 'en';
+const ogImage = projectShareImage('marketing', isEn);
 const locale = isEn ? 'en' : 'zh';
 
 const unitPath = (d: { slug: string; url?: string }) => d.url ?? `/projects/marketing/${d.slug}/`;
@@ -52,6 +54,8 @@ const tagLabel = (t: string) => (isEn ? TAG_EN[t] ?? t : t);
 ---
 {/* lang 一定要傳：BaseLayout 靠它決定站名後綴與 JSON-LD 的 inLanguage。 */}
 <BaseLayout
+  image={ogImage.src}
+  imageAlt={ogImage.alt}
   lang={isEn ? 'en' : 'zh-TW'}
   title={isEn ? 'Marketing Column' : '行銷專欄 Marketing Column'}
   description={isEn

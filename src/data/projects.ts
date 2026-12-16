@@ -7,8 +7,10 @@
 // 兩份合起來就是 /projects/ 的全部項目（組裝在 src/lib/projectRows.ts，
 // /templates/projects/ 也讀同一份）。
 //
-// 縮圖（image）：圖卡檢視用，800×500 webp，放 public/images/projects/。
-// 換圖只改這裡的 src。之後若改用 1200×630 的專屬 OG 圖，也是改這裡。
+// 圖（image）：每個專案一組，由 scripts/og/build.mjs 產生在 public/images/projects/<slug>/
+//   card.webp（800×500，/projects/ 圖卡，只有主視覺）、share.jpg（1200×630，og:image，有名稱條）、
+//   圖裡有中文的另有 card-en.webp；share-en.jpg 每個專案都有（名稱條是英文標題）。
+// 路徑規則只寫在 projectImage() 一處；alt 說明畫面內容，不重複專案名稱。
 
 export type ProjectKind = 'tools' | 'notes' | 'serial' | 'works';
 
@@ -36,7 +38,24 @@ export interface Project {
   /** 寫作連載的 frontmatter series 值；有填就由文章數算規模與最近更新 */
   series?: string;
   /** alt 說明畫面內容，不重複專案名稱 */
-  image: { src: string; alt: string; altEn: string };
+  image: ProjectImage;
+}
+
+export interface ProjectImage { src: string; srcEn: string; share: string; shareEn: string; alt: string; altEn: string }
+
+/** 圖檔路徑規則（產生端見 scripts/og/build.mjs）。cardEn：主視覺裡有中文、英文頁要換圖 */
+function projectImage(slug: string, alt: string, altEn: string, cardEn = false): ProjectImage {
+  const dir = `/images/projects/${slug}/`;
+  return { src: `${dir}card.webp`, srcEn: `${dir}card${cardEn ? '-en' : ''}.webp`, share: `${dir}share.jpg`, shareEn: `${dir}share-en.jpg`, alt, altEn };
+}
+
+/** 專案頁的 og:image（1200×630）與 og:image:alt */
+export function projectShareImage(slug: string, en: boolean): { src: string; alt: string } {
+  const p = [...projects, ...moreProjects].find((x) => x.slug === slug);
+  if (!p) throw new Error(`projectShareImage：找不到 ${slug}`);
+  return en
+    ? { src: p.image.shareEn, alt: `${p.titleEn} — ${p.image.altEn}` }
+    : { src: p.image.share, alt: `${p.title}——${p.image.alt}` };
 }
 
 export const projects: Project[] = [
@@ -50,7 +69,7 @@ export const projects: Project[] = [
     url: '/writing/winter-visit/',
     internal: true,
     kind: 'works',
-    image: { src: '/images/projects/winter-visit.webp', alt: '雪夜的小木屋前，圍著紅圍巾的狐狸握著鋼筆坐在雪地上', altEn: 'A fox in a red scarf holding a fountain pen in the snow, a lit cabin behind it' },
+    image: projectImage('winter-visit', '三支手機畫面：2D 名片、雪地小徑、3D 小屋內部', 'Three phone screens: the 2D card, the snowy trail, and the 3D cabin inside', true),
   },
   {
     slug: 'dreamcatcher',
@@ -63,7 +82,7 @@ export const projects: Project[] = [
        早就 404（帳號改名前後都是）。捕夢網真正上線的位置是 telaaurealab.com。 */
     url: 'https://telaaurealab.com/',
     kind: 'works',
-    image: { src: '/images/projects/dreamcatcher.webp', alt: '設計器畫面：左邊選圖樣，中間是青綠色的蓮花網紋，右邊調整顏色與線寬', altEn: 'The designer: pattern picker on the left, a teal lotus web in the middle, color and line-width controls on the right' },
+    image: projectImage('dreamcatcher', '產生器畫出的藍色蓮花捕夢網網紋', 'A blue lotus dreamcatcher web drawn by the generator'),
   },
   {
     slug: 'one-more-step',
@@ -78,7 +97,7 @@ export const projects: Project[] = [
     url: '/projects/one-more-step/',
     internal: true,
     kind: 'notes',
-    image: { src: '/images/projects/one-more-step.webp', alt: '筆記索引頁，標題下方並排著各篇筆記的摘要卡片', altEn: 'The notes index, with summary cards for each note under the title' },
+    image: projectImage('one-more-step', '由淺到深逐階升高的藍色台階，最後一階是虛線框', 'Blue steps rising from light to dark, the last one a dashed outline'),
   },
   {
     slug: 'marketing',
@@ -90,7 +109,7 @@ export const projects: Project[] = [
     url: '/projects/marketing/',
     internal: true,
     kind: 'notes',
-    image: { src: '/images/projects/marketing.webp', alt: '週次頁的青綠色標題區「行銷基礎與 2025-26 趨勢」，下方是可展開的主題段落', altEn: 'A weekly unit page: a teal header for marketing fundamentals and 2025–26 trends, with expandable topic sections below' },
+    image: projectImage('marketing', 'AIDA 漏斗：Awareness、Interest、Desire、Action 四層逐層收窄', 'The AIDA funnel narrowing through Awareness, Interest, Desire and Action'),
   },
   {
     slug: 'family-investing-course',
@@ -102,7 +121,7 @@ export const projects: Project[] = [
     url: '/projects/family-investing-course/',
     internal: true,
     kind: 'notes',
-    image: { src: '/images/projects/family-investing-course.webp', alt: '互動圖表：調整通膨率與投資年數，比較名目價值與實質購買力兩條曲線', altEn: 'Interactive chart: sliders for inflation and years compare nominal value with real purchasing power' },
+    image: projectImage('family-investing-course', '兩條複利曲線：30 年後名目 1005 萬、實質購買力 555 萬', 'Two compounding curves after 30 years: NT$10.05M nominal versus NT$5.55M in real terms', true),
   },
   {
     slug: 'diet-calculator',
@@ -114,7 +133,7 @@ export const projects: Project[] = [
     url: '/projects/diet-calculator/',
     internal: true,
     kind: 'tools',
-    image: { src: '/images/projects/diet-calculator.webp', alt: '計算結果：三種公式算出的基礎代謝率，約 1,550 到 1,670 大卡', altEn: 'Results: basal metabolic rate from three formulas, about 1,550 to 1,670 kcal' },
+    image: projectImage('diet-calculator', '一週七天的碳水直條：高強度日 315 公克、低強度日 245 公克、休息日 175 公克', 'Seven daily carb bars: 315 g on hard days, 245 g on light days, 175 g on rest days'),
   },
   {
     slug: 'dementia-exposome',
@@ -126,7 +145,7 @@ export const projects: Project[] = [
     url: 'https://brain-exposome.mattye.dev',
     internal: false,
     kind: 'tools',
-    image: { src: '/images/projects/dementia-exposome.webp', alt: '風險因子問卷的第一步「基本資料」，上方分成問卷、地圖、文獻三個分頁', altEn: 'Step one of the risk-factor questionnaire, with tabs for the questionnaire, a map and references' },
+    image: projectImage('dementia-exposome', '以 PM2.5 濃度上色的地球，亞洲與中東顏色最深', 'A globe shaded by PM2.5, darkest over Asia and the Middle East'),
   },
   {
     slug: 'opengsa',
@@ -138,7 +157,7 @@ export const projects: Project[] = [
     url: 'https://opengsa.mattye.dev',
     internal: false,
     kind: 'tools',
-    image: { src: '/images/projects/opengsa.webp', alt: '首頁主視覺：標語「把時間留給研究，把獎助檢索交給 OpenGSA」與讀書的插畫人物', altEn: 'Home page banner with the OpenGSA tagline and an illustration of a student reading' },
+    image: projectImage('opengsa', '甘特圖：多列藍色申請期間長條與截止標記，右側一條紅色今天線', 'A Gantt chart: rows of blue application windows with deadline marks and a red today line'),
   },
 ];
 
@@ -153,7 +172,7 @@ export const moreProjects: Project[] = [
     url: '/projects/agent-skills/',
     internal: true,
     kind: 'tools',
-    image: { src: '/images/projects/agent-skills.webp', alt: '頁面標題與第一個 skill（YAEO）的說明卡', altEn: 'The page title and the card for the first skill, YAEO' },
+    image: projectImage('agent-skills', '深色面板上的檔案樹：skills 資料夾下有 yaeo、toutour、endnote-to-zotero', 'A file tree on a dark panel: yaeo, toutour and endnote-to-zotero under skills'),
   },
   {
     slug: 'hardcore-presentation',
@@ -167,7 +186,7 @@ export const moreProjects: Project[] = [
     internal: true,
     kind: 'serial',
     series: 'hardcore-presentation',
-    image: { src: '/images/projects/series-hardcore-presentation.webp', alt: 'PEOP 文氏圖：人、環境、職能三圈交集處是「表現」', altEn: 'PEOP Venn diagram: performance sits where person, environment and occupation overlap' },
+    image: projectImage('hardcore-presentation', 'PEOP 文氏圖：人、環境、職能三圈交集為表現', 'PEOP Venn diagram: person, environment and occupation overlap in performance', true),
   },
   {
     slug: 'family-investing',
@@ -180,7 +199,7 @@ export const moreProjects: Project[] = [
     internal: true,
     kind: 'serial',
     series: 'family-investing',
-    image: { src: '/images/projects/series-family-investing.webp', alt: '三張財報各回答一個問題：損益表、資產負債表、現金流量表', altEn: 'Three financial statements, each answering one question: income statement, balance sheet, cash flow' },
+    image: projectImage('family-investing', '損益表與現金流量表各以箭頭指向中間的資產負債表', 'Arrows from the income statement and the cash flow statement into the balance sheet', true),
   },
   {
     slug: 'management-3r',
@@ -193,6 +212,6 @@ export const moreProjects: Project[] = [
     internal: true,
     kind: 'serial',
     series: 'management-3r',
-    image: { src: '/images/projects/series-management-3r.webp', alt: '3R 矩陣表：天時、地利、人和分別對應策略、營運、組織', altEn: 'The 3R matrix: Right Time, Right Place and Right People mapped to strategy, operations and organization' },
+    image: projectImage('management-3r', '三列對照：天時對策略與變革、地利對營運與架構、人和對組織與文化', 'Three rows: Right Time to strategy and change, Right Place to operations and structure, Right People to organisation and culture', true),
   },
 ];
