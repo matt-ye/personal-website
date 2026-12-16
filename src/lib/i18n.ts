@@ -39,6 +39,8 @@ export const MIGRATED_PATHS = [
   '/projects/marketing/tech-publishing/',
   '/projects/marketing/short-video/',
   '/writing/symbolic-reminder/',
+  /* 紀念頁：英文版由整頁對照表翻出（機制 C）。改走 TemplateShell 後 hreflang 由 BaseLayout 依這份清單輸出 */
+  '/writing/In-Memory-of-Miguel-Li/',
   /* content collection 的 Markdown 文章。中文在 src/content/blog/<slug>.md、
      英文在 src/content/blog/en/<slug>.md，路由是 [...lang]/writing/[slug].astro。
 

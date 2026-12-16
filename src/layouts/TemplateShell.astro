@@ -17,6 +17,7 @@
  *   - 站內連結（breadcrumbs、related）請先過 localeHref，英文頁才會指向 /en/
  *
  * Slots：
+ *   head     轉交給 BaseLayout 的 <head>（例如頁面自己的 JSON-LD）
  *   notice   最上方的說明條（只有審閱頁用）
  *   meta     標題區內、標籤下方的補充資訊（例如作者與日期）
  *   default  內文（放一個 *Body 元件）
@@ -32,11 +33,15 @@ export interface RelatedLink { title: string; href: string; note?: string }
 interface Props {
   /** 頁面 h1，也是 <title>（BaseLayout 加站名後綴） */
   title: string;
+  /** 只在 h1 必須和 <title> 不同時才傳（例如既有頁面的 <title> 已被索引、不想改動）；省略時 h1 就是 title */
+  heading?: string;
   description: string;
   /** 省略時跟著路由：/en/ 底下是 en，其餘 zh */
   lang?: PtLang;
   /** 分享圖（og:image），省略時用 BaseLayout 的預設站台圖 */
   image?: string;
+  /** og:image:alt，只在有專屬分享圖時傳 */
+  imageAlt?: string;
   /** 標題上方一行：分類 · 日期這類定位資訊 */
   kicker?: string;
   /** ISO 日期，會附在 kicker 後面並輸出 <time> */
@@ -55,7 +60,7 @@ interface Props {
 }
 
 const {
-  title, description, lang = Astro.currentLocale === 'en' ? 'en' : 'zh', image, kicker, date, lede, tags = [],
+  title, heading, description, lang = Astro.currentLocale === 'en' ? 'en' : 'zh', image, imageAlt, kicker, date, lede, tags = [],
   breadcrumbs = [], related = [], width = 'article', ads = 'off',
   noindex = false, ogType = 'website',
 } = Astro.props;
@@ -67,8 +72,9 @@ const dateText = date
     })
   : '';
 ---
-<BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType} image={image}>
+<BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} ogType={ogType} image={image} imageAlt={imageAlt}>
   {noindex && <meta slot="head" name="robots" content="noindex, nofollow" />}
+  <slot name="head" slot="head" />
 
   <div slot="full-width" class:list={['pt-page', `pt-page--${width}`]}>
     <slot name="notice" />
@@ -93,7 +99,7 @@ const dateText = date
           {kicker}{kicker && date && ' · '}{date && <time datetime={date}>{dateText}</time>}
         </p>
       )}
-      <h1 class="pt-title">{title}</h1>
+      <h1 class="pt-title">{heading ?? title}</h1>
       {lede && <p class="pt-lede">{lede}</p>}
       {tags.length > 0 && (
         <ul class="pt-tags">

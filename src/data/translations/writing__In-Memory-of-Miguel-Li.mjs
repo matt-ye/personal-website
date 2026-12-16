@@ -43,6 +43,13 @@ export const KEEP = [
    所以不是獨立條目。留一個沒人用的 key 只會讓下一個人以為它有作用。 */
 export const ADDED = [];
 
+/* 只剩封存頁用得到的條目（#342）。mattye.dev 的紀念頁改走站台版型後，
+   片段拿掉了自己的頂欄（站名「懷念 Miguel／李維晏老師」與深淺色鈕），
+   但 scripts/sync-miguel-en.mjs 會拿同一份 MAP 去翻專屬 repo 的 site/index.html，
+   那份還有頂欄——刪掉這三條，英文封存頁的頂欄會留下中文。
+   check-translations 不把這幾條算成過期。 */
+export const ARCHIVE_ONLY = ['懷念 Miguel', '李維晏老師', '深淺色'];
+
 export const MAP = {
   /* ── 導覽與標題 ── */
   '懷念 Miguel': 'Remembering Miguel',
@@ -53,6 +60,7 @@ export const MAP = {
   '學生的聲音': 'In their own words',
   '課程回憶': 'By course',
   '著作與資源': 'Work and resources',
+  '本頁目錄': 'On this page',
   '教育是分享快樂的志業': 'Teaching is the work of sharing joy',
   '李維晏': '李維晏',
   '國立臺灣大學寫作教學中心副教授兼中心主任':
