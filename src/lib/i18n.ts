@@ -63,6 +63,8 @@ export const MIGRATED_PATHS = [
   '/projects/one-more-step/daniels-talk/',
   '/projects/one-more-step/ga4-guide/',
   '/projects/one-more-step/futures-thinking-yc/',
+  /* 課後回顧有英文版；投影片子頁 slides/ 只有中文，不登記 */
+  '/projects/one-more-step/agent-talking-to-doing/',
   '/projects/one-more-step/ip-governance-ai/',
 ] as const;
 

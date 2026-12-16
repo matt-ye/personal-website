@@ -158,11 +158,14 @@ export const oneMoreStep: OmsDoc[] = [
   },
   {
     slug: 'agent-talking-to-doing',
-    title: '讓你的 Agent 從會說到會做',
-    titleEn: 'Take Your Agent from Talking to Doing',
-    description: '系上為了導入 AI 辦了一系列講座，這一場由我分享自己的使用經驗：把文獻檢索與資料萃取交給 Agent 定期去做，再把學到的留下來變成知識庫。附 HTML 版投影片。',
-    tags: ['AI Agent', '演講', '文獻回顧', '知識庫'],
-    date: '2026-11-30',
+    /* 2026-12-16 從投影片頁改成課後回顧，投影片搬到 agent-talking-to-doing/slides/。
+       日期跟著改成回顧上線日；投影片原本的 2026-11-30 留在 staticPageMeta（slides/ 的 datePublished）。 */
+    title: '從Chat走到開發：這堂Agent課為什麼這樣設計',
+    titleEn: 'From Chat to Building: Designing My Agent Class',
+    description: '臺大職能治療學系AI系列講座第五場的課後回顧。我怎麼設計這一小時、課後發現自己把門檻想低了，還有哪些東西可以直接拿去用。',
+    descriptionEn: 'After my talk in NTU Occupational Therapy’s AI series: how I planned the hour, where I set the bar too low, and what you can use right away.',
+    tags: ['AI Agent', 'Coding Agent', '文獻回顧', '課程設計'],
+    date: '2026-12-16',
     url: '/projects/one-more-step/agent-talking-to-doing/',
   },
 ];
