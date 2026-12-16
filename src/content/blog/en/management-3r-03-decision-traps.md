@@ -8,6 +8,8 @@ draft: true
 lang: en
 ---
 
+<!-- OUTDATED (2026-12-16): the Chinese draft was rewritten and several factual claims below were corrected there. Do not publish this file. Retranslate from the Chinese version once it is finalized (see learning/README.md 3-A step 6). -->
+
 The last piece looked at what a manager's day is really like: judgement calls made inside nine-minute fragments. This piece is about the judgement itself —
 
 > **Why do smart people make disastrous decisions — and feel perfectly rational while making them?**

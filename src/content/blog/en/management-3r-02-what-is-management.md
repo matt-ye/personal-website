@@ -8,6 +8,8 @@ draft: true
 lang: en
 ---
 
+<!-- OUTDATED (2026-12-16): the Chinese draft was rewritten and several factual claims below were corrected there. Do not publish this file. Retranslate from the Chinese version once it is finalized (see learning/README.md 3-A step 6). -->
+
 This is the first proper lesson of the Right Time, Right Place, Right People column. Let me open with an impolite question:
 
 > **If you became the manager of a ten-person team tomorrow, where would your day actually go — and where do the textbooks say it should go?**
