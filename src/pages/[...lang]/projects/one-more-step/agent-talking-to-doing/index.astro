@@ -289,7 +289,7 @@ const resources = [
       </thead>
       <tbody>
         {techniques.map((r) => (
-          <tr><td>{r.names.map(([name, href], i) => <>{i > 0 && t('、', ', ')}<a href={href}>{name}</a></>)}</td><td>{r.use}</td><td><a href={`${SLIDES}#${r.page}`}>{t(`第${r.page}頁`, `Slide ${r.page}`)}</a></td></tr>
+          <tr><td>{r.names.map(([name, href], i) => <>{i > 0 && t('、', ', ')}<a href={href}>{name}</a></>)}</td><td>{r.use}</td><td class="otr-page"><a href={`${SLIDES}#${r.page}`}>{t(`第${r.page}頁`, `Slide ${r.page}`)}</a></td></tr>
         ))}
       </tbody>
     </table>
@@ -332,6 +332,7 @@ const resources = [
   .otr-btn:hover { border-color: var(--color-text-muted); text-decoration: none; }
   .otr-btn--main { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg); }
   .otr-btn--main:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-fg); }
+  .otr-page { white-space: nowrap; }
   .otr-figure a { display: block; }
   .otr-figure img { border: 1px solid var(--color-border); }
   /* 截圖是直式長圖，桌面上不撐滿欄寬 */
