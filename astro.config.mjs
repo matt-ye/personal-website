@@ -281,7 +281,12 @@ function injectArticleDates(dateByUrl) {
             const html = readFileSync(p, 'utf8');
             /* 只補「有 Article 型 JSON-LD 但沒有 datePublished」的頁 */
             if (!/"@type"\s*:\s*"(Article|BlogPosting|NewsArticle|TechArticle)"/.test(html)) continue;
-            if (/"datePublished"/.test(html)) continue;
+            /* 只看 Article 那一段 JSON-LD：BaseLayout 的 WebSite 節點也有 datePublished（網站上線日），
+               整頁搜尋會把「文章沒有發佈日」誤判成已經有了（#342 遷到 TemplateShell 的頁就踩到） */
+            const articleLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+              .map((m) => m[1])
+              .find((ld) => /"@type"\s*:\s*"(Article|BlogPosting|NewsArticle|TechArticle)"/.test(ld));
+            if (!articleLd || /"datePublished"/.test(articleLd)) continue;
 
             const url = `${SITE}/${relative(root, p).split(sep).slice(0, -1).join('/')}/`;
             /* i18n 頁對查同一筆日期：/en/x/ 與 /x/ 是同一篇文章的兩個語言版本，
@@ -291,10 +296,10 @@ function injectArticleDates(dateByUrl) {
             if (!date) { noDate++; continue; }
 
             /* 插在 @type 後面，維持 JSON 合法 */
-            const out = html.replace(
+            const out = html.replace(articleLd, articleLd.replace(
               /("@type"\s*:\s*"(?:Article|BlogPosting|NewsArticle|TechArticle)")/,
               `$1,"datePublished":"${new Date(`${date}T00:00:00+08:00`).toISOString()}"`
-            );
+            ));
             if (out !== html) { writeFileSync(p, out); filled++; }
           }
         };

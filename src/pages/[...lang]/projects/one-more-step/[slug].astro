@@ -22,8 +22,12 @@
  * 搬進 [...lang] 之後，語言由網址決定，與站上其他頁一致。
  */
 import StaticPageLayout from '../../../../layouts/StaticPageLayout.astro';
+import TemplateShell from '../../../../layouts/TemplateShell.astro';
 import StaticPageContent from '../../../../components/StaticPageContent.astro';
 import { staticPageMeta } from '../../../../data/staticPageMeta';
+import { oneMoreStep } from '../../../../data/oneMoreStep';
+import { localeHref } from '../../../../lib/i18n';
+import { localizeJsonLd } from '../../../../lib/staticPageJsonLd';
 
 /* ⚠ 前綴字串寫在函式內、不抽成模組層常數：Astro 會把 getStaticPaths
      抽出來獨立執行，看不到 frontmatter 的模組作用域。 */
@@ -58,8 +62,56 @@ const { meta } = Astro.props;
    換成換網址、並停用語言記憶。判準與 getStaticPaths 一致。 */
 const zhPath = new URL(meta.canonical).pathname;
 const localized = meta.titleEn && meta.descriptionEn ? { zhPath, enPath: `/en${zhPath}` } : undefined;
+
+/* ── 套用站台版型的頁（meta.template）────────────────────────────
+   head 的 title／description／canonical／hreflang／JSON-LD 維持遷移時的值：
+   <title> 原本就自帶「· One More Step」後綴，用 documentTitle 原樣輸出。
+   頁首（分類、大標、引言、活動資訊、主照片）留在片段裡，class 改用 pt-head／pt-info，
+   所以 TemplateShell 不畫自己的標題區（header={false}）。 */
+const isEn = Astro.currentLocale === 'en';
+const locale = isEn ? 'en' : undefined;
+const slug = meta.key.replace('projects__one-more-step__', '');
+const doc = oneMoreStep.find((d) => d.slug === slug);
+const docTitle = (d: (typeof oneMoreStep)[number]) => (isEn ? d.titleEn : d.title);
+const related = oneMoreStep
+  .filter((d) => d.slug !== slug)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3)
+  .map((d) => ({ title: docTitle(d), href: localeHref(d.url ?? `/projects/one-more-step/${d.slug}/`, locale) }));
+const enHref = meta.canonical.replace('https://mattye.dev/', 'https://mattye.dev/en/');
+const jsonLd = isEn ? meta.jsonLd?.map((raw) => localizeJsonLd(raw, meta, enHref)) : meta.jsonLd;
+const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
 ---
 
-<StaticPageLayout meta={meta}>
-  <StaticPageContent pageKey={meta.key} localized={localized} />
-</StaticPageLayout>
+{meta.template === 'event' ? (
+  <TemplateShell
+    title={doc ? docTitle(doc) : pageTitle}
+    documentTitle={pageTitle}
+    ogTitle={isEn ? (meta.ogTitleEn ?? meta.ogTitle) : meta.ogTitle}
+    ogDescription={isEn ? (meta.ogDescriptionEn ?? meta.ogDescription) : meta.ogDescription}
+    header={false}
+    description={isEn ? (meta.descriptionEn ?? meta.description) : meta.description}
+    image={new URL(meta.ogImage).pathname}
+    imageAlt={isEn ? (meta.ogImageAltEn ?? meta.ogImageAlt) : meta.ogImageAlt}
+    breadcrumbs={[
+      { label: isEn ? 'Home' : '首頁', href: localeHref('/', locale) },
+      { label: isEn ? 'Side Projects' : '個人專案', href: localeHref('/projects/', locale) },
+      { label: 'One More Step', href: localeHref('/projects/one-more-step/', locale) },
+      { label: doc ? docTitle(doc) : pageTitle },
+    ]}
+    related={slug === 'daniels-talk' ? [] : related /* 這頁內文已經有「延伸閱讀」一節 */}
+    ogType="article"
+  >
+    {meta.headLinks?.map((l) => (
+      <link slot="head" rel={l.rel} href={l.href} {...(l.crossorigin ? { crossorigin: true } : {})} />
+    ))}
+    {meta.articlePublishedTime && <meta slot="head" property="article:published_time" content={meta.articlePublishedTime} />}
+    {jsonLd?.map((ld) => <script slot="head" type="application/ld+json" set:html={ld} />)}
+    {/* JSON-LD 宣告 Article，內容就要包在 <article> 裡（StaticPageLayout 原本也這樣包） */}
+    <article><StaticPageContent pageKey={meta.key} localized={localized} /></article>
+  </TemplateShell>
+) : (
+  <StaticPageLayout meta={meta}>
+    <StaticPageContent pageKey={meta.key} localized={localized} />
+  </StaticPageLayout>
+)}

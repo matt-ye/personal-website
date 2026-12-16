@@ -278,6 +278,4 @@ export const MAP = {
     'I do not have an answer yet. I hope to have more to say about it.',
   '作者為職能治療師、簡報與教學表達教練，2026 年以專家顧問身分協助 ATCC 冠軍隊伍 SenseEase。':
     'The author is an occupational therapist and a coach in presentation and instructional communication. In 2026 he advised SenseEase, the winning ATCC team, as an expert consultant.',
-  'One More Step · 葉淨維 Matt Ye — 把複雜的東西搞懂，然後寫下來。':
-    'One More Step · Matt Ye — work out the complicated thing, then write it down.',
 };

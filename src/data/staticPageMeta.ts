@@ -55,11 +55,17 @@ export interface StaticPageMeta {
    *   另一種語言的名字，那不是漏譯。
    */
   jsonLdEn?: Record<string, string>;
+  /**
+   * 套用站台版型（#342）。有填的頁改走 TemplateShell：站台頁首頁尾、麵包屑、延伸閱讀，
+   * 片段自己的頂欄與頁尾拿掉、樣式收進容器。沒填的頁照舊走 StaticPageLayout。
+   */
+  template?: 'event';
 }
 
 export const staticPageMeta: StaticPageMeta[] = [
   {
     "key": "projects__one-more-step__futures-thinking-yc",
+    "template": "event",
     "route": "/projects/one-more-step/futures-thinking-yc/",
     "title": "AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題 · One More Step",
     "description": "2026-12-06 Speculative Futures × IxDF 工作坊實作心得與通用模板：未來錐、三維互動情境矩陣、未來輪慢想、長照專稅原型與 YC 選題橋接。",
@@ -204,6 +210,7 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__atcc-judges",
+    "template": "event",
     "route": "/projects/one-more-step/atcc-judges/",
     "title": "四位評審教我的事——職能治療師在商業競賽決賽現場的筆記 · One More Step",
     "description": "23rd ATCC 全國決賽現場觀察：四位評審的提問如何映照提案的缺口，整理成「評審提問四原型」「五道生死題」「五型專屬死穴」三個可直接使用的工具。",
@@ -223,11 +230,11 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__aw32",
+    "template": "event",
       "headLinks": [
         { "rel": "preconnect", "href": "https://fonts.googleapis.com" },
         { "rel": "preconnect", "href": "https://fonts.gstatic.com", "crossorigin": true },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..700&family=Noto+Sans+TC:wght@400;500;700&display=swap" },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
+          { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
       ],
     "route": "/projects/one-more-step/aw32/",
     "title": "AppWorks 第 32 屆 Demo Day（AW#32）：19 家新創 | One More Step",
@@ -273,11 +280,11 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__daniels-talk",
+    "template": "event",
       "headLinks": [
         { "rel": "preconnect", "href": "https://fonts.googleapis.com" },
         { "rel": "preconnect", "href": "https://fonts.gstatic.com", "crossorigin": true },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..700&family=Noto+Sans+TC:wght@400;500;700&display=swap" },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
+          { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
       ],
     "route": "/projects/one-more-step/daniels-talk/",
     "title": "職涯四公式：才幹、人脈、領導與傳承 — One More Step",
