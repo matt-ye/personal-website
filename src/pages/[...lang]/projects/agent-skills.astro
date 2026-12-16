@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { projectShareImage } from '../../../data/projects';
 import T from '../../../components/T.astro';
 import { agentSkills } from '../../../data/agentSkills';
 import { localeHref } from '../../../lib/i18n';
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 }
 
 const isEn = Astro.currentLocale === 'en';
+const ogImage = projectShareImage('agent-skills', isEn);
 const loc = Astro.currentLocale;
 
 /* ⚠ 兩種語言的 description 門檻不同，而且新增條目時**兩邊都要重數**。
@@ -39,6 +41,8 @@ const descriptionEn =
   'Open-source AI agent skills: YAEO engine-visibility auditor, Toutour spotlight tours, and EndNote-to-Zotero migration. Universal SKILL.md format.';
 ---
 <BaseLayout
+  image={ogImage.src}
+  imageAlt={ogImage.alt}
   title="AI Agent Skills"
   description={isEn ? descriptionEn : descriptionZh}
   lang={isEn ? 'en' : 'zh-TW'}

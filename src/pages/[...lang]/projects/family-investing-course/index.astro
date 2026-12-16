@@ -15,6 +15,7 @@
  * 而「空白」比「標了 lang 的中文」更糟——薄內容 Google 不收。
  */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { projectShareImage } from '../../../../data/projects';
 import T from '../../../../components/T.astro';
 import { familyInvestingCourseUnits as units } from '../../../../data/familyInvestingCourse';
 import { localeHref } from '../../../../lib/i18n';
@@ -24,6 +25,7 @@ export function getStaticPaths() {
 }
 
 const isEn = Astro.currentLocale === 'en';
+const ogImage = projectShareImage('family-investing-course', isEn);
 const locale = isEn ? 'en' : 'zh';
 
 const total = 52;
@@ -42,6 +44,8 @@ const tagLabel = (t: string) => (isEn ? TAG_EN[t] ?? t : t);
 ---
 {/* lang 一定要傳：BaseLayout 靠它決定站名後綴與 JSON-LD 的 inLanguage。 */}
 <BaseLayout
+  image={ogImage.src}
+  imageAlt={ogImage.alt}
   lang={isEn ? 'en' : 'zh-TW'}
   title={isEn ? 'Family Investing Course' : '給家人的投資課 Family Investing Course'}
   description={isEn

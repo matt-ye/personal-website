@@ -5,6 +5,7 @@ import chinese from '../../../data/static-pages/writing__winter-visit.html?raw';
 import english from '../../../data/translations/winter-visit.en.html?raw';
 import T from '../../../components/T.astro';
 import { localeHref } from '../../../lib/i18n';
+import { projectShareImage } from '../../../data/projects';
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
@@ -20,16 +21,17 @@ const title = isEn ? 'A Winter Visit · 3D NFC Card with Codex' : '冬夜來信�
 const description = isEn
   ? 'At a Codex workshop in Taipei, I set out to make an NFC Christmas gift. I ended up building an interactive 3D business card with OpenAI Codex and Three.js.'
   : 'Codex Community Events 台北工作坊心得。從 NFC 聖誕禮物到用 AI 做 3D 互動網頁，這篇 OpenAI Codex 實作案例帶你走進狐狸的家。';
-const cover = '/images/winter-visit.webp';
+// 分享圖用專案 OG 圖（1200×630）；內文的明信片圖在 HTML 片段裡，不受影響
+const ogImage = projectShareImage('winter-visit', isEn);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const lang = isEn ? 'en' : 'zh-TW';
 ---
-<BaseLayout title={title} description={description} lang={lang} ogType="article" image={cover}>
+<BaseLayout title={title} description={description} lang={lang} ogType="article" image={ogImage.src} imageAlt={ogImage.alt}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title, description, url, mainEntityOfPage: url, inLanguage: lang,
-    image: new URL(cover, Astro.site).href,
+    image: new URL(ogImage.src, Astro.site).href,
     author: { '@id': 'https://mattye.dev/#person' },
     datePublished: '2026-12-13', dateModified: '2026-12-14',
   })} />
