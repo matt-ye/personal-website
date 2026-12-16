@@ -128,15 +128,15 @@
     <div class="simgrid">
       <div class="simcell"><div class="sn">期望報酬（量級）</div><div class="sv" id="r-er">5.85<small>%／年</small></div></div>
       <div class="simcell good"><div class="sn">30 年後（100 萬 →）</div><div class="sv" id="r-fv">550<small> 萬</small></div></div>
-      <div class="simcell bad"><div class="sn">2008 重演（一年）</div><div class="sv" id="r-st">−31<small>%</small></div></div>
-      <div class="simcell bad"><div class="sn">帳面剩下</div><div class="sv" id="r-amt">69<small> 萬</small></div></div>
+      <div class="simcell bad"><div class="sn">2008 重演（一年）</div><div class="sv" id="r-st">−22<small>%</small></div></div>
+      <div class="simcell bad"><div class="sn">帳面剩下</div><div class="sv" id="r-amt">78<small> 萬</small></div></div>
     </div>
     <div class="simverdict" id="simverdict" aria-live="polite"></div>
-    <p class="simnote">量級假設：期望報酬用股 7%／債 4%／現金 1.5%（講義量級中值）；「2008 重演」用股 −46%／債 +5%／現金 +1%（2008 年美股跌幅量級）。皆為歷史量級，非預測、非保證。</p>
+    <p class="simnote">量級假設：期望報酬用股 7%／債 4%／現金 1.5%（講義量級中值）；「2008 重演」用股 −37%／債 +20%／現金 +1.4%（Damodaran 歷史報酬表的 2008 年實際報酬）。皆為歷史量級，非預測、非保證。</p>
   </div>
 
   <div>
-  <p style="margin-top:1.2rem">兩個內建劇本的對照：<strong>70/20/10 與 40/50/10 的期望報酬只差 0.9%</strong>（5.85% vs 4.95%）——但拉 30 年，100 萬的終值是 550 萬 vs 426 萬；反過來，2008 重演時一個 −31%、一個 −16%。<strong>看著「帳面剩下」那格金額做決定，不要看百分比。</strong></p>
+  <p style="margin-top:1.2rem">兩個內建劇本的對照：<strong>70/20/10 與 40/50/10 的期望報酬只差 0.9%</strong>（5.85% vs 4.95%）——但拉 30 年，100 萬的終值是 550 萬 vs 426 萬；反過來，2008 重演時一個 −22%、一個 −5%。<strong>看著「帳面剩下」那格金額做決定，不要看百分比。</strong></p>
 
   <h2>4. 風險承受度的三要素（誠實作答）</h2>
   <p>點三張卡，每一張都要誠實回答——<strong>然後取最保守的那個</strong>：</p>
@@ -288,7 +288,7 @@
   <div class="script">
     <p class="who">預期反應與應對</p>
     <p class="qa"><b>「全球？我又不懂美國公司」</b><br>「你不需要懂：買全球就是買『人類經濟繼續運轉』，比賭單一國家需要的知識更少，不是更多。」</p>
-    <p class="qa"><b>「債券利息那麼低幹嘛買」</b><br>「它是鍋蓋不是火——2008 股票 −46% 時，它讓整鍋湯不會噴光，讓我們敢繼續煮。」</p>
+    <p class="qa"><b>「債券利息那麼低幹嘛買」</b><br>「它是鍋蓋不是火——2008 股票 −37% 時，它讓整鍋湯不會噴光，讓我們敢繼續煮。」</p>
   </div>
   </div>
 </section>
@@ -332,7 +332,7 @@
 
   /* ---------- 配置模擬器 ---------- */
   var ER = { s: 7, b: 4, c: 1.5 };        // 期望報酬量級（%）
-  var STRESS = { s: -46, b: 5, c: 1 };    // 2008 型壓力（%）
+  var STRESS = { s: -37, b: 20, c: 1.4 }; // 2008 實際報酬（%），Damodaran 歷史報酬表：S&P 500／10 年期公債／3 個月國庫券
   var inS = document.getElementById("in-s"), inB = document.getElementById("in-b");
   function fmtPct(x){ return (x < 0 ? "−" : "") + Math.abs(x).toFixed(x % 1 ? 1 : 0); }
   function runSim(){
@@ -354,9 +354,9 @@
     document.getElementById("r-st").innerHTML = fmtPct(Math.round(st)) + "<small>%</small>";
     document.getElementById("r-amt").innerHTML = Math.round(amt) + "<small> 萬</small>";
     var v = document.getElementById("simverdict");
-    if (st <= -28){
+    if (st <= -20){
       v.innerHTML = "<b>心理測試：</b>2008 重演時帳面剩 " + Math.round(amt) + " 萬（−" + Math.abs(Math.round(st)) + "%）。看著這個金額問自己：那天我會加碼、抱住、還是睡不著砍掉？<strong>撐不住的配置，期望報酬再高都領不到。</strong>";
-    } else if (st <= -20){
+    } else if (st <= -12){
       v.innerHTML = "<b>中間地帶：</b>2008 重演約剩 " + Math.round(amt) + " 萬——長期報酬與回檔的折衷帶，經典 60/40 就落在這裡。記得 2022 股債齊跌是這類配置的例外年。";
     } else {
       v.innerHTML = "<b>保守端：</b>回檔淺（剩 " + Math.round(amt) + " 萬），但 30 年終值也縮到 " + Math.round(fv) + " 萬。回 W2：太保守的配置，輸給的不是市場，是通膨。<strong>夠了就是夠了——但先確認真的夠。</strong>";

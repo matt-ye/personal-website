@@ -128,8 +128,8 @@ export const MAP = {
   '<small> 萬</small>': '<small></small>',
   '2008 重演（一年）': 'A repeat of 2008 (one year)',
   '帳面剩下': 'What is left on paper (NT$10k)',
-  '量級假設：期望報酬用股 7%／債 4%／現金 1.5%（講義量級中值）；「2008 重演」用股 −46%／債 +5%／現金 +1%（2008 年美股跌幅量級）。皆為歷史量級，非預測、非保證。':
-    'Assumptions: expected returns of 7% for equities, 4% for bonds and 1.5% for cash (the midpoints of the ranges in the notes); the "repeat of 2008" uses −46% for equities, +5% for bonds and +1% for cash (the order of magnitude of the 2008 US fall). All are historical magnitudes — not forecasts, not guarantees.',
+  '量級假設：期望報酬用股 7%／債 4%／現金 1.5%（講義量級中值）；「2008 重演」用股 −37%／債 +20%／現金 +1.4%（Damodaran 歷史報酬表的 2008 年實際報酬）。皆為歷史量級，非預測、非保證。':
+    'Assumptions: expected returns of 7% for equities, 4% for bonds and 1.5% for cash (the midpoints of the ranges in the notes); the "repeat of 2008" uses −37% for equities, +20% for bonds and +1.4% for cash (the actual 2008 returns in Damodaran’s historical returns table). All are historical magnitudes — not forecasts, not guarantees.',
   /* verdict 是 JS 現拼的句子，單位用 × NT$10k（見檔頭） */
   '<b>心理測試：</b>2008 重演時帳面剩':
     '<b>A psychological test:</b> a repeat of 2008 leaves you with',
@@ -149,8 +149,8 @@ export const MAP = {
   '兩個內建劇本的對照：': 'Compare the two built-in presets: ',
   '70/20/10 與 40/50/10 的期望報酬只差 0.9%':
     '70/20/10 and 40/50/10 differ by only 0.9% in expected return',
-  '（5.85% vs 4.95%）——但拉 30 年，100 萬的終值是 550 萬 vs 426 萬；反過來，2008 重演時一個 −31%、一個 −16%。':
-    ' (5.85% against 4.95%) — but stretch that over 30 years and NT$1 million ends at NT$5.5 million against NT$4.26 million. In the other direction, a repeat of 2008 costs one of them −31% and the other −16%. ',
+  '（5.85% vs 4.95%）——但拉 30 年，100 萬的終值是 550 萬 vs 426 萬；反過來，2008 重演時一個 −22%、一個 −5%。':
+    ' (5.85% against 4.95%) — but stretch that over 30 years and NT$1 million ends at NT$5.5 million against NT$4.26 million. In the other direction, a repeat of 2008 costs one of them −22% and the other −5%. ',
   '看著「帳面剩下」那格金額做決定，不要看百分比。':
     'Make the decision looking at the amount in the "what is left on paper" box, not at the percentage.',
 
@@ -357,8 +357,8 @@ export const MAP = {
   '「你不需要懂：買全球就是買『人類經濟繼續運轉』，比賭單一國家需要的知識更少，不是更多。」':
     '"You don\'t need to. Buying the world is buying \'the human economy keeps running\'. That takes less knowledge than betting on one country, not more."',
   '「債券利息那麼低幹嘛買」': '"Bond yields are so low — why bother?"',
-  '「它是鍋蓋不是火——2008 股票 −46% 時，它讓整鍋湯不會噴光，讓我們敢繼續煮。」':
-    '"It is the lid, not the flame. When equities fell 46% in 2008, it kept the whole pot from boiling over, and that is what let us keep cooking."',
+  '「它是鍋蓋不是火——2008 股票 −37% 時，它讓整鍋湯不會噴光，讓我們敢繼續煮。」':
+    '"It is the lid, not the flame. When equities fell 37% in 2008, it kept the whole pot from boiling over, and that is what let us keep cooking."',
 
   /* ── 區塊 ⑤ 檢核 ── */
   '區塊 ⑤ ／ 完成檢核': 'Block ⑤ / Completion checklist',
