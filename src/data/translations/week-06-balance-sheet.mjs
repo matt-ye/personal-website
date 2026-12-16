@@ -31,16 +31,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  '單元導航': 'Section navigation',
-  '切換深淺主題': 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q1 共同地基 · Week 06':
     'Family Investing Course · Q1 Common Ground · Week 06',
@@ -378,9 +368,6 @@ export const MAP = {
     ' — back in week 4 you found that profit ≠ more cash. Next week the third statement finishes the story: the three activities (operating, investing, financing), free cash flow, and why the cash flow statement is called the most honest of the three.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：損益表深讀': 'Last week: reading the income statement closely',
-  '專欄文章': 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

@@ -34,16 +34,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  '單元導航': 'Section navigation',
-  '切換深淺主題': 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q2 投資人季 · Week 14':
     'Family Investing Course · Q2 The Investor · Week 14',
@@ -390,9 +380,6 @@ export const MAP = {
     ' — this week was how much to put where; next week is the maths behind it: why diversification is the only free lunch in investing, and how correlation makes the volatility of 1 + 1 come out less than 2.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：Q1 Capstone': 'Previous week: the Q1 capstone',
-  '專欄文章': 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

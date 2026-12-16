@@ -1,193 +1,82 @@
-<!-- 由 scripts/extract-course-weeks.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
-<style is:global>
-:root, :root[data-theme="light"]{
-    --paper:#F7F6F2; --card:#FFFFFF; --ink:#1A2620; --ink-2:#4A5A52; --ink-3:#7A867F;
-    --pine:#17573F; --pine-soft:#E3EDE7; --coin:#8F6A1B; --coin-soft:#F4ECDA;
-    --line:#DCE2DC; --line-soft:#E9EDE8;
-    --keep:#1F8A5F; --toll:#B4552D; --on-pine:#FFFFFF; --warn:#B4552D;
-    --ok:#1F7A4D; --shadow:0 1px 2px rgba(23,38,31,.05),0 8px 28px -12px rgba(23,38,31,.14);
-  }
-  :root[data-theme="dark"]{
-    --paper:#101713; --card:#17211B; --ink:#E7ECE7; --ink-2:#A9B6AD; --ink-3:#76837B;
-    --pine:#7FC0A4; --pine-soft:#1B2C24; --coin:#D0A544; --coin-soft:#2A2415;
-    --line:#28332B; --line-soft:#1F2922;
-    --keep:#35A878; --toll:#E08054; --on-pine:#0D1410; --warn:#E08054;
-    --ok:#4CAF7D; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -12px rgba(0,0,0,.5);
-  }
-  *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
-  body{background:var(--paper); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased}
-  .num, .fx{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums }
+<!-- 由 scripts/extract-course-weeks.mjs 從 public/ 的手刻頁轉出；#342 起改用教材版型，頁首與導覽由 CourseWeekLayout 產生。 -->
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker">給家人的投資課 · Q1 共同地基 · Week 10</p>
+  <h1 class="pt-title">台股交易制度與成本</h1>
+  <p class="pt-lede">前九週學「分析什麼」，本週學「在哪裡買、付多少過路費」。</p>
+  <ul class="pt-tags">
+    <li class="pt-tag">⏱ 預估 3–5 小時</li>
+    <li class="pt-tag">前置：無（獨立單元）</li>
+    <li class="pt-tag">52 週 · 第 10 週</li>
+  </ul>
+</header>
+<!--/pt:head-->
 
-  #topnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-  #progress{height:2px;background:var(--pine);width:0%;transition:width .1s linear}
-  .navrow{max-width:52rem;margin:0 auto;padding:.55rem 1.2rem;display:flex;gap:.35rem;align-items:center;overflow-x:auto}
-  .navrow .back{font-size:.8rem;color:var(--ink-3);text-decoration:none;white-space:nowrap;margin-right:.3rem}
-  .navrow .back:hover{color:var(--pine)}
-  .navrow .brand{font-weight:900;font-size:.8rem;color:var(--pine);letter-spacing:.08em;white-space:nowrap;margin-right:.4rem}
-  .navrow a.sec{font-size:.8rem;color:var(--ink-2);text-decoration:none;padding:.28rem .7rem;border-radius:99px;white-space:nowrap}
-  .navrow a.sec:hover{background:var(--pine-soft);color:var(--pine)}
-  .navrow a:focus-visible,#themeToggle:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
-  #themeToggle{margin-left:auto;flex:none;font:inherit;font-size:.85rem;line-height:1;cursor:pointer;background:none;border:1px solid var(--line);border-radius:99px;padding:.32rem .6rem;color:var(--ink-2)}
-  #themeToggle:hover{border-color:var(--pine);color:var(--pine)}
-
-  main{max-width:52rem;margin:0 auto;padding:0 1.2rem 5rem}
-  .prose{max-width:40rem}
-  section{padding-top:1rem}
-  h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;line-height:1.3;letter-spacing:.01em;text-wrap:balance}
-  h2{font-size:1.35rem;font-weight:900;margin:3.2rem 0 1rem;letter-spacing:.02em}
-  h3{font-size:1.05rem;font-weight:700;margin:2.2rem 0 .7rem}
-  p{margin:.8rem 0;color:var(--ink)}
-  strong{font-weight:700}
-  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--coin);text-transform:uppercase}
-  .blocknum{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--pine)}
-  .blocknum::before{content:"";width:1.6rem;height:1px;background:var(--pine)}
-  .lead{color:var(--ink-2)}
-  .muted{color:var(--ink-3);font-size:.85rem}
-
-  header.unit{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line)}
-  .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
-  .chip{font-size:.75rem;padding:.22rem .7rem;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);background:var(--card)}
-  .chip a{color:var(--pine);text-decoration:none}.chip a:hover{text-decoration:underline}
-  .position{margin-top:1.3rem;padding:.9rem 1.1rem;background:var(--pine-soft);border-radius:10px;font-size:.92rem;color:var(--ink-2);border-left:3px solid var(--pine)}
-  .position b{color:var(--pine)}
-  .recall{margin-top:.8rem;padding:.7rem 1.1rem;background:var(--coin-soft);border-radius:10px;font-size:.88rem;color:var(--ink-2)}
-  .recall b{color:var(--coin)}
-  .notice{margin-top:.8rem;padding:.7rem 1.1rem;border:1px dashed var(--line);border-radius:10px;font-size:.85rem;color:var(--ink-3)}
-
-  .hero{margin:2.2rem 0 0;padding:1.6rem 1.5rem 1.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .hero .q{font-size:1.12rem;font-weight:700;line-height:1.7;text-wrap:balance}
-  .guessrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .3rem}
-  .guessrow button{font:inherit;font-size:.9rem;padding:.5rem 1rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-  .guessrow button:hover{border-color:var(--pine);color:var(--pine)}
-  .guessrow button.picked{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  #reveal{display:none;margin-top:1.2rem;border-top:1px dashed var(--line);padding-top:1.1rem}
-  #reveal.show{display:block}
-  .bignum{font-size:clamp(2rem,6.5vw,2.9rem);font-weight:800;color:var(--toll);letter-spacing:-.01em;line-height:1.2}
-  .bignum small{font-size:45%;font-weight:700;color:var(--ink-2)}
-  #verdict{margin-top:.8rem;font-size:.95rem;color:var(--ink-2)}
-
+<!--pt:main-->
+<div class="crs">
+<style>
+  .crs .fx{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+  .crs .bignum{font-size:clamp(2rem,6.5vw,2.9rem);font-weight:700;color:var(--toll);line-height:1.2}
+  .crs .bignum small{font-size:45%;font-weight:700;color:var(--ink-2)}
   /* 委託單旅程 */
-  .chain{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-  .chain ol{list-style:none;padding:0;margin:0;counter-reset:c}
-  .chain li{position:relative;padding:.5rem 0 .5rem 2.2rem;font-size:.92rem;color:var(--ink);border-left:2px solid var(--line);margin-left:.6rem}
-  .chain li:last-child{border-left-color:transparent}
-  .chain li::before{counter-increment:c;content:counter(c);position:absolute;left:-.85rem;top:.5rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--pine-soft);color:var(--pine);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace}
-  .chain li b{color:var(--pine)}
-  .chain li .who{font-size:.78rem;color:var(--ink-3);display:block}
-
+  .crs .chain{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto}
+  .crs .chain ol{list-style:none;padding:0;margin:0;counter-reset:c}
+  .crs .chain li{position:relative;padding:.5rem 0 .5rem 2.2rem;font-size:.92rem;color:var(--ink);border-left:2px solid var(--line);margin-left:.6rem}
+  .crs .chain li:last-child{border-left-color:transparent}
+  .crs .chain li::before{counter-increment:c;content:counter(c);position:absolute;left:-.85rem;top:.5rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--pine-soft);color:var(--pine);font-weight:700;font-size:.8125rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono)}
+  .crs .chain li b{color:var(--pine)}
+  .crs .chain li .who{font-size:.8125rem;color:var(--ink-3);display:block}
   /* 過路費計算機 */
-  .calc{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .calc h3{margin-top:0}
-  .segbtns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}
-  .segbtns button{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2)}
-  .segbtns button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem 1.6rem;margin:.6rem 0 .4rem}
-  .sl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2);font-weight:700}
-  .sl label output{color:var(--pine);font-weight:800;font-family:ui-monospace,Menlo,monospace}
-  .sl input[type=range]{width:100%;accent-color:var(--pine);margin-top:.3rem}
-  .readout{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line)}
-  .readout .item{font-size:.8rem;color:var(--ink-2)}
-  .readout .item b{display:block;font-size:1.25rem;font-weight:800;color:var(--ink)}
-  .readout .item.toll b{color:var(--toll)} .readout .item.keep b{color:var(--keep)}
-  .duel{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
-  .dcard{flex:1;min-width:170px;padding:1rem 1.1rem;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-align:center}
-  .dcard .dl{font-size:.8rem;color:var(--ink-2);font-weight:700}
-  .dcard .dv{font-size:1.55rem;font-weight:800;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;margin:.15rem 0}
-  .dcard.you .dv{color:var(--toll)} .dcard.idle .dv{color:var(--keep)}
-  .dcard .ds{font-size:.78rem;color:var(--ink-3)}
-  .calert{margin-top:.9rem;padding:.7rem 1rem;border-radius:9px;font-size:.9rem;background:color-mix(in srgb,var(--toll) 12%,transparent)}
-  .calert b{color:var(--toll)}
-  .cnote{margin-top:.7rem;font-size:.8rem;color:var(--ink-3);text-align:center}
-
-  .tablewrap{overflow-x:auto;margin:1.1rem 0}
-  table.data{border-collapse:collapse;width:100%;font-size:.9rem}
-  table.data th{font-size:.78rem;font-weight:700;letter-spacing:.05em;color:var(--ink-3);text-align:left;padding:.45rem .7rem;border-bottom:1.5px solid var(--line)}
-  table.data td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
-  table.data td.f{font-weight:700}
-  table.data td.n{text-align:right;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-  table.data tr:last-child td{border-bottom:none}
+  .crs .calc{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .calc h3{margin-top:0}
+  .crs .segbtns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}
+  .crs .segbtns button{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+  .crs .segbtns button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+  .crs .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem 1.6rem;margin:.6rem 0 .4rem}
+  .crs .sl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2);font-weight:700}
+  .crs .sl label output{color:var(--pine);font-weight:700;font-family:var(--font-mono)}
+  .crs .sl input[type=range]{width:100%;accent-color:var(--pine);margin-top:.3rem}
+  .crs .readout{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line)}
+  .crs .readout .item{font-size:.8125rem;color:var(--ink-2)}
+  .crs .readout .item b{display:block;font-size:1.25rem;font-weight:700;color:var(--ink)}
+  .crs .readout .item.toll b{color:var(--toll)}
+  .crs .readout .item.keep b{color:var(--keep)}
+  .crs .duel{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+  .crs .dcard{flex:1;min-width:170px;padding:1rem 1.1rem;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);text-align:center}
+  .crs .dcard .dl{font-size:.8125rem;color:var(--ink-2);font-weight:700}
+  .crs .dcard .dv{font-size:1.55rem;font-weight:700;font-family:var(--font-mono);font-variant-numeric:tabular-nums;margin:.15rem 0}
+  .crs .dcard.you .dv{color:var(--toll)}
+  .crs .dcard.idle .dv{color:var(--keep)}
+  .crs .dcard .ds{font-size:.8125rem;color:var(--ink-3)}
+  .crs .calert{margin-top:.9rem;padding:.7rem 1rem;border-radius:var(--radius);font-size:.9rem;background:color-mix(in srgb,var(--toll) 12%,transparent)}
+  .crs .calert b{color:var(--toll)}
+  .crs .cnote{margin-top:.7rem;font-size:.8125rem;color:var(--ink-3);text-align:center}
+  .crs table.data td.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
   /* 五檔對照 */
-  .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.1rem 0}
-  .book{padding:1rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .book .bt{font-weight:800;font-size:.92rem;margin-bottom:.4rem}
-  .book table{border-collapse:collapse;width:100%;font-size:.82rem;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-  .book th{font-size:.7rem;color:var(--ink-3);font-weight:700;text-align:right;padding:.2rem .4rem;border-bottom:1px solid var(--line)}
-  .book td{text-align:right;padding:.22rem .4rem;border-bottom:1px solid var(--line-soft)}
-  .book td.bid{color:var(--keep);font-weight:700} .book td.ask{color:var(--toll);font-weight:700}
-  .book tr:last-child td{border-bottom:none}
-  .book .bx{font-size:.8rem;color:var(--ink-2);margin-top:.4rem}
-
-  .example{margin:1.3rem 0;padding:1.1rem 1.3rem;background:var(--coin-soft);border-radius:12px}
-  .example .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--coin)}
-  .example p{margin:.5rem 0 0}
-  .myth{margin:1rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .myth .say{font-weight:700}.myth .say::before{content:"✕ ";color:var(--warn);font-weight:900}
-  .myth p{margin:.4rem 0 0;font-size:.95rem;color:var(--ink-2)}
-  .readitem{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-  .readitem:last-child{border-bottom:none}
-  .readitem .t{font-size:.72rem;font-weight:800;color:var(--coin);white-space:nowrap;letter-spacing:.06em}
-  .readitem .body b{font-weight:700}.readitem .body p{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-2)}
-  a.srclink{color:var(--pine);text-decoration:none}a.srclink:hover{text-decoration:underline}
-  .script{margin:1.1rem 0;padding:1.1rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .script .who{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--pine)}
-  .script p{margin:.45rem 0 0;font-size:.97rem}.script p.aside{font-size:.85rem;color:var(--ink-3)}
-  .qa{margin:.8rem 0 0;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem}.qa b{color:var(--coin)}
-
-  ol.tasks{padding-left:1.3rem}ol.tasks li{margin:.55rem 0}
-  .verify{background:var(--pine-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0;font-size:.95rem}.verify b{color:var(--pine)}
-  .checks{list-style:none;padding:0;margin:1rem 0}
-  .checks li{margin:.3rem 0}
-  .checks label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .8rem;border-radius:10px;cursor:pointer;font-size:.95rem}
-  .checks label:hover{background:var(--pine-soft)}
-  .checks input{margin-top:.35rem;accent-color:var(--pine);width:1.05rem;height:1.05rem;flex:none}
-  .checks input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
-  #checkdone{font-size:.85rem;color:var(--ok);font-weight:700;min-height:1.4em}
-  details.bonus{margin:1.2rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  details.bonus summary{cursor:pointer;font-weight:700}
-  details.bonus .ans{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.93rem}
-  details.bonus .ans p{margin:.5rem 0}
-  .qalabel{margin:1.3rem 0 .5rem;font-size:.92rem;font-weight:700;color:var(--ink-2)}
-  .qagroup details.bonus{margin:.5rem 0}
-  .qagroup summary b{color:var(--coin);margin-right:.25rem}
-
-  footer.unit{margin-top:4rem;padding:1.4rem 1.5rem;background:var(--pine-soft);border-radius:14px;font-size:.95rem;color:var(--ink-2)}
-  footer.unit b{color:var(--pine)}
-  footer.site{max-width:52rem;margin:0 auto;padding:0 1.2rem 3rem;font-size:.82rem;color:var(--ink-3)}
-  footer.site a{color:var(--pine);text-decoration:none}footer.site a:hover{text-decoration:underline}
+  .crs .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.1rem 0}
+  .crs .book{padding:1rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .book .bt{font-weight:700;font-size:.92rem;margin-bottom:.4rem}
+  .crs .book table{border-collapse:collapse;width:100%;font-size:.82rem;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+  .crs .book th{font-size:.8125rem;color:var(--ink-3);font-weight:700;text-align:right;padding:.2rem .4rem;border-bottom:1px solid var(--line)}
+  .crs .book td{text-align:right;padding:.22rem .4rem;border-bottom:1px solid var(--line-soft)}
+  .crs .book td.bid{color:var(--keep);font-weight:700}
+  .crs .book td.ask{color:var(--toll);font-weight:700}
+  .crs .book tr:last-child td{border-bottom:none}
+  .crs .book .bx{font-size:.8125rem;color:var(--ink-2);margin-top:.4rem}
 </style>
-
-<nav id="topnav" aria-label="單元導航">
-  <div id="progress"></div>
-  <div class="navrow">
-    <a class="back" href="/projects/family-investing-course/">← 課程首頁</a>
-    <span class="brand">WEEK 10</span>
-    <a class="sec" href="#lecture">① 講義</a><a class="sec" href="#reading">② 導讀</a><a class="sec" href="#practice">③ 練習</a><a class="sec" href="#family">④ 分享</a><a class="sec" href="#checklist">⑤ 檢核</a>
-    <button id="themeToggle" aria-label="切換深淺主題">◐</button>
-  </div>
-</nav>
-
-<div>
-<header class="unit">
-  <p class="eyebrow">給家人的投資課 · Q1 共同地基 · Week 10</p>
-  <h1>台股交易制度與成本</h1>
-  <p class="lead" style="margin-top:.5rem">前九週學「分析什麼」，本週學「在哪裡買、付多少過路費」。</p>
-  <div class="meta">
-    <span class="chip">⏱ 預估 3–5 小時</span><span class="chip">前置：無（獨立單元）</span><span class="chip">52 週 · 第 10 週</span>
-  </div>
-  <div class="position">
+<div class="pt-callout">
     <b>本週在三個角色中的定位：</b>交易成本是投資人唯一 100% 確定的負報酬（Q2 指數化投資的核心論據）、操盤手的執行基本功（Q3）、財務長理解自家股票流動性的背景知識（Q4 IR）。
   </div>
-  <div class="recall">
+<div class="pt-callout">
     <b>開始前 10 分鐘：</b>回顧上週分享「果汁機」時對方卡住的點——「加水的果汁停電就露餡」有沒有講通。先用自己的話再講一次。
   </div>
-  <div class="notice">⚠️ 本週的費率與制度為通則整理，實際以證交所、金管會與券商公告為準（文中已標查證點）。</div>
-</header>
+<div class="pt-callout">
+    ⚠️ 本週的費率與制度為通則整理，實際以證交所、金管會與券商公告為準（文中已標查證點）。
+  </div>
 
 <!-- Hero 猜謎 -->
 <div class="hero" id="hero">
-  <p class="eyebrow" style="color:var(--pine)">開始之前，先猜一題</p>
+  <p class="eyebrow">開始之前，先猜一題</p>
   <p class="q">用 50 萬買一檔股票、之後賣掉（一趟來回）——政府和券商總共抽你多少錢？（無手續費折扣）</p>
   <div class="guessrow" id="guesses" role="group" aria-label="猜一個答案">
     <button data-g="a">幾十元</button>
@@ -203,9 +92,9 @@
 
 <!-- ① 講義 -->
 <section id="lecture">
-  <p class="blocknum" style="margin-top:2.6rem">區塊 ① ／ 講義 · 約 2 小時</p>
+  <p class="blocknum">區塊 ① ／ 講義 · 約 2 小時</p>
 
-  <div class="prose">
+  <div>
   <h2>1. 一筆委託單的旅程</h2>
   <p>你按下「買進」之後發生的事：</p>
   </div>
@@ -218,7 +107,7 @@
       <li><b>銀行</b><span class="who">T+2 交割扣款</span></li>
     </ol>
   </div>
-  <div class="prose">
+  <div>
   <p><strong>T+2 交割</strong>：今天成交，<strong>兩個營業日後</strong>銀行帳戶才實際扣款／入帳。買股票當下帳戶可以沒錢，T+2 早上補足即可——但補不足就是<strong>違約交割</strong>，信用紀錄嚴重受損（新手最常見的事故，分享環節必講）。</p>
 
   <h2>2. 台股撮合制度的重點規則</h2>
@@ -235,7 +124,7 @@
       </tbody>
     </table>
   </div>
-  <div class="prose">
+  <div>
   <p class="muted">美股對照（建立座標系）：做市商持續報價、無漲跌幅限制（改用熔斷）、可買 1 股、交割 T+1——台股的漲跌停與集合競價，美股都沒有，策略移植前要注意制度差異。</p>
 
   <h2>3. 交易成本全表：顯性的部分</h2>
@@ -294,7 +183,7 @@
     <p class="cnote">假設兩者拿到同樣的市場報酬 7%/年——現實中頻繁進出還要另付滑價與選時錯誤，這裡只算確定的過路費。</p>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>4. 隱性成本：買賣價差與滑價</h2>
   <p><strong>買賣價差</strong>：最佳買價 99.9 vs 最佳賣價 100.1——你用市價單買進的瞬間就付了價差的一半。大型股價差約 0.1–0.2%，冷門股與零股可能 1% 以上。<strong>滑價</strong>：你想的價格 vs 實際成交價的差——單量大於掛單簿深度時，會「吃穿」好幾檔價位。</p>
   <p><strong>市價單 vs 限價單</strong>：市價單保證成交、不保證價格；限價單保證價格、不保證成交。<strong>平時用限價單是基本紀律</strong>（尤其開盤、收盤與冷門股）。</p>
@@ -327,7 +216,7 @@
     </div>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>5. 除權息機制（概念版）</h2>
   <p><strong>除息</strong>：發 2 元現金股利 → 除息日股價自動減 2 元。<strong>股利不是天上掉的錢</strong>，是把公司的錢搬到你口袋、股價同步扣掉。<strong>填息</strong>：除息後股價漲回原位才算真正賺到——填不填息取決於公司體質，不是股利率高低。台灣的「高殖利率」文化盛行，判讀時永遠回到：<strong>總報酬 ＝ 價差 ＋ 股利</strong>，兩者合著看。（稅務留給 Q4。）</p>
 
@@ -340,8 +229,8 @@
 
 <!-- ② 導讀 -->
 <section id="reading">
-  <p class="blocknum" style="margin-top:3rem">區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插</p>
+  <div>
   <h2>讀什麼、抓什麼</h2>
   <div class="readitem">
     <span class="t num">50 分</span>
@@ -368,8 +257,8 @@
 
 <!-- ③ 練習 -->
 <section id="practice">
-  <p class="blocknum" style="margin-top:3rem">區塊 ③ ／ 練習 · 約 1 小時</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ③ ／ 練習 · 約 1 小時</p>
+  <div>
   <h2>算清楚自己的過路費</h2>
   <h3>任務 A｜個人成本卡（30 分鐘）</h3>
   <ol class="tasks">
@@ -408,10 +297,10 @@
 
 <!-- ④ 分享 -->
 <section id="family">
-  <p class="blocknum" style="margin-top:3rem">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
+  <div>
   <h2>高速公路的過路費</h2>
-  <p class="muted" style="margin-top:-.3rem">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
+  <p class="muted">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
   <div class="script">
     <p class="who">開場（過路費）</p>
     <p>「買賣一次股票，你猜政府和券商總共抽多少？」（揭曉：50 萬來回約 2,400–2,900 元。）「感覺是小錢？那如果一年進出五次、連續二十年呢？」（打開上面的計算機拉給對方看：<strong>光過路費就吃掉超過三分之一的最終獲利</strong>——對方通常會「蛤」一聲，這一聲就是教學成功。）</p>
@@ -434,8 +323,8 @@
 
 <!-- ⑤ 檢核 -->
 <section id="checklist">
-  <p class="blocknum" style="margin-top:3rem">區塊 ⑤ ／ 完成檢核</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ⑤ ／ 完成檢核</p>
+  <div>
   <h2>本週完成的定義</h2>
   <ul class="checks" data-key="w10-final">
     <li><label><input type="checkbox"><span>能畫出委託單旅程（券商→交易所→集保／交割）</span></label></li>
@@ -446,32 +335,16 @@
   </ul>
   <p id="checkdone" aria-live="polite"></p>
   </div>
-  <footer class="unit">
+  <div class="pt-callout crs-next">
     <b>下週預告 · Week 11：總經指標判讀</b>——公司分析完、交易也懂了，接下來把鏡頭拉遠：GDP、CPI、利率、PMI 這些新聞天天講的數字，到底該怎麼讀、哪些對投資真的有用。你會建立自己的「每月總經儀表板」。
-  </footer>
+  </div>
+</section>
+<p class="pt-disclaimer">本頁為個人學習教材，非投資建議。© Matt Ye</p>
 </div>
-
-<footer class="site">
-  <a href="/projects/family-investing-course/">← 給家人的投資課</a> ·
-  <a href="/projects/family-investing-course/week-09-dupont-ratios/">上一週：比率體系與杜邦五因子</a> ·
-  <a href="/writing/">專欄文章</a> ·
-  本頁為個人學習教材，非投資建議。© Matt Ye
-</footer>
 
 <script>
 (function(){
   "use strict";
-  document.getElementById("themeToggle").addEventListener("click", function(){
-    var html = document.documentElement;
-    var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch(e){}
-  });
-  var prog = document.getElementById("progress");
-  addEventListener("scroll", function(){
-    var h = document.documentElement;
-    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  }, {passive:true});
 
   /* ---------- Hero ---------- */
   var reveal = document.getElementById("reveal"), verdict = document.getElementById("verdict");
@@ -549,3 +422,4 @@
   });
 })();
 </script>
+<!--/pt:main-->

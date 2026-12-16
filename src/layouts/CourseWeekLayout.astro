@@ -1,52 +1,53 @@
 ---
 /*
- * 給家人的投資課——26 個週次頁的共用版型。
+ * 給家人的投資課：27 個週次頁的共用版型（#342 起改用「教材」版型）。
  *
- * 這些頁刻意不走 BaseLayout：它們是自包含的教材頁，有自己的單元導航、
- * 進度條與主題切換，不需要站台的 header／footer。所以這個版型只負責 <head>。
- *
- * 遷移前每一頁都自己帶一份完整的 head（title／description／og ×8／
- * twitter ×4／canonical／JSON-LD），改一個 meta 標籤要動 26 個檔案。
- * 現在 meta 從 src/data/courseWeekMeta.ts 來，這裡是唯一的產生點。
+ * 站台頁首頁尾、麵包屑、深淺色與語言切換來自 TemplateShell／BaseLayout，
+ * 側邊目錄、進度、上一課／下一課來自 CourseBody，這裡只負責把這門課的
+ * 資料接上去。內文共用樣式在 styles/course-weeks.css。
  *
  * ⚠ title / ogTitle 與 description / ogDescription 是四個不同的欄位，
  *   不是同一份文案的兩種長度：前者給 SERP（帶站名後綴、開頭有脈絡），
  *   後者給社群卡片（不帶站名、直接講重點）。互相推導會損失資訊。
+ *
+ * Slots：head＝標題區（片段的 pt:head 段）；default＝內文（pt:main 段）
  */
 import type { CourseWeekMeta } from '../data/courseWeekMeta';
+import type { TocItem } from '../components/page-templates/CourseBody.astro';
+import type { RelatedLink } from './TemplateShell.astro';
+import TemplateShell from './TemplateShell.astro';
+import CourseBody from '../components/page-templates/CourseBody.astro';
+import { familyInvestingCourseUnits } from '../data/familyInvestingCourse';
+import { localeHref } from '../lib/i18n';
+import '../styles/course-weeks.css';
 
 interface Props {
   meta: CourseWeekMeta;
+  toc: TocItem[];
+  related?: RelatedLink[];
 }
 
-import SiteStrip from '../components/SiteStrip.astro';
-
-const { meta } = Astro.props;
+const { meta, toc, related = [] } = Astro.props;
 const isEn = Astro.currentLocale === 'en';
+const locale = isEn ? 'en' : undefined;
 
 const SITE = 'https://mattye.dev';
-const zhPath = `/projects/family-investing-course/${meta.slug}/`;
-const zhUrl = `${SITE}${zhPath}`;
-const enUrl = `${SITE}/en${zhPath}`;
-const canonical = isEn ? enUrl : zhUrl;
+const canonical = `${SITE}${isEn ? '/en' : ''}/projects/family-investing-course/${meta.slug}/`;
 const ogImage = `${SITE}/og-logo.png`;
 
-/* 有填英文 meta 才算「這週有英文版」——判準與 StaticPageLayout 一致，
-   能從 meta 推導的就不另外維護清單。 */
-const hasEn = Boolean(meta.titleEn && meta.descriptionEn);
 const title = isEn ? (meta.titleEn ?? meta.title) : meta.title;
 const description = isEn ? (meta.descriptionEn ?? meta.description) : meta.description;
 const ogTitle = isEn ? (meta.ogTitleEn ?? meta.ogTitle) : meta.ogTitle;
 const ogDescription = isEn ? (meta.ogDescriptionEn ?? meta.ogDescription) : meta.ogDescription;
 
-/* hreflang 只在兩版都存在時輸出——指向不存在的網址比不輸出更糟 */
-const alternates = hasEn
-  ? [
-      { hreflang: 'zh-TW', href: zhUrl },
-      { hreflang: 'en', href: enUrl },
-      { hreflang: 'x-default', href: zhUrl },
-    ]
-  : [];
+/* 這門課規劃 52 週，目前發布到第幾週由 familyInvestingCourseUnits 決定 */
+const TOTAL_WEEKS = 52;
+const units = familyInvestingCourseUnits;
+const i = units.findIndex((u) => u.slug === meta.slug);
+if (i < 0) throw new Error(`familyInvestingCourseUnits 沒有 ${meta.slug}，進度與上一課／下一課無從產生`);
+const unitTitle = (u: (typeof units)[number]) => (isEn ? u.titleEn : u.title);
+const link = (u?: (typeof units)[number]) =>
+  u && { title: unitTitle(u), href: localeHref(u.url!, locale) };
 
 /* JSON-LD 預設沿用 og:*；只有極少數頁面另外寫過不同的文案，那時才會有
    ldHeadline / ldDescription（萃取時自動偵測並記錄）。 */
@@ -70,102 +71,31 @@ const articleLd = {
 };
 ---
 
-<!doctype html>
-<html lang={isEn ? 'en' : 'zh-TW'}>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content={description} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <meta name="author" content="Ching-Wei Ye" />
-    <link rel="canonical" href={canonical} />
+<TemplateShell
+  title={unitTitle(units[i])}
+  documentTitle={title}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  header={false}
+  description={description}
+  image="/og-logo.png"
+  width="wide"
+  ogType="article"
+  breadcrumbs={[
+    { label: isEn ? 'Home' : '首頁', href: localeHref('/', locale) },
+    { label: isEn ? 'Side Projects' : '個人專案', href: localeHref('/projects/', locale) },
+    { label: isEn ? 'Family Investing Course' : '給家人的投資課', href: localeHref('/projects/family-investing-course/', locale) },
+    { label: unitTitle(units[i]) },
+  ]}
+  related={related}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
 
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content={ogTitle} />
-    <meta property="og:description" content={ogDescription} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={isEn ? 'Matt Ye' : '葉淨維 Matt Ye'} />
-    <meta property="og:locale" content={isEn ? 'en_US' : 'zh_TW'} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={ogTitle} />
-    <meta name="twitter:description" content={ogDescription} />
-    <meta name="twitter:image" content={ogImage} />
-
-    {/* 與主站同步主題（同一個 localStorage key），避免閃色。
-        is:inline 是必要的：這段必須在渲染前同步執行，不能被 Astro 打包成
-        模組後才載入——那會晚一拍，使用者會看到一次閃白。 */}
-    <script is:inline>
-      (function () {
-        var saved = null;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch (e) {}
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-      })();
-    </script>
-
-    <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-
-    {/* Google Analytics 4——與 BaseLayout 同一組設定。
-        遷移前這些頁沒有 GA，靠 astro.config 的 inject-ga-static-html 在建置後
-        用字串手術補上。現在頁面由 Astro 產生，直接放在這裡。 */}
-    <!-- Google Analytics 4 — 外部腳本延到 load 之後才注入（理由見 BaseLayout.astro）。
-         下面的 shim 維持 eager，載入前的 gtag() 呼叫會排進 dataLayer 不會掉。 -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-1RKL72DPPW');
-
-      (function () {
-        function loadGA() {
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1RKL72DPPW';
-          document.head.appendChild(s);
-        }
-        function scheduleGA() {
-          // rIC 不是每個瀏覽器都有（Safari 16.4 以前沒有）——沒有就直接載，退回原本的 load 時機
-          if (typeof requestIdleCallback === 'function') requestIdleCallback(loadGA, { timeout: 2000 });
-          else loadGA();
-        }
-        if (document.readyState === 'complete') scheduleGA();
-        else addEventListener('load', scheduleGA, { once: true });
-      })();
-    </script>
-  </head>
-  <body>
-    {/* JSON-LD 宣告這些頁是 Article，但 DOM 裡沒有任何 <article>——
-        機器讀到的結構與宣告對不起來（YAEO 的 L2-NO-ARTICLE-TAG，26 週中英共 76 頁）。
-
-        包一層而不是改片段：26 個片段是從手刻頁原樣搬過來的，逐個改等於
-        26 次機會把內容改壞；在 layout 包一層是一個地方、零內容變動。
-
-        ⚠ 安全性查過：片段的 <style> 裡沒有任何 `body > x` 直接子選擇器
-        （grep 到的 `body>` 全是 `</tbody>` 的尾巴），所以多一層容器不會讓
-        既有樣式失配。日後若有人在片段裡加 body 直接子選擇器，會在這裡壞掉。 */}
-    {/* ⚠ <main> 必須包在 <article> 外面，不能反過來——HTML 規範明訂
-        main 不得是 article／aside／header／footer／nav 的後代。
-        原本 <main> 藏在各片段裡，變成 <article><main> 的無效巢狀（36 個片段全中），
-        且有 5 個片段根本沒有 main，那 10 頁（×中英）完全沒有地標。
-        現在地標統一由 layout 給，片段裡原本的 <main> 已改成同屬性的 <div>，
-        巢狀深度不變，既有樣式不受影響。 */}
-    <main>
-      <article>
-        <slot />
-      </article>
-    </main>
-    {/* 週次頁彼此交叉連結，也連到 /writing/，但沒有首頁與 /projects/ 的出口。
-        這裡無條件加——26 頁的結構一致，不需要像 StaticPageLayout 那樣逐頁判斷。 */}
-    <SiteStrip />
-  </body>
-</html>
+  {/* JSON-LD 宣告 Article，內容就要包在 <article> 裡 */}
+  <article>
+    <slot name="head" />
+    <CourseBody toc={toc} unit={{ n: i + 1, total: TOTAL_WEEKS }} prev={link(units[i - 1])} next={link(units[i + 1])} lang={isEn ? 'en' : 'zh'}>
+      <slot />
+    </CourseBody>
+  </article>
+</TemplateShell>

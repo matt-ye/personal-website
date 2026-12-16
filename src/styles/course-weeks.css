@@ -1,0 +1,170 @@
+/* =====================================================================
+   給家人的投資課：27 個週次頁內文的共用樣式
+   ---------------------------------------------------------------------
+   只被 layouts/CourseWeekLayout.astro 引入，規則一律收在 .crs 裡。
+   各週片段自己的 <style> 只留那一週獨有的互動元件，並且排在這份後面，
+   所以同名規則以片段為準。
+
+   下面的變數是各週片段沿用的舊名稱，這裡對應到站台色票，
+   深淺色就跟著 data-theme 走。片段的 JavaScript 會從 :root 讀其中幾個
+   來畫圖，所以放在 :root，不放在 .crs。
+   ===================================================================== */
+:root {
+  --paper: var(--color-bg);
+  --card: var(--color-surface);
+  --ink: var(--color-text);
+  --ink-2: var(--color-neutral);
+  --ink-3: var(--color-text-muted);
+  --line: var(--color-border);
+  --line-soft: var(--color-border);
+  --pine: var(--color-accent);
+  --pine-soft: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));
+  --on-pine: var(--color-accent-fg);
+  --coin: var(--color-warn);
+  --coin-soft: color-mix(in srgb, var(--color-warn) 10%, var(--color-bg));
+
+  /* 互動圖表的語意色：第一組數列藍、第二組數列琥珀；好＝綠、壞＝紅 */
+  --d-fv: var(--color-accent);
+  --d-pv: var(--color-warn);
+  --chart: var(--color-accent);
+  --chart2: var(--color-warn);
+  --cool: var(--color-accent);
+  --equity: var(--color-accent);
+  --nonop: var(--color-accent);
+  --tax: var(--color-accent);
+  --lead: var(--color-accent);
+  --base: var(--color-accent);
+  --liab: var(--color-warn);
+  --freeliab: var(--color-warn);
+  --up: var(--color-good);
+  --ok: var(--color-good);
+  --plus: var(--color-good);
+  --asset: var(--color-good);
+  --keep: var(--color-good);
+  --biz: var(--color-good);
+  --safe: var(--color-good);
+  --down: var(--color-danger);
+  --warn: var(--color-danger);
+  --debt: var(--color-danger);
+  --flag: var(--color-danger);
+  --minus: var(--color-danger);
+  --lev: var(--color-danger);
+  --toll: var(--color-danger);
+  --take: var(--color-danger);
+}
+
+.crs { --small: 0.875rem; --tiny: 0.8125rem; }
+.crs *, .crs *::before, .crs *::after { box-sizing: border-box; }
+.crs p { margin: 1rem 0; }
+.crs div[class] > p:last-child { margin-bottom: 0; }
+.crs .muted { color: var(--ink-3); font-size: var(--small); }
+.crs .num { font-variant-numeric: tabular-nums; }
+.crs sup, .crs sub { line-height: 0; }
+
+/* 區塊標示（區塊 ① ／ 講義 · 約 2 小時） */
+.crs .blocknum { margin: 3.5rem 0 0; font-size: var(--small); color: var(--ink-3); }
+.crs .blocknum + div > h2:first-child,
+.crs .blocknum + h2 { margin-top: 0.25rem; }
+.crs h3 { margin-top: 2rem; }
+
+/* 開頭說明與下週預告：外框用 .pt-callout */
+.crs .pt-callout { font-size: 0.9375rem; line-height: 1.7; color: var(--ink-2); }
+.crs .pt-callout + .pt-callout { margin-top: 0.75rem; }
+.crs .pt-callout b { color: var(--ink); }
+.crs .crs-next { margin-top: 3rem; }
+
+/* 開場猜題 */
+.crs .hero {
+  margin: 2rem 0 0;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.crs .hero .eyebrow { margin: 0; font-size: var(--small); color: var(--ink-3); }
+.crs .hero .q { margin: 0.35rem 0 0; font-size: 1.125rem; font-weight: 700; line-height: 1.6; text-wrap: balance; }
+.crs .guessrow { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0.3rem; }
+.crs .guessrow button {
+  font: inherit;
+  font-size: 0.9375rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.crs .guessrow button:hover { border-color: var(--pine); color: var(--pine); }
+.crs .guessrow button.picked { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
+.crs #reveal { display: none; margin-top: 1.2rem; border-top: 1px dashed var(--line); padding-top: 1.1rem; }
+.crs #reveal.show { display: block; }
+.crs #verdict { font-size: 0.9375rem; color: var(--ink-2); }
+.crs :is(button, input, summary, a):focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+
+/* 圖表：字寫在 viewBox 座標裡，會跟著圖縮放。放大基準字級，手機上改成橫向捲動，不讓字縮到看不見 */
+.crs :is(svg.chart, svg#curve) text { font-size: 14px; }
+@media (max-width: 640px) {
+  .crs :is(.chartwrap, .curvebox) { overflow: auto hidden; }
+  .crs :is(svg.chart, svg#curve) { min-width: 520px; }
+  .crs :is(svg.chart, svg#curve) text { font-size: 15px; }
+  .pt-prose .crs :is(#chart, .labchart, #pendsvg) :is(.ticklab, .axlab, .endlab, .paneltitle, .zlab) { font-size: 14px; }
+}
+.crs #rchart { overflow: visible; }
+.pt-prose .crs #rchart .rlab { font-size: 14px; }
+
+/* 表格：外層 .tablewrap 負責橫向捲動 */
+.crs .tablewrap { overflow-x: auto; margin: 1.25rem 0; }
+.crs table { display: table; width: 100%; border-collapse: collapse; }
+.crs table.data { font-size: var(--small); }
+.crs table.data th { font-size: var(--tiny); font-weight: 600; color: var(--ink-3); text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); }
+.crs table.data td { padding: 0.5rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.crs table.data td.f { font-weight: 700; }
+.crs table.data tr:last-child td { border-bottom: none; }
+
+/* 公式：外框捲動，不把頁面撐寬（同名的 .formula 在 global.css 是專欄文章用的，這裡整組覆寫） */
+.crs .formula { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; font-family: inherit; font-size: 1rem; }
+
+/* 範例、迷思、腳本、驗收、展開題：同一種四邊細框 */
+.crs :is(.example, .verify, .myth, .script, details.bonus) {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.crs .example .tag { padding: 0; background: none; font-size: var(--small); font-weight: 700; color: var(--ink-3); }
+.crs .example p { margin: 0.5rem 0 0; }
+.crs .verify { font-size: 0.9375rem; }
+.crs .myth .say { margin: 0; font-weight: 700; color: var(--ink); }
+.crs .myth .say::before { content: "✕ "; color: var(--warn); font-weight: 700; }
+.crs .myth p { margin: 0.4rem 0 0; font-size: 0.9375rem; color: var(--ink-2); }
+.crs .script .who { margin: 0; font-size: var(--small); font-weight: 700; color: var(--ink-3); }
+.crs .script p { margin: 0.45rem 0 0; }
+.crs .script p.aside { font-size: var(--small); color: var(--ink-3); }
+.crs .script .qa { margin: 0.8rem 0 0; padding-top: 0.8rem; border-top: 1px dashed var(--line); font-size: 0.9375rem; }
+.crs details.bonus summary { cursor: pointer; font-weight: 700; }
+.crs details.bonus .ans { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed var(--line); font-size: 0.9375rem; }
+.crs details.bonus .ans p { margin: 0.5rem 0; }
+.crs .qalabel { margin: 1.3rem 0 0.5rem; font-weight: 700; color: var(--ink-2); }
+.crs .qagroup details.bonus { margin: 0.5rem 0; }
+.crs .qagroup summary b { color: var(--pine); margin-right: 0.25rem; }
+
+/* 導讀清單 */
+.crs .readitem { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); align-items: baseline; }
+.crs .readitem:last-child { border-bottom: none; }
+.crs .readitem .t { font-size: var(--tiny); font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+.crs .readitem .body p { margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--ink-2); }
+
+/* 練習與檢核 */
+.crs ol.tasks li { margin: 0.55rem 0; }
+.crs ul.checks { list-style: none; padding: 0; margin: 1rem 0; }
+.crs .checks li { margin: 0.3rem 0; }
+.crs .checks label { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.55rem 0.8rem; border-radius: var(--radius); cursor: pointer; font-size: 0.9375rem; }
+.crs .checks label:hover { background: var(--pine-soft); }
+.crs .checks input { margin-top: 0.35rem; accent-color: var(--pine); width: 1.05rem; height: 1.05rem; flex: none; }
+.crs .checks input:checked + span { color: var(--ink-3); text-decoration: line-through; }
+.crs #checkdone { font-size: var(--small); color: var(--ok); font-weight: 700; min-height: 1.4em; }
+
+@media (max-width: 480px) {
+  .crs .hero { padding: 1.25rem 1rem; }
+}
