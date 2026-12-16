@@ -16,6 +16,7 @@
  * 那是文案，要 Matt 核准後才寫入，不在這次遷移裡代填。
  */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { projectShareImage } from '../../../../data/projects';
 import T from '../../../../components/T.astro';
 import { getPostsByLocale } from '../../../../lib/writing';
 import { oneMoreStep } from '../../../../data/oneMoreStep';
@@ -61,6 +62,7 @@ const posts = (
 const docs = [...oneMoreStep, ...posts].sort((x, y) => (x.date < y.date ? 1 : -1));
 
 const isEn = Astro.currentLocale === 'en';
+const ogImage = projectShareImage('one-more-step', isEn);
 const locale = isEn ? 'en' : 'zh';
 
 /* 標籤原本全是中文字串，英文頁直接印會變成一排中文小標。
@@ -80,6 +82,8 @@ const tagLabel = (t: string) => (isEn ? TAG_EN[t] ?? t : t);
 ---
 {/* lang 一定要傳：BaseLayout 靠它決定站名後綴與 JSON-LD 的 inLanguage。 */}
 <BaseLayout
+  image={ogImage.src}
+  imageAlt={ogImage.alt}
   lang={isEn ? 'en' : 'zh-TW'}
   title="One More Step"
   description={isEn

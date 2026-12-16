@@ -11,7 +11,7 @@ interface Props {
   lang?: string;
   ogType?: 'website' | 'article';
   image?: string;
-  /** og:image:alt；省略時用頁面標題。頁面有專屬分享圖時應寫圖的內容 */
+  /** og:image:alt；沒傳就沿用頁面標題（預設 LOGO 圖沒有可描述的內容） */
   imageAlt?: string;
 }
 
