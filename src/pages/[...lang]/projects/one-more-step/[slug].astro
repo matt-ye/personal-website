@@ -22,6 +22,7 @@
  * 搬進 [...lang] 之後，語言由網址決定，與站上其他頁一致。
  */
 import StaticPageLayout from '../../../../layouts/StaticPageLayout.astro';
+import EvidenceBody from '../../../../components/page-templates/EvidenceBody.astro';
 import TemplateShell from '../../../../layouts/TemplateShell.astro';
 import StaticPageContent from '../../../../components/StaticPageContent.astro';
 import { staticPageMeta } from '../../../../data/staticPageMeta';
@@ -83,7 +84,7 @@ const jsonLd = isEn ? meta.jsonLd?.map((raw) => localizeJsonLd(raw, meta, enHref
 const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
 ---
 
-{meta.template === 'event' ? (
+{meta.template ? (
   <TemplateShell
     title={doc ? docTitle(doc) : pageTitle}
     documentTitle={pageTitle}
@@ -101,6 +102,7 @@ const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
     ]}
     related={slug === 'daniels-talk' ? [] : related /* 這頁內文已經有「延伸閱讀」一節 */}
     ogType="article"
+    width={meta.template === 'evidence' ? 'wide' : 'article'}
   >
     {meta.headLinks?.map((l) => (
       <link slot="head" rel={l.rel} href={l.href} {...(l.crossorigin ? { crossorigin: true } : {})} />
@@ -108,7 +110,20 @@ const pageTitle = isEn ? (meta.titleEn ?? meta.title) : meta.title;
     {meta.articlePublishedTime && <meta slot="head" property="article:published_time" content={meta.articlePublishedTime} />}
     {jsonLd?.map((ld) => <script slot="head" type="application/ld+json" set:html={ld} />)}
     {/* JSON-LD 宣告 Article，內容就要包在 <article> 裡（StaticPageLayout 原本也這樣包） */}
-    <article><StaticPageContent pageKey={meta.key} localized={localized} /></article>
+    {meta.template === 'evidence' && meta.evidence ? (
+      /* 「資料與證據」版型：片段用 <!--pt:名稱--> 切段，頁首在 EvidenceBody 之前，
+         其餘依序放進結論／頁籤／內文／方法／來源 */
+      <article>
+        <StaticPageContent pageKey={meta.key} localized={localized} part="head" />
+        <EvidenceBody tabs={meta.evidence.tabs.map((t) => ({ id: t.id, label: isEn ? t.labelEn : t.label }))} lang={isEn ? 'en' : 'zh'} titles={false}>
+          {meta.evidence.parts.map((name) => <StaticPageContent slot={name} pageKey={meta.key} localized={localized} part={name} />)}
+          {meta.evidence.tabs.map((t) => <StaticPageContent slot={t.id} pageKey={meta.key} localized={localized} part={t.id} />)}
+          <StaticPageContent pageKey={meta.key} localized={localized} part="main" />
+        </EvidenceBody>
+      </article>
+    ) : (
+      <article><StaticPageContent pageKey={meta.key} localized={localized} /></article>
+    )}
   </TemplateShell>
 ) : (
   <StaticPageLayout meta={meta}>

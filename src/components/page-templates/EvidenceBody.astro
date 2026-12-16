@@ -17,8 +17,10 @@ export interface Tab { id: string; label: string }
 interface Props {
   tabs?: Tab[];
   lang?: PtLang;
+  /** 面板內容自帶標題時傳 false，不再另外畫一個面板標題 */
+  titles?: boolean;
 }
-const { tabs = [], lang = 'zh' } = Astro.props;
+const { tabs = [], lang = 'zh', titles = true } = Astro.props;
 const L = ptLabels(lang);
 const panels = await Promise.all(tabs.map(async (t) => ({ ...t, html: await Astro.slots.render(t.id) })));
 ---
@@ -37,7 +39,7 @@ const panels = await Promise.all(tabs.map(async (t) => ({ ...t, html: await Astr
       </div>
       {panels.map((p) => (
         <section class="pt-tabpanel pt-prose" id={p.id}>
-          <h3 class="pt-tabpanel-title">{p.label}</h3>
+          {titles && <h3 class="pt-tabpanel-title">{p.label}</h3>}
           <Fragment set:html={p.html} />
         </section>
       ))}

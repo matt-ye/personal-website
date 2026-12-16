@@ -1,356 +1,105 @@
 <!-- 由 scripts/extract-static-pages.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
+<!--pt:head-->
 <style is:global>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* #342 套用「資料與證據」版型：頁首與頁籤由站台版型提供，這裡只留內容元件的樣式。
+   只寫內容自己的 class，不寫 section／h2／table 這類元素選擇器，免得蓋到站台版型。
+   顏色走站台變數，深色模式跟著站台；不用漸層、陰影與單邊色條。
+   A1–A4 是概念圖的分類色（圖說寫明「紫＝PQC、teal＝量子電腦、amber＝矽光子、pink＝光子 EDA」），
+   照圖說保留色相，深淺色各調一組讓字夠清楚。 */
+.pt-page {
+  --A1: #4f46e5; --A2: #0f766e; --A3: #b45309; --A4: #be185d;
+}
+[data-theme="dark"] .pt-page {
+  --A1: #a5b4fc; --A2: #5eead4; --A3: #fcd34d; --A4: #f9a8d4;
+}
+.qp-head .pt-title span { color: var(--color-accent); }
+.pt-page .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.25rem; }
+.pt-page .pt-tabpanel h2 { margin-top: 0; }
+.pt-page .lead { color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.7; }
 
-    :root {
-      --color-bg: #ffffff;
-      --color-surface: #f7f8fa;
-      --color-text: #111111;
-      --color-text-muted: #666666;
-      --color-border: #e8e8e8;
-      --color-accent: #1d4ed8;
-      --color-accent-hover: #1e40af;
-      --color-tag-bg: #f0f4f8;
+.pt-page .concept-grid { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+@media (min-width: 760px) { .pt-page .concept-grid { grid-template-columns: 1fr 1fr; } }
+.pt-page .concept-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1.25rem 1.5rem; }
+.pt-page .concept-card h3 { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.35rem; }
+.pt-page .concept-card > * + * { margin-top: 0.6rem; }
+.pt-page .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex-shrink: 0; }
+.pt-page .dot-1 { background: var(--A1); }
+.pt-page .dot-2 { background: var(--A2); }
+.pt-page .dot-3 { background: var(--A3); }
+.pt-page .dot-4 { background: var(--A4); }
+.pt-page .concept-card p, .pt-page .concept-card ul { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-muted); }
+.pt-page .concept-card strong { color: var(--color-text); }
+.pt-page .concept-card ul { padding-left: 1.15rem; }
 
-      --card-bg: #ffffff;
-      --card-border: #e8e8e8;
-      --card-shadow: 0 1px 4px rgba(0,0,0,.06);
-      --card-shadow-hover: 0 8px 24px rgba(0,0,0,.1);
+.pt-page .table-wrap { overflow-x: auto; margin-top: 1rem; -webkit-overflow-scrolling: touch; }
+.pt-page .table-wrap table { display: table; width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.85rem; }
+.pt-page .table-wrap th { background: var(--color-surface); color: var(--color-text-muted); white-space: nowrap; }
+.pt-page .table-wrap td { color: var(--color-text-muted); }
+.pt-page .table-wrap td:first-child { color: var(--color-text); font-weight: 600; white-space: nowrap; }
+.pt-page .table-wrap td:nth-child(2) { white-space: nowrap; color: var(--color-accent); font-weight: 600; font-family: var(--font-mono); font-size: 0.8rem; }
 
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      --font-mono: 'SF Mono', 'Fira Code', Consolas, monospace;
+.pt-page .callout { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9rem; line-height: 1.7; margin: 1.25rem 0; }
+.pt-page .callout strong { color: var(--color-text); }
+.pt-page .callout ul { padding-left: 1.25rem; }
+.pt-page .callout.amber { border-color: color-mix(in srgb, var(--color-warn) 55%, var(--color-border)); }
 
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
+.pt-page .term-search { width: 100%; font: inherit; font-size: 0.9rem; padding: 0.6rem 0.9rem; border: 1px solid var(--color-border); border-radius: 8px; margin: 0.5rem 0 1rem; background: var(--color-bg); color: var(--color-text); }
+.pt-page .term-search:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-accent); }
+.pt-page .term-grid { display: grid; gap: 0.75rem; }
+@media (min-width: 700px) { .pt-page .term-grid { grid-template-columns: 1fr 1fr; } }
+.pt-page .term-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
+.pt-page .term-head { display: flex; align-items: baseline; gap: 0.5rem; width: 100%; padding: 0.85rem 1.1rem; cursor: pointer; background: none; border: none; font: inherit; text-align: left; color: inherit; }
+.pt-page .term-head:hover { background: var(--color-bg); }
+.pt-page .term-name { font-weight: 700; font-size: 0.95rem; color: var(--color-text); }
+.pt-page .term-en { font-size: 0.8rem; color: var(--color-text-muted); flex: 1; }
+.pt-page .term-caret { color: var(--color-text-muted); font-size: 0.85rem; transition: transform 0.15s; }
+.pt-page .term-card.open .term-caret { transform: rotate(90deg); }
+.pt-page .term-body { display: none; padding: 0 1.1rem 1rem; font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
+.pt-page .term-card.open .term-body { display: block; }
+.pt-page .term-body p + p { margin-top: 0.4rem; }
+.pt-page .term-body strong { color: var(--color-text); }
+.pt-page .term-cat { display: inline-block; font-size: 0.75rem; color: var(--color-text-muted); background: var(--color-bg); border: 1px solid var(--color-border); padding: 0.1rem 0.45rem; border-radius: 4px; margin-bottom: 0.5rem; }
 
-      --A1: #5b4fff;
-      --A2: #0d9488;
-      --A3: #d97706;
-      --A4: #db2777;
-    }
-
-    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
-
-    body {
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: var(--font-sans);
-      line-height: 1.75;
-      min-height: 100vh;
-    }
-
-    a { color: var(--color-accent); text-decoration: none; }
-    a:hover { color: var(--color-accent-hover); text-decoration: underline; }
-
-    .wrapper { max-width: 920px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 1.5rem); }
-
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
-      padding: 0.75rem 0;
-    }
-    .site-nav .wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.85rem;
-      color: var(--color-text-muted);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .back-link:hover { color: var(--color-accent); text-decoration: none; }
-
-    .page-nav-links { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
-    .page-nav-link {
-      color: var(--color-text-muted);
-      font-size: 0.78rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: var(--radius-sm);
-    }
-    .page-nav-link:hover { color: var(--color-text); background: var(--color-surface); text-decoration: none; }
-
-    .hero { padding: 4rem 0 2.5rem; text-align: center; }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(29,78,216,0.08);
-      border: 1px solid rgba(29,78,216,0.2);
-      color: var(--color-accent);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border-radius: 99px;
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-    .hero h1 span { color: var(--color-accent); }
-    .hero p { font-size: 1rem; color: var(--color-text-muted); max-width: 640px; margin: 0 auto 2rem; line-height: 1.7; }
-    .hero-tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-    .hero-tag {
-      background: var(--color-tag-bg);
-      border: 1px solid var(--color-border);
-      color: var(--color-text-muted);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 99px;
-    }
-
-    section { padding: 3rem 0; border-top: 1px solid var(--color-border); }
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 0.4rem;
-    }
-    h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem; line-height: 1.3; }
-    h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; margin-top: 1.5rem; color: var(--color-text); }
-    .lead { color: var(--color-text-muted); margin-bottom: 1.75rem; font-size: 0.95rem; line-height: 1.7; }
-
-    .concept-grid { display: grid; gap: 0.9rem; }
-    @media (min-width: 760px) { .concept-grid { grid-template-columns: 1fr 1fr; } }
-    .concept-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.5rem;
-      box-shadow: var(--card-shadow);
-    }
-    .concept-card h3 { font-size: 0.95rem;
-      font-weight: 700;
-      
-      display: flex;
-      align-items: center;
-      gap: 0.5rem; margin:0 0 4px; }
-    .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex-shrink: 0; }
-    .dot-1 { background: var(--A1); }
-    .dot-2 { background: var(--A2); }
-    .dot-3 { background: var(--A3); }
-    .dot-4 { background: var(--A4); }
-    .concept-card p { color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.65; }
-    .concept-card ul { margin-top: 0.5rem; padding-left: 1.15rem; color: var(--color-text-muted); font-size: 0.86rem; line-height: 1.6; }
-    .concept-card ul li { margin-bottom: 0.25rem; }
-
-    section ul:not(.concept-card ul) { margin-top: 0.6rem; padding-left: 1.25rem; color: var(--color-text-muted); font-size: 0.86rem; line-height: 1.7; }
-    section ul:not(.concept-card ul) li { margin-bottom: 0.4rem; }
-
-    .chip {
-      display: inline-block;
-      background: var(--color-tag-bg);
-      border: 1px solid var(--color-border);
-      color: var(--color-text-muted);
-      font-size: 0.72rem;
-      padding: 0.18rem 0.55rem;
-      border-radius: 4px;
-      margin: 0.1rem 0.2rem 0.1rem 0;
-    }
-    .chip.highlight { border-color: var(--color-accent); color: var(--color-accent); background: rgba(29,78,216,0.07); font-weight: 600; }
-
-    .table-wrap { overflow-x: auto; margin-top: 1rem; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.84rem; }
-    thead th {
-      background: var(--color-surface);
-      color: var(--color-text-muted);
-      text-align: left;
-      padding: 0.6rem 0.9rem;
-      border-bottom: 1px solid var(--color-border);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    tbody td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted); vertical-align: top; }
-    tbody td:first-child { color: var(--color-text); font-weight: 600; white-space: nowrap; }
-    tbody td:nth-child(2) { white-space: nowrap; color: var(--color-accent); font-weight: 600; font-family: var(--font-mono); font-size: 0.8rem; }
-    tbody tr:hover td { background: var(--color-surface); }
-
-    .callout {
-      background: rgba(29,78,216,0.05);
-      border: 1px solid rgba(29,78,216,0.18);
-      border-radius: var(--radius-sm);
-      padding: 1rem 1.25rem;
-      font-size: 0.88rem;
-      color: var(--color-text-muted);
-      line-height: 1.7;
-      margin: 1.25rem 0;
-    }
-    .callout strong { color: var(--color-accent); }
-    .callout.amber { background: rgba(217,119,6,0.05); border-color: rgba(217,119,6,0.2); }
-    .callout.amber strong { color: var(--A3); }
-    .callout.teal { background: rgba(13,148,136,0.05); border-color: rgba(13,148,136,0.2); }
-    .callout.teal strong { color: var(--A2); }
-    .callout.pink { background: rgba(219,39,119,0.05); border-color: rgba(219,39,119,0.2); }
-    .callout.pink strong { color: var(--A4); }
-
-    .term-search {
-      width: 100%;
-      font: inherit;
-      font-size: 0.88rem;
-      padding: 0.6rem 0.9rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 1rem;
-      background: var(--color-bg);
-      color: var(--color-text);
-    }
-    .term-search:focus { outline: none; border-color: var(--color-accent); }
-
-    .term-grid { display: grid; gap: 0.75rem; }
-    @media (min-width: 700px) { .term-grid { grid-template-columns: 1fr 1fr; } }
-
-    .term-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--card-shadow);
-      overflow: hidden;
-    }
-    .term-head {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      width: 100%;
-      padding: 0.85rem 1.1rem;
-      cursor: pointer;
-      user-select: none;
-      background: none;
-      border: none;
-      font: inherit;
-      text-align: left;
-      color: inherit;
-    }
-    .term-head:hover { background: var(--color-surface); }
-    .term-name { font-weight: 700; font-size: 0.95rem; color: var(--color-text); }
-    .term-en { font-size: 0.78rem; color: var(--color-text-muted); flex: 1; }
-    .term-caret { color: var(--color-text-muted); font-size: 0.8rem; transition: transform 0.15s; }
-    .term-card.open .term-caret { transform: rotate(90deg); }
-
-    .term-body { display: none; padding: 0 1.1rem 1rem; font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.65; }
-    .term-card.open .term-body { display: block; }
-    .term-body p { margin-top: 0.4rem; }
-    .term-body p:first-child { margin-top: 0; }
-    .term-body strong { color: var(--color-text); }
-    .term-cat {
-      display: inline-block;
-      font-size: 0.68rem;
-      color: var(--color-text-muted);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      margin-bottom: 0.5rem;
-    }
-
-    .flow-diagram {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin: 1.5rem 0 2rem;
-    }
-    .flow-layer {
-      display: grid;
-      gap: 0.7rem;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    }
-    .flow-node {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      box-shadow: var(--card-shadow);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 4.2rem;
-    }
-    .flow-node strong { display: block; font-size: 0.86rem; margin-bottom: 0.15rem; }
-    .flow-node strong small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.1rem; }
-    .flow-node span { color: var(--color-text-muted); font-size: 0.76rem; }
-    .flow-node.is-c1 { border-color: rgba(91,79,255,0.4); background: rgba(91,79,255,0.05); }
-    .flow-node.is-c1 strong { color: var(--A1); }
-    .flow-node.is-c2 { border-color: rgba(13,148,136,0.4); background: rgba(13,148,136,0.05); }
-    .flow-node.is-c2 strong { color: var(--A2); }
-    .flow-node.is-c3 { border-color: rgba(217,119,6,0.4); background: rgba(217,119,6,0.05); }
-    .flow-node.is-c3 strong { color: var(--A3); }
-    .flow-node.is-c4 { border-color: rgba(219,39,119,0.4); background: rgba(219,39,119,0.05); }
-    .flow-node.is-c4 strong { color: var(--A4); }
-    .flow-node.is-muted { border-color: var(--color-border); background: var(--color-surface); }
-    .flow-node.is-muted strong { color: var(--color-text); }
-    .flow-node.is-nonlight { opacity: 0.6; }
-    .flow-arrow {
-      text-align: center;
-      margin: 0.9rem 0;
-    }
-    .flow-arrow-glyph { display: block; font-size: 1.5rem; line-height: 1; color: var(--color-text-muted); }
-    .flow-arrow-note { display: block; font-size: 0.76rem; line-height: 1.5; color: var(--color-text-muted); margin-top: 0.15rem; }
-    .flow-caption {
-      text-align: center;
-      font-size: 0.74rem;
-      line-height: 1.6;
-      color: var(--color-text-muted);
-      margin-top: 0.9rem;
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .toc { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; }
-    .toc a { font-size: 0.9rem; color: var(--color-text); padding: 0.4rem 0.7rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); }
-    .toc a:hover { background: var(--color-surface); border-color: var(--color-accent); text-decoration: none; }
-    .toc a span { color: var(--color-text-muted); font-size: 0.8rem; }
-
-    footer { padding: 3rem 0 4rem; text-align: center; color: var(--color-text-muted); font-size: 0.82rem; border-top: 1px solid var(--color-border); }
+.pt-page .flow-diagram { display: flex; flex-direction: column; margin: 1.5rem 0 2rem; }
+.pt-page .flow-layer { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.pt-page .flow-node { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.85rem; line-height: 1.5; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 4.2rem; }
+.pt-page .flow-node strong { display: block; font-size: 0.875rem; margin-bottom: 0.15rem; }
+.pt-page .flow-node strong small { display: block; font-weight: 500; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.1rem; }
+.pt-page .flow-node span { color: var(--color-text-muted); font-size: 0.78rem; }
+.pt-page .flow-node.is-c1 { border-color: var(--A1); }
+.pt-page .flow-node.is-c1 strong { color: var(--A1); }
+.pt-page .flow-node.is-c2 { border-color: var(--A2); }
+.pt-page .flow-node.is-c2 strong { color: var(--A2); }
+.pt-page .flow-node.is-c3 { border-color: var(--A3); }
+.pt-page .flow-node.is-c3 strong { color: var(--A3); }
+.pt-page .flow-node.is-c4 { border-color: var(--A4); }
+.pt-page .flow-node.is-c4 strong { color: var(--A4); }
+.pt-page .flow-node.is-muted { background: var(--color-surface); }
+.pt-page .flow-node.is-muted strong { color: var(--color-text); }
+.pt-page .flow-node.is-nonlight { border-style: dashed; }
+.pt-page .flow-arrow { text-align: center; margin: 0.9rem 0; }
+.pt-page .flow-arrow-glyph { display: block; font-size: 1.5rem; line-height: 1; color: var(--color-text-muted); }
+.pt-page .flow-arrow-note { display: block; font-size: 0.78rem; line-height: 1.5; color: var(--color-text-muted); margin-top: 0.15rem; }
+.pt-page .flow-caption { text-align: center; font-size: 0.78rem; line-height: 1.6; color: var(--color-text-muted); margin: 0.9rem auto 0; max-width: 560px; }
+.pt-page .pt-details h2 { font-size: 1.25rem; margin-top: 0.5rem; }
+.pt-page .pt-details h3 { font-size: 1.05rem; }
 </style>
 
-<nav class="site-nav">
-    <div class="wrapper">
-      <a class="back-link" href="/projects/one-more-step/">← One More Step</a>
-      <div class="page-nav-links">
-        <a class="page-nav-link" href="#concepts">概念地圖</a>
-        <a class="page-nav-link" href="#glossary">術語字卡</a>
-        <a class="page-nav-link" href="#siph">矽光子</a>
-        <a class="page-nav-link" href="#quantum">量子電腦</a>
-        <a class="page-nav-link" href="#pqc">PQC</a>
-        <a class="page-nav-link" href="#etf">ETF</a>
-      </div>
-    </div>
-  </nav>
 
-  <div class="wrapper">
-    <section class="hero" style="border-top:none;">
-      <span class="hero-badge">Deep Tech · 2026/6/25（2026/6 更新：光互連物理層）</span>
-      <h1>矽光子 × 量子電腦 × <span>PQC</span></h1>
-      <p>從 <a href="/projects/one-more-step/aw32/">AppWorks AW#32</a>、AW#33 的 PQC 與矽光子議題，加上與業界矽光子晶片專家交流趨勢時延伸整理出的觀念地圖：光、量子、密碼學如何在下一個十年交織成一個產業賽道，以及台股、美股的對應投資標的。</p>
-      <div class="hero-tags">
-        <span class="hero-tag">矽光子 Silicon Photonics</span>
-        <span class="hero-tag">量子電腦 Quantum Computing</span>
-        <span class="hero-tag">後量子密碼 PQC</span>
-        <span class="hero-tag">光子 EDA</span>
-      </div>
-    </section>
+<header class="pt-head qp-head">
+      <p class="pt-kicker">Deep Tech · 2026/6/25（2026/6 更新：光互連物理層）</p>
+      <h1 class="pt-title">矽光子 × 量子電腦 × <span>PQC</span></h1>
+      <p class="pt-lede">從 <a href="/projects/one-more-step/aw32/">AppWorks AW#32</a>、AW#33 的 PQC 與矽光子議題，加上與業界矽光子晶片專家交流趨勢時延伸整理出的觀念地圖：光、量子、密碼學如何在下一個十年交織成一個產業賽道，以及台股、美股的對應投資標的。</p>
+      <ul class="pt-tags">
+        <li class="pt-tag">矽光子 Silicon Photonics</li>
+        <li class="pt-tag">量子電腦 Quantum Computing</li>
+        <li class="pt-tag">後量子密碼 PQC</li>
+        <li class="pt-tag">光子 EDA</li>
+      </ul>
+</header>
+<!--/pt:head-->
 
-    <section id="concepts">
+<!--pt:concepts-->
       <div class="section-label">Part 1</div>
       <h2>四個領域，一條邏輯線</h2>
       <p class="lead">業界一個常被提起的觀察是：矽光子若要發展長遠，除了資料中心的光傳輸應用，下一步是走向量子電腦；反過來說，量子電腦五大主流硬體路線中，也有三條本質上跟「操控光」有關。PQC、矽光子、量子電腦、光子 EDA 這四件事看似各自獨立，其實被同一條因果鏈串起來，且這條因果鏈有公開、可查證的依據（見文末 References）：量子電腦一旦具備足夠規模的容錯量子位元，就能用 <strong>Shor 演算法</strong>在多項式時間內分解大數，使 RSA、ECC 等現行公鑰加密失效；攻擊者不必等到那一天才行動，現在就能攔截、儲存加密資料，等量子電腦成熟後再回頭解密（HNDL，<a href="https://www.cisa.gov/news-events/alerts/2023/08/21/cisa-nsa-and-nist-publish-factsheet-quantum-readiness" target="_blank" rel="noopener">CISA/NSA/NIST 已將此列為現實威脅</a>），因此美國政府已要求各機關依時程遷移至「後量子密碼」(PQC)（<a href="https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf" target="_blank" rel="noopener">OMB M-23-02</a>）。而要造出能執行 Shor 演算法的量子電腦，五大硬體路線中有三條（離子陷阱、光子、中性原子）的核心操控機制都是「光」（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10948723/" target="_blank" rel="noopener">五大 qubit 路線綜述</a>）；而能在晶片或光路上精準產生、導引、調變光，正是矽光子產業多年來在資料中心通訊領域磨練出的工程能力——但矽光子產業裡，只有「通用 PIC 代工」這條分支才真正銜接得上量子硬體的客製化需求（細節見下方③），光子 EDA 設計工具則是讓這些光子電路「可被設計、可被驗證」的工具鏈。</p>
@@ -439,20 +188,17 @@
         </div>
       </div>
 
-      <div class="callout">
-        <strong>一句話總結：</strong>矽光子裡真正練出「在晶片上精準操控光」這個底層能力、並且通用到能延伸至量子硬體的，是「通用 PIC 代工」這條賽道，而非綁定先進封裝的 CPO 互連賽道；這個能力正好是量子電腦三種主流路線（光子、離子陷阱、中性原子）共同需要的東西。PQC 則是「在量子電腦真正威脅到現有加密之前」必須先完成的軟體層遷移。光子 EDA 提供邏輯合成與實體設計工具，讓光子電路（包括數位光學運算電路）能系統化地被設計、最佳化與驗證。四者時間軸不同步，但互為因果。
-      </div>
-    </section>
+<!--/pt:concepts-->
 
-    <section id="glossary">
+<!--pt:glossary-->
       <div class="section-label">Part 1.5 · 術語</div>
       <h2>術語學習字卡</h2>
       <p class="lead">點擊卡片展開完整定義、類比與範例。後續投資標的章節會直接使用這些術語。</p>
       <input type="text" id="termSearch" class="term-search" placeholder="搜尋術語…" oninput="filterTerms(this.value)" />
       <div class="term-grid" id="termGrid"></div>
-    </section>
+<!--/pt:glossary-->
 
-    <section id="siph">
+<!--pt:siph-->
       <div class="section-label">Part 2 · 投資標的</div>
       <h2>矽光子 / 光互連 / CPO</h2>
       <p class="lead">資料中心 AI 算力需求帶動光互連與 CPO 的近期營收成長，是矽光子目前最具體的變現場景；但如 Part 1 所說，這不是唯一賽道。下表「賽道」欄位區分三條路線：<strong>CPO 互連</strong>（綁定先進封裝、服務資料中心現金流）、<strong>通用 PIC 代工</strong>（開放式流片平台，較有機會延伸到量子光子晶片），以及這次新增的 <strong>光纖/連接器物理層</strong>（光真正傳輸與耦合進晶片的最底層——光纖、纜線、連接器、光纖陣列單元 FAU）。</p>
@@ -540,9 +286,9 @@
       <div class="callout amber">
         <strong>純度提醒：</strong>上表台廠多被市場歸類為「矽光子／CPO 概念股」，但各家矽光子相關營收佔比、認列時程差異大，部分尚未經公開財報充分驗證（資料多來自媒體報導與法人估計，見文末 References）。請以「題材曝險」而非「純概念股」看待，個股佔比與時程務必自行查證。其餘常被點名者尚有聯鈞、全新(2455)、眾達-KY、前鼎、環宇-KY 等，定位與上游磊晶／模組重疊度高，暫不逐一列入。
       </div>
-    </section>
+<!--/pt:siph-->
 
-    <section id="quantum">
+<!--pt:quantum-->
       <div class="section-label">Part 2 · 投資標的</div>
       <h2>量子電腦</h2>
       <p class="lead">純硬體玩家多為小型股、波動大；大型科技公司則以雲端服務（QaaS）形式間接參與。台股目前沒有真正的量子電腦純概念股，多為材料/設備供應鏈的間接受惠者。</p>
@@ -569,9 +315,9 @@
 
       <h3>台股</h3>
       <p class="lead">截至目前，台股<strong>沒有純量子電腦概念股</strong>；主要是低溫設備、特殊材料、半導體製程供應鏈在量子硬體興起後可能間接受惠（與既有半導體供應鏈標的重疊度高，暫無獨立可辨識的台廠量子電腦標的可單獨列出）。</p>
-    </section>
+<!--/pt:quantum-->
 
-    <section id="pqc">
+<!--pt:pqc-->
       <div class="section-label">Part 2 · 投資標的</div>
       <h2>PQC / 量子安全資安</h2>
       <p class="lead">這個賽道的特性是：多數真正做 PQC 演算法與金鑰管理的公司仍是私有公司，目前可投資的多是「把 PQC 當作既有資安/網路產品的升級項目」的上市公司。</p>
@@ -606,9 +352,9 @@
       <div class="callout teal">
         台廠在 PQC 演算法本身的角色非常有限（這是密碼學標準制定與軟體層的賽道），主要機會在「資安服務商導入 PQC 後的升級銷售」與「硬體安全模組（HSM）/ 安全晶片」供應鏈的間接受惠。
       </div>
-    </section>
+<!--/pt:pqc-->
 
-    <section id="etf">
+<!--pt:etf-->
       <div class="section-label">Part 2 · 投資標的</div>
       <h2>主題型 ETF（分散持股）</h2>
       <p class="lead">若不想單押個股波動，主題 ETF 是更分散的入場方式，但要注意持股中「真正的純概念股」佔比往往不高。</p>
@@ -642,99 +388,21 @@
       <div class="callout amber">
         台股目前沒有「矽光子／量子／PQC」專屬主題 ETF，上表為半導體或科技類 ETF 的間接曝險選項，純度低於美股的 QTUM。（註：美股 QPUX 為 2 倍槓桿的每日做多純量子 ETF，波動與耗損風險高，不屬於本篇「分散持股」用途，故不列入。）
       </div>
-    </section>
+<!--/pt:etf-->
 
-    <section>
+<!--pt:method-->
       <div class="section-label">附註</div>
       <h2>資料範圍與聲明</h2>
       <div class="callout amber">
         <strong>2026/6 更新：</strong>本次擴充已將台股被動光元件／物理層供應鏈（上詮、聯亞、波若威、華星光、光聖等）依公開報導與法人估計納入上方台股表格，並新增「光纖/連接器物理層」賽道。惟各家矽光子營收佔比與認列時程仍有不確定性，資料多來自媒體與法人，請以「題材曝險」看待、自行查證；聯鈞、全新、眾達-KY、前鼎、環宇-KY 等與上游磊晶／模組重疊度高者暫未逐一列入。
       </div>
       <p class="lead" style="margin-top:1.25rem;">本文為產業研究筆記整理，非投資建議，個股與 ETF 之配置請自行評估風險與盡職調查。</p>
-    </section>
+<!--/pt:method-->
 
-    <section>
+<!--pt:main-->
       <div class="section-label">致謝</div>
       <h2>致謝</h2>
       <p class="lead">感謝 梁峻瑋博士 提供專業建議與校訂方向。</p>
-    </section>
-
-    <section>
-      <div class="section-label">參考資料</div>
-      <h2>References</h2>
-      <p class="lead">以下連結為撰文時查證所用之主要來源，建議讀者自行開啟確認最新內容。</p>
-
-      <h3>PQC / 密碼學標準</h3>
-      <ul>
-        <li>NIST, "Announcing Issuance of Federal Information Processing Standards (FIPS) FIPS 203, FIPS 204, and FIPS 205" — <a href="https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based" target="_blank" rel="noopener">federalregister.gov</a></li>
-        <li>NIST CSRC, "FIPS 206 (FN-DSA / FALCON) Status" — <a href="https://csrc.nist.gov/presentations/2025/fips-206-fn-dsa-falcon" target="_blank" rel="noopener">csrc.nist.gov</a></li>
-        <li>NIST 選定 HQC 為備援 KEM（2025/3） — <a href="https://quantumcomputingreport.com/nist-selects-hqc-as-backup-post-quantum-encryption-algorithm/" target="_blank" rel="noopener">quantumcomputingreport.com</a></li>
-        <li>NSA, "CNSA 2.0 Algorithms" Cybersecurity Advisory（2025/5） — <a href="https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF" target="_blank" rel="noopener">media.defense.gov</a></li>
-        <li>NIST, "Post-Quantum Cryptography FAQs"（Shor 演算法破解 RSA/ECC、Grover 演算法僅二次加速） — <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs" target="_blank" rel="noopener">csrc.nist.gov</a></li>
-        <li>CISA / NSA / NIST, "Quantum-Readiness: Migration to Post-Quantum Cryptography" 聯合 factsheet（HNDL 為官方認定之現實威脅） — <a href="https://www.cisa.gov/news-events/alerts/2023/08/21/cisa-nsa-and-nist-publish-factsheet-quantum-readiness" target="_blank" rel="noopener">cisa.gov</a></li>
-        <li>OMB, "M-23-02: Migrating to Post-Quantum Cryptography"（美國政府機關遷移時程） — <a href="https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf" target="_blank" rel="noopener">whitehouse.gov</a></li>
-        <li>NSA, "Quantum Computing and Post-Quantum Cryptography FAQs"（PQC 與 QKD 路線差異，NSA 不背書 QKD） — <a href="https://media.defense.gov/2021/Aug/04/2002821837/-1/-1/1/Quantum_FAQs_20210804.PDF" target="_blank" rel="noopener">media.defense.gov</a></li>
-      </ul>
-
-      <h3>量子硬體與光子量子</h3>
-      <ul>
-        <li>"An elementary review on basic principles and developments of qubits for quantum computing," Nano Convergence（Springer，列舉五大 qubit 硬體路線） — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10948723/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
-        <li>National Academies, "Manipulating Quantum Systems"（離子陷阱以雷射操控與讀出量子態） — <a href="https://www.nationalacademies.org/read/25196/chapter/12" target="_blank" rel="noopener">nationalacademies.org</a></li>
-        <li>"A tweezer array with 6,100 highly coherent atomic qubits," Nature（中性原子以光鑷操控） — <a href="https://www.nature.com/articles/s41586-025-09641-4" target="_blank" rel="noopener">nature.com</a></li>
-        <li>GlobalFoundries, "PsiQuantum and GlobalFoundries to Build the World's First Full-scale Quantum Computer"（矽光子／PIC 製造是光子量子電腦量產的關鍵） — <a href="https://www.businesswire.com/news/home/20210505005355/en/PsiQuantum-and-GLOBALFOUNDRIES-to-Build-the-Worlds-First-Full-scale-Quantum-Computer" target="_blank" rel="noopener">businesswire.com</a></li>
-      </ul>
-
-      <h3>矽光子製程平台</h3>
-      <ul>
-        <li>imec, "UMC Licenses imec's iSiPP300 Technology to Extend Silicon Photonics Capabilities for Next-Generation Connectivity"（2025/12/08） — <a href="https://www.imec-int.com/en/press/umc-licenses-imecs-isipp300-technology-extend-silicon-photonics-capabilities-next-generation" target="_blank" rel="noopener">imec-int.com</a></li>
-        <li>UMC 官方新聞稿（2025/12/08） — <a href="https://www.umc.com/en/News/press_release/Content/technology_related/20251208" target="_blank" rel="noopener">umc.com</a></li>
-        <li>TSMC, "Heterogeneous Integration of a Compact Universal Photonic Engine (COUPE) for Silicon Photonics Applications in HPC" — <a href="https://research.tsmc.com/page/on-chip-interconnect/14.html" target="_blank" rel="noopener">research.tsmc.com</a></li>
-        <li>GlobalFoundries, "GlobalFoundries Announces Next-Generation Silicon Photonics Solutions" — <a href="https://www.prnewswire.com/news-releases/globalfoundries-announces-next-generation-in-silicon-photonics-solutions-and-collaborates-with-industry-leaders-to-advance-a-new-era-of-more-in-the-data-center-301496360.html" target="_blank" rel="noopener">prnewswire.com</a></li>
-        <li>Tower Semiconductor, PH18 製程平台公告 — <a href="https://towersemi.com/2023/03/02/03022023/" target="_blank" rel="noopener">towersemi.com</a></li>
-      </ul>
-
-      <h3>光互連物理層 / Nvidia 光子投資</h3>
-      <ul>
-        <li>NVIDIA &amp; Corning, "NVIDIA and Corning Announce Long-Term Partnership to Strengthen US Manufacturing for AI Infrastructure"（2026/5/6） — <a href="https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure" target="_blank" rel="noopener">nvidianews.nvidia.com</a></li>
-        <li>CNBC, "Nvidia to invest up to $3.2 billion in Corning…"（2026/5/6） — <a href="https://www.cnbc.com/2026/05/06/nvidia-corning-optical-factories-nc-texas-ai.html" target="_blank" rel="noopener">cnbc.com</a></li>
-        <li>CNBC, "Nvidia to invest $4 billion into photonics companies Coherent and Lumentum"（2026/3/2） — <a href="https://www.cnbc.com/2026/03/02/nvidia-investment-coherent-lumentum.html" target="_blank" rel="noopener">cnbc.com</a></li>
-        <li>Corning, "Corning To Launch AI Innovations in Fiber, Cable, and Connectivity at OFC 2026"（多芯光纖 MCF／CPO 系統） — <a href="https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/03/corning-to-launch-ai-innovations-in-fiber-cable-and-connectivity-at-ofc-2026.html" target="_blank" rel="noopener">corning.com</a></li>
-        <li>GlobalFoundries, "GlobalFoundries and Corning Collaborate To Deliver Detachable Fiber Connector Solutions…"（GlassBridge，2025/9） — <a href="https://www.globenewswire.com/news-release/2025/09/29/3157642/0/en/GlobalFoundries-and-Corning-Collaborate-To-Deliver-Detachable-Fiber-Connector-Solutions-to-Scale-Next-Generation-Optical-Connectivity.html" target="_blank" rel="noopener">GlobeNewswire</a></li>
-      </ul>
-
-      <h3>台股光通訊供應鏈（媒體報導／法人估計）</h3>
-      <ul>
-        <li>今周刊, "上詮(3363)、波若威(3163)…矽光子與 CPO 台廠迎獲利爆發期"（2026/3） — <a href="https://www.businesstoday.com.tw/article/category/183008/post/202603180009/" target="_blank" rel="noopener">businesstoday.com.tw</a></li>
-        <li>鉅亨網, "矽光族群抱團風光 波若威年漲近 3 倍 上詮封關寫新高"（2025 封關） — <a href="https://news.cnyes.com/news/id/6294625" target="_blank" rel="noopener">cnyes.com</a></li>
-        <li>財報狗新聞, "矽光子族群續創新高！聯亞、上詮、華星光…" — <a href="https://statementdog.com/news/16235" target="_blank" rel="noopener">statementdog.com</a></li>
-      </ul>
-      <p class="lead" style="margin-top:0.6rem; font-size:0.78rem;">註：台股供應鏈段落之個股定位整理自上述媒體與法人報導，非經官方財報逐項核實，僅供題材理解，不構成投資建議。</p>
-
-      <h3>產業併購 / 上市</h3>
-      <ul>
-        <li>CNBC, "Marvell to acquire Celestial AI for as much as $5.5 billion"（2025/12/2） — <a href="https://www.cnbc.com/2025/12/02/mrvl-earnings-q3-2026-acquires-celestial-ai.html" target="_blank" rel="noopener">cnbc.com</a></li>
-        <li>CNBC, "Quantinuum (QNT) stock first trade"（2026/6/4） — <a href="https://www.cnbc.com/2026/06/04/quantinuum-qnt-stock-first-trade-ipo.html" target="_blank" rel="noopener">cnbc.com</a></li>
-        <li>Photonics.com, "Jabil Acquires Intel's Silicon Photonics Optical Business"（2023） — <a href="https://www.photonics.com/Articles/Jabil-Acquires-Intels-Silicon-Photonics-Optical/a69434" target="_blank" rel="noopener">photonics.com</a></li>
-        <li>TrendForce, "Intel Moves Integrated Photonics Solutions to Data Center AI Division"（2024） — <a href="https://www.trendforce.com/news/2024/09/19/news-intel-moves-integrated-photonics-solutions-to-data-center-ai-division-as-part-of-restructuring-plan/" target="_blank" rel="noopener">trendforce.com</a></li>
-      </ul>
-
-      <h3>光子 EDA / 學術來源</h3>
-      <ul>
-        <li>"TriHOT: Triangular and Hexagonal Norm Based Timing-Driven Optical Routing with Wavelength Division Multiplexing," ACM TODAES（2026） — <a href="https://dl.acm.org/doi/10.1145/3725888" target="_blank" rel="noopener">dl.acm.org</a></li>
-        <li>"Harrow: Synthesis of Optical Logic Circuits via Harmonic Mean and Integer Partition," DAC（2025）— 收錄於 ACM Digital Library</li>
-        <li>"DCPPC: Digital Computation in Programmable Photonic Circuits," ASP-DAC（2026, pp. 413–419）— 收錄於 ACM Digital Library</li>
-        <li>"Bridging EDA and Silicon Photonics Design: Enabling Robust-by-Design Photonic Integrated Circuits," ASP-DAC（2025） — <a href="https://dl.acm.org/doi/10.1145/3658617.3703151" target="_blank" rel="noopener">dl.acm.org</a></li>
-      </ul>
-      <p class="lead" style="margin-top:0.75rem; font-size:0.78rem;">註：部分學術連結因發行方阻擋自動化存取，未能逐字覆核摘要原文，內容以可公開檢索之標題、作者、會議資訊與搜尋摘要為準，建議讀者自行開啟連結確認。</p>
-    </section>
-  </div>
-
-  <footer>
-    <div class="wrapper">
-      <p>One More Step · 葉淨維 Matt Ye — 把複雜的東西搞懂，然後寫下來。</p>
-    </div>
-  </footer>
-
   <script>
     const TERMS = [
       { term: "CPO", en: "Co-Packaged Optics", cat: "矽光子製程/平台", def: "把光收發引擎直接整合進交換器/處理器封裝內，而不是用外接的可插拔模組，藉此縮短電訊號傳輸距離、降低功耗。", analogy: "把家裡的數據機從客廳搬進路由器機殼裡，訊號不用再跑一段長長的網路線。", example: "輝達的 Quantum-X / Spectrum-X 交換器、Broadcom 的 CPO 交換器產品線都是資料中心導入 CPO 的代表案例。" },
@@ -842,3 +510,78 @@
     function filterTerms(v) { renderTerms(v); }
     document.addEventListener('DOMContentLoaded', () => renderTerms(''));
   </script>
+<!--/pt:main-->
+
+<!--pt:sources-->
+      <div class="section-label">參考資料</div>
+      <h2>References</h2>
+      <p class="lead">以下連結為撰文時查證所用之主要來源，建議讀者自行開啟確認最新內容。</p>
+
+      <h3>PQC / 密碼學標準</h3>
+      <ul>
+        <li>NIST, "Announcing Issuance of Federal Information Processing Standards (FIPS) FIPS 203, FIPS 204, and FIPS 205" — <a href="https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based" target="_blank" rel="noopener">federalregister.gov</a></li>
+        <li>NIST CSRC, "FIPS 206 (FN-DSA / FALCON) Status" — <a href="https://csrc.nist.gov/presentations/2025/fips-206-fn-dsa-falcon" target="_blank" rel="noopener">csrc.nist.gov</a></li>
+        <li>NIST 選定 HQC 為備援 KEM（2025/3） — <a href="https://quantumcomputingreport.com/nist-selects-hqc-as-backup-post-quantum-encryption-algorithm/" target="_blank" rel="noopener">quantumcomputingreport.com</a></li>
+        <li>NSA, "CNSA 2.0 Algorithms" Cybersecurity Advisory（2025/5） — <a href="https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF" target="_blank" rel="noopener">media.defense.gov</a></li>
+        <li>NIST, "Post-Quantum Cryptography FAQs"（Shor 演算法破解 RSA/ECC、Grover 演算法僅二次加速） — <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs" target="_blank" rel="noopener">csrc.nist.gov</a></li>
+        <li>CISA / NSA / NIST, "Quantum-Readiness: Migration to Post-Quantum Cryptography" 聯合 factsheet（HNDL 為官方認定之現實威脅） — <a href="https://www.cisa.gov/news-events/alerts/2023/08/21/cisa-nsa-and-nist-publish-factsheet-quantum-readiness" target="_blank" rel="noopener">cisa.gov</a></li>
+        <li>OMB, "M-23-02: Migrating to Post-Quantum Cryptography"（美國政府機關遷移時程） — <a href="https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf" target="_blank" rel="noopener">whitehouse.gov</a></li>
+        <li>NSA, "Quantum Computing and Post-Quantum Cryptography FAQs"（PQC 與 QKD 路線差異，NSA 不背書 QKD） — <a href="https://media.defense.gov/2021/Aug/04/2002821837/-1/-1/1/Quantum_FAQs_20210804.PDF" target="_blank" rel="noopener">media.defense.gov</a></li>
+      </ul>
+
+      <h3>量子硬體與光子量子</h3>
+      <ul>
+        <li>"An elementary review on basic principles and developments of qubits for quantum computing," Nano Convergence（Springer，列舉五大 qubit 硬體路線） — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10948723/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>National Academies, "Manipulating Quantum Systems"（離子陷阱以雷射操控與讀出量子態） — <a href="https://www.nationalacademies.org/read/25196/chapter/12" target="_blank" rel="noopener">nationalacademies.org</a></li>
+        <li>"A tweezer array with 6,100 highly coherent atomic qubits," Nature（中性原子以光鑷操控） — <a href="https://www.nature.com/articles/s41586-025-09641-4" target="_blank" rel="noopener">nature.com</a></li>
+        <li>GlobalFoundries, "PsiQuantum and GlobalFoundries to Build the World's First Full-scale Quantum Computer"（矽光子／PIC 製造是光子量子電腦量產的關鍵） — <a href="https://www.businesswire.com/news/home/20210505005355/en/PsiQuantum-and-GLOBALFOUNDRIES-to-Build-the-Worlds-First-Full-scale-Quantum-Computer" target="_blank" rel="noopener">businesswire.com</a></li>
+      </ul>
+
+      <h3>矽光子製程平台</h3>
+      <ul>
+        <li>imec, "UMC Licenses imec's iSiPP300 Technology to Extend Silicon Photonics Capabilities for Next-Generation Connectivity"（2025/12/08） — <a href="https://www.imec-int.com/en/press/umc-licenses-imecs-isipp300-technology-extend-silicon-photonics-capabilities-next-generation" target="_blank" rel="noopener">imec-int.com</a></li>
+        <li>UMC 官方新聞稿（2025/12/08） — <a href="https://www.umc.com/en/News/press_release/Content/technology_related/20251208" target="_blank" rel="noopener">umc.com</a></li>
+        <li>TSMC, "Heterogeneous Integration of a Compact Universal Photonic Engine (COUPE) for Silicon Photonics Applications in HPC" — <a href="https://research.tsmc.com/page/on-chip-interconnect/14.html" target="_blank" rel="noopener">research.tsmc.com</a></li>
+        <li>GlobalFoundries, "GlobalFoundries Announces Next-Generation Silicon Photonics Solutions" — <a href="https://www.prnewswire.com/news-releases/globalfoundries-announces-next-generation-in-silicon-photonics-solutions-and-collaborates-with-industry-leaders-to-advance-a-new-era-of-more-in-the-data-center-301496360.html" target="_blank" rel="noopener">prnewswire.com</a></li>
+        <li>Tower Semiconductor, PH18 製程平台公告 — <a href="https://towersemi.com/2023/03/02/03022023/" target="_blank" rel="noopener">towersemi.com</a></li>
+      </ul>
+
+      <h3>光互連物理層 / Nvidia 光子投資</h3>
+      <ul>
+        <li>NVIDIA &amp; Corning, "NVIDIA and Corning Announce Long-Term Partnership to Strengthen US Manufacturing for AI Infrastructure"（2026/5/6） — <a href="https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure" target="_blank" rel="noopener">nvidianews.nvidia.com</a></li>
+        <li>CNBC, "Nvidia to invest up to $3.2 billion in Corning…"（2026/5/6） — <a href="https://www.cnbc.com/2026/05/06/nvidia-corning-optical-factories-nc-texas-ai.html" target="_blank" rel="noopener">cnbc.com</a></li>
+        <li>CNBC, "Nvidia to invest $4 billion into photonics companies Coherent and Lumentum"（2026/3/2） — <a href="https://www.cnbc.com/2026/03/02/nvidia-investment-coherent-lumentum.html" target="_blank" rel="noopener">cnbc.com</a></li>
+        <li>Corning, "Corning To Launch AI Innovations in Fiber, Cable, and Connectivity at OFC 2026"（多芯光纖 MCF／CPO 系統） — <a href="https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/03/corning-to-launch-ai-innovations-in-fiber-cable-and-connectivity-at-ofc-2026.html" target="_blank" rel="noopener">corning.com</a></li>
+        <li>GlobalFoundries, "GlobalFoundries and Corning Collaborate To Deliver Detachable Fiber Connector Solutions…"（GlassBridge，2025/9） — <a href="https://www.globenewswire.com/news-release/2025/09/29/3157642/0/en/GlobalFoundries-and-Corning-Collaborate-To-Deliver-Detachable-Fiber-Connector-Solutions-to-Scale-Next-Generation-Optical-Connectivity.html" target="_blank" rel="noopener">GlobeNewswire</a></li>
+      </ul>
+
+      <h3>台股光通訊供應鏈（媒體報導／法人估計）</h3>
+      <ul>
+        <li>今周刊, "上詮(3363)、波若威(3163)…矽光子與 CPO 台廠迎獲利爆發期"（2026/3） — <a href="https://www.businesstoday.com.tw/article/category/183008/post/202603180009/" target="_blank" rel="noopener">businesstoday.com.tw</a></li>
+        <li>鉅亨網, "矽光族群抱團風光 波若威年漲近 3 倍 上詮封關寫新高"（2025 封關） — <a href="https://news.cnyes.com/news/id/6294625" target="_blank" rel="noopener">cnyes.com</a></li>
+        <li>財報狗新聞, "矽光子族群續創新高！聯亞、上詮、華星光…" — <a href="https://statementdog.com/news/16235" target="_blank" rel="noopener">statementdog.com</a></li>
+      </ul>
+      <p class="lead" style="margin-top:0.6rem; font-size:0.78rem;">註：台股供應鏈段落之個股定位整理自上述媒體與法人報導，非經官方財報逐項核實，僅供題材理解，不構成投資建議。</p>
+
+      <h3>產業併購 / 上市</h3>
+      <ul>
+        <li>CNBC, "Marvell to acquire Celestial AI for as much as $5.5 billion"（2025/12/2） — <a href="https://www.cnbc.com/2025/12/02/mrvl-earnings-q3-2026-acquires-celestial-ai.html" target="_blank" rel="noopener">cnbc.com</a></li>
+        <li>CNBC, "Quantinuum (QNT) stock first trade"（2026/6/4） — <a href="https://www.cnbc.com/2026/06/04/quantinuum-qnt-stock-first-trade-ipo.html" target="_blank" rel="noopener">cnbc.com</a></li>
+        <li>Photonics.com, "Jabil Acquires Intel's Silicon Photonics Optical Business"（2023） — <a href="https://www.photonics.com/Articles/Jabil-Acquires-Intels-Silicon-Photonics-Optical/a69434" target="_blank" rel="noopener">photonics.com</a></li>
+        <li>TrendForce, "Intel Moves Integrated Photonics Solutions to Data Center AI Division"（2024） — <a href="https://www.trendforce.com/news/2024/09/19/news-intel-moves-integrated-photonics-solutions-to-data-center-ai-division-as-part-of-restructuring-plan/" target="_blank" rel="noopener">trendforce.com</a></li>
+      </ul>
+
+      <h3>光子 EDA / 學術來源</h3>
+      <ul>
+        <li>"TriHOT: Triangular and Hexagonal Norm Based Timing-Driven Optical Routing with Wavelength Division Multiplexing," ACM TODAES（2026） — <a href="https://dl.acm.org/doi/10.1145/3725888" target="_blank" rel="noopener">dl.acm.org</a></li>
+        <li>"Harrow: Synthesis of Optical Logic Circuits via Harmonic Mean and Integer Partition," DAC（2025）— 收錄於 ACM Digital Library</li>
+        <li>"DCPPC: Digital Computation in Programmable Photonic Circuits," ASP-DAC（2026, pp. 413–419）— 收錄於 ACM Digital Library</li>
+        <li>"Bridging EDA and Silicon Photonics Design: Enabling Robust-by-Design Photonic Integrated Circuits," ASP-DAC（2025） — <a href="https://dl.acm.org/doi/10.1145/3658617.3703151" target="_blank" rel="noopener">dl.acm.org</a></li>
+      </ul>
+      <p class="lead" style="margin-top:0.75rem; font-size:0.78rem;">註：部分學術連結因發行方阻擋自動化存取，未能逐字覆核摘要原文，內容以可公開檢索之標題、作者、會議資訊與搜尋摘要為準，建議讀者自行開啟連結確認。</p>
+<!--/pt:sources-->
+<!--pt:conclusion-->
+<p><strong>一句話總結：</strong>矽光子裡真正練出「在晶片上精準操控光」這個底層能力、並且通用到能延伸至量子硬體的，是「通用 PIC 代工」這條賽道，而非綁定先進封裝的 CPO 互連賽道；這個能力正好是量子電腦三種主流路線（光子、離子陷阱、中性原子）共同需要的東西。PQC 則是「在量子電腦真正威脅到現有加密之前」必須先完成的軟體層遷移。光子 EDA 提供邏輯合成與實體設計工具，讓光子電路（包括數位光學運算電路）能系統化地被設計、最佳化與驗證。四者時間軸不同步，但互為因果。</p>
+<!--/pt:conclusion-->
+
+

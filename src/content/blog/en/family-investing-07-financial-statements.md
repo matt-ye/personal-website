@@ -4,6 +4,7 @@ description: "How the income statement, balance sheet and cash flow statement fi
 pubDate: 2026-06-20
 series: family-investing
 ymyl: true
+template: evidence
 tags: [財務報表, 損益表, 資產負債表, 現金流量表, 杜邦分析]
 draft: false
 lang: en
@@ -51,15 +52,15 @@ The three are not independent. **Net income from the income statement flows into
 
 Take each statement's key line items one at a time, then use the last tab to see how the three close into a single loop. Switch tabs to explore:
 
-<div class="dtabs">
-<div class="dtab-nav">
-  <button class="dtab-btn dtab-active" data-panel="panel-is-en">📊 Income statement</button>
-  <button class="dtab-btn" data-panel="panel-bs-en">⚖️ Balance sheet</button>
-  <button class="dtab-btn" data-panel="panel-cf-en">💧 Cash flow</button>
-  <button class="dtab-btn" data-panel="panel-flow-en">🔗 How they connect</button>
+<div class="pt-tabs" data-pt-tabs>
+<div class="pt-tablist" aria-label="Switch data">
+  <a class="pt-tab" href="#panel-is-en">📊 Income statement</a>
+  <a class="pt-tab" href="#panel-bs-en">⚖️ Balance sheet</a>
+  <a class="pt-tab" href="#panel-cf-en">💧 Cash flow</a>
+  <a class="pt-tab" href="#panel-flow-en">🔗 How they connect</a>
 </div>
 
-<div class="dtab-panel dtab-active" id="panel-is-en">
+<div class="pt-tabpanel" id="panel-is-en">
 <div class="sdetail">
   <div class="sdetail-row key">
     <div class="sdetail-term"><span class="sdetail-zh">Revenue</span><span class="sdetail-en">Revenue</span></div>
@@ -93,7 +94,7 @@ Take each statement's key line items one at a time, then use the last tab to see
 <p class="mermaid-note"><b>EBITDA</b> = EBIT + depreciation and amortisation. It is common in M&amp;A valuation because it isn't distorted by differing depreciation policies.</p>
 </div><!-- end panel-is-en -->
 
-<div class="dtab-panel" id="panel-bs-en">
+<div class="pt-tabpanel" id="panel-bs-en">
 <div class="sdetail">
   <div class="sdetail-row">
     <div class="sdetail-term"><span class="sdetail-zh">Total assets</span><span class="sdetail-en">Total Assets</span></div>
@@ -111,7 +112,7 @@ Take each statement's key line items one at a time, then use the last tab to see
 <p class="mermaid-note"><b>The accounting identity: assets = liabilities + equity.</b> This is why a balance sheet always balances — the left side lists what exists, the right side lists where the money came from.</p>
 </div><!-- end panel-bs-en -->
 
-<div class="dtab-panel" id="panel-cf-en">
+<div class="pt-tabpanel" id="panel-cf-en">
 <div class="sdetail">
   <div class="sdetail-row key">
     <div class="sdetail-term"><span class="sdetail-zh">Operating cash flow</span><span class="sdetail-en">Operating CF · OCF</span></div>
@@ -133,7 +134,7 @@ Take each statement's key line items one at a time, then use the last tab to see
 <p class="mermaid-note">The three activity flows sum to the net change in cash for the period; <b>closing cash equals the cash line on the balance sheet</b>, and that is the loop that ties all three statements together.</p>
 </div><!-- end panel-cf-en -->
 
-<div class="dtab-panel" id="panel-flow-en">
+<div class="pt-tabpanel" id="panel-flow-en">
 <p style="font-size:0.85rem;color:var(--color-text-muted);margin:0 0 0.9rem;">The three statements are the main nodes (blue = income statement, orange = balance sheet, green = cash flow), the cross-statement arrows show where numbers actually travel, and derived metrics sit at the bottom. The visual approach draws on MJ Lin's method of teaching financial statements through diagrams.</p>
 <div class="sflow-wrap">
   <div class="sflow-stmts">
@@ -208,7 +209,7 @@ Take each statement's key line items one at a time, then use the last tab to see
 </div>
 </div><!-- end panel-flow-en -->
 
-</div><!-- end .dtabs -->
+</div><!-- end .pt-tabs -->
 
 ### The income statement: a staircase of profit
 

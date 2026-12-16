@@ -1,334 +1,64 @@
 <!-- 由 scripts/extract-static-pages.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
+<!--pt:head-->
 <style is:global>
-:root {
-    --bg: #0e0f14;
-    --surface: #16181f;
-    --card: #1c1e28;
-    --border: #2a2d3a;
-    --accent: #e8c84a;
-    --accent2: #5b8cf5;
-    --accent3: #e06060;
-    --text: #e8e6de;
-    --muted: #7a7d8c;
-    --tag-bg: #252836;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Noto Serif TC', serif;
-    min-height: 100vh;
-    line-height: 1.7;
-  }
+/* #342 套用「資料與證據」版型：頁首、深淺色與字型改由站台提供，原本固定的深色主題、
+   漸層、黏頂頁首與卡片左側色條都拿掉；分類標籤改成同一種中性樣式（分類名稱本身就寫在標籤上）。
+   只寫內容自己的 class，不寫元素選擇器，免得蓋到站台版型。
+   --muted 給彈窗內文裡原本就寫死的行內樣式用。 */
+.pt-page { --muted: var(--color-text-muted); }
+.pt-page .inv-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.pt-page .chip { border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text-muted); font: inherit; font-size: 0.85rem; padding: 0.3rem 0.75rem; border-radius: 999px; cursor: pointer; }
+.pt-page .chip:hover { border-color: var(--color-accent); color: var(--color-text); }
+.pt-page .chip.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg, #fff); }
+.pt-page .chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.pt-page .result-count { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem; }
 
-  /* HEADER */
-  header {
-    border-bottom: 1px solid var(--border);
-    padding: 2rem 2rem 1.5rem;
-    background: linear-gradient(180deg, #13141b 0%, var(--bg) 100%);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(8px);
-  }
-  .header-top {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
-  }
-  h1 {
-    font-family: 'Space Mono', monospace;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-  .subtitle {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-family: 'Space Mono', monospace;
-  }
-  .filter-bar {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .chip {
-    border: 1px solid var(--border);
-    background: var(--tag-bg);
-    color: var(--muted);
-    font-size: 0.72rem;
-    font-family: 'Space Mono', monospace;
-    padding: 0.3rem 0.8rem;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: all 0.15s;
-    letter-spacing: 0.03em;
-  }
-  .chip:hover, .chip.active {
-    background: var(--accent);
-    color: #0e0f14;
-    border-color: var(--accent);
-  }
-  .chip.cat-market.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
-  .chip.cat-cb.active { background: #9b6cf5; border-color: #9b6cf5; color: #fff; }
-  .chip.cat-restrict.active { background: var(--accent3); border-color: var(--accent3); color: #fff; }
-  .chip.cat-indicator.active { background: #3bbf8a; border-color: #3bbf8a; color: #fff; }
-  .chip.cat-order.active { background: #e0904a; border-color: #e0904a; color: #fff; }
-  .chip.cat-product.active { background: #2bbfbf; border-color: #2bbfbf; color: #0e0f14; }
-  .chip.cat-volume.active { background: #c9a96e; border-color: #c9a96e; color: #0e0f14; }
-  .chip.cat-app.active { background: #7dba5a; border-color: #7dba5a; color: #0e0f14; }
+.pt-page .cards-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .pt-page .cards-grid { grid-template-columns: 1fr 1fr; } }
+.pt-page #grid > .cards-grid, .pt-page #grid > .section-label { grid-column: 1 / -1; }
+.pt-page .section-label { font-size: 1.05rem; font-weight: 700; color: var(--color-text); margin-top: 1.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--color-border); }
 
-  /* MAIN */
-  main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-  }
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    margin-top: 2.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .cards-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 640px) {
-    .cards-grid { grid-template-columns: 1fr 1fr; }
-  }
+.pt-page .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1.1rem 1.25rem; cursor: pointer; }
+.pt-page .card:hover { border-color: var(--color-accent); }
+.pt-page .card[hidden] { display: none; }
+.pt-page .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.pt-page .card-title { font-size: 1rem; font-weight: 600; color: var(--color-text); line-height: 1.45; }
+.pt-page .card-tag, .pt-page .modal-cat-badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; white-space: nowrap; flex-shrink: 0; background: var(--color-tag-bg); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+.pt-page .card-summary { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
+.pt-page .card-expand { margin-top: 0.6rem; font-size: 0.8rem; color: var(--color-accent); }
 
-  /* CARD */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 1.2rem 1.4rem;
-    cursor: pointer;
-    transition: border-color 0.15s, transform 0.15s;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 100%;
-    background: var(--card-accent, var(--border));
-    transition: width 0.15s;
-  }
-  .card:hover { border-color: var(--card-accent, var(--accent)); transform: translateY(-1px); }
-  .card:hover::before { width: 4px; }
+.pt-page .inv-footnote { margin-top: 2rem; font-size: 0.85rem; color: var(--color-text-muted); }
+.pt-page .related-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.75rem; font-size: 0.875rem; }
 
-  .card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
-  }
-  .card-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.4;
-  }
-  .card-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.62rem;
-    padding: 0.2rem 0.5rem;
-    border-radius: 2px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .card-summary {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-  .card-expand {
-    margin-top: 0.8rem;
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-family: 'Space Mono', monospace;
-    letter-spacing: 0.05em;
-  }
-
-  /* CATEGORIES color map */
-  .cat-market { --card-accent: var(--accent2); }
-  .cat-cb { --card-accent: #9b6cf5; }
-  .cat-restrict { --card-accent: var(--accent3); }
-  .cat-indicator { --card-accent: #3bbf8a; }
-  .cat-order { --card-accent: #e0904a; }
-  .cat-concept { --card-accent: var(--accent); }
-
-  .tag-market { background: rgba(91,140,245,0.15); color: var(--accent2); }
-  .tag-cb { background: rgba(155,108,245,0.15); color: #c49dff; }
-  .tag-restrict { background: rgba(224,96,96,0.15); color: #f08080; }
-  .tag-indicator { background: rgba(59,191,138,0.15); color: #3bbf8a; }
-  .tag-order { background: rgba(224,144,74,0.15); color: #e0904a; }
-  .tag-concept { background: rgba(232,200,74,0.15); color: var(--accent); }
-  .cat-product { --card-accent: #2bbfbf; }
-  .cat-volume { --card-accent: #c9a96e; }
-  .cat-app { --card-accent: #7dba5a; }
-  .tag-product { background: rgba(43,191,191,0.15); color: #2bbfbf; }
-  .tag-volume { background: rgba(201,169,110,0.15); color: #c9a96e; }
-  .tag-app { background: rgba(125,186,90,0.15); color: #7dba5a; }
-  .cat-us-market { --card-accent: #4fc3f7; }
-  .cat-us-valuation { --card-accent: #ff8a65; }
-  .cat-us-financial { --card-accent: #81c784; }
-  .cat-us-metrics { --card-accent: #ba68c8; }
-  .tag-us-market { background: rgba(79,195,247,0.15); color: #4fc3f7; }
-  .tag-us-valuation { background: rgba(255,138,101,0.15); color: #ff8a65; }
-  .tag-us-financial { background: rgba(129,199,132,0.15); color: #81c784; }
-  .tag-us-metrics { background: rgba(186,104,200,0.15); color: #ba68c8; }
-  .chip.cat-us-market.active { background: #4fc3f7; border-color: #4fc3f7; color: #0e0f14; }
-  .chip.cat-us-valuation.active { background: #ff8a65; border-color: #ff8a65; color: #0e0f14; }
-  .chip.cat-us-financial.active { background: #81c784; border-color: #81c784; color: #0e0f14; }
-  .chip.cat-us-metrics.active { background: #ba68c8; border-color: #ba68c8; color: #fff; }
-
-  /* MODAL */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(10,11,16,0.85);
-    z-index: 200;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    backdrop-filter: blur(4px);
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    max-width: 640px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 2rem;
-    position: relative;
-    animation: slideUp 0.2s ease;
-  }
-  @keyframes slideUp {
-    from { transform: translateY(16px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  .modal-close {
-    position: absolute;
-    top: 1rem; right: 1rem;
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem;
-    padding: 0.3rem 0.6rem;
-    cursor: pointer;
-    border-radius: 2px;
-  }
-  .modal-close:hover { color: var(--text); border-color: var(--text); }
-  .modal-cat-badge {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 2px;
-    display: inline-block;
-    margin-bottom: 0.8rem;
-  }
-  .modal-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 1.2rem;
-    color: var(--text);
-    line-height: 1.4;
-  }
-  .modal-body {
-    font-size: 0.86rem;
-    color: #c5c2b8;
-    line-height: 1.9;
-  }
-  .modal-body ul { padding-left: 1.2rem; margin: 0.5rem 0; }
-  .modal-body li { margin-bottom: 0.4rem; }
-  .modal-body strong { color: var(--text); }
-  .modal-body .highlight {
-    background: rgba(232,200,74,0.1);
-    border-left: 3px solid var(--accent);
-    padding: 0.6rem 0.9rem;
-    margin: 0.8rem 0;
-    border-radius: 0 2px 2px 0;
-    font-size: 0.83rem;
-  }
-  .modal-body .risk {
-    background: rgba(224,96,96,0.1);
-    border-left: 3px solid var(--accent3);
-    padding: 0.6rem 0.9rem;
-    margin: 0.8rem 0;
-    border-radius: 0 2px 2px 0;
-    font-size: 0.83rem;
-  }
-  .source-link {
-    display: inline-block;
-    margin-top: 1.2rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--accent2);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-  }
-  .source-link:hover { border-bottom-color: var(--accent2); }
-  .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
-
-  /* HIDDEN */
-  .card[hidden] { display: none; }
-  .section-group[hidden] { display: none; }
-
-  /* COUNT */
-  .result-count {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--muted);
-    margin-bottom: 1rem;
-  }
-
-  /* SCROLL to top */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    margin-top: 3rem;
-  }
-  .note-origin {
-    color: #8b93a7; font-size: 0.8rem; line-height: 1.6;
-    margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px dashed #252836;
-  }
-  .provenance {
-    max-width: 900px; margin: 0.9rem auto 0; padding: 0.7rem 1rem;
-    background: rgba(139,147,167,0.08); border: 1px solid #252836; border-radius: 10px;
-    color: #8b93a7; font-size: 0.84rem; line-height: 1.7;
-  }
+.pt-page .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 200; align-items: center; justify-content: center; padding: 1.25rem; }
+.pt-page .modal-overlay.open { display: flex; }
+.pt-page .modal { background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border); border-radius: 12px; max-width: 640px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem 1.5rem 1.5rem; position: relative; }
+.pt-page .modal-close { position: absolute; top: 0.75rem; right: 0.75rem; background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text-muted); font: inherit; font-size: 0.8rem; padding: 0.25rem 0.6rem; cursor: pointer; border-radius: 6px; }
+.pt-page .modal-close:hover { color: var(--color-text); border-color: var(--color-text-muted); }
+.pt-page .modal-cat-badge { display: inline-block; margin-bottom: 0.6rem; }
+.pt-page .modal-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; line-height: 1.4; padding-right: 3.5rem; }
+.pt-page .modal-body { font-size: 0.9rem; line-height: 1.85; }
+.pt-page .modal-body > * + * { margin-top: 0.6rem; }
+.pt-page .modal-body ul { padding-left: 1.2rem; }
+.pt-page .modal-body li + li { margin-top: 0.3rem; }
+.pt-page .modal-body .highlight, .pt-page .modal-body .risk { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.875rem; }
+.pt-page .modal-body .risk { border-color: color-mix(in srgb, var(--color-danger) 55%, var(--color-border)); }
+.pt-page .modal-body table { color: var(--color-text); }
+.pt-page .modal-body :is(th, td) { border-color: var(--color-border) !important; }
+.pt-page .modal-body tr { border-color: var(--color-border) !important; }
+.pt-page .source-link { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+.pt-page .divider { border: none; border-top: 1px solid var(--color-border); margin: 0.75rem 0; }
+.pt-page .note-origin { color: var(--color-text-muted); font-size: 0.8rem; line-height: 1.6; margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px dashed var(--color-border); }
 </style>
 
-<header>
-  <div class="header-top">
-    <h1>📈 台股 × 美股投資知識庫</h1>
-    <span class="subtitle">台股筆記 + 美股估值 · 財報 · 指標全攻略</span>
-  </div>
-  <div class="filter-bar">
+<header class="pt-head">
+    <h1 class="pt-title">📈 台股 × 美股投資知識庫</h1>
+    <p class="pt-lede">台股筆記 + 美股估值 · 財報 · 指標全攻略</p>
+</header>
+<!--/pt:head-->
+
+<!--pt:main-->
+  <div class="inv-filters" role="group" aria-label="依分類篩選">
     <button class="chip active" data-filter="all">全部</button>
     <button class="chip cat-concept" data-filter="concept">📚 基本概念</button>
     <button class="chip cat-market" data-filter="market">🏦 法人與市場</button>
@@ -344,10 +74,6 @@
     <button class="chip cat-us-financial" data-filter="us-financial">📋 財報分析</button>
     <button class="chip cat-us-metrics" data-filter="us-metrics">📈 績效指標</button>
   </div>
-</header>
-
-<div>
-  <div class="provenance">📌 <strong>內容來源說明：</strong>本頁論點彙整自 2026 年 6 月的網路資料與市場常見觀點，並於 2026 年 8 月逐條查證修訂——可查證的事實已附官方出處；各種數值門檻多為<strong>業界慣例或常見說法，非實證結論</strong>，且會隨市場環境變動；查無可靠出處的敘述在各卡片中另有標註。本頁為學習筆記，非投資建議。</div>
   <p class="result-count" id="count"></p>
 
   <div class="cards-grid" id="grid">
@@ -1046,18 +772,12 @@
       </div>
 
     </div><!-- end us-metrics grid -->
-</div>
 
-<footer>
-  Static, no build step. / 純靜態，無建置流程。<br>
-  ⚠️ 本頁內容僅供學習參考，不構成任何投資建議。投資有風險，請自行判斷。
-
+  <p class="inv-footnote">⚠️ 本頁內容僅供學習參考，不構成任何投資建議。投資有風險，請自行判斷。</p>
     <nav class="related-links" data-related-links aria-label="相關頁面">
-      <a href="/projects/one-more-step/">← One More Step 全部筆記</a>
       <a href="/projects/family-investing-course/">給家人的投資課（52 週）</a>
       <a href="/writing/?series=投資專欄">投資專欄</a>
     </nav>
-  </footer>
 
 <!-- MODALS -->
 <div class="modal-overlay" id="overlay" onclick="closeModal(event)">
@@ -2677,3 +2397,7 @@ const MODALS_US = {
 Object.assign(MODALS, MODALS_EXTRA);
 Object.assign(MODALS, MODALS_US);
 </script>
+<!--/pt:main-->
+<!--pt:method-->
+<p>📌 <strong>內容來源說明：</strong>本頁論點彙整自 2026 年 6 月的網路資料與市場常見觀點，並於 2026 年 8 月逐條查證修訂——可查證的事實已附官方出處；各種數值門檻多為<strong>業界慣例或常見說法，非實證結論</strong>，且會隨市場環境變動；查無可靠出處的敘述在各卡片中另有標註。本頁為學習筆記，非投資建議。</p>
+<!--/pt:method-->

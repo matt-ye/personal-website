@@ -17,10 +17,7 @@
 export const KEEP = ['上詮', '聯亞', '波若威', '華星光', '光聖', '梁峻瑋', '聯鈞', '全新', '眾達', '前鼎', '環宇', '中華資安國際', '安碁資訊', '中信關鍵半導體', '復華台灣科技優息', '台新臺灣IC設計動能', '富邦台灣核心半導體'];
 
 export const MAP = {
-  /* ── 導覽與 hero ── */
-  '概念地圖': 'Concept map',
-  '術語字卡': 'Term cards',
-  '矽光子': 'Silicon photonics',
+  /* ── hero（頁籤名稱在 staticPageMeta 的 evidence.tabs） ── */
   '量子電腦': 'Quantum computing',
   'Deep Tech · 2026/6/25（2026/6 更新：光互連物理層）':
     'Deep tech · 25 June 2026 (updated June 2026: the optical-interconnect physical layer)',
@@ -103,19 +100,19 @@ export const MAP = {
     'A quantum computer has to prepare, control and read out qubits. In three of the five mainstream approaches, that control is done with light:',
   '超導 Superconducting': 'Superconducting',
   '（不靠光，靠微波脈衝操控）— IBM、Google、Rigetti':
-    '(not light — microwave pulses) — IBM, Google, Rigetti',
+    ' (not light — microwave pulses) — IBM, Google, Rigetti',
   '離子陷阱 Trapped Ion': 'Trapped ion',
   '（靠光：用精準頻率的雷射脈衝驅動離子的電子能階躍遷，藉此操控與讀出量子態）— IonQ、Quantinuum':
-    '(light: precisely tuned laser pulses drive transitions between the ion\'s electronic energy levels, which is how the state is both set and read) — IonQ, Quantinuum',
+    ' (light: precisely tuned laser pulses drive transitions between the ion\'s electronic energy levels, which is how the state is both set and read) — IonQ, Quantinuum',
   '光子 Photonic': 'Photonic',
   '（靠光：光子本身就是 qubit，用分光器、相位調變器在晶片上引導光子做運算）— PsiQuantum、Xanadu、ORCA':
-    '(light: the photon itself is the qubit, steered through beam splitters and phase modulators on chip) — PsiQuantum, Xanadu, ORCA',
+    ' (light: the photon itself is the qubit, steered through beam splitters and phase modulators on chip) — PsiQuantum, Xanadu, ORCA',
   '中性原子 Neutral Atom': 'Neutral atom',
   '（靠光：用聚焦雷射形成的「光鑷」像鑷子一樣抓取、排列中性原子）— QuEra、Pasqal、Atom Computing':
-    '(light: focused lasers form optical tweezers that pick up and arrange neutral atoms) — QuEra, Pasqal, Atom Computing',
+    ' (light: focused lasers form optical tweezers that pick up and arrange neutral atoms) — QuEra, Pasqal, Atom Computing',
   '拓樸 Topological': 'Topological',
   '（不靠光，靠特殊準粒子的拓樸態）— Microsoft Majorana':
-    '(not light — the topological states of exotic quasiparticles) — Microsoft Majorana',
+    ' (not light — the topological states of exotic quasiparticles) — Microsoft Majorana',
   '這三條靠光的路線共同需要的能力，是「在晶片或光路上精準產生、導引、調變光」——這正是矽光子產業在資料中心通訊領域已經磨練多年的工程能力。':
     'What those three share is the ability to generate, steer and modulate light precisely on a chip or in an optical path — exactly the engineering silicon photonics has spent years perfecting for data-centre communications.',
 
@@ -142,20 +139,20 @@ export const MAP = {
     ": TSMC's COUPE integrates the optical engine (a PIC) with electronic ICs through SoIC/CoWoS advanced packaging. It exists to solve one specific problem — how data gets in and out of TSMC's own high-performance computing package quickly — and it is tied tightly to TSMC's packaging and AI compute ecosystem. It is not an open platform anyone can tape out an arbitrary photonic circuit on.",
   '概念澄清：': 'To be clear:',
   '矽光子常被當成單一賽道討論，但 CPO 互連（賽道 B）服務的是「資料中心光通訊」這個現金流場景；真正通向量子運算/量子感測晶片的，是賽道 A「通用 PIC 代工」，因為量子光子晶片需要的是「客製化光子電路的代工彈性」，而非「先進封裝內的光 I/O 方案」。例如 GlobalFoundries 與 PsiQuantum 合作建造全規模光子量子電腦，採用的正是開放式晶圓代工模式而非先進封裝光 I/O 方案（':
-    'Silicon photonics is usually discussed as one track, but CPO interconnect (track B) serves data-centre optical communications, which is where the cash flow is. The road to quantum computing and quantum sensing chips runs through track A, the general-purpose foundry, because a quantum photonic chip needs foundry flexibility for a bespoke circuit rather than an optical I/O scheme inside somebody\'s package. GlobalFoundries and PsiQuantum, for instance, are building a full-scale photonic quantum computer through exactly the open-foundry model, not through packaged optical I/O (',
+    ' Silicon photonics is usually discussed as one track, but CPO interconnect (track B) serves data-centre optical communications, which is where the cash flow is. The road to quantum computing and quantum sensing chips runs through track A, the general-purpose foundry, because a quantum photonic chip needs foundry flexibility for a bespoke circuit rather than an optical I/O scheme inside somebody\'s package. GlobalFoundries and PsiQuantum, for instance, are building a full-scale photonic quantum computer through exactly the open-foundry model, not through packaged optical I/O (',
   'GlobalFoundries 官方新聞稿': 'GlobalFoundries press release',
 
   /* ── 卡 ④ 光子 EDA ── */
   '④ 光子 EDA × 數位光學運算': '④ Photonic EDA × digital optical computing',
   '先了解 EDA 的由來：': 'Where EDA came from: ',
   '傳統矽晶片因為能持續 scaling，設計複雜度爆炸後催生了 EDA（電子設計自動化）。EDA 流程分兩段：前端的':
-    'as silicon kept scaling, design complexity exploded and electronic design automation was born to manage it. The flow has two halves. At the front, ',
+    ' as silicon kept scaling, design complexity exploded and electronic design automation was born to manage it. The flow has two halves. At the front, ',
   '邏輯合成': 'logic synthesis',
   '——把 Verilog 描述語言像 compiler 一樣自動轉換成邏輯閘電路，輸出 GDS-II 格式；後端的':
     ' compiles a hardware description language such as Verilog into a gate-level circuit, much as a compiler would, and emits GDS-II. At the back, ',
   '實體設計': 'physical design',
   '——把邏輯閘在晶片上做 placement（鋪排）與 routing（繞線）。':
-    ' places those gates on the die and routes the connections between them.',
+    ' places those gates on the die and routes the connections between them. ',
   '光子 EDA 就是把這套流程搬到光子電路':
     'Photonic EDA is that same flow moved onto photonic circuits',
   '，用 MZI、波導、微環諧振器等光子元件取代電晶體。':
@@ -167,17 +164,17 @@ export const MAP = {
     ' uses continuous physical quantities — amplitude, phase — to do matrix multiplication and Fourier transforms, and is the route taken by AI accelerators such as Lightmatter and Lightelligence. ',
   '數位光學運算': 'Digital optical computing',
   '則用電光調變器與干涉儀組合出布林邏輯閘，在光子基材上實現傳統數位電路的功能。':
-    ' assembles Boolean logic gates from electro-optic modulators and interferometers, implementing conventional digital circuits on a photonic substrate.',
+    ' assembles Boolean logic gates from electro-optic modulators and interferometers, implementing conventional digital circuits on a photonic substrate. ',
   '真正的交集在這裡：數位光學運算電路本身也需要 EDA 工具':
     'The real intersection is this: digital optical circuits themselves need EDA tools',
   '——邏輯合成從邏輯需求自動合成光學閘電路，繞線最佳化讓訊號在 MZI mesh 上高效排布。這兩件事是疊合的，不是對立的。台大團隊近期三篇論文正落在這個交集上：':
     ' — logic synthesis to turn a Boolean requirement into an optical gate circuit, and routing optimisation to lay signals out efficiently across an MZI mesh. The two overlap rather than compete. Three recent papers from an NTU group sit squarely in that overlap:',
   '（ACM TODAES 2026）：光子 EDA 實體設計側——WDM 波分多工感知繞線，類比矽晶片後端的 routing 最佳化。':
-    '(ACM TODAES 2026): the physical-design side of photonic EDA — WDM-aware routing, the analogue of back-end routing optimisation in a silicon chip.',
+    ' (ACM TODAES 2026): the physical-design side of photonic EDA — WDM-aware routing, the analogue of back-end routing optimisation in a silicon chip.',
   '（DAC 2025）：同時跨兩側——光子 EDA 前端（邏輯合成：把布林需求轉換成光學閘電路，類比 logic synthesis compiler）＋ 數位光學運算（目標是在光子基材上實現數位邏輯）。':
-    '(DAC 2025): spans both — the front end of photonic EDA (logic synthesis: turning Boolean requirements into optical gate circuits, the analogue of a synthesis compiler) plus digital optical computing (implementing digital logic on a photonic substrate).',
+    ' (DAC 2025): spans both — the front end of photonic EDA (logic synthesis: turning Boolean requirements into optical gate circuits, the analogue of a synthesis compiler) plus digital optical computing (implementing digital logic on a photonic substrate).',
   '（ASP-DAC 2026）：同時跨兩側——光子 EDA 後端（在可程式化光子電路上用繞線演算法校正訊號品質）＋ 數位光學運算（在 MZI mesh 上執行數位計算）。':
-    '(ASP-DAC 2026): also spans both — the back end of photonic EDA (using routing algorithms to correct signal quality on a programmable photonic circuit) plus digital optical computing (running digital computation on an MZI mesh).',
+    ' (ASP-DAC 2026): also spans both — the back end of photonic EDA (using routing algorithms to correct signal quality on a programmable photonic circuit) plus digital optical computing (running digital computation on an MZI mesh).',
   '（以上三項定位依公開論文標題與摘要整理，正式定義以原始論文為準。）':
     '(These three characterisations are drawn from the published titles and abstracts; the papers themselves are authoritative.)',
   '類比光學運算路線：Lightmatter、Lightelligence（矩陣加速）、Celestial AI（已於 2025/12 被 Marvell 以最高 55 億美元收購）':
@@ -189,7 +186,7 @@ export const MAP = {
 
   '一句話總結：': 'In one paragraph:',
   '矽光子裡真正練出「在晶片上精準操控光」這個底層能力、並且通用到能延伸至量子硬體的，是「通用 PIC 代工」這條賽道，而非綁定先進封裝的 CPO 互連賽道；這個能力正好是量子電腦三種主流路線（光子、離子陷阱、中性原子）共同需要的東西。PQC 則是「在量子電腦真正威脅到現有加密之前」必須先完成的軟體層遷移。光子 EDA 提供邏輯合成與實體設計工具，讓光子電路（包括數位光學運算電路）能系統化地被設計、最佳化與驗證。四者時間軸不同步，但互為因果。':
-    'Within silicon photonics, the branch that has genuinely built the underlying capability — controlling light precisely on a chip — in a form general enough to reach quantum hardware is the general-purpose PIC foundry, not the CPO interconnect track bound to advanced packaging. That capability happens to be what three of the five quantum routes (photonic, trapped ion, neutral atom) all require. PQC is the software-layer migration that has to finish before quantum computers actually threaten today\'s encryption. Photonic EDA supplies the synthesis and physical-design tools that let photonic circuits — including digital optical ones — be designed, optimised and verified systematically. The four run on different clocks, but they cause one another.',
+    ' Within silicon photonics, the branch that has genuinely built the underlying capability — controlling light precisely on a chip — in a form general enough to reach quantum hardware is the general-purpose PIC foundry, not the CPO interconnect track bound to advanced packaging. That capability happens to be what three of the five quantum routes (photonic, trapped ion, neutral atom) all require. PQC is the software-layer migration that has to finish before quantum computers actually threaten today\'s encryption. Photonic EDA supplies the synthesis and physical-design tools that let photonic circuits — including digital optical ones — be designed, optimised and verified systematically. The four run on different clocks, but they cause one another.',
 
   /* ── 術語卡區 ── */
   'Part 1.5 · 術語': 'Part 1.5 · terminology',
@@ -201,7 +198,7 @@ export const MAP = {
   'Part 2 · 投資標的': 'Part 2 · what is listed',
   '矽光子 / 光互連 / CPO': 'Silicon photonics / optical interconnect / CPO',
   '資料中心 AI 算力需求帶動光互連與 CPO 的近期營收成長，是矽光子目前最具體的變現場景；但如 Part 1 所說，這不是唯一賽道。下表「賽道」欄位區分三條路線：':
-    'Demand for AI compute in the data centre is driving near-term revenue in optical interconnect and CPO — the most concrete way silicon photonics currently makes money. But as Part 1 argued, it is not the only track. The "track" column below separates three:',
+    'Demand for AI compute in the data centre is driving near-term revenue in optical interconnect and CPO — the most concrete way silicon photonics currently makes money. But as Part 1 argued, it is not the only track. The "track" column below separates three: ',
   'CPO 互連': 'CPO interconnect',
   '（綁定先進封裝、服務資料中心現金流）、':
     ' (tied to advanced packaging, serving data-centre cash flow); ',
@@ -214,7 +211,7 @@ export const MAP = {
   '2026 年的關鍵訊號：輝達把錢砸進「光」。':
     'The signal of 2026: Nvidia is pouring money into light.',
   '自 2026/3 起，Nvidia 在半年內對矽光子／光互連投入':
-    'Since March 2026, Nvidia has committed ',
+    ' Since March 2026, Nvidia has committed ',
   '逾 65 億美元': 'over $6.5bn',
   '，這條資本軌跡本身就是上面那條因果鏈最有力的市場佐證——當銅線互連的功耗與頻寬撐不住 AI 算力擴張，光成為唯一解，而且投資對象從「晶片層」一路延伸到「光纖物理層」：':
     ' to silicon photonics and optical interconnect inside six months. That capital trail is the strongest market evidence for the chain above: once copper interconnect can no longer carry the power and bandwidth AI compute demands, light is the only answer — and the money has run all the way from the chip layer down to the fibre itself:',
@@ -324,7 +321,7 @@ export const MAP = {
     'Fibre connectors and cable, with US data-centre customers; gross margin has held above 60% for years',
   '純度提醒：': 'A note on purity:',
   '上表台廠多被市場歸類為「矽光子／CPO 概念股」，但各家矽光子相關營收佔比、認列時程差異大，部分尚未經公開財報充分驗證（資料多來自媒體報導與法人估計，見文末 References）。請以「題材曝險」而非「純概念股」看待，個股佔比與時程務必自行查證。其餘常被點名者尚有聯鈞、全新(2455)、眾達-KY、前鼎、環宇-KY 等，定位與上游磊晶／模組重疊度高，暫不逐一列入。':
-    'The Taiwanese names above are widely labelled silicon photonics or CPO plays, but the share of revenue actually attributable to silicon photonics, and when it will be recognised, varies enormously — and some of it has not been adequately verified in published financials (much of it comes from media reports and sell-side estimates; see the references). Treat these as thematic exposure, not pure-plays, and check the percentages and timelines yourself. Others frequently named — 聯鈞, 全新 (2455), 眾達-KY, 前鼎, 環宇-KY — overlap heavily with upstream epitaxy and modules and are not listed individually here.',
+    ' The Taiwanese names above are widely labelled silicon photonics or CPO plays, but the share of revenue actually attributable to silicon photonics, and when it will be recognised, varies enormously — and some of it has not been adequately verified in published financials (much of it comes from media reports and sell-side estimates; see the references). Treat these as thematic exposure, not pure-plays, and check the percentages and timelines yourself. Others frequently named — 聯鈞, 全新 (2455), 眾達-KY, 前鼎, 環宇-KY — overlap heavily with upstream epitaxy and modules and are not listed individually here.',
 
   /* ── 量子電腦標的 ── */
   '純硬體玩家多為小型股、波動大；大型科技公司則以雲端服務（QaaS）形式間接參與。台股目前沒有真正的量子電腦純概念股，多為材料/設備供應鏈的間接受惠者。':
@@ -407,7 +404,7 @@ export const MAP = {
   '資料範圍與聲明': 'Scope and disclaimer',
   '2026/6 更新：': 'June 2026 update:',
   '本次擴充已將台股被動光元件／物理層供應鏈（上詮、聯亞、波若威、華星光、光聖等）依公開報導與法人估計納入上方台股表格，並新增「光纖/連接器物理層」賽道。惟各家矽光子營收佔比與認列時程仍有不確定性，資料多來自媒體與法人，請以「題材曝險」看待、自行查證；聯鈞、全新、眾達-KY、前鼎、環宇-KY 等與上游磊晶／模組重疊度高者暫未逐一列入。':
-    'This revision adds Taiwan\'s passive optical component and physical-layer supply chain (上詮, 聯亞, 波若威, 華星光, 光聖 and others) to the table above, drawn from public reporting and sell-side estimates, together with a new fibre-and-connector physical layer track. The share of revenue attributable to silicon photonics and when it will be recognised remain uncertain, and much of the data comes from media and analysts — treat it as thematic exposure and verify it yourself. Names overlapping heavily with upstream epitaxy and modules (聯鈞, 全新, 眾達-KY, 前鼎, 環宇-KY) are not itemised.',
+    ' This revision adds Taiwan\'s passive optical component and physical-layer supply chain (上詮, 聯亞, 波若威, 華星光, 光聖 and others) to the table above, drawn from public reporting and sell-side estimates, together with a new fibre-and-connector physical layer track. The share of revenue attributable to silicon photonics and when it will be recognised remain uncertain, and much of the data comes from media and analysts — treat it as thematic exposure and verify it yourself. Names overlapping heavily with upstream epitaxy and modules (聯鈞, 全新, 眾達-KY, 前鼎, 環宇-KY) are not itemised.',
   '本文為產業研究筆記整理，非投資建議，個股與 ETF 之配置請自行評估風險與盡職調查。':
     'These are industry research notes, not investment advice. Assess the risk and do your own due diligence on any individual holding or ETF.',
   '致謝': 'Acknowledgement',
@@ -459,8 +456,6 @@ export const MAP = {
     '"DCPPC: Digital Computation in Programmable Photonic Circuits," ASP-DAC (2026, pp. 413–419) — in the ACM Digital Library',
   '註：部分學術連結因發行方阻擋自動化存取，未能逐字覆核摘要原文，內容以可公開檢索之標題、作者、會議資訊與搜尋摘要為準，建議讀者自行開啟連結確認。':
     'Note: some publishers block automated access, so a few abstracts could not be verified word for word. What is stated here rests on publicly searchable titles, authors, venues and summaries — readers should open the links and confirm.',
-  'One More Step · 葉淨維 Matt Ye — 把複雜的東西搞懂，然後寫下來。':
-    'One More Step · Matt Ye — work out the complicated thing, then write it down.',
 
   /* ══ 術語字卡的資料（TERMS 陣列） ══ */
   '矽光子製程/平台': 'Silicon photonics process / platform',

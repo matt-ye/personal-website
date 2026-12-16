@@ -216,6 +216,12 @@
 }
 
 /* ---------- 版型 4｜資料／證據 ---------- */
+/* 文章內文共用的圖卡（global.css）在這個版型裡不用單邊色條：callout 改成四邊同色框，
+   重點列改用底色標示。只作用在 .pt-evidence 裡，其他文章維持原樣。 */
+.pt-evidence .callout { border-left: 1px solid var(--color-border); border-radius: var(--pt-radius); }
+.pt-evidence .sdetail-row.key, .pt-evidence .sdetail-row.result { border-left-color: transparent; }
+.pt-evidence .scenario-card.hike { border-top-width: 1px; border-color: color-mix(in srgb, var(--color-danger) 55%, var(--color-border)); }
+.pt-evidence .scenario-card.cut { border-top-width: 1px; border-color: color-mix(in srgb, var(--color-good) 55%, var(--color-border)); }
 .pt-conclusion {
   border: 1px solid var(--color-border);
   border-radius: var(--pt-radius);

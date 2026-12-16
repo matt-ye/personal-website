@@ -59,7 +59,12 @@ export interface StaticPageMeta {
    * 套用站台版型（#342）。有填的頁改走 TemplateShell：站台頁首頁尾、麵包屑、延伸閱讀，
    * 片段自己的頂欄與頁尾拿掉、樣式收進容器。沒填的頁照舊走 StaticPageLayout。
    */
-  template?: 'event';
+  template?: 'event' | 'evidence';
+  /** template: 'evidence' 的頁：頁籤（id 同片段裡的 <!--pt:id--> 區段）與有哪些固定區段 */
+  evidence?: {
+    tabs: { id: string; label: string; labelEn: string }[];
+    parts: ('conclusion' | 'method' | 'sources')[];
+  };
 }
 
 export const staticPageMeta: StaticPageMeta[] = [
@@ -334,9 +339,8 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__investment-notes",
-      "headLinks": [
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" }
-      ],
+    "template": "evidence",
+    "evidence": { "tabs": [], "parts": ["method"] },
     "route": "/projects/one-more-step/investment-notes/",
     "title": "台股 × 美股投資知識庫",
     "description": "台股筆記與美股估值、財報、指標全方位知識庫。融資、籌碼、法人、選擇權、可轉債等投資概念詳解。",
@@ -377,6 +381,18 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__quantum-photonics-investing",
+    "template": "evidence",
+    "evidence": {
+      "tabs": [
+        { "id": "concepts", "label": "概念地圖", "labelEn": "Concept map" },
+        { "id": "glossary", "label": "術語字卡", "labelEn": "Term cards" },
+        { "id": "siph", "label": "矽光子", "labelEn": "Silicon photonics" },
+        { "id": "quantum", "label": "量子電腦", "labelEn": "Quantum computing" },
+        { "id": "pqc", "label": "PQC", "labelEn": "PQC" },
+        { "id": "etf", "label": "ETF", "labelEn": "ETF" }
+      ],
+      "parts": ["conclusion", "method", "sources"]
+    },
     "route": "/projects/one-more-step/quantum-photonics-investing/",
     "title": "矽光子 × 量子電腦 × PQC — 趨勢與投資地圖 · One More Step",
     "description": "矽光子、量子電腦五大硬體路線、光子 EDA 與光互連物理層的技術地圖，以及 Nvidia 逾 65 億美元光子投資版圖與對應台股標的。",
