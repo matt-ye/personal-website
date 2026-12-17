@@ -35,6 +35,10 @@ const SOURCES = [
   { name: 'personal-awards', query: 'sheet=personal_awards', desc: '個人獎項' },
   { name: 'mentees-awards', query: 'sheet=mentees_award_records', desc: '培訓戰績' },
   { name: 'testimonials', query: 'gid=611725944', desc: '學員回饋' },
+  { name: 'publications', query: 'sheet=publications', desc: '著作（期刊論文、研討會發表）' },
+  { name: 'education', query: 'sheet=education', desc: '學歷' },
+  { name: 'certifications', query: 'sheet=certifications', desc: '證照與認證（鏡像刻意不含證號）' },
+  { name: 'service', query: 'sheet=service', desc: '學術與專業服務' },
 ];
 
 /* ⚠ 只抓白名單內的欄位。來源 Sheet 同時放著收入、時薪這類不該公開的欄位，
@@ -47,7 +51,29 @@ const FIELD_ALLOWLIST = {
     '主題', '主題_eng', '場次類型', '形式', '語言',
     '聽眾教育程度', '人數', '小時', '影片URL', '報導URL',
   ],
+  /* 下面四張用 sheet= 名稱查。⚠ gviz 遇到不存在的分頁名不會報錯，而是回 200
+     並給第一個分頁（演講表）——所以這四張的白名單同時當「必備表頭」檢查：
+     缺任何一欄就當抓取失敗，保留既有快照，不會把演講表存成著作。 */
+  publications: [
+    'id', 'type', 'year', 'month', 'authors', 'title', 'venue', 'volume', 'issue', 'pages',
+    'location', 'presentation', 'status', 'doi', 'url', 'award_id', 'lang', 'show', 'note',
+  ],
+  education: [
+    'order', 'degree', 'degree_eng', 'school', 'school_eng', 'dept', 'dept_eng', 'start', 'end',
+    'advisor', 'advisor_eng', 'thesis', 'thesis_eng', 'note', 'note_eng', 'show',
+  ],
+  /* 原始表有證號欄，鏡像目前沒放；白名單讓它日後就算被加進鏡像也不會流出 */
+  certifications: [
+    'order', 'category', 'name', 'name_eng', 'issuer', 'issuer_eng', 'date', 'expires', 'url',
+    'note', 'note_eng', 'show',
+  ],
+  service: [
+    'order', 'category', 'org', 'org_eng', 'title', 'title_eng', 'start', 'end', 'note', 'note_eng', 'show',
+  ],
 };
+
+/* 白名單欄位缺了就整張視為失敗的來源（其餘來源缺欄只警告，維持舊行為） */
+const STRICT_HEADER = new Set(['publications', 'education', 'certifications', 'service']);
 
 const url = (q) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&${q}`;
 
@@ -111,6 +137,9 @@ async function fetchOne(src, attempt = 1) {
        靜靜地少一欄比抓不到整張表更難發現 */
     if (allow && rows.length) {
       const missing = allow.filter((f) => !rows[0].includes(f));
+      if (missing.length && STRICT_HEADER.has(src.name)) {
+        throw new Error(`表頭不符，少了：${missing.join('、')}（分頁名打錯時 gviz 會回第一個分頁）`);
+      }
       if (missing.length) console.warn(`  ! ${src.name} 少了白名單欄位：${missing.join('、')}`);
     }
     const items = toObjects(rows, allow);

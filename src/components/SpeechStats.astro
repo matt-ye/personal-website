@@ -1,0 +1,89 @@
+---
+/*
+ * 演講統計：首頁與 /about/ 共用（#358 之後首頁的經歷與獎項移到關於頁，
+ * 兩頁都要顯示同一組數字，算法只留這一份）。
+ *
+ * part="numbers"  → 數字看見（四格 bento）
+ * part="partners" → 主要合作單位排行榜（前 5 名）
+ *
+ * 只輸出內容本身，標題由頁面自己給（兩頁的區塊標題樣式不同）。
+ * 首頁的 countUp 動畫讀 data-count，長條動畫讀 #partners-grid 的 data-width。
+ */
+import T from './T.astro';
+import { getSpeeches } from '../lib/sheets';
+
+interface Props { part: 'numbers' | 'partners' }
+const { part } = Astro.props;
+
+const isEn = Astro.currentLocale === 'en';
+const pick = (zh: string, en: string) => (isEn && en) ? en : (zh || en || '');
+
+/* 與 /speeches/ 同一條排除規則 */
+const EXCLUDED_TYPES = new Set(['彩排', '教材製作']);
+const speeches = getSpeeches().filter((s) => s.topic.zh && !EXCLUDED_TYPES.has(s.eventType));
+const total = speeches.length;
+const hours = Math.round(speeches.reduce((s, d) => s + d.hours, 0));
+const audience = speeches.reduce((s, d) => s + d.attendees, 0);
+/* 已發表論文數沒有資料表，暫時寫死在這裡（全站唯一一處） */
+const PUBLICATIONS = 2;
+
+/* 合作單位排行榜：主辦與兩個協辦都算一次，官網連結由 organizations 字典帶入 */
+const topPartners = (() => {
+  const m = new Map<string, { name: string; nameEn: string; url: string; count: number }>();
+  for (const s of speeches) {
+    for (const o of [s.host, s.coHost1, s.coHost2]) {
+      if (!o?.name) continue;
+      const cur = m.get(o.name);
+      if (cur) cur.count++;
+      else m.set(o.name, { name: o.name, nameEn: o.nameEn, url: o.url, count: 1 });
+    }
+  }
+  const ranked = [...m.values()].sort((a, b) => b.count - a.count).slice(0, 5);
+  const max = ranked.length ? ranked[0].count : 1;
+  return ranked.map((p, i) => ({ ...p, rank: i + 1, pct: (p.count / max) * 100 }));
+})();
+---
+{part === 'numbers' ? (
+  <div class="bento-grid">
+    <div class="bento-card">
+      <div class="bento-card-label"><T zh="演講場次" en="Speeches" /></div>
+      <div class="bento-card-num" data-count={total}>{total}</div>
+      <div class="bento-card-sub"><T zh="場次累計" en="Total sessions" /></div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-card-label"><T zh="講台時數" en="Hours" /></div>
+      <div class="bento-card-num" data-count={hours}>{hours}</div>
+      <div class="bento-card-sub"><T zh="講台時數" en="Hours on stage" /></div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-card-label"><T zh="觸及人次" en="Audience" /></div>
+      <div class="bento-card-num" data-count={audience}>{audience.toLocaleString('en-US')}</div>
+      <div class="bento-card-sub"><T zh="觸及人次" en="People reached" /></div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-card-label"><T zh="出版著作" en="Publications" /></div>
+      <div class="bento-card-num" data-count={PUBLICATIONS}>{PUBLICATIONS}</div>
+      <div class="bento-card-sub">SCIE · SSCI</div>
+      <a href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener" class="bento-orcid-link">ORCID ↗</a>
+    </div>
+  </div>
+) : (
+  <div class="partners-orgs-grid" id="partners-grid">
+    {topPartners.map((p) => (
+      <div class="org-row">
+        <span class={`org-rank${p.rank <= 3 ? ' org-rank-top' : ''}`}>{String(p.rank).padStart(2, '0')}</span>
+        <span class="org-name">
+          <span class="org-name-zh" lang={isEn && p.nameEn ? undefined : 'zh-TW'}>
+            {p.url
+              ? <a href={p.url} target="_blank" rel="noopener">{pick(p.name, p.nameEn)}</a>
+              : pick(p.name, p.nameEn)}
+          </span>
+          {/* 中文頁才需要英文副標；字典查不到英文名的單位會退回中文並標 lang="zh-TW" */}
+          {!isEn && p.nameEn && <span class="org-name-en" lang="en">{p.nameEn}</span>}
+        </span>
+        <span class="org-bar-bg"><span class="org-bar" data-width={p.pct} style={`width:${p.pct}%`}></span></span>
+        <span class="org-count">{p.count}</span>
+      </div>
+    ))}
+  </div>
+)}

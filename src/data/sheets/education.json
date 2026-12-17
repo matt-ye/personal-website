@@ -1,0 +1,38 @@
+[
+  {
+    "order": "1",
+    "degree": "博士班",
+    "degree_eng": "Doctoral Program",
+    "school": "國立臺灣大學",
+    "school_eng": "National Taiwan University",
+    "dept": "醫學院職能治療學系",
+    "dept_eng": "School of Occupational Therapy, College of Medicine",
+    "start": "2019-09",
+    "end": "",
+    "advisor": "",
+    "advisor_eng": "",
+    "thesis": "",
+    "thesis_eng": "",
+    "note": "",
+    "note_eng": "",
+    "show": "TRUE"
+  },
+  {
+    "order": "2",
+    "degree": "學士",
+    "degree_eng": "BS",
+    "school": "高雄醫學大學",
+    "school_eng": "Kaohsiung Medical University",
+    "dept": "健康科學院職能治療學系",
+    "dept_eng": "Department of Occupational Therapy, College of Health Sciences",
+    "start": "2014-09",
+    "end": "2018-06",
+    "advisor": "",
+    "advisor_eng": "",
+    "thesis": "",
+    "thesis_eng": "",
+    "note": "",
+    "note_eng": "",
+    "show": "TRUE"
+  }
+]
