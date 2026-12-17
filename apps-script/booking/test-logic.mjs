@@ -67,6 +67,16 @@ assert.equal(v.data.lang, 'en');
 const bad = (patch) => validateBooking({ ...good, ...patch }, CONFIG).field;
 assert.equal(bad({ service: 'other' }), 'service');
 assert.equal(bad({ service: 'toString' }), 'service', '不能用原型上的屬性鑽過白名單');
+assert.equal(bad({ service: 'bni' }), undefined, 'bni 在白名單');
+
+// ── 三處服務清單一致（Code.gs／Worker SERVICES／booking.astro），時長也要對得上 ──
+const gasServices = Object.fromEntries(Object.entries(CONFIG.services).map(([k, v]) => [k, v.minutes]));
+const workerSrc = readFileSync(new URL('../../workers/booking-api/src/index.js', import.meta.url), 'utf8');
+const workerIds = [...workerSrc.match(/const SERVICES = \[([^\]]*)\]/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]);
+assert.deepEqual(workerIds.sort(), Object.keys(gasServices).sort(), 'Worker SERVICES 與 Code.gs 不一致');
+const pageSrc = readFileSync(new URL('../../src/pages/[...lang]/booking.astro', import.meta.url), 'utf8');
+const pageServices = Object.fromEntries([...pageSrc.matchAll(/id: '(\w+)', minutes: (\d+)/g)].map((m) => [m[1], Number(m[2])]));
+assert.deepEqual(pageServices, gasServices, 'booking.astro 的服務 id／時長與 Code.gs 不一致');
 assert.equal(bad({ start: '2027-01-04T10:00:00Z' }), 'start');
 assert.equal(bad({ name: '   ' }), 'name');
 assert.equal(bad({ name: 'x'.repeat(81) }), 'name');

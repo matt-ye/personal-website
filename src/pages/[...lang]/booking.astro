@@ -9,7 +9,8 @@ import { EMAIL } from '../../data/contact';
           → Apps Script（apps-script/booking/Code.gs：日曆、試算表、寄信）。
    送出後是「待確認」：Matt 在信裡按確認，訪客才會收到含 Google Meet 的日曆邀請。
 
-   ⚠ 上線前暫時 noindex、不進導覽與 sitemap（astro.config.mjs 的 sitemap filter）。
+   入口：全站頁尾、關於頁聯絡區。/booking/?service=<id> 可直接預選服務。
+   ⚠ BNI 1對1 只在本頁出現（紅色按鈕，不用官方 logo——商標未確認授權），主站其他地方不提 BNI。
    ⚠ PUBLIC_TURNSTILE_SITE_KEY 沒設（Cloudflare Pages 環境變數）就只顯示「尚未開放」，
      build 照常成功。
    ⚠ 服務 id 與時長要與 Code.gs 的 CONFIG.services、worker 的 SERVICES 一致（三處一起改）。
@@ -36,17 +37,35 @@ const services = [
     descZh: '演講、工作坊、教練或專案合作，先把需求談清楚。',
     descEn: 'Talks, workshops, coaching or a joint project: let us scope what you need.',
   },
+  {
+    id: 'talk', minutes: 30,
+    zh: '演講／工作坊邀約', en: 'Talk or workshop invitation',
+    descZh: '討論主題、對象、日期與形式。',
+    descEn: 'Topic, audience, date and format.',
+  },
+  {
+    id: 'research', minutes: 30,
+    zh: '研究交流', en: 'Research exchange',
+    descZh: '失智症、職能治療、AI 應用等研究討論。',
+    descEn: 'Dementia, occupational therapy, applied AI and related research.',
+  },
+  {
+    id: 'mentoring', minutes: 30,
+    zh: '職涯／求學諮詢', en: 'Career & study advice',
+    descZh: '職能治療、讀博、跨領域轉換。',
+    descEn: 'Occupational therapy, doing a PhD, moving across fields.',
+  },
 ];
+// 不放進上面的服務卡片，另外做成服務選項下方的紅色按鈕（仍是同一組 radio）
+const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
 ---
 <BaseLayout
   title={isEn ? 'Book a conversation' : '預約會談'}
   description={isEn
-    ? 'Pick a time for a coffee chat or a collaboration call with Matt Ye. Requests are confirmed by email, then you get a calendar invite with a Google Meet link.'
-    : '預約與葉淨維 Matt Ye 的 Coffee chat 或合作洽詢。選好時段送出後，我確認了你就會收到含 Google Meet 連結的日曆邀請。'}
+    ? 'Book a call with Matt Ye: coffee chat, collaboration, talk invitation, research exchange or career advice. Once I confirm, you get a Google Meet invite.'
+    : '預約與葉淨維 Matt Ye 線上會談：Coffee chat、合作洽詢、演講邀約、研究交流、職涯與求學諮詢。我確認後會寄出含 Google Meet 連結的日曆邀請。'}
   lang={isEn ? 'en' : 'zh-TW'}
 >
-  <meta slot="head" name="robots" content="noindex, nofollow" />
-
   <h1 class="bk-title"><T zh="預約會談" en="Book a conversation" /></h1>
   <p class="bk-lead">
     <T
@@ -81,22 +100,34 @@ const services = [
               <span class="bk-svc-desc"><T zh={s.descZh} en={s.descEn} /></span>
             </label>
           ))}
+          <label class="bk-bni">
+            <input class="sr-only" type="radio" name="service" value={bni.id} data-minutes={bni.minutes} data-label={isEn ? bni.en : bni.zh} />
+            <span class="bk-bni-name"><T zh={bni.zh} en={bni.en} /></span>
+            <span class="bk-bni-min"><T zh={`${bni.minutes} 分鐘`} en={`${bni.minutes} min`} /></span>
+          </label>
         </fieldset>
       </section>
 
       <section class="bk-step" id="bk-when" aria-labelledby="bk-s2" hidden>
         <h2 id="bk-s2" class="bk-h"><span class="bk-num" aria-hidden="true">2</span><T zh="選日期與時段" en="Pick a date and time" /></h2>
+        <p class="bk-again" id="bk-again" tabindex="-1" hidden>
+          <T
+            zh="同一個 email 一次只能有一筆待確認的預約。想約多個時段，請在留言寫上偏好時段，或等我確認後再約。"
+            en="Each email address can have only one booking waiting for confirmation. To suggest several times, list them in your message, or book again after I confirm."
+          />
+        </p>
         <div class="bk-cal">
+          {/* 月份與日期標籤由 JS 填字，用 <p> 不用 heading：空 heading 會被爬蟲看成空標題 */}
           <div class="bk-cal-head">
             <button type="button" class="bk-nav" id="bk-prev"><span aria-hidden="true">‹</span><span class="sr-only"><T zh="上個月" en="Previous month" /></span></button>
-            <h3 class="bk-month" id="bk-month" aria-live="polite"></h3>
+            <p class="bk-month" id="bk-month" aria-live="polite"></p>
             <button type="button" class="bk-nav" id="bk-next"><span aria-hidden="true">›</span><span class="sr-only"><T zh="下個月" en="Next month" /></span></button>
           </div>
           <div class="bk-grid" id="bk-grid" role="group" aria-labelledby="bk-month"></div>
           <p class="bk-hint"><T zh="可用方向鍵在日期間移動。" en="Arrow keys move between dates." /></p>
         </div>
         <div id="bk-slots-wrap" hidden>
-          <h3 class="bk-sub" id="bk-day-label"></h3>
+          <p class="bk-sub" id="bk-day-label"></p>
           <div class="bk-slots" id="bk-slots" role="group" aria-labelledby="bk-day-label"></div>
         </div>
       </section>
@@ -139,8 +170,8 @@ const services = [
         </p>
       </form>
 
-      <section class="bk-done" id="bk-done" tabindex="-1" hidden>
-        <h2 class="bk-h"><T zh="已送出，等我確認" en="Sent. Waiting for my confirmation" /></h2>
+      <section class="bk-done" id="bk-done" aria-labelledby="bk-done-h" hidden>
+        <h2 class="bk-h" id="bk-done-h" tabindex="-1"><T zh="已送出，等我確認" en="Sent. Waiting for my confirmation" /></h2>
         <p id="bk-done-summary"></p>
         <p>
           <T
@@ -148,9 +179,11 @@ const services = [
             en="You will get an acknowledgement email first. Once I confirm, a calendar invitation with a Google Meet link follows; if the time does not work, I will email you."
           />
         </p>
-        <p>
-          <a class="bk-line" href={LINE_URL} target="_blank" rel="noopener"><T zh="加我 LINE" en="Add me on LINE" /></a>
-        </p>
+        <div class="bk-actions">
+          <button type="button" class="bk-btn" id="bk-again-btn"><T zh="再約一個時段" en="Book another time" /></button>
+          <a class="bk-btn bk-btn-ghost" href={localeHref('/', loc)}><T zh="回首頁" en="Back to home" /></a>
+          <a class="bk-btn bk-btn-ghost" href={LINE_URL} target="_blank" rel="noopener"><T zh="加我 LINE" en="Add me on LINE" /></a>
+        </div>
       </section>
     </div>
   )}
@@ -173,7 +206,7 @@ const services = [
     const prev = $<HTMLButtonElement>('bk-prev'), next = $<HTMLButtonElement>('bk-next');
     const slotsWrap = $('bk-slots-wrap'), slotsEl = $('bk-slots'), dayLabel = $('bk-day-label');
     const status = $('bk-status'), form = $<HTMLFormElement>('bk-form'), picked = $('bk-picked');
-    const submit = $<HTMLButtonElement>('bk-submit'), done = $('bk-done');
+    const submit = $<HTMLButtonElement>('bk-submit'), done = $('bk-done'), again = $('bk-again');
 
     const taipeiMonth = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7);
     const thisMonth = taipeiMonth();
@@ -199,7 +232,8 @@ const services = [
     const say = (msg: string) => { status.textContent = msg; };
 
     // ── 1. 選服務 ──
-    root.querySelectorAll<HTMLInputElement>('input[name="service"]').forEach((r) =>
+    const radios = [...root.querySelectorAll<HTMLInputElement>('input[name="service"]')];
+    radios.forEach((r) =>
       r.addEventListener('change', () => {
         state.service = r.value;
         state.minutes = Number(r.dataset.minutes);
@@ -208,11 +242,18 @@ const services = [
         loadMonth();
       }),
     );
+    // /booking/?service=bni 之類的連結直接預選
+    const pre = radios.find((r) => r.value === new URLSearchParams(location.search).get('service'));
+    if (pre) {
+      pre.checked = true;
+      pre.dispatchEvent(new Event('change'));
+    }
 
     // ── 2. 月曆 ──
     async function loadMonth() {
       state.date = ''; state.start = '';
       slotsWrap.hidden = true; form.hidden = true;
+      slotsEl.replaceChildren();
       monthEl.textContent = fmtMonth(state.month);
       grid.innerHTML = '';
       prev.disabled = next.disabled = true;
@@ -417,7 +458,7 @@ const services = [
         root.querySelectorAll<HTMLElement>('.bk-step').forEach((s) => (s.hidden = true));
         say('');
         done.hidden = false;
-        done.focus();
+        $('bk-done-h').focus();
         return;
       }
       (window as any).turnstile?.reset(tsId);
@@ -443,6 +484,19 @@ const services = [
         say(L('送出失敗，請稍後再試，或直接寫信給我。', 'Something went wrong. Please try again later, or email me.'));
       }
     });
+
+    // ── 4. 再約一個時段：保留服務與聯絡資料，回到選時段（重讀月曆，剛約走的時段會消失）──
+    // 後端規則不變：同一 email 只能有 1 筆 pending，所以回來時把這條規則講在前面
+    $('bk-again-btn').addEventListener('click', () => {
+      done.hidden = true;
+      root.querySelector<HTMLElement>('.bk-step')!.hidden = false; // 1. 選服務
+      when.hidden = false;
+      (window as any).turnstile?.reset(tsId);
+      for (const f of ['name', 'email', 'company', 'note', 'turnstile']) setErr(f, '');
+      again.hidden = false;
+      loadMonth();
+      again.focus();
+    });
   }
 </script>
 
@@ -463,7 +517,7 @@ const services = [
     border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-fg);
     font-size: var(--fs-small); font-weight: 700;
   }
-  .bk-sub { font-size: 1rem; margin: var(--spacing-md) 0 var(--spacing-xs); }
+  .bk-sub { font-size: 1rem; font-weight: 700; margin: var(--spacing-md) 0 var(--spacing-xs); }
 
   .bk-services { border: 0; padding: 0; margin: 0; display: grid; gap: var(--spacing-xs); }
   .bk-svc {
@@ -478,9 +532,20 @@ const services = [
   .bk-svc-min { margin-left: 0.5rem; font-weight: 400; font-size: var(--fs-small); color: var(--color-text-muted); }
   .bk-svc-desc { grid-column: 2; font-size: var(--fs-small); color: var(--color-text-muted); }
 
+  /* BNI 品牌紅：#CF2030 配白字對比 5.4:1；深淺色模式同色（按鈕自帶底色，兩種背景上都看得清楚） */
+  .bk-bni {
+    justify-self: start; display: inline-flex; align-items: baseline; gap: 0.5rem;
+    min-height: 44px; margin-top: var(--spacing-xs); padding: 0.65rem 1.25rem;
+    border-radius: var(--radius); background: #cf2030; color: #fff; font-weight: 700; cursor: pointer;
+  }
+  .bk-bni:hover { background: #b01b29; }
+  .bk-bni:has(input:checked) { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #cf2030; }
+  .bk-bni:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  .bk-bni-min { font-weight: 400; font-size: var(--fs-small); }
+
   .bk-cal { border: 1px solid var(--card-border); border-radius: var(--radius); padding: var(--spacing-sm); background: var(--card-bg); }
   .bk-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-xs); }
-  .bk-month { font-size: 1rem; margin: 0; }
+  .bk-month { font-size: 1rem; font-weight: 700; margin: 0; }
   .bk-nav {
     min-width: 44px; min-height: 44px; font-size: 1.4rem; line-height: 1;
     border: 1px solid var(--color-border); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer;
@@ -511,6 +576,7 @@ const services = [
   .bk-slots :global(.bk-slot:hover) { border-color: var(--color-accent); }
 
   .bk-status { min-height: 1.5em; font-size: var(--fs-small); color: var(--color-text-muted); }
+  .bk-again { margin-bottom: var(--spacing-sm); padding: 0.6rem var(--spacing-sm); border-left: 3px solid var(--color-accent); background: var(--color-surface); border-radius: var(--radius); font-size: var(--fs-small); }
   .bk-picked { margin-bottom: var(--spacing-sm); padding: 0.6rem var(--spacing-sm); border-left: 3px solid var(--color-accent); background: var(--color-surface); border-radius: var(--radius); }
 
   .bk-field { margin-bottom: var(--spacing-sm); }
@@ -526,12 +592,17 @@ const services = [
   .bk-err:empty { display: none; }
   .bk-ts { margin: var(--spacing-sm) 0 0; }
 
-  .bk-submit, .bk-line {
+  .bk-submit, .bk-btn {
     display: inline-block; margin-top: var(--spacing-sm); min-height: 44px; padding: 0.7rem 1.5rem;
     border: 0; border-radius: var(--radius); background: var(--color-accent); color: var(--color-accent-fg);
     font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
   }
-  .bk-submit:hover, .bk-line:hover { background: var(--color-accent-hover); }
+  .bk-submit:hover, .bk-btn:hover { background: var(--color-accent-hover); }
+  .bk-btn-ghost { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .bk-btn-ghost:hover { background: var(--color-surface); }
+  .bk-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .bk-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); }
+  .bk-actions .bk-btn { margin-top: 0; }
   .bk-submit:disabled { opacity: 0.6; cursor: progress; }
 
   .bk-done { padding: var(--spacing-md); border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card-bg); }

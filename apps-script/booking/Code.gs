@@ -19,6 +19,10 @@ var CONFIG = {
   services: {
     coffee: { minutes: 30, zh: 'Coffee chat', en: 'Coffee chat' },
     collab: { minutes: 60, zh: '合作洽詢', en: 'Collaboration inquiry' },
+    talk: { minutes: 30, zh: '演講／工作坊邀約', en: 'Talk or workshop invitation' },
+    research: { minutes: 30, zh: '研究交流', en: 'Research exchange' },
+    mentoring: { minutes: 30, zh: '職涯／求學諮詢', en: 'Career & study advice' },
+    bni: { minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' },
   },
   timeZone: 'Asia/Taipei',
   // 台灣沒有日光節約時間，所以用固定位移算時間。換到有 DST 的時區要改寫時間計算。

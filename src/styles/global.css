@@ -291,8 +291,8 @@ footer .container {
   flex-wrap: wrap;
 }
 
-.footer-links { display: flex; gap: var(--spacing-md); }
-.footer-links a { color: var(--color-text-muted); font-size: 0.85rem; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem var(--spacing-md); }
+.footer-links a { color: var(--color-text-muted); font-size: 0.85rem; white-space: nowrap; }
 @media (max-width: 640px) {
   footer .footer-links { flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 }
