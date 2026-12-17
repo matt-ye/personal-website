@@ -1,0 +1,141 @@
+# My Midnight Spot｜開發交接與示意圖
+2026-12-18 · 規格階段。保留 Mermaid 原始圖，可直接在 GitHub 閱讀，之後可輸出 SVG 用於專案分享。本文的資料夾、模組和工作流是**規劃**，不是已存在的程式。
+
+- [產品規格](./my-midnight-spot-spec.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+- **定案：** 台北 101 單場景、全年可玩、純拍照 PNG、不加祝福。不做帳號、定位、付費地圖或即時生城市。
+- **部署定案：** 正式體驗用 `midnight.mattye.dev`，既有個人站的 `mattye.dev/projects/my-midnight-spot/` 是轉址入口。程式先留在 `personal-website`、不另開 repo，也不改 Dreamcatcher。
+
+## 1. 使用者流程：取景先於特效
+
+```mermaid
+flowchart TD
+    A["打開 My Midnight Spot"] --> B{"3D 可用且未要求減少動態？"}
+    B -->|否| C["顯示靜態夜景，可下載預設照片"]
+    B -->|是| D["載入台北 101 微縮夜景"]
+    D --> E["山邊或空拍起點，再自由環繞取景"]
+    E --> F["點亮夜空：短煙火，可繼續轉鏡頭"]
+    F --> G{"拍攝這一刻？"}
+    G -->|拍照| H["用目前鏡頭和時間重畫單幀"]
+    H --> I["預覽與儲存乾淨 PNG"]
+    G -->|重播| F
+    I -->|繼續取景| E
+```
+
+先把「不放煙火也能拍出一張正常照片」做成第一個驗收點，避免花時間調煙火卻還不能用手機取景。若即時 3D 載入或 PNG 產出失敗，提供清楚的重試／靜態備案，不顯示成功假訊息。
+
+## 2. 程式骨架：場景、鏡頭、演出、相片分開
+
+```mermaid
+flowchart TD
+    App["靜態頁：雙語、按鈕、錯誤提示"] --> Runtime["體驗控制器：載入、取景、播放、拍照"]
+    Runtime --> Scenes["場景登錄表"]
+    Runtime --> Camera["相機：預設、限界、重設"]
+    Runtime --> Show["演出：時間軸與粒子效果"]
+    Runtime --> Capture["相片：相機快照、時間點、PNG"]
+    Runtime --> Fallback["靜態降級：海報與替代文字"]
+    Scenes --> Taipei["台北 101：第一站"]
+    Scenes -.-> Later["未來：淡水、東京鐵塔"]
+    Taipei --> Config["場景資料：資產、座標、鏡頭、煙火配方、署名"]
+    Later --> Config
+    Config --> Camera
+    Config --> Show
+    Show --> Capture
+    Camera --> Capture
+```
+
+建議在同一 repo 裡放獨立靜態 app，預覽與部署只建它，不把 Three.js 灌進個人站全站。以下為候選路徑，落地前以現有 repo 規則和實際 build 為準：
+
+```text
+personal-website/
+  apps/my-midnight-spot/  # 獨立靜態 app；自己的依賴與 dist
+    src/
+      ui/                 # 中英文介面、按鈕、靜態 fallback
+      scenes/             # registry 與 taipei-101 場景描述
+      engine/             # render、camera、show、capture
+      effects/            # 畫面效果與可重用粒子行為
+    public/assets/        # 同源模型、海報、來源與署名清冊
+    tests/                # 場景資料、相機、快門與 fallback
+  public/_redirects        # 原個人站轉址；發布階段才新增精準規則
+  docs/my-midnight-spot-* # 規格、素材與本交接
+```
+ 
+### 新需求要插在哪
+
+| 假如要加… | 開工位置 | 不應碰的地方 |
+| --- | --- | --- |
+| **新場景：淡水／東京鐵塔** | 在 `scenes/` 加場景描述與 registry 項目、模型／海報與署名；包含 ID、錨點、場景範圍、雙語名稱、鏡頭預設、演出配方和 fallback。 | 不複製 app 或引擎；至少兩個可用場景才顯示選擇／隨機入口。 |
+| **新一款煙火** | 先嘗試寫新的時間軸、色盤、位置或粒子參數；只有新增效果行為才進 `effects/`，由 show 引擎呼叫。 | 不在臨時按鈕 handler 加渲染迴圈；特效能重播，且能被停在某一幀拍照。 |
+| **更自由的鏡頭** | 由 `camera` 增加模式、限界與手機操作預設，場景只描述起始點和可活動區。 | 不改畫面輸出；切換後仍用相機快照生成照片。 |
+| **相片比例／拍照模式** | `capture` 接相機快照、時間點與指定比例後重畫；`ui` 只管理快門與下載結果。 | 不把按鈕、連結、網址或隨手圖磚烙進輸出。若將來用必須標示來源的素材，再確認相片端的署名形式。 |
+| **真實地形或額外建物** | 在離線資產製作步驟裁切、簡化，保留原始來源、比例與版次；輸出小型 mesh，再登記到場景。 | 不在手機抓整個台灣的圖磚、即時跑 GIS 或把外部 Tile API key 放進前端。 |
+
+## 3. 資源與授權流向
+
+```mermaid
+flowchart LR
+    A["自製：101、背景樓群與基礎山稜"] --> E["離線整理：尺度、材質、面數"]
+    B["官方 DTM 或建物輪廓：有必要才加入"] --> D{"授權、版本與署名清楚？"}
+    C["第三方模型、程式與煙火範例"] --> D
+    D -->|否| F["只研究做法，不匯入"]
+    D -->|是| E
+    E --> G["同源資產與素材清冊"]
+    G --> H["場景載入與拍照輸出"]
+    H --> I["實機確認比例、黑畫面、授權顯名"]
+```
+
+第一刀先用原創剪影和簡化山稜，不讓圖資卡住快門。若確實需要象山的真實輪廓，再用[官方 DTM](https://data.gov.tw/dataset/178729) 離線裁小塊。參考 Migu 的 MIT 鏡頭與渲染做法，不取用《某處》未確認授權的程式或資料。若之後把 app 以開源形式釋出，另請 owner 決定程式與素材各用什麼授權；repo 可公開閱讀不等於自動授權。不為此替整個個人站加授權。
+
+## 4. 從本機到正式網址
+
+```mermaid
+flowchart TD
+    A["本地 Codex 讀規格與開發規則"] --> B["灰模：101、兩個鏡頭、一張 PNG"]
+    B --> C["短煙火、重播、靜態降級"]
+    C --> D["獨立功能 PR：建置、瀏覽器與手機驗收"]
+    D --> E{"預覽達標，且 owner 同意發布？"}
+    E -->|否| B
+    E -->|是| F["建立獨立靜態部署並驗證午夜子網域"]
+    F --> G["確認 HTTPS、canonical 與中英連結"]
+    G --> H["個人站來源路徑轉址至子網域"]
+    H --> I["驗證正式版和轉址；異常時回復前版"]
+```
+
+1. **本機**：用個人站既有工作樹規則和現在的 Node 版本，依獨立 app 的 lockfile 建置。先跑開發預覽與桌機互動驗證，再用 iPhone Safari／Android Chrome 實拍；瀏覽器模擬不能代替手機的 PNG 儲存測試。
+2. **預覽**：同一 GitHub repo 的獨立靜態部署。以 Cloudflare Pages 為建議，獨立根目錄 `apps/my-midnight-spot`、輸出 `dist`，build watch paths 只關注 app 及真有相依的共用文件／套件。個人站若仍為所有檔案變動都觸發建置，等獨立 app 成形再評估排除路徑，避免影響現有頁面。先核對分支、build 命令與預覽，無需為這個前端建立 API key 或複用其他 Worker 的 token。
+3. **正式與轉址**：取得核准後，先驗 `https://midnight.mattye.dev/` 能打開且資產正常；中文根頁與英語 `/en/` 路徑先約定一致的 canonical／OG。個人站再比照[既有轉址檔](https://github.com/matt-ye/personal-website/blob/main/public/_redirects)加精準規則：中文 `/projects/my-midnight-spot/` 到子網域根頁；若有英文入口則對應 `/en/`。切換期間可以先用 302，確認目標與回滾都可用再改 301；驗證不迴圈、不誤轉其他路徑。不是把副網域直接綁到個人網站所有內容。
+4. **公開分享**：分享新正式網址。保留可重用 Mermaid、首版實機錄影（有授權才公開）、在本機跑的步驟與 credits。檢查手機開場、圖資署名、原始作品與第三方資產授權沒有混在一起。此文件階段沒有要執行 DNS、部署或合併。
+
+參考：[Cloudflare Pages monorepo](https://developers.cloudflare.com/pages/configuration/monorepos/) · [建置路徑篩選](https://developers.cloudflare.com/pages/configuration/build-watch-paths/) · [自訂網域](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [GitHub Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)。
+
+## 5. 本地 Codex：沿用上次工作坊的工具
+
+[《冬夜來信》工作坊回顧](https://mattye.dev/writing/winter-visit/) 記載當時接上 **Creative Production、Build Web Apps、Game Studio**，並用 Mermaid 拆流程、Three.js 做場景、GitHub/Cloudflare 分支做手機預覽。這不是對現在電腦安裝狀態的確認；在本地 Codex 先看這三個是否仍已啟用，不用重裝。
+
+| 工具 | 首次 kickoff 的安排 |
+| --- | --- |
+| **Game Studio** | 優先使用。做 Three.js 場景、相機與渲染生命週期的拆分；不導入完整遊戲引擎或物理套件。 |
+| **Build Web Apps** | 優先使用。做手機控制介面、試跑瀏覽器、檢查不同 viewport 與 fallback。 |
+| **Creative Production** | 選用。做夜景構圖或封面方向，別在相機和輸出還不穩時先做大量素材。 |
+| **Browser／Playwright** | 先用本地已有的瀏覽器控制或專案 Playwright；補一條「載入→切視角→放煙火→下載」測試，驗檔名、大小與畫面不是空白。再用實機驗 iOS/Android。沒有就等原型需要再裝，不需多加地圖／部署 plugin。 |
+| **Blender／QGIS** | 非必裝 plugin。只有要手修或簡化 GLB、要剪裁 DTM 才使用，先不用它們卡住 kickoff。 |
+
+### 可直接交給本地 Codex 的第一輪
+
+```text
+在 personal-website 的既有 checkout 開始，先讀 repo 開發規則和 PR #367。
+PR 若未合併：git fetch origin，然後用 git show
+origin/docs/my-midnight-spot-spec:docs/my-midnight-spot-handoff.md
+讀交接，並同樣讀 spec / resources。不要直接在 main 做功能；
+從最新 origin/main 用 repo 慣例開獨立功能 worktree / 分支。
+
+只做第一個可驗收的灰模：原創 101 和簡化山稜、山邊與空拍兩個
+起始視角、限界環繞、由目前畫面存乾淨 PNG。這一輪先不必做完整煙火。
+先回報打算改哪些檔案、如何把場景和引擎分開，再做最小實作。
+
+驗收：桌機能切視角與下載、PNG 正常且不含 UI，無 WebGL2 時有備援。
+如可用，提供手機預覽並註明哪台真機有測、哪台沒測；不要猜。
+不加第二站、不加祝福、不買圖資、不改 Dreamcatcher、不設定 DNS、
+不部署、不合併。若需要額外 plugin、服務或有署名義務的素材，先列取捨。
+```
+
+**第一輪交付物：** 功能分支與本地啟動指令、PNG 樣張或測試結果、已驗證裝置與殘留風險。等取景和快門穩定，再開始加一場短煙火。
