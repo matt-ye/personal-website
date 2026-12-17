@@ -66,12 +66,20 @@ const education = getEducation();
 
 /* 證照、服務依 category 分組，順序固定；沒有資料的組不輸出 */
 const certifications = getCertifications();
+const CERT_VISIBLE = 6;
 const certGroups = [
   { key: 'license', zh: '專業證照', en: 'Professional Licenses' },
   { key: 'teaching', zh: '教學認證', en: 'Teaching Certifications' },
   { key: 'ai', zh: 'AI 證照', en: 'AI Certifications' },
+  { key: 'programming', zh: '程式與資料科學', en: 'Programming & Data Science' },
   { key: 'other', zh: '其他', en: 'Other' },
-].map((g) => ({ ...g, items: certifications.filter((c) => c.category === g.key) })).filter((g) => g.items.length);
+].map((g) => {
+  // 組內依日期由新到舊（date 已是 YYYY.MM.DD，字串比較即可）；超過 CERT_VISIBLE 筆時其餘收進 <details>
+  const items = certifications.filter((c) => c.category === g.key).sort((a, b) => b.date.localeCompare(a.date));
+  const chunks = [{ Tag: 'div', items: items.slice(0, CERT_VISIBLE) }];
+  if (items.length > CERT_VISIBLE) chunks.push({ Tag: 'details', items: items.slice(CERT_VISIBLE) });
+  return { ...g, total: items.length, chunks };
+}).filter((g) => g.total);
 
 const service = getService();
 const serviceGroups = [
@@ -248,8 +256,13 @@ const description = isEn
       {certGroups.map((g) => (
         <Fragment>
           <h3 class="cv-subhead"><T zh={g.zh} en={g.en} /></h3>
+          {g.chunks.map(({ Tag, items }) => (
+          <Tag class={Tag === 'details' ? 'cv-more' : undefined}>
+          {Tag === 'details' && (
+            <summary><T zh={`顯示全部 ${g.total} 項`} en={`Show all ${g.total}`} /></summary>
+          )}
           <ul class="cv-entries">
-            {g.items.map((c) => (
+            {items.map((c) => (
               <li class="cv-entry">
                 <div class="cv-year">{c.year}</div>
                 <div class="cv-entry-body">
@@ -272,6 +285,8 @@ const description = isEn
               </li>
             ))}
           </ul>
+          </Tag>
+          ))}
         </Fragment>
       ))}
     </section>
@@ -475,6 +490,8 @@ const description = isEn
 
 <script>
   document.getElementById('cv-print')?.addEventListener('click', () => window.print());
+  // 列印（按鈕或 Ctrl+P）前把收合的證照打開，PDF 才會完整
+  addEventListener('beforeprint', () => document.querySelectorAll('details.cv-more').forEach((d) => (d.open = true)));
 </script>
 
 <style is:global>
@@ -513,5 +530,8 @@ const description = isEn
     .about-strength { padding: 0.7em; }
     .about-profiles a { padding: 0.2em 0.6em; }
     .cv-links { display: none; }
+    /* 收合的證照在列印時全部展開（beforeprint 腳本負責打開，這裡只藏掉按鈕） */
+    .cv-more > summary { display: none; }
   }
+  .cv-more > summary { cursor: pointer; color: var(--color-accent); margin: 0.2em 0 0.8em; }
 </style>

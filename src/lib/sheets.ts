@@ -492,7 +492,7 @@ export function getEducation(): Education[] {
 }
 
 /* 證照與認證 */
-export const CERT_CATEGORIES = ['license', 'teaching', 'ai', 'other'] as const;
+export const CERT_CATEGORIES = ['license', 'teaching', 'ai', 'programming', 'other'] as const;
 
 export interface Certification {
   order: number;
