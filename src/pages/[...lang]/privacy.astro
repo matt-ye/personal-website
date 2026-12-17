@@ -13,6 +13,8 @@ import { EMAIL } from '../../data/contact';
      data/course-weeks（fic-w* 勾選進度）
    - 第三方資源：data/staticPageMeta.ts（Google Fonts）、speeches.astro（jsDelivr）
    - Miguel 紀念頁的留言走 Google 表單／試算表；owner 決定這頁暫時不提（2026-12-15）
+   - 預約會談：pages/[...lang]/booking.astro（收哪些欄位）、workers/booking-api（不落地）、
+     apps-script/booking/Code.gs（存在哪、寄什麼信、暫留事件何時釋放）
    - 社群發文工具：scripts/linkedin_auth.py 的 SCOPES、scripts/threads_*.py
    寫多寫少都算錯：新增一種資料流就補一段，拿掉就刪掉。 */
 export function getStaticPaths() {
@@ -21,7 +23,7 @@ export function getStaticPaths() {
 
 const isEn = Astro.currentLocale === 'en';
 const loc = Astro.currentLocale;
-const UPDATED = '2026-12-15';
+const UPDATED = '2026-12-17';
 ---
 <BaseLayout
   title={isEn ? 'Privacy Policy' : '隱私權政策'}
@@ -112,6 +114,26 @@ const UPDATED = '2026-12-15';
       <T
         zh="我會收到你的 Email 地址與信件內容，只用來回覆你，不會加入任何名單，也不會提供給其他人。信件會留在我的信箱裡，直到你要求我刪除。"
         en="I receive your email address and whatever you write. I use it to reply to you, and I do not add it to any list or pass it on to anyone. The message stays in my inbox until you ask me to delete it."
+      />
+    </p>
+
+    <h2 id="booking"><T zh="預約會談時" en="When you book a conversation" /></h2>
+    <p>
+      <T
+        zh="在預約頁送出時，我會收到你選的服務與時段、姓名、Email、單位或公司（選填），以及你寫的想聊內容。送出前會經過 Cloudflare Turnstile 真人驗證；Cloudflare 會處理你的 IP 位址與瀏覽器資訊來判斷是否為機器人，並用你的 IP 位址限制短時間內的送出次數，這些都不會存下來。"
+        en="When you send a booking request, I receive the type of conversation and time you chose, your name, email address, organisation (optional) and what you wrote about the topic. Before it is sent, Cloudflare Turnstile checks that you are human; Cloudflare processes your IP address and browser details to do that, and your IP address is also used to limit how many requests can be sent in a short time. None of this is stored."
+      />
+    </p>
+    <p>
+      <T
+        zh="預約內容存在我自己的 Google 帳號裡：一份只有我看得到的 Google 試算表，以及我的 Google 日曆（先建一個待確認的事件）。系統會寄一封「已收到」的信給你，也寄一封通知給我。我確認後，Google 日曆會把你加為與會者，寄出含 Google Meet 連結的邀請；我婉拒或 72 小時內沒有處理，暫留的日曆事件會被刪除。"
+        en="The request is stored in my own Google account: a Google Sheet that only I can see, and my Google Calendar, where a tentative event is created. You get an acknowledgement email and I get a notification. If I confirm, Google Calendar adds you as a guest and sends an invitation with a Google Meet link; if I decline, or do not respond within 72 hours, the tentative calendar event is deleted."
+      />
+    </p>
+    <p>
+      <T
+        zh="這些資料只用來安排和進行這次會談，不會加入任何名單，也不會提供給其他人。試算表裡的紀錄保留 12 個月後刪除；已確認的日曆事件，以及我收到的通知信，會留在我的日曆與信箱裡，你要求的話我會一併刪除。想查詢或刪除，寫信到下方的信箱即可。"
+        en="I use these details only to arrange and hold the conversation. They are not added to any list or passed on to anyone. Records in the sheet are deleted after 12 months; a confirmed calendar event and the notification email I receive stay in my calendar and inbox, and I will delete them too if you ask. To check or delete your details, write to the address below."
       />
     </p>
 
