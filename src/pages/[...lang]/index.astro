@@ -6,7 +6,6 @@ import Tour from '../../components/Tour.astro';
 import { getWritingItems } from '../../lib/writing';
 import { getProjectRows } from '../../lib/projectRows';
 import { localeHref } from '../../lib/i18n';
-import { EMAIL } from '../../data/contact';
 import { Image } from 'astro:assets';
 /* hero 照片放 src/assets/ 而非 public/：只有前者會經過 Astro 的圖片最佳化。
    原始檔是相機直出的 6.5–7.5 MB，直接送出去就是首頁 20.8 MB 的來源。 */
@@ -99,7 +98,7 @@ const strengths = getCoreStrengths();
           <span class="hero-tag">🏆 <T zh="3MT 冠軍" en="3MT Champion" /></span>
         </div>
         <div class="hero-actions">
-          <a href={`mailto:${EMAIL}`} class="hero-cta">
+          <a href={`${localeHref('/booking/', Astro.currentLocale)}?service=collab`} class="hero-cta">
             <T zh="合作洽詢 →" en="Get in Touch →" />
           </a>
           <button type="button" class="hero-cta hero-cta-sponsor" data-sponsor-open data-source="mattye_hero">
@@ -124,6 +123,11 @@ const strengths = getCoreStrengths();
             <a href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener" aria-label="ORCID" class="social-icon-btn">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.947.947 0 0 1 0-1.894zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.9-1.609 3.9-3.722 0-2.016-1.453-3.722-3.866-3.722h-2.331z"/>
+              </svg>
+            </a>
+            <a href="https://links.mattye.dev" target="_blank" rel="noopener" aria-label={isEn ? 'All links' : '所有連結'} class="social-icon-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
               </svg>
             </a>
           </div>
