@@ -129,7 +129,7 @@
     "description": "完成 24 小時<a href=\"https://www.dlc.ntu.edu.tw/2023/01/10/isw2023spring/\" target=\"_blank\">教學技巧工作坊（ISW）</a>訓練，取得國際認可的結業證書。",
     "description_eng": "Completed the 24-hour <a href=\"https://www.dlc.ntu.edu.tw/2023/01/10/isw2023spring/\" target=\"_blank\">Instructional Skills Workshop (ISW)</a> training and received an internationally recognized certificate of completion.",
     "period": "2023.05",
-    "show": "TRUE"
+    "show": "FALSE"
   },
   {
     "排序": "12",
@@ -141,7 +141,7 @@
     "description": "",
     "description_eng": "",
     "period": "2018.11 – 2026.11",
-    "show": "TRUE"
+    "show": "FALSE"
   },
   {
     "排序": "13",
