@@ -13,4 +13,4 @@
 | 台北 101 網格 | [Amyyu](https://sketchfab.com/3d-models/taipei-101-68c35d4322ab4360a20feee6d8367526)、[NanoRay](https://sketchfab.com/3d-models/taipei-101-3ad8ae3d456f425a9602166f35bf0d6e)；頁面標示 CC Attribution | **備案，不是已納入**。使用前逐項核對作者、授權版本、檔案、紋理／商標、面數與縮圖；保留應需署名並標示修改。先做原創分段剪影較簡單。 |
 | 體驗參考 | [First Snow](https://pocket-astrolabe-taipei.z-praeger.chatgpt.site/globe/)；[某處 · SOMEWHERE](https://somewhere.itsmigu.com/web/) | **僅參考，勿複製**。已看到 SOMEWHERE 的地圖、隨機選點與微縮生成介面，但未驗證同一作品的來源 repo／授權，不能把作者其他 MIT repo 當成其授權。 |
 
-建議先只挑 **Three.js＋原創幾何**，把第三方依賴降到最低。若有必要補收藏，優先核對 `mrdoob/three.js`、`toddegray/fireworks`、`ianlkl11234s/mini-taiwan-terrain` 是否已收藏；素材網站直接用此清單，不需要勉強加進 Stars。
+建議先只挑 **Three.js＋原創幾何**，把第三方依賴降到最低。已確認 Three.js、EZ-Tree 與岩稜產生器在現有公開 Stars。若要補收藏，第一個是 `toddegray/fireworks`（補煙火的缺口）；`mini-taiwan-terrain` 等需要第二地景再考慮。未新增收藏。
