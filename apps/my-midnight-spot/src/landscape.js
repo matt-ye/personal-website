@@ -9,7 +9,8 @@ function traffic(scene, data, level, rand, mobile) {
   for (const [rank, path] of data.roads) {
     if (rank < 2) continue
     const widths = [0, 3, 5, 7, 9]
-    const speed = 5 + rank * 1.8 + rand() * 3
+    // Whole 91 m trail periods per show keep every lane continuous at wrap.
+    const cycles = rank + 1 + Math.floor(rand() * 2)
     const phase = rand() * 95
     let distance = 0
     for (let i = 1; i < path.length; i++) {
@@ -32,7 +33,7 @@ function traffic(scene, data, level, rand, mobile) {
             const u = x + dx * t - (dz * offset) / len,
               v = z + dz * t + (dx * offset) / len
             vertices.push(u / 5, level(u, v) + 0.34, v / 5)
-            flow.push((distance + len * t) * side + phase + side * 19, edge, speed)
+            flow.push((distance + len * t) * side + phase + side * 19, edge, cycles)
           }
           if (j) {
             const pair =
@@ -62,7 +63,7 @@ function traffic(scene, data, level, rand, mobile) {
       uniform float clock;
       varying vec3 lane;
       void main() {
-        float d = mod(clock * lane.z - lane.x, 91.);
+        float d = mod(clock * lane.z * 91. - lane.x, 91.);
         float trail = 1. - smoothstep(0., 46., d);
         float head = 1. - smoothstep(0., 5., d);
         float core = 1. - smoothstep(.09, .84, abs(lane.y));
@@ -76,8 +77,8 @@ function traffic(scene, data, level, rand, mobile) {
   })
   material.forceSinglePass = true
   scene.add(new T.Mesh(geometry, material))
-  return (t) => {
-    clock.value = Math.max(0, t)
+  return (t, duration) => {
+    clock.value = (Math.max(0, t) % duration) / duration
   }
 }
 

@@ -1,5 +1,5 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第三版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [望象山 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-18 · Astra 第四版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
 
@@ -14,7 +14,7 @@
 | 35–55 秒 | 返回，保持定格，換空拍再拍一張 | 同一朵煙火與塔尖從重疊變成分離 |
 | 55–75 秒 | 切到事先備好的兩個效能對照頁，重設同一鏡位 | 比對遠方窗燈與三角形統計。場地無網路時用預建本機版，無 WebGL2 時以樣張說明並明示靜態 |
 
-**第三版範圍。** 20 秒原創演出，拖曳時間軸即定格。四個環繞起點包含塔身近景，建議 4.70 秒看旋轉噴束，10.97 秒切街廓看流蘇，17.88 秒空拍。從西北方望向東南方的象山，切到街廓反看市區，再升高看街道與山腳。位置依 OSM 和內政部地形對齊，樓高、路寬與夜間燈光有估算，詳見[第二版圖資說明](../apps/my-midnight-spot/tools/xinyi.md)。自由飛行與行人高度留待後續。
+**第四版範圍。** 32 秒原創演出，九段可選，開啟循環後煙火與車流同步接回開場，拖曳時間軸即定格。四個環繞起點包含塔身近景，建議 4.70 秒看旋轉噴束，10.32 秒看二次綻放，13.52 秒空拍星環，21.45 秒切街廓看流蘇。從西北方望向東南方的象山，切到街廓反看市區，再升高看街道與山腳。位置依 OSM 和內政部地形對齊，樓高、路寬與夜間燈光有估算，詳見[第二版圖資說明](../apps/my-midnight-spot/tools/xinyi.md)。自由飛行與行人高度留待後續。
 
 **試用方式。** 邀請首次使用者在手機上不聽提示完成取景、放煙火和存圖，記下是否在 30 秒內完成、卡在哪個按鈕、相簿能否打開。接著請他拍下同一朵煙火的第二個角度。若第一步卡在存圖，優先調整長按預覽與下載提示；若看不出角度差異，再補前景路燈與樹冠。試用結果未確認。
 

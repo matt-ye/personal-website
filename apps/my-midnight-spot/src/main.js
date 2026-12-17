@@ -3,7 +3,8 @@ import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
 import { random, taipei } from './taipei.js'
 
-import { fireworks, duration } from './show.js'
+import { fireworks } from './show.js'
+import { duration, chapters, taipeiScore } from './taipei-score.js'
 export async function start($, en, fallback) {
   const canvas = $('canvas'),
     scene = new T.Scene()
@@ -25,11 +26,34 @@ export async function start($, en, fallback) {
   )
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const update = taipei(scene, data, grid, mobile)
-  const fireworksAt = fireworks(scene, mobile)
+  const fireworksAt = fireworks(scene, mobile, taipeiScore)
+  const chapter = $('#chapter')
+  for (const [index, [start, zh, english]] of chapters.entries()) {
+    chapter.add(new Option(String(index + 1).padStart(2, '0') + '  ' + (en ? english : zh), start))
+  }
+  const loop = $('#loop')
+  let repeat = false
+  loop.onclick = () => {
+    repeat = !repeat
+    loop.setAttribute('aria-pressed', String(repeat))
+    if (repeat && time >= duration) $('#play').click()
+  }
+  chapter.onchange = () => {
+    time = Number(chapter.value)
+    show(time)
+    draw()
+    if (!running) play()
+    else previous = performance.now()
+  }
   const slider = $('#seek')
   slider.max = duration
   function show(t) {
-    update(t, fireworksAt(t))
+    update(t, fireworksAt(t), duration)
+    const section = Math.max(
+      0,
+      chapters.findLastIndex(([start]) => start <= t),
+    )
+    if (chapter.selectedIndex !== section) chapter.selectedIndex = section
     slider.value = Math.max(0, t)
     $('#stamp').textContent = Math.max(0, t).toFixed(1) + ' / ' + duration + ' s'
   }
@@ -82,7 +106,8 @@ export async function start($, en, fallback) {
       frame = requestAnimationFrame(tick)
       return
     }
-    time = Math.min(duration, time + Math.max(0, now - previous) / 1000)
+    const elapsed = time + Math.max(0, now - previous) / 1000
+    time = repeat ? elapsed % duration : Math.min(duration, elapsed)
     previous = now
     show(time)
     draw()

@@ -1,6 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第四版 · 32 秒循環與跨城市效果
+
+[兩年長片觀察](../apps/my-midnight-spot/tools/years.md) · [效果與編排](../apps/my-midnight-spot/tools/fireworks.md)。點選段落直接播放，手動拖曳定格。循環預設關閉，播放中切換可決定本輪結束後繼續或停下。塔冠與天線收細，八段塔身和底座沿用第三版。
+
+在 app 目錄跑 `node check-show.mjs`，再照下方本機流程建置與執行 smoke.cjs。第四版另驗首尾幀像素、選段播放、循環跨界及關閉後停播。單次 Chrome 390×844 模擬通過，尚未驗真機長時間耗電。下方第三版秒數與效能為歷史記錄。
+
 ## 第三版 · 20 秒煙火與街景
 
 [塔身參考與模型取捨](../apps/my-midnight-spot/tools/tower.md) · [影片採樣、演出時間軸與下一輪待辦](../apps/my-midnight-spot/tools/fireworks.md) · [圖資與顯名](../apps/my-midnight-spot/tools/xinyi.md)
