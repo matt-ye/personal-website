@@ -1,11 +1,13 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · 產品與部署規格草稿，供討論；未開始開發。English title: **My Midnight Spot**.
+> 2026-12-18 · 產品與部署規格草稿，未開始開發。English title: **My Midnight Spot**。
+
+[開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
 
 ## 1. 作品是什麼
 
 **找一個自己的位置，看一場煙火，帶走那一刻。** 這是可全年體驗的虛擬微縮夜景，不是只能在跨年開啟的賀卡，也不是真實活動直播或煙火重播。第一站只有台北 101；未來可加入淡水河口、東京鐵塔等地標，首版不承諾任何第二站。
 
-- 位置：獨立作品，先放在 **personal-website** 的個人作品路徑，候選 `/projects/my-midnight-spot/`、`/en/projects/my-midnight-spot/`。不修改 Dreamcatcher／聖誕賀卡，不另開 repo。若日後需要自己的網域、部署週期或授權，再抽離。
+- 位置：**personal-website** 同 repo 的獨立靜態 app，正式體驗網址定為 `https://midnight.mattye.dev/`。個人站的 `/projects/my-midnight-spot/` 作為轉址入口。不修改 Dreamcatcher／聖誕賀卡，不另開 repo。
 - [Taipei · First Snow](https://pocket-astrolabe-taipei.z-praeger.chatgpt.site/globe/) 的參考點是可轉動、有反應的掌中小世界；[某處 · SOMEWHERE](https://somewhere.itsmigu.com/web/) 的參考點是選一塊地方、變成微縮模型。這裡的新意是使用者親自找構圖並留下照片；不取用參考站原始碼或美術，除非後續查明授權。
 - Taipei 101 是辨識錨點；塔身、象山輪廓與城市燈點用原創低多邊形。深靛藍和暖金即可建立冬夜感，雪不是預設，也不寫死年份、節日或強迫倒數。地標造型和煙火是插畫式演繹，不做官方標誌或實況承諾。
 
@@ -21,7 +23,7 @@
 
 | 層 | 建議 | 為何 |
 | --- | --- | --- |
-| 路由／UI | 沿用 Astro static、原生 TypeScript 和 scoped CSS；中英雙語殼；只有此頁按需載入 3D | 不改全站架構，也不為單一體驗引入 React 或另一套框架 |
+| 路由／UI | 同 repo 獨立 Astro 靜態 app，以原生 TypeScript 和 scoped CSS 寫中英雙語殼；只在作品按需載入 3D | 不改全站架構，也不為單一體驗引入 React 或另一套框架 |
 | 場景／資產 | 原創幾何為主；小型 glTF/GLB 作為授權模型備援；素材本地同源 | 可控制低階手機負載、畫風與匯出；不用即時地圖 API、API key、付費圖磚或後端 |
 | 相機 | Three.js OrbitControls，先採兩個看得清地標的預設＋限界環繞 | 自由構圖但不用學飛行操控；鍵盤或按鈕仍能操作主要功能 |
 | 煙火 | 首版採原創小型 3D 粒子與有種子的重播時間軸；同一地點可保存一組自己編排的色調與粒子節奏 | 小規模先做清楚的節奏、剪影、尾跡；粒子上限／可降級優先於高成本全屏後製；GPU 版本待真機數據 |
@@ -37,26 +39,23 @@
 | 0 / 先審這張 PR | 確認互動、畫風、手機輸出與放置路徑。這張只新增文件，不產生頁面、模型、lockfile 或執行檔。 |
 | 1 / 素材與互動試片 | 只在 branch／本地做單一地標、相機、短煙火與快照；先在 iPhone Safari、Android Chrome 和 desktop 測，無 WebGL2 的路徑也要走一次。 |
 | 2 / 作品頁與 PR 預覽 | 一個功能一個 PR；`npm ci` → `npm run build` → `node scripts/check-links.mjs --internal`，再看 Cloudflare 預覽（如分支預覽已啟用）。檢查雙語路由、重置／重播、直橫屏、減少動態、PNG 無 UI／黑畫面、靜態降級、版權署名。 |
-| 3 / 審核、發佈與回滾 | 確認預覽、最終 commit、實機檢查與雙語 OG／作品卡後，才請 owner 決定是否合併。合併 `main` 才走既有正式部署；上線核對實際版本和路由，有問題回復到最後正常的正式版本，再用 PR 修正。不在本草稿觸發正式部署。 |
+| 3 / 審核、發佈與回滾 | 確認預覽、最終 commit、實機檢查與雙語 OG／作品卡後，才請 owner 決定是否合併。部署專案設定好後，才以核准的 `main` 版本發佈；先驗證子網域，再開個人站轉址。異常時回復到最後正常版本，再用 PR 修正。不在本草稿觸發正式部署。 |
 
-**將來若確定拆 repo：** 保留相同工作流程：無密鑰的 `pull_request` build/test（`contents: read`）、Cloudflare Pages 分支預覽、owner 核准後才合併正式分支、清楚的回滾步驟。站內方案沿用現有流程，不重寫一份 GitHub Actions 來重複部署。若之後需要補 CI，只新增有路徑篩選、無 secrets 的驗證 job；今天不寫進可執行的 `.github/workflows/`。
+**將來若確定拆 repo：** 保留相同工作流程：無密鑰的 `pull_request` build/test（`contents: read`）、Cloudflare Pages 分支預覽、owner 核准後才合併正式分支、清楚的回滾步驟。現階段以同 repo 的獨立靜態部署為準，不重寫一份 GitHub Actions 來重複部署。若之後需要補 CI，只新增有路徑篩選、無 secrets 的驗證 job；今天不寫進可執行的 `.github/workflows/`。
 
-## 5. 部署網址選擇
+## 5. 正式網址與轉址（已定案）
 
-| 方案 | 適合什麼時候 | 成本／注意 |
-| --- | --- | --- |
-| **個人站的專案頁** `mattye.dev/projects/my-midnight-spot/`（首選） | 一站可玩的公開作品，想沿用目前 PR＋個人站部署 | 同一 repo、目前的 Pages 專案和雙語路由；不必加 DNS、密鑰或新的部署工作。缺點是作品與個人網站共用發佈及回滾節奏。 |
-| **個人站旗下的子網域**，例如 `midnight.mattye.dev` | 作品需要自己的首頁、獨立部署／回滾，或已有多城市內容 | repo 不必立刻拆；之後可用同 repo 的獨立建置輸出，連到單獨的 Pages／Workers 靜態專案，再綁已控制網域下的子網域。只把新 hostname 綁到現有整站，並不會自己只顯示這個作品；要另有獨立輸出或明確轉址。 |
-| **另一個品牌網址**，例如 `mymidnightspot.yeh.dev` | 確定 `yeh.dev` 由 owner 控制、而且想用它做獨立品牌 | 這個仍是 `yeh.dev` 的子網域，不是另買 apex。要能管理該網域的 DNS；若要另買一個根網域，還有購買、續費、憑證及網域設定。現有個人站是 `mattye.dev`，未確認有 `yeh.dev` 的管理權。 |
-
-**建議次序：** PR 預覽 → 個人站作品頁（唯一正式網址）→ 有獨立營運需求再搬去子網域，屆時才規劃永久轉址、canonical、分享預覽與分析設定。這不是為了 SEO 偏好；重點是維護和發布界線。參考 [Cloudflare Pages 自訂網域](https://developers.cloudflare.com/pages/configuration/custom-domains/) 與 [Google Search 的路徑／子網域指引](https://developers.google.com/search/help/crawling-index-faq)。此階段不綁 DNS、不買網域。
+- **正式體驗：** `https://midnight.mattye.dev/`；英文路徑規劃 `/en/`。個人站 `mattye.dev/projects/my-midnight-spot/` 轉到正式體驗，若保留英文入口則轉到對應英文頁。
+- **同 repo、獨立建置：** 優先評估 `apps/my-midnight-spot` → `dist` 的 Cloudflare Pages 獨立靜態專案。不要把子網域直接指到整個個人站的輸出；獨立部署讓作品可以獨立回滾。
+- **發佈順序：** 功能 PR 預覽 → 手機驗收 → owner 核准 → 子網域 HTTPS、資產、雙語與 canonical/OG 可用 → 個人站開轉址 → 驗證沒有迴圈或誤轉。只在子網域穩定後使用永久轉址；暫不做 DNS、部署或轉址設定。
+- 詳見[交接的部署圖與驗收清單](./my-midnight-spot-handoff.md#4-從本機到正式網址)。
 
 ## 6. 請拍板的決策
 
 - [ ] **視覺**：原創微縮模型（推薦，輪廓與下載權限都可控），還是以第三方開放地標 mesh 起步（快，但整體風格和授權須再核對）？
 - [ ] **相機**：兩個預設＋受限環繞（推薦），或希望第一版就自由飛行（改變工期與手機操作門檻）？
 - [x] **成品**：2026-12-18 確認首版純拍照，不加祝福；9:16 PNG 為目前起點。
-- [ ] **作品網址／入口**：建議先預覽、正式放在個人網站專案路徑；是否要一開始就有獨立子網域？
+- [x] **作品網址／入口**：2026-12-18 確認使用 `midnight.mattye.dev`，個人站專案路徑轉址。
 - [ ] **素材授權**：接受原創優先、允許少量核准的 MIT／CC0 素材；若使用 CC BY，確認署名同時出現在作品頁與需要隨照片保留的版權資訊。
 
 **完成定義：** 使用者在支援的手機上不用讀說明，就能切鏡頭、放一場煙火、留下正常 PNG；桌機和不支援 3D 的裝置都有可用畫面。只有等這條路順了，才加第二個地點。
