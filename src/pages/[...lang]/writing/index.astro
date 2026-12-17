@@ -17,7 +17,7 @@ import T from '../../../components/T.astro';
 /* 來源合併邏輯抽到 src/lib/writing.ts —— RSS feed 讀同一份，
    新增內容來源時改那個檔，這頁與 /rss.xml 會同時生效。 */
 import { getWritingItems, CAT_ORDER } from '../../../lib/writing';
-import { localeHref } from '../../../lib/i18n';
+import WritingCard from '../../../components/WritingCard.astro';
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
@@ -28,7 +28,6 @@ const isEn = Astro.currentLocale === 'en';
 const items = await getWritingItems();
 const categories = CAT_ORDER.filter(c => items.some(i => i.category === c));
 
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
 const CAT_EN: Record<string, string> = {
   投資專欄: 'Investing', 硬核簡報: 'Presentation', 管理專欄: 'Management',
@@ -36,16 +35,6 @@ const CAT_EN: Record<string, string> = {
 };
 const catLabel = (c: string) => CAT_EN[c] ?? 'Essays';
 
-/* 卡片徽章有兩種語義混在同一個欄位：語言標示（中／EN）與分類名（行銷專欄／紀念）。
-   兩種在英文頁都要處理，但理由不同：
-     · 「中」是在告訴讀者「這篇是中文的」——資訊有用，只是字形本身是中文，換成 ZH
-     · 分類名單純是沒翻譯
-   對照表放在這裡而不是 lib/writing.ts，因為那份資料 RSS 也讀，
-   改那裡等於同時改了 feed 的內容。徽章是這一頁的呈現，不是資料。 */
-const BADGE_EN: Record<string, string> = {
-  中: 'ZH', '中 · EN': 'ZH · EN', 行銷專欄: 'Marketing', 紀念: 'In Memoriam',
-};
-const badgeLabel = (b: string) => (isEn ? BADGE_EN[b] ?? b : b);
 ---
 {/* lang 一定要傳：BaseLayout 用它決定站名後綴（英文 "Matt Ye"／中文「葉淨維 Matt Ye」）。
     漏傳的話英文頁會掛上中文站名，而且因為本頁的 title 兩種語言都是 "Writing"，
@@ -71,33 +60,7 @@ const badgeLabel = (b: string) => (isEn ? BADGE_EN[b] ?? b : b);
   </div>
 
   <ul class="post-list" id="post-list">
-    {items.map(it => (
-      <li class="post-card" data-category={it.category}>
-        <div class="post-card-header">
-          {/* 這頁的結構是「h1 寫作 → 文章清單」，中間沒有分區，所以文章標題就是 h2。
-              heading 用 .post-card-heading（display:contents）只提供語意、不影響排版。 */}
-          <h2 class="post-card-heading">
-            {/* 卡片連到跟本頁同語言的網址。已遷移的路徑在英文頁自動指向 /en/，
-                未遷移的維持中文——連回中文好過連到不存在的 /en/ 網址。 */}
-            <a href={localeHref(it.href, Astro.currentLocale)} class="post-card-title">
-              {it.titleAlt
-                ? <T zh={it.title} en={it.titleAlt} />
-                : (isEn ? <span lang="zh-TW">{it.title}</span> : it.title)}
-            </a>
-          </h2>
-          <span class="post-card-date"><time datetime={it.date.toISOString()}>{fmt(it.date)}</time></span>
-          <span class={`lang-badge${it.kind === 'feature' ? ' feature-badge' : ''}`}>{badgeLabel(it.badge)}</span>
-        </div>
-        {/* 這行小字是中文頁的「英文副標」。英文頁的主標題本身就是英文了，
-            再印一次會變成同一句話連著出現兩次。 */}
-        {!isEn && it.titleEn && <p class="post-card-en">{it.titleEn}</p>}
-        <p class="post-card-desc">
-          {it.descAlt
-            ? <T zh={it.desc} en={it.descAlt} />
-            : (isEn ? <span lang="zh-TW">{it.desc}</span> : it.desc)}
-        </p>
-      </li>
-    ))}
+    {items.map(it => <WritingCard item={it} headingLevel={2} />)}
   </ul>
 </BaseLayout>
 
@@ -114,8 +77,6 @@ const badgeLabel = (b: string) => (isEn ? BADGE_EN[b] ?? b : b);
   .filter-btn.active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
   .result-count { font-size: 0.78rem; color: var(--color-text-muted); margin: 0.2rem 0 0; }
 
-  .post-card-en { font-size: 0.8rem; color: var(--color-text-muted); margin: 0.1rem 0 0; }
-  .feature-badge { background: var(--color-accent-bg, rgba(124,94,248,.14)); color: var(--color-accent); }
 </style>
 
 <script>

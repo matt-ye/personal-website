@@ -381,6 +381,7 @@ footer .container {
   margin-top: 0.15rem;
   line-height: 1.6;
 }
+.home-project-updated { display: block; margin-top: 0.35rem; font-size: 0.75rem; color: var(--color-text-muted); }
 
 /* ===== Post Card ===== */
 .post-list { list-style: none; display: flex; flex-direction: column; gap: var(--spacing-lg); }
