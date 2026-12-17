@@ -72,8 +72,18 @@ export function addUtm(href, campaign) {
 
 const pick = (zh, en, lang) => (lang === 'en' && en ? en : zh);
 
-/** 篩選、排序、分組。回傳 [{ label, links:[{id,title,note,href,icon,highlight}] }]，保持 group 首次出現順序。 */
-export function buildGroups(rows, lang, today) {
+/** 縮圖：thumb 欄（http/https）優先；空白時，mattye.dev 專案頁且 cards（有 card.webp 的 slug）含該 slug → 用 card.webp；否則 null。 */
+export function thumbFor(row, cards = []) {
+  if (row.thumb) return safeUrl(row.thumb);
+  const href = safeUrl(row.url);
+  const u = href && new URL(href);
+  const m = u && u.hostname === 'mattye.dev' && /^\/(?:en\/)?projects\/([a-z0-9-]+)\/?$/.exec(u.pathname);
+  return m && cards.includes(m[1]) ? `https://mattye.dev/images/projects/${m[1]}/card.webp` : null;
+}
+
+/** 篩選、排序、分組。回傳 [{ label, links:[{id,title,note,href,icon,thumb,highlight}] }]，保持 group 首次出現順序。
+ *  cards：有 card.webp 的專案 slug（project-cards.json）。 */
+export function buildGroups(rows, lang, today, cards = []) {
   const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : Infinity; };
   const groups = new Map();
   rows
@@ -91,6 +101,7 @@ export function buildGroups(rows, lang, today) {
         note: pick(r.note, r.note_eng, lang),
         href: isTrue(r.utm) ? addUtm(href, r.utm_campaign) : href,
         icon: r.icon,
+        thumb: thumbFor(r, cards),
         highlight: isTrue(r.highlight),
       });
     });
@@ -125,15 +136,23 @@ const NAME = '葉淨維 Matt Ching-Wei Ye';
 
 // 色彩對齊主站 src/styles/global.css 的 token（淺色 :root／深色 [data-theme=dark]）；主站改色時要手動同步。
 const CSS = `
-:root{color-scheme:light dark;--bg:#fff;--surface:#f7f8fa;--text:#111;--muted:#666;--border:#e8e8e8;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-fg:#fff;
+:root{color-scheme:light;--bg:#fff;--surface:#f7f8fa;--text:#111;--muted:#666;--border:#e8e8e8;--accent:#1d4ed8;--accent-hover:#1e40af;--accent-fg:#fff;
 --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0d18;--surface:#11142a;--text:#eef1ff;--muted:#8b93bf;--border:rgba(255,255,255,.08);--accent:#93c5fd;--accent-hover:#bfdbfe;--accent-fg:#0b1220}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d18;--surface:#11142a;--text:#eef1ff;--muted:#8b93bf;--border:rgba(255,255,255,.08);--accent:#93c5fd;--accent-hover:#bfdbfe;--accent-fg:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0d18;--surface:#11142a;--text:#eef1ff;--muted:#8b93bf;--border:rgba(255,255,255,.08);--accent:#93c5fd;--accent-hover:#bfdbfe;--accent-fg:#0b1220}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-text-size-adjust:100%}
 main{max-width:480px;margin:0 auto;padding:1.5rem 1rem 2.5rem}
-.lang{text-align:right;font-size:.875rem}
-.lang a,.lang span{padding:.25rem .5rem}
-.lang span{color:var(--muted)}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:.25rem;font-size:.875rem}
+.top a,.top span{padding:.25rem .5rem}
+.top span{color:var(--muted)}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--text);cursor:pointer}
+.theme[hidden]{display:none}
+.theme:hover{border-color:var(--accent)}
+.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme svg{width:18px;height:18px}
+.theme .sun,[data-theme=dark] .theme .moon{display:none}
+[data-theme=dark] .theme .sun{display:block}
 a{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 header{text-align:center;margin:.5rem 0 2rem}
@@ -145,6 +164,7 @@ ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
 .card{display:flex;align-items:center;gap:.75rem;min-height:48px;padding:.75rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s}
 .card:hover{border-color:var(--accent)}
 .card .ico{flex:none;color:var(--accent)}
+.card .th{flex:none;width:80px;height:50px;border-radius:6px;object-fit:cover;background:var(--bg);border:1px solid var(--border)}
 .card .t{display:block;font-weight:600}
 .card .n{display:block;font-size:.875rem;color:var(--muted)}
 .card.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
@@ -154,17 +174,26 @@ footer{text-align:center;font-size:.875rem;margin-top:2.5rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 
+// 主題：與主站 BaseLayout／Header 同一個 localStorage key 'theme'（'light'|'dark'）。不同子網域的 localStorage 不共用，只是保持一致。
+// THEME_INIT 放 <head> 最前面同步執行，第一次繪製前就套好 data-theme，避免閃白／閃黑；沒有存過就跟系統。
+// JS 關掉時沒有 data-theme，CSS 退回 prefers-color-scheme；按鈕預設 hidden，由 THEME_BUTTON 打開。
+const THEME_INIT = "try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}";
+const THEME_BUTTON = "(function(){var b=document.getElementById('theme'),h=document.documentElement;function s(){b.setAttribute('aria-pressed',String(h.getAttribute('data-theme')==='dark'))}s();b.hidden=false;b.addEventListener('click',function(){var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}s()})})();";
+const SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+const MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
 /** 整頁 HTML。所有來自 Sheet 的字串都經 esc()。 */
 export function renderPage({ groups, bio, lang }) {
   const en = lang === 'en';
   const desc = bio || (en ? 'Links from Matt Ching-Wei Ye' : '葉淨維 Matt Ching-Wei Ye 的連結');
   const title = en ? 'Links · Matt Ching-Wei Ye' : '連結 · 葉淨維 Matt Ching-Wei Ye';
   const list = groups.map((g) => `${g.label ? `<h2>${esc(g.label)}</h2>` : ''}<ul>${g.links.map((l) =>
-    `<li><a class="card${l.highlight ? ' hl' : ''}" href="${esc(l.href)}" data-link-id="${esc(l.id)}">${icon(l.icon)}<span><span class="t">${esc(l.title)}</span>${l.note ? `<span class="n">${esc(l.note)}</span>` : ''}</span></a></li>`).join('')}</ul>`).join('');
+    `<li><a class="card${l.highlight ? ' hl' : ''}" href="${esc(l.href)}" data-link-id="${esc(l.id)}">${l.thumb ? `<img class="th" src="${esc(l.thumb)}" alt="" width="80" height="50" loading="lazy" decoding="async">` : icon(l.icon)}<span><span class="t">${esc(l.title)}</span>${l.note ? `<span class="n">${esc(l.note)}</span>` : ''}</span></a></li>`).join('')}</ul>`).join('');
   return `<!DOCTYPE html>
 <html lang="${en ? 'en' : 'zh-TW'}">
 <head>
 <meta charset="utf-8">
+<script>${THEME_INIT}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${esc(title)}</title>
@@ -181,7 +210,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </head>
 <body>
 <main>
-<nav class="lang" aria-label="Language">${en ? '<a href="?lang=zh" hreflang="zh-TW" lang="zh-TW">中文</a><span aria-current="true">EN</span>' : '<span aria-current="true">中文</span><a href="?lang=en" hreflang="en" lang="en">EN</a>'}</nav>
+<div class="top"><nav aria-label="Language">${en ? '<a href="?lang=zh" hreflang="zh-TW" lang="zh-TW">中文</a><span aria-current="true">EN</span>' : '<span aria-current="true">中文</span><a href="?lang=en" hreflang="en" lang="en">EN</a>'}</nav>
+<button type="button" class="theme" id="theme" aria-label="${en ? 'Toggle color theme' : '切換深淺色'}" aria-pressed="false" hidden>${SUN}${MOON}</button></div>
 <header>
 <img class="avatar" src="${AVATAR}" alt="${esc(NAME)}" width="96" height="96">
 <h1>${esc(NAME)}</h1>
@@ -190,6 +220,7 @@ ${bio ? `<p class="bio">${esc(bio)}</p>` : ''}
 ${list}
 <footer><a href="https://mattye.dev/${en ? 'en/' : ''}">mattye.dev</a></footer>
 </main>
+<script>${THEME_BUTTON}</script>
 </body>
 </html>`;
 }

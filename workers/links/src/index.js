@@ -3,6 +3,7 @@
 // Sheet 是公開鏡像（IMPORTRANGE），要改內容請改原檔，不要寫鏡像。
 import { csvToObjects, buildGroups, renderPage, taipeiToday } from './lib.js';
 import fallback from '../fallback.json';
+import projectCards from '../project-cards.json';
 
 const SHEET_ID = '1vYSAfnbqFzLNBNcPY5dd8XRxvVozt1IDd-kIqKO5swA';
 const gviz = (sheet) =>
@@ -78,7 +79,7 @@ export default {
     const d = await getData(ctx);
     const lang = pickLang(request, url);
     const html = renderPage({
-      groups: buildGroups(d.rows, lang, taipeiToday()),
+      groups: buildGroups(d.rows, lang, taipeiToday(), projectCards),
       bio: lang === 'en' ? d.bio?.en || d.bio?.zh : d.bio?.zh,
       lang,
     });
