@@ -21,7 +21,7 @@ export function fireworks(scene, mobile, score) {
         color: new T.Color(rand() < 0.15 ? 0xfff2db : tint),
       })
     }
-    cues.push({ glitter, time, count, life: life + spread, trail, rays })
+    cues.push({ glitter, time, original: time, count, life: life + spread, trail, rays })
   }
   score(patterns(cue))
   const steps = mobile ? 3 : 5
@@ -78,13 +78,15 @@ export function fireworks(scene, mobile, score) {
   }
   const streak = layer(false),
     head = layer(true)
-  return (time) => {
+  let fadeAt = Infinity
+  function render(time) {
+    const gain = Math.max(0, Math.min(1, (fadeAt - time) / 0.42))
     let n = 0,
       m = 0,
       light = 0
     for (const cue of cues) {
       const dt = time - cue.time
-      if (dt < 0 || dt > cue.life) continue
+      if (dt < 0 || dt > cue.life || !gain) continue
       light += Math.min(0.8, cue.count / 200) * Math.min(1, dt * 18) * Math.exp(-3.4 * dt)
       for (const ray of cue.rays) {
         const age = dt - ray.delay
@@ -92,7 +94,7 @@ export function fireworks(scene, mobile, score) {
         const sparkle = cue.glitter
           ? 0.08 + 2.6 * (0.5 + 0.5 * Math.sin(age * (10 + ray.life * 2) + ray.vx * 29)) ** 4
           : 1
-        const power = sparkle * (1 - age / ray.life) ** (cue.glitter ? 0.82 : 1.3)
+        const power = gain * sparkle * (1 - age / ray.life) ** (cue.glitter ? 0.82 : 1.3)
         const { r, g, b } = ray.color
         for (let j = 0; j <= steps; j++) {
           const a = Math.max(0, age - (j * cue.trail) / steps)
@@ -114,6 +116,15 @@ export function fireworks(scene, mobile, score) {
     }
     streak.finish(n)
     head.finish(m)
-    return Math.min(1, light)
+    return gain * Math.min(1, light)
   }
+  // Shift launch times, not the simulation clock. Sparks keep falling across cuts.
+  render.arrange = (chapters, offsets, end) => {
+    fadeAt = end
+    for (const cue of cues) {
+      const id = chapters.findLastIndex(([start]) => start <= cue.original)
+      cue.time = cue.original + (offsets[id] - chapters[id][0])
+    }
+  }
+  return render
 }

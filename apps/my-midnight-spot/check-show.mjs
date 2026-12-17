@@ -46,4 +46,23 @@ for (const mobile of [false, true])
         assert.deepEqual(sample(), before)
       }
     console.log(score.name, { mobile, peak, at })
+    if (score !== taipeiScore) continue
+    // Every cue finishes by the end of the following act. Exercise every
+    // possible adjacent pair, including tails that survive the cut.
+    let shuffledPeak = 0
+    for (let a = 0; a < 9; a++)
+      for (let b = 0; b < 9; b++) {
+        if (a === b) continue
+        const offsets = Array(9).fill(100)
+        const length = (id) => (chapters[id + 1]?.[0] ?? duration) - chapters[id][0]
+        offsets[a] = 0
+        offsets[b] = length(a)
+        render.arrange(chapters, offsets, duration)
+        for (let i = 0; i < 60 * length(b); i++) {
+          render(length(a) + i / 60)
+          shuffledPeak = Math.max(shuffledPeak, points.drawRange.count)
+          for (const g of [lines, points]) assert(g.drawRange.count <= g.attributes.position.count)
+        }
+      }
+    console.log({ mobile, shuffledPeak })
   }
