@@ -1,10 +1,24 @@
 # My Midnight Spot｜可重用資源與授權
 
-此清單是初選，**沒有匯入套件、程式或 3D 資產**。每一次實際採用前，應在 PR 記下 upstream URL、版本／commit、授權、原作者、是否有修改、匯出／再分發限制以及通知檔位置；不能用 repo 的 MIT 代替檢查其中的圖片、字型、音效或模型。
+台北試片採用 [three@0.187.0](https://www.npmjs.com/package/three/v/0.187.0) 原版，MIT，© 2010–2026 three.js authors。授權全文在 `apps/my-midnight-spot/node_modules/three/LICENSE`，已核對本機建置輸出 `dist/vendor/three-license.txt` 也附上全文。場景幾何與煙火自製，未匯入下列範例程式、模型或圖磚。後續新增素材時，逐項記下來源、版本、作者、修改、再分發與照片匯出條件及通知檔位置。
+
+## 台北試片的開源調查與下一步
+
+以下是可重現的研究線索與實驗建議，尚未量測手機效能。先拍同一鏡頭、同一演出時間的基準圖，每輪只改一項，記錄幀時間、繪圖呼叫數和三角形數，並放大比較塔尖、樹冠與稜線。
+
+| 看到的問題 | 參考實作與建議實驗 |
+| --- | --- |
+| 靜止取景仍耗電 | [Migu 的靜幀策略](https://github.com/ianlkl11234s/mini-taiwan-terrain/blob/6c6fe3971d68ab2c281e3a47b4778bd308a7a966/README.md#L25)在互動或動畫期間連續渲染。試做鏡頭停穩且演出結束後只補一張清晰影像，旋轉、縮放、改尺寸、重播與快門都能喚醒。 |
+| 街燈、樓房、路樹太多 | 用 [InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html) 按街廓、幾何、材質與細節層級分批。共用模型可減少繪圖呼叫，但每棵樹仍有三角形成本。先看批次數，再決定是否減面。 |
+| 轉鏡時樹冠跳動 | [EZ-Tree 的 generateLODs](https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/README.md#L45-L69) 讓各級共用樹形骨架，遠處減少枝幹切面，葉片減量並放大。試用 [Three.js LOD](https://threejs.org/docs/pages/LOD.html) 的 hysteresis 拉開切入和切出距離。以本景的畫面占比校準距離，來回縮放檢查是否閃爍。 |
+| 分塊山坡出現裂縫 | 真實地形加入後，先讓相鄰網格共用相同邊界採樣，再用 [meshoptimizer 的 SimplifyLockBorder](https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/README.md#L657) 離線鎖邊減面。遠山先用低面稜線與霧色，避免為模糊效果多做全螢幕運算。 |
+| 煙火轉到側面像紙片 | [toddegray 的球形散射](https://github.com/toddegray/fireworks/blob/665712e65d932fcd1e3f98878cada7e7ec0f9a14/README.md#L24-L26) 結合阻力與重力。以固定種子和時間抽樣三維軌跡，從正、側兩面檢查深度。若只有煙火高潮掉幀，先縮短尾跡並減少透明粒子重疊，保留 101 剪影。 |
+
+## 引擎與美術清單
 
 | 用途 | 來源與授權 | 本案用途 |
 | --- | --- | --- |
-| 基礎 3D 引擎、相機、截圖 | [Three.js / MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE)；[OrbitControls](https://threejs.org/docs/pages/OrbitControls.html)；[canvas 截圖](https://threejs.org/manual/pages/tips.html) | **採用候選**。當作依賴、鎖定版本；只從作品頁載入。 |
+| 基礎 3D 引擎、相機、截圖 | [Three.js / MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE)；[OrbitControls](https://threejs.org/docs/pages/OrbitControls.html)；[canvas 截圖](https://threejs.org/manual/pages/tips.html) | **已採用引擎**。相機與截圖文件供實作參照。 |
 | 3D 煙火 | [toddegray/fireworks](https://github.com/toddegray/fireworks)，MIT，Three.js GPU 粒子 | **程式參考**。借粒子批次與尾跡想法；不先搬整套 renderer、全屏後製或素材。若實際採用程式碼片段，連同 MIT 聲明保留。 |
 | 台灣地形、鏡頭飛行 | [Migu 的 mini-taiwan-terrain](https://github.com/ianlkl11234s/mini-taiwan-terrain)，MIT | **可挑程式碼參考，非 SOMEWHERE 本身**。可看地形、鏡頭過渡與閒置時的渲染設計。地形圖磚、資料集與 CDN 另有來源和條件，不把程式碼授權套用到資料或外部託管。 |
 | 城市裝飾 | [Kenney City Kit (Commercial)](https://kenney.nl/assets/city-kit-commercial)，CC0 | **備選素材**。適合低模背景建物；只挑符合畫風、尺寸和輸出要求的物件，自行配色。 |
