@@ -1,7 +1,9 @@
 import * as T from 'three'
+import { landscape } from './landscape.js'
+import { landmark, reflectedLight } from './landmarks.js'
 
 // TM2 metres east and south of Taipei 101. One world unit is five metres.
-export function district(scene, data, grid, batch, rand) {
+export function district(scene, data, grid, batch, rand, mobile, flash, treeRandom) {
   const { n, step, heights: h } = grid
   const mid = (n - 1) / 2,
     datum = h[mid * n + mid]
@@ -116,6 +118,7 @@ export function district(scene, data, grid, batch, rand) {
   }
   scene.add(asphalt.mesh(), lamps.mesh())
   const blocks = new Map()
+  const radius = mobile ? 260 : 350
   for (const [height, , ring] of data.buildings) {
     const [x, z] = ring[0],
       u = Math.round(x / 450) * 90,
@@ -123,13 +126,28 @@ export function district(scene, data, grid, batch, rand) {
     const key = u + ',' + v
     if (!blocks.has(key)) blocks.set(key, { u, v, shell: batch(), detail: batch() })
     const { shell, detail } = blocks.get(key)
+    if (landmark(height, ring, shell, level, rand, mobile)) continue
+    const trade = x === -134.7 && z === 9.5
+    const hotel = x === -168.2 && z === -189.1
+    const office = x === -325.3 && z === -18.5
+    const feature = trade || hotel || office
     // Keep a flat roof above the uphill corners of steep hillside footprints.
     const top = ring.reduce(
       (roof, [east, south]) => Math.max(roof, level(east, south) + 0.2),
-      level(x, z) + height / 5,
+      level(x, z) + (trade ? 6.5 : height / 5),
     )
     const tone = new T.Color([0x293855, 0x19273d, 0x293451, 0x233448, 0x282948][Math.floor(rand() * 5)])
-    polygon(ring, top, tone.clone().multiplyScalar(1.65), shell)
+    if (feature) tone.set(trade ? 0x834e48 : hotel ? 0x75655b : 0x384e66)
+    if (trade) {
+      shell.box(-43, top, 1, 24, 1.1, 22, 0x574b58)
+      for (let i = 0; i < 6; i++) shell.box(-52 + i * 3.6, top + 1.1, 1, 1.2, 0.36, 19, 0x758595)
+      shell.box(-43.5, 1.7, 18.8, 8, 0.35, 2.4, 0xffcb91)
+    }
+    if (hotel) {
+      shell.box(-38, top, -29, 15, 1.2, 5, 0x504d5d)
+      shell.box(-38, top + 1.2, -29, 15, 0.16, 5, 0x775381)
+    }
+    polygon(ring, top, tone.clone().multiplyScalar(feature ? 0.56 : 1.65), shell)
     for (let i = 0; i < ring.length; i++) {
       const [a, b] = ring[i],
         [c, d] = ring[(i + 1) % ring.length]
@@ -149,12 +167,33 @@ export function district(scene, data, grid, batch, rand) {
         target.face(point(l, y), point(r, y), point(r, y + size), point(l, y + size), col)
       }
       if (length >= 10 && rand() < 0.45) light(0.12, 0.6, top - 0.69, 0.22, 0xe4aa68, shell)
-      if (Math.hypot(u, v) > 350) continue
+      if (feature) {
+        const rows = trade ? 6 : hotel ? 22 : 32
+        for (let row = 1; row <= rows; row++) {
+          const y = top - row * (trade ? 1 : hotel ? 0.73 : 0.86)
+          light(0.01, 0.99, y, 0.5, 0x172339, shell)
+          const count = Math.ceil(length / (mobile ? 6 : 4))
+          for (let k = 0; k < count; k++) {
+            if (rand() > 0.46) continue
+            light(
+              (k + 0.12) / count,
+              (k + 0.77) / count,
+              y + 0.04,
+              0.39,
+              hotel ? 0xfac995 : 0x95cad9,
+              detail,
+            )
+          }
+        }
+        light(0, 1, top - 0.2, 0.16, hotel ? 0xa184c5 : 0xffcf9c, shell)
+        continue
+      }
+      if (Math.hypot(u, v) > radius) continue
       if (height > 80) {
         for (let row = 2; row * 4 < height; row += 3)
           light(0.03, 0.97, top - row * 0.8, 0.23, row % 2 ? 0x649abb : 0xbda16c, shell)
       }
-      const cols = Math.ceil(length / 7)
+      const cols = Math.ceil(length / (mobile ? 10 : 7))
       for (let row = 1; row * 4 < height; row++)
         for (let k = 0; k < cols; k++) {
           if (rand() < 0.67) continue
@@ -172,11 +211,12 @@ export function district(scene, data, grid, batch, rand) {
   const full = new URLSearchParams(location.search).has('full')
   for (const { u, v, shell, detail } of blocks.values()) {
     const base = shell.mesh()
+    if (Math.hypot(u, v) < 265) reflectedLight(base, flash)
     base.material.polygonOffset = true
     base.material.polygonOffsetFactor = 1
     base.material.polygonOffsetUnits = 1
     scene.add(base)
-    if (Math.hypot(u, v) > 350) continue
+    if (Math.hypot(u, v) > radius) continue
     const lod = new T.LOD(),
       windows = detail.mesh()
     lod.position.set(u, 0, v)
@@ -185,7 +225,8 @@ export function district(scene, data, grid, batch, rand) {
     windows.material.polygonOffsetFactor = -2
     windows.material.polygonOffsetUnits = -2
     lod.addLevel(windows, 0)
-    if (!full) lod.addLevel(new T.Group(), 260, 0.08)
+    if (!full) lod.addLevel(new T.Group(), mobile ? 212 : 260, 0.08)
     scene.add(lod)
   }
+  return landscape(scene, data, level, batch, treeRandom, mobile)
 }

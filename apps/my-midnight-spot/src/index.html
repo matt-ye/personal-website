@@ -23,7 +23,7 @@
       gap: 6vw;
     }
     section {
-      width: 310px;
+      width: 362px;
     }
     small {
       color: #f5cd93;
@@ -86,6 +86,43 @@
       background: #ffda9f;
       color: #111731;
     }
+    #views button {
+      padding: 8px 4px;
+      font-size: 14px;
+    }
+    #views [aria-pressed='true'] {
+      border-color: #ffda9f;
+      color: #ffda9f;
+      background: #302936;
+    }
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    #seek {
+      flex: 1;
+      margin: 0;
+      accent-color: #ffda9f;
+      cursor: pointer;
+      min-width: 0;
+      height: 28px;
+    }
+    #stamp {
+      color: #dfd7cc;
+      font:
+        13px ui-monospace,
+        monospace;
+    }
+    @media (max-width: 720px) {
+      .timeline {
+        margin-top: 2px;
+      }
+      #views button {
+        font-size: 13px;
+      }
+    }
     dialog {
       background: #0f182e;
       color: white;
@@ -115,7 +152,7 @@
         padding: 10px 0;
       }
       figure {
-        width: min(38svh, 95vw);
+        width: min(35svh, 95vw);
       }
       section {
         width: min(95vw, 390px);
@@ -162,14 +199,26 @@
   <main>
     <figure><canvas aria-label="台北 101 · Taipei 101"></canvas><output hidden></output></figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 02</small>
+      <button id="lang">EN</button><small>XINYI / 03</small>
       <h1>私房煙火</h1>
-      <p id="hint">拖曳環繞，雙指或滾輪縮放。隨時按下快門。</p>
+      <p id="hint">拖曳環繞，雙指或滾輪縮放。拉動時間軸定格。</p>
       <div id="controls" hidden>
-        <nav>
+        <nav id="views">
           <button id="hill">望象山</button><button id="street">街廓</button><button id="air">空拍</button
-          ><button id="reset">重設</button>
+          ><button id="closeup">塔身</button><button id="reset">重設</button>
         </nav>
+        <label class="timeline">
+          <input
+            id="seek"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0"
+            aria-label="煙火時間軸 · Show timeline"
+          />
+          <span id="stamp"></span>
+        </label>
         <nav>
           <button id="play">點亮夜空</button><button id="hold">定格</button
           ><button id="snap">拍照</button>
@@ -210,10 +259,11 @@
       const labels = [
         '中文',
         'Midnight Spot',
-        'Drag to orbit. Pinch or scroll to zoom.',
+        'Drag to orbit. Pinch to zoom. Scrub to freeze.',
         'Xiangshan',
         'Blocks',
         'Air',
+        'Tower',
         'Reset',
         'Light the sky',
         'Freeze',
