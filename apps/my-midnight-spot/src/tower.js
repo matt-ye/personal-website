@@ -114,21 +114,21 @@ export function tower(scene, batch, mobile) {
   for (let i = 0; i < 8; i++) section(23 + 7.4 * i, 7.4, 5.06, 6.12, 8)
 
   // Slender crown, observation decks, circular roof and tapered aerial.
-  shell.box(0, 82.2, 0, 8.2, 0.55, 8.2, glass)
-  shell.box(0, 82.75, 0, 7, 5.45, 7, teal, 0.82)
+  shell.box(0, 82.2, 0, 7.1, 0.55, 7.1, glass)
+  shell.box(0, 82.75, 0, 5.7, 5.45, 5.7, teal, 0.82)
   for (let i = 0; i < 6; i++) {
-    const w = 7.12 - i * 0.21
+    const w = 5.83 - i * 0.17
     lights.box(0, 82.8 + i * 0.9, 0, w, 0.18, w, i % 2 ? 0xdabd83 : 0x97dad5)
   }
-  shell.box(0, 88.2, 0, 5.8, 1.5, 5.8, steel, 0.8)
-  ring((x, z) => [x, 89.73, z], 2.52, 1.75, nickel, 24)
-  shell.box(0, 89.7, 0, 2.4, 5.1, 2.4, 0x537383, 0.5)
-  shell.box(0, 94.8, 0, 1.2, 6.1, 1.2, nickel, 0.35)
+  shell.box(0, 88.2, 0, 4.7, 1.5, 4.7, steel, 0.8)
+  ring((x, z) => [x, 89.73, z], 2.04, 1.5, nickel, 24)
+  shell.box(0, 89.7, 0, 1.52, 5.1, 1.52, 0x537383, 0.5)
+  shell.box(0, 94.8, 0, 0.76, 6.1, 0.76, nickel, 0.35)
   for (let i = 0; i < 9; i++) {
-    const w = 2.5 - i * 0.235
-    lights.box(0, 90 + i * 1.15, 0, w, 0.16, w, 0xffdd9d)
+    const w = 1.62 - i * 0.156
+    lights.box(0, 90 + i * 1.15, 0, w, 0.11, w, 0xffdd9d)
   }
-  lights.box(0, 100.88, 0, 0.53, 0.42, 0.53, 0xff4440)
+  lights.box(0, 100.88, 0, 0.39, 0.38, 0.39, 0xff4440)
   const body = shell.mesh()
   scene.add(body, lights.mesh())
   return (light) => {

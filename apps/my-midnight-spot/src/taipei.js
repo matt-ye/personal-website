@@ -84,9 +84,9 @@ export function taipei(scene, data, grid, mobile) {
   const traffic = district(surroundings, data, grid, batch, rand, mobile, flash, random(318))
   scene.add(surroundings)
   const illuminate = tower(scene, batch, mobile)
-  return (time, light) => {
+  return (time, light, duration) => {
     flash.value = light
     illuminate(light)
-    traffic(time)
+    traffic(time, duration)
   }
 }

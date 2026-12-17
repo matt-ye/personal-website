@@ -195,11 +195,54 @@
         font-size: 14px;
       }
     }
+    .score {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    #chapter,
+    #loop {
+      border: 1px solid #ffffff38;
+      color: #dce4fc;
+      background: #101934;
+      font: inherit;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    #chapter {
+      flex: 1;
+      min-width: 0;
+    }
+    #loop {
+      flex: none;
+    }
+    #loop[aria-pressed='true'] {
+      color: #151e30;
+      background: #ffda9f;
+    }
+    #loop[aria-pressed='true']::after {
+      content: ' ✓';
+    }
+    @media (max-width: 720px) {
+      .score {
+        margin-top: 5px;
+      }
+      figure {
+        width: min(32svh, 95vw);
+      }
+      #chapter,
+      #loop {
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+    }
   </style>
   <main>
     <figure><canvas aria-label="台北 101 · Taipei 101"></canvas><output hidden></output></figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 03</small>
+      <button id="lang">EN</button><small>XINYI / 04</small>
       <h1>私房煙火</h1>
       <p id="hint">拖曳環繞，雙指或滾輪縮放。拉動時間軸定格。</p>
       <div id="controls" hidden>
@@ -207,6 +250,10 @@
           <button id="hill">望象山</button><button id="street">街廓</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="reset">重設</button>
         </nav>
+        <div class="score">
+          <select id="chapter" aria-label="選擇演出段落 · Jump to act"></select>
+          <button id="loop" aria-pressed="false">↻ 循環播放</button>
+        </div>
         <label class="timeline">
           <input
             id="seek"
@@ -265,6 +312,7 @@
         'Air',
         'Tower',
         'Reset',
+        '↻ Loop',
         'Light the sky',
         'Freeze',
         'Photo',
