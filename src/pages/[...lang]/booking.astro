@@ -130,7 +130,7 @@ const services = [
           <p class="bk-err" id="bk-note-err"></p>
         </div>
 
-        <div class="bk-ts" id="bk-ts"></div>
+        <div class="bk-ts" id="bk-ts" tabindex="-1" role="group" aria-label={isEn ? 'Verification' : '真人驗證'} aria-describedby="bk-turnstile-err"></div>
         <p class="bk-err" id="bk-turnstile-err"></p>
 
         <button type="submit" class="bk-submit" id="bk-submit"><T zh="送出預約" en="Send request" /></button>
@@ -364,6 +364,11 @@ const services = [
       turnstile: L('請先完成下方的真人驗證。', 'Please complete the verification below.'),
     };
 
+    // Turnstile 沒有自己的 input，聚焦到它的容器 #bk-ts（tabindex=-1）
+    function focusField(field: string) {
+      document.getElementById(field === 'turnstile' ? 'bk-ts' : `bk-${field}`)?.focus();
+    }
+
     function setErr(field: string, msg: string) {
       const err = document.getElementById(`bk-${field}-err`);
       if (err) err.textContent = msg;
@@ -388,8 +393,9 @@ const services = [
       if (!body.turnstileToken) { bad.push('turnstile'); renderTurnstile(); }
       for (const f of ['name', 'email', 'company', 'note', 'turnstile']) setErr(f, bad.includes(f) ? fieldMsg[f] : '');
       if (bad.length) {
-        document.getElementById(`bk-${bad[0]}`)?.focus();
-        say(L('有欄位需要修正。', 'Some fields need attention.'));
+        focusField(bad[0]);
+        // 只有驗證沒過時，把具體原因放進 aria-live；其他欄位的錯誤由 aria-describedby 讀出
+        say(bad[0] === 'turnstile' ? fieldMsg.turnstile : L('有欄位需要修正。', 'Some fields need attention.'));
         return;
       }
 
@@ -418,12 +424,19 @@ const services = [
       if (data.error === 'slot_unavailable') {
         say(L('這個時段剛剛被約走了，請重新選一個。', 'That time was just taken. Please pick another.'));
         loadMonth();
+      } else if (data.error === 'email_pending') {
+        setErr('email', L('你已有一筆待確認的預約。', 'You already have a booking waiting for confirmation.'));
+        say(L('你已有一筆待確認的預約，請等我回覆後再約下一次。', 'You already have a booking waiting for confirmation. Please wait for my reply before booking another.'));
+        focusField('email');
       } else if (data.error === 'invalid_field' && fieldMsg[data.field]) {
         setErr(data.field, fieldMsg[data.field]);
         say(L('有欄位需要修正。', 'Some fields need attention.'));
+        focusField(data.field);
       } else if (data.error === 'turnstile_failed') {
-        setErr('turnstile', L('驗證沒有通過，請再試一次。', 'Verification failed. Please try again.'));
-        say('');
+        const msg = L('驗證沒有通過，請再試一次。', 'Verification failed. Please try again.');
+        setErr('turnstile', msg);
+        say(msg);
+        focusField('turnstile');
       } else if (data.error === 'rate_limited') {
         say(L('送出次數太多，請一小時後再試，或直接寫信給我。', 'Too many attempts. Please try again in an hour, or email me.'));
       } else {

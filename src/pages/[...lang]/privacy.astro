@@ -120,8 +120,8 @@ const UPDATED = '2026-12-17';
     <h2 id="booking"><T zh="預約會談時" en="When you book a conversation" /></h2>
     <p>
       <T
-        zh="在預約頁送出時，我會收到你選的服務與時段、姓名、Email、單位或公司（選填），以及你寫的想聊內容。送出前會經過 Cloudflare Turnstile 真人驗證；Cloudflare 會處理你的 IP 位址與瀏覽器資訊來判斷是否為機器人，並用你的 IP 位址限制短時間內的送出次數，這些都不會存下來。"
-        en="When you send a booking request, I receive the type of conversation and time you chose, your name, email address, organisation (optional) and what you wrote about the topic. Before it is sent, Cloudflare Turnstile checks that you are human; Cloudflare processes your IP address and browser details to do that, and your IP address is also used to limit how many requests can be sent in a short time. None of this is stored."
+        zh="在預約頁送出時，我會收到你選的服務與時段、姓名、Email、單位或公司（選填），以及你寫的想聊內容。送出前會經過 Cloudflare Turnstile 真人驗證；Cloudflare 會處理你的 IP 位址與瀏覽器資訊來判斷是否為機器人。你的 IP 位址也會用來限制短時間內的查詢與送出次數，只用於這個短暫的防濫用計數（最多 1 小時），不會長期保存。"
+        en="When you send a booking request, I receive the type of conversation and time you chose, your name, email address, organisation (optional) and what you wrote about the topic. Before it is sent, Cloudflare Turnstile checks that you are human; Cloudflare processes your IP address and browser details to do that. Your IP address is also used to limit how many lookups and requests can be made in a short time; it is used only for this short-lived abuse counter (one hour at most) and is not kept long-term."
       />
     </p>
     <p>

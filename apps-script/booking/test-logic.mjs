@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 
 const ctx = vm.createContext({});
 vm.runInContext(readFileSync(new URL('./Code.gs', import.meta.url), 'utf8'), ctx);
-const { CONFIG, generateSlots: gen0, monthRange, toLocalIso, validateBooking, checkLink, signLink, safeEqual } = ctx;
+const { CONFIG, generateSlots: gen0, monthRange, toLocalIso, validateBooking, checkLink, signLink, safeEqual,
+  bookingConflict, startPassed, resolveWebappUrl, scrubEmail } = ctx;
 
 // vm 裡建立的陣列屬於另一個 realm，deepStrictEqual 會因原型不同而判錯，所以展開成本地陣列
 const generateSlots = (...a) => [...gen0(...a)];
@@ -93,5 +94,36 @@ assert.equal(checkLink(p, now, otherKey), 'bad_sig', '換金鑰就失效');
 assert.equal(safeEqual('abc', 'abc'), true);
 assert.equal(safeEqual('abc', 'abd'), false);
 assert.equal(safeEqual('abc', 'ab'), false);
+
+// ── 試算表衝突檢查（複查 #2、#4） ──
+const rows = [
+  { status: 'confirmed', start: '2027-01-04T14:00:00+08:00', end: '2027-01-04T15:00:00+08:00', email: 'x@example.com' },
+  { status: 'declined', start: '2027-01-05T10:00:00+08:00', end: '2027-01-05T10:30:00+08:00', email: 'y@example.com' },
+  { status: 'pending', start: '2027-01-06T10:00:00+08:00', end: '2027-01-06T10:30:00+08:00', email: 'Pending@Example.com' },
+];
+const bc = (start, min, email) => bookingConflict(rows, T(start), T(start) + min * MIN, email, CONFIG.bufferMin);
+assert.equal(bc('2027-01-04T14:30:00+08:00', 30, 'a@b.co'), 'slot_unavailable', '與 confirmed 重疊');
+assert.equal(bc('2027-01-04T15:00:00+08:00', 30, 'a@b.co'), 'slot_unavailable', '緊接在後、不到 15 分緩衝');
+assert.equal(bc('2027-01-04T15:30:00+08:00', 30, 'a@b.co'), null, '隔 30 分可以');
+assert.equal(bc('2027-01-04T13:00:00+08:00', 30, 'a@b.co'), null, '13:30 結束，離 14:00 剛好 30 分');
+assert.equal(bc('2027-01-04T13:30:00+08:00', 30, 'a@b.co'), 'slot_unavailable', '14:00 結束，緩衝不足');
+assert.equal(bc('2027-01-05T10:00:00+08:00', 30, 'a@b.co'), null, 'declined 不佔時段');
+assert.equal(bc('2027-01-06T10:00:00+08:00', 30, 'a@b.co'), 'slot_unavailable', 'pending 佔時段');
+assert.equal(bc('2027-01-20T10:00:00+08:00', 30, 'pending@example.com'), 'email_pending', '同 email（不分大小寫）已有 pending');
+assert.equal(bc('2027-01-20T10:00:00+08:00', 30, 'x@example.com'), null, '只有 confirmed 的 email 可以再約');
+assert.equal(bookingConflict([], T('2027-01-20T10:00:00+08:00'), T('2027-01-20T10:30:00+08:00'), 'a@b.co', 15), null);
+
+// ── approve 前的過時檢查（複查 #7） ──
+assert.equal(startPassed('2027-01-04T10:00:00+08:00', T('2027-01-04T09:59:00+08:00')), false);
+assert.equal(startPassed('2027-01-04T10:00:00+08:00', T('2027-01-04T10:00:00+08:00')), true);
+assert.equal(startPassed('2027-01-04T10:00:00+08:00', T('2027-01-05T00:00:00+08:00')), true);
+assert.equal(startPassed('garbage', now), true, '讀不到時間就當作已過，不寄邀請');
+
+// ── 確認連結網址與 log 遮罩（複查 #1、#5） ──
+assert.equal(resolveWebappUrl('https://script.google.com/macros/s/AAA/exec', 'https://x/dev').url, 'https://script.google.com/macros/s/AAA/exec');
+assert.equal(resolveWebappUrl('', 'https://script.google.com/macros/s/AAA/exec').ok, true, '沒設屬性就退回 GAS 網址');
+assert.equal(resolveWebappUrl('', 'https://script.google.com/macros/s/AAA/dev').ok, false, '/dev 網址要警告');
+assert.equal(resolveWebappUrl(null, null).ok, false);
+assert.equal(scrubEmail('Invalid email: a.b@example.com, try again'), 'Invalid email: [email], try again');
 
 console.log('test-logic: all assertions passed');

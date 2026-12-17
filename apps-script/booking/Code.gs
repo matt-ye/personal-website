@@ -143,6 +143,43 @@ function checkLink(p, nowMs, hmacB64) {
   return 'ok';
 }
 
+/**
+ * 送單前查 booking_log：同一 email 已有 pending → 'email_pending'；
+ * 與 pending／confirmed 的時段（含緩衝）重疊 → 'slot_unavailable'；都沒有 → null。
+ * rows：[{ status, start, end, email }]（試算表的字串值）
+ */
+function bookingConflict(rows, startMs, endMs, email, bufferMin) {
+  var buf = bufferMin * MIN, mail = String(email).toLowerCase();
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (r.status === 'pending' && String(r.email).toLowerCase() === mail) return 'email_pending';
+  }
+  for (var j = 0; j < rows.length; j++) {
+    var x = rows[j];
+    if (x.status !== 'pending' && x.status !== 'confirmed') continue;
+    var s = Date.parse(x.start), e = Date.parse(x.end);
+    if (isNaN(s) || isNaN(e)) continue;
+    if (startMs < e + buf && endMs + buf > s) return 'slot_unavailable';
+  }
+  return null;
+}
+
+/** 會談開始時間已過（approve 前檢查，避免寄出過時的邀請） */
+function startPassed(start, nowMs) {
+  return !(Date.parse(start) > nowMs);
+}
+
+/** 確認連結的網址：Script Property WEBAPP_URL 優先，否則用 GAS 回報的網址；ok＝結尾是 /exec */
+function resolveWebappUrl(prop, fallback) {
+  var url = String(prop || fallback || '').trim();
+  return { url: url, ok: /\/exec$/.test(url) };
+}
+
+/** 錯誤訊息進 log 前把 email 遮掉 */
+function scrubEmail(msg) {
+  return String(msg).replace(/[^\s@<>()"',;:]+@[^\s@<>()"',;:]+/g, '[email]');
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -233,6 +270,10 @@ function handleRequest_(body) {
     var pad = CONFIG.bufferMin * MIN;
     var slots = generateSlots(CONFIG, svc.minutes, busyBetween_(dayStart - pad, dayStart + DAY + pad), Date.now(), dayStart, dayStart + DAY);
     if (slots.indexOf(d.start) < 0) return { ok: false, error: 'slot_unavailable' };
+    // FreeBusy 之外再查試算表：同一 email 只能有一筆 pending，且不能與 pending／confirmed 的預約重疊
+    // （暫留事件若被手動刪掉，FreeBusy 就看不到它，試算表是第二道）
+    var clash = bookingConflict(allRows_(), startMs, endMs, d.email, CONFIG.bufferMin);
+    if (clash) return { ok: false, error: clash };
 
     var id = Utilities.getUuid();
     var event = Calendar.Events.insert({
@@ -255,7 +296,8 @@ function handleRequest_(body) {
     lock.releaseLock();
   }
 
-  notifyOwner_(row, exp);
+  // 寄信失敗不影響預約成立：事件與試算表都已寫入。寄 Matt 失敗時在該列 note 標註，表上看得到
+  if (!notifyOwner_(row, exp)) markMailFailed_(row.id);
   mailVisitor_(row, 'received');
   return { ok: true };
 }
@@ -272,6 +314,25 @@ function describe_(d, id) {
     '',
     '預約 ID：' + id,
   ].join('\n');
+}
+
+function allRows_() {
+  var vals = sheet_().getDataRange().getDisplayValues();
+  return vals.slice(1).map(function (v) {
+    var row = {};
+    COLS.forEach(function (c, i) { row[c] = v[i]; });
+    return row;
+  });
+}
+
+function markMailFailed_(id) {
+  try {
+    var hit = findRow_(id);
+    if (!hit) return;
+    hit.sheet.getRange(hit.r, COLS.indexOf('note') + 1).setValue('[mail_failed] ' + hit.row.note);
+  } catch (err) {
+    console.error('markMailFailed failed: ' + scrubEmail(err && err.message));
+  }
 }
 
 function sheet_() {
@@ -303,8 +364,12 @@ function setStatus_(hit, status) {
   hit.sheet.getRange(hit.r, COLS.indexOf('decidedAt') + 1).setValue(new Date().toISOString());
 }
 
+function webappUrl_() {
+  return resolveWebappUrl(prop_('WEBAPP_URL'), ScriptApp.getService().getUrl());
+}
+
 function decisionUrl_(action, id, exp) {
-  var base = ScriptApp.getService().getUrl();
+  var base = webappUrl_().url;
   return base + '?action=' + action + '&id=' + encodeURIComponent(id) + '&exp=' + exp +
     '&sig=' + signLink(action, id, String(exp), hmacB64_);
 }
@@ -313,54 +378,73 @@ function fmtWhen_(row) {
   return String(row.start).replace('T', ' ').slice(0, 16) + '–' + String(row.end).slice(11, 16) + '（台北時間）';
 }
 
+/** 成功回 true；失敗只記錄訊息（不含 email）並回 false */
 function notifyOwner_(row, exp) {
-  var to = Session.getEffectiveUser().getEmail();
-  var body = [
-    '有一筆新的預約等你確認：',
-    '',
-    '服務：' + CONFIG.services[row.service].zh,
-    '時間：' + fmtWhen_(row),
-    '姓名：' + row.name,
-    'Email：' + row.email,
-    '單位／公司：' + (row.company || '—'),
-    '想聊什麼：',
-    row.note || '—',
-    '',
-    '確認（會寄出含 Google Meet 的日曆邀請）：',
-    decisionUrl_('approve', row.id, exp),
-    '',
-    '婉拒（刪除暫留事件並寄婉拒信）：',
-    decisionUrl_('decline', row.id, exp),
-    '',
-    '連結 ' + CONFIG.linkTtlHours + ' 小時內有效、只能用一次。逾期未處理會自動釋放時段。',
-  ].join('\n');
-  MailApp.sendEmail({ to: to, subject: '[預約待確認] ' + row.name + '｜' + fmtWhen_(row), body: body, replyTo: row.email });
+  try {
+    var warn = webappUrl_().ok ? [] : [
+      '⚠ 下面的確認連結可能不是正式網址：請到「專案設定 → 指令碼屬性」新增 WEBAPP_URL，',
+      '  值填部署對話框裡結尾是 /exec 的網址（見 README）。', '',
+    ];
+    var to = Session.getEffectiveUser().getEmail();
+    var body = warn.concat([
+      '有一筆新的預約等你確認：',
+      '',
+      '服務：' + CONFIG.services[row.service].zh,
+      '時間：' + fmtWhen_(row),
+      '姓名：' + row.name,
+      'Email：' + row.email,
+      '單位／公司：' + (row.company || '—'),
+      '想聊什麼：',
+      row.note || '—',
+      '',
+      '確認（會寄出含 Google Meet 的日曆邀請）：',
+      decisionUrl_('approve', row.id, exp),
+      '',
+      '婉拒（刪除暫留事件並寄婉拒信）：',
+      decisionUrl_('decline', row.id, exp),
+      '',
+      '連結 ' + CONFIG.linkTtlHours + ' 小時內有效、只能用一次。逾期未處理會自動釋放時段。',
+    ]).join('\n');
+    MailApp.sendEmail({ to: to, subject: '[預約待確認] ' + row.name + '｜' + fmtWhen_(row), body: body, replyTo: row.email });
+    return true;
+  } catch (err) {
+    console.error('notifyOwner failed: ' + scrubEmail(err && err.message));
+    return false;
+  }
 }
 
-/** kind：received | declined */
+/**
+ * kind：received | declined。
+ * 信裡刻意不回顯訪客填的姓名：表單任何人都能填，回顯會讓這封信變成替別人寄廣告的管道。
+ * 失敗只記錄訊息（不含 email），不影響流程。
+ */
 function mailVisitor_(row, kind) {
-  var en = row.lang === 'en';
-  var svc = CONFIG.services[row.service][en ? 'en' : 'zh'];
-  var when = String(row.start).replace('T', ' ').slice(0, 16) + (en ? ' (Taipei time, UTC+8)' : '（台北時間）');
-  var text;
-  if (kind === 'received') {
-    text = en
-      ? ['Hi ' + row.name + ',', '', 'Thanks for booking a ' + svc + ' for ' + when + '.',
-        'Your request is in. Once I confirm it, you will get a calendar invitation with a Google Meet link.',
-        'If the time does not work out, I will let you know by email.', '', 'Matt Ye']
-      : [row.name + ' 你好：', '', '已收到你預約的「' + svc + '」，時間 ' + when + '。',
-        '我確認後，你會收到一封含 Google Meet 連結的日曆邀請。', '如果這個時間不行，我也會寫信告訴你。', '', '葉淨維 Matt Ye'];
-  } else {
-    text = en
-      ? ['Hi ' + row.name + ',', '', 'Sorry, I cannot make the ' + svc + ' at ' + when + '.',
-        'You are welcome to pick another time at https://mattye.dev/en/booking/', '', 'Matt Ye']
-      : [row.name + ' 你好：', '', '很抱歉，' + when + ' 的「' + svc + '」我沒辦法赴約。',
-        '歡迎到 https://mattye.dev/booking/ 另選時間。', '', '葉淨維 Matt Ye'];
+  try {
+    var en = row.lang === 'en';
+    var svc = CONFIG.services[row.service][en ? 'en' : 'zh'];
+    var when = String(row.start).replace('T', ' ').slice(0, 16) + (en ? ' (Taipei time, UTC+8)' : '（台北時間）');
+    var text;
+    if (kind === 'received') {
+      text = en
+        ? ['Hi,', '', 'Thanks for booking a ' + svc + ' for ' + when + '.',
+          'Your request is in. Once I confirm it, you will get a calendar invitation with a Google Meet link.',
+          'If the time does not work out, I will let you know by email.', '', 'Matt Ye']
+        : ['你好：', '', '已收到你預約的「' + svc + '」，時間 ' + when + '。',
+          '我確認後，你會收到一封含 Google Meet 連結的日曆邀請。', '如果這個時間不行，我也會寫信告訴你。', '', '葉淨維 Matt Ye'];
+    } else {
+      text = en
+        ? ['Hi,', '', 'Sorry, I cannot make the ' + svc + ' at ' + when + '.',
+          'You are welcome to pick another time at https://mattye.dev/en/booking/', '', 'Matt Ye']
+        : ['你好：', '', '很抱歉，' + when + ' 的「' + svc + '」我沒辦法赴約。',
+          '歡迎到 https://mattye.dev/booking/ 另選時間。', '', '葉淨維 Matt Ye'];
+    }
+    var subject = kind === 'received'
+      ? (en ? 'Booking received: ' : '已收到預約：') + svc
+      : (en ? 'About your booking: ' : '關於你的預約：') + svc;
+    MailApp.sendEmail({ to: row.email, subject: subject, body: text.join('\n'), name: 'Matt Ye' });
+  } catch (err) {
+    console.error('mailVisitor failed: ' + scrubEmail(err && err.message));
   }
-  var subject = kind === 'received'
-    ? (en ? 'Booking received: ' : '已收到預約：') + svc
-    : (en ? 'About your booking: ' : '關於你的預約：') + svc;
-  MailApp.sendEmail({ to: row.email, subject: subject, body: text.join('\n'), name: 'Matt Ye' });
 }
 
 /** Matt 點信中的確認／婉拒連結 */
@@ -379,6 +463,12 @@ function doGet(e) {
     var row = hit.row;
     if (row.status !== 'pending') return page_('已處理過', '這筆預約目前狀態：' + row.status);
     var svc = CONFIG.services[row.service];
+
+    if (p.action === 'approve' && startPassed(row.start, Date.now())) {
+      try { Calendar.Events.remove('primary', row.eventId); } catch (err) { /* 已不存在 */ }
+      setStatus_(hit, 'expired');
+      return page_('已過時', '這筆預約的時間（' + fmtWhen_(row) + '）已經過了，沒有寄出邀請，狀態改為 expired。');
+    }
 
     if (p.action === 'approve') {
       Calendar.Events.patch({
@@ -412,21 +502,27 @@ function page_(title, msg) {
  * 2. 超過 retentionDays 的紀錄整列刪除（隱私權頁寫的保存期限就是這個值，改了要同步）
  */
 function releaseExpired() {
-  var sh = sheet_();
-  var vals = sh.getDataRange().getDisplayValues();
-  var now = Date.now();
-  // 由下往上走：刪列不會讓還沒處理的列號位移
-  for (var i = vals.length - 1; i >= 1; i--) {
-    var row = {};
-    COLS.forEach(function (c, j) { row[c] = vals[i][j]; });
-    if (Date.parse(row.createdAt) < now - CONFIG.retentionDays * DAY) {
-      if (row.status === 'pending') { try { Calendar.Events.remove('primary', row.eventId); } catch (err) { /* 已不存在 */ } }
-      sh.deleteRow(i + 1);
-      continue;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = sheet_();
+    var vals = sh.getDataRange().getDisplayValues();
+    var now = Date.now();
+    // 由下往上走：刪列不會讓還沒處理的列號位移
+    for (var i = vals.length - 1; i >= 1; i--) {
+      var row = {};
+      COLS.forEach(function (c, j) { row[c] = vals[i][j]; });
+      if (Date.parse(row.createdAt) < now - CONFIG.retentionDays * DAY) {
+        if (row.status === 'pending') { try { Calendar.Events.remove('primary', row.eventId); } catch (err) { /* 已不存在 */ } }
+        sh.deleteRow(i + 1);
+        continue;
+      }
+      if (row.status !== 'pending' || Date.parse(row.expiresAt) > now) continue;
+      try { Calendar.Events.remove('primary', row.eventId); } catch (err) { /* 已不存在 */ }
+      setStatus_({ sheet: sh, r: i + 1 }, 'expired');
     }
-    if (row.status !== 'pending' || Date.parse(row.expiresAt) > now) continue;
-    try { Calendar.Events.remove('primary', row.eventId); } catch (err) { /* 已不存在 */ }
-    setStatus_({ sheet: sh, r: i + 1 }, 'expired');
+  } finally {
+    lock.releaseLock();
   }
 }
 

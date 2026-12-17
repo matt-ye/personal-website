@@ -9,6 +9,9 @@ const SERVICES = ['coffee', 'collab'];
 const SLOTS_TTL = 120;
 const RATE_LIMIT = 5;          // 同 IP 每小時最多送單次數
 const RATE_WINDOW = 3600;
+const SLOTS_RATE_LIMIT = 30;   // 同 IP 每分鐘最多查時段次數
+const SLOTS_RATE_WINDOW = 60;
+const MONTHS_AHEAD = 2;        // /slots 只放行台北時間本月到本月+2（GAS 最遠可約 30 天，留餘裕）
 
 const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[^\s@<>()[\],;:"]{2,}$/;
 const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\+08:00$/;
@@ -33,17 +36,27 @@ async function callGas(env, payload) {
 
 // ponytail: Cache API 計數是每個資料中心各自一份、讀寫非原子，擋得住單一來源連發，
 // 擋不住分散式灌單。真的被灌再加 Cloudflare Rate Limiting 規則或 KV／Durable Object。
-async function overLimit(ip) {
-  const key = new Request(`https://booking-rate.invalid/${encodeURIComponent(ip)}`);
+async function overLimit(bucket, ip, limit, windowSec) {
+  const key = new Request(`https://booking-rate.invalid/${bucket}/${encodeURIComponent(ip)}`);
   const cache = caches.default;
   const hit = await cache.match(key);
-  const prev = hit ? await hit.json() : { n: 0, reset: Date.now() + RATE_WINDOW * 1000 };
-  if (prev.n >= RATE_LIMIT) return true;
+  const prev = hit ? await hit.json() : { n: 0, reset: Date.now() + windowSec * 1000 };
+  if (prev.n >= limit) return true;
   const ttl = Math.max(1, Math.ceil((prev.reset - Date.now()) / 1000));
   await cache.put(key, new Response(JSON.stringify({ n: prev.n + 1, reset: prev.reset }), {
     headers: { 'Cache-Control': `max-age=${ttl}` },
   }));
   return false;
+}
+
+/** 台北時間本月起 MONTHS_AHEAD+1 個月的 'YYYY-MM' 清單 */
+export function allowedMonths(nowMs = Date.now()) {
+  const d = new Date(nowMs + 8 * 3600e3);
+  const out = [];
+  for (let i = 0; i <= MONTHS_AHEAD; i++) {
+    out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + i, 1)).toISOString().slice(0, 7));
+  }
+  return out;
 }
 
 /** 回傳出錯的欄位名稱，全部正確回 null */
@@ -73,10 +86,15 @@ async function turnstileOk(env, token, ip) {
 const slotsCacheKey = (service, month) =>
   new Request(`https://booking-slots.invalid/${service}/${month}`);
 
-async function handleSlots(url, env, ctx) {
+async function handleSlots(request, url, env, ctx) {
   const service = url.searchParams.get('service') ?? '';
   const month = url.searchParams.get('month') ?? '';
-  if (!SERVICES.includes(service) || !MONTH_RE.test(month)) return json({ ok: false, error: 'bad_request' }, 400);
+  // 月份白名單：任意月份都會變成一次 GAS 呼叫（快取 key 也不同），所以範圍外直接擋
+  if (!SERVICES.includes(service) || !MONTH_RE.test(month) || !allowedMonths().includes(month)) {
+    return json({ ok: false, error: 'bad_request' }, 400);
+  }
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  if (await overLimit('slots', ip, SLOTS_RATE_LIMIT, SLOTS_RATE_WINDOW)) return json({ ok: false, error: 'rate_limited' }, 429);
 
   const key = slotsCacheKey(service, month);
   const cached = await caches.default.match(key);
@@ -93,7 +111,7 @@ async function handleSlots(url, env, ctx) {
 
 async function handleRequest(request, env, ctx) {
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  if (await overLimit(ip)) return json({ ok: false, error: 'rate_limited' }, 429);
+  if (await overLimit('request', ip, RATE_LIMIT, RATE_WINDOW)) return json({ ok: false, error: 'rate_limited' }, 429);
 
   let body;
   try {
@@ -121,6 +139,7 @@ async function handleRequest(request, env, ctx) {
     return json({ ok: true });
   }
   if (data.error === 'slot_unavailable') return json({ ok: false, error: 'slot_unavailable' }, 409);
+  if (data.error === 'email_pending') return json({ ok: false, error: 'email_pending' }, 409);
   if (data.error === 'invalid_field') return json({ ok: false, error: 'invalid_field', field: data.field }, 400);
   return json({ ok: false, error: 'upstream' }, 502);
 }
@@ -132,7 +151,7 @@ export default {
       return json({ ok: false, error: 'not_configured' }, 503);
     }
     try {
-      if (url.pathname === '/api/booking/slots' && request.method === 'GET') return await handleSlots(url, env, ctx);
+      if (url.pathname === '/api/booking/slots' && request.method === 'GET') return await handleSlots(request, url, env, ctx);
       if (url.pathname === '/api/booking/request' && request.method === 'POST') return await handleRequest(request, env, ctx);
       return json({ ok: false, error: 'not_found' }, 404);
     } catch (err) {
