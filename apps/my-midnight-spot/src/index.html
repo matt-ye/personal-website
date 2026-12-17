@@ -238,22 +238,187 @@
         padding: 7px 10px;
       }
     }
+    [hidden] {
+      display: none !important;
+    }
+    #modes {
+      background: #080e20;
+      border: 1px solid #ffffff25;
+      padding: 3px;
+      border-radius: 28px;
+    }
+    #modes button,
+    #pilot button,
+    #shuffle {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    #modes button {
+      border: 0;
+      background: transparent;
+      color: #bbc4d8;
+    }
+    #modes [aria-pressed='true'],
+    #pilot [aria-pressed='true'],
+    #shuffle[aria-pressed='true'] {
+      background: #ffda9f;
+      color: #131c31;
+    }
+    #flightHud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #telemetry {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #040c1ebd;
+      border: 1px solid #ffffff40;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font: 12px monospace;
+      white-space: pre;
+    }
+    #flightHud::before {
+      content: '＋';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-shadow: 0 1px 3px #000;
+      font-size: 19px;
+    }
+    .stick {
+      position: absolute;
+      bottom: 6%;
+      width: min(30%, 96px);
+      aspect-ratio: 1;
+      border: 1px solid #ffffff94;
+      border-radius: 50%;
+      background: radial-gradient(circle, #091125bb, #09112570);
+      touch-action: none;
+      pointer-events: auto;
+      cursor: grab;
+      display: grid;
+      place-items: center;
+    }
+    .stick i {
+      width: 35%;
+      height: 35%;
+      border-radius: 50%;
+      border: 2px solid #fff4da;
+      background: #ffcf85c9;
+      box-shadow: 0 2px 14px #1118;
+    }
+    .stick span {
+      position: absolute;
+      top: 103%;
+      font-size: 11px;
+      white-space: nowrap;
+      text-shadow: 0 1px 3px black;
+      background: #091125aa;
+      border-radius: 12px;
+      padding: 0 6px;
+    }
+    #move {
+      left: 6%;
+    }
+    #lift {
+      right: 6%;
+    }
+    #shuffle {
+      flex: none;
+    }
+    #sequence {
+      font-size: 12px;
+      color: #ffda9f;
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+    .score {
+      gap: 6px;
+    }
+    .score #chapter,
+    .score #loop,
+    .score #shuffle {
+      padding: 8px;
+      font-size: 13px;
+      min-width: 0;
+    }
+    canvas:focus {
+      outline: none;
+    }
+    @media (max-width: 720px) {
+      figure {
+        width: min(31svh, 94vw);
+      }
+      #modes button,
+      #pilot button {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      #telemetry {
+        font-size: 11px;
+      }
+      #hint {
+        min-height: 1.6em;
+      }
+      .score #chapter,
+      .score #loop,
+      .score #shuffle {
+        font-size: 12px;
+      }
+    }
+    @media (max-height: 540px) and (orientation: landscape) {
+      main {
+        flex-direction: row;
+        gap: 2vw;
+      }
+      section {
+        width: min(54vw, 370px);
+      }
+      figure {
+        width: min(48svh, 40vw);
+      }
+    }
   </style>
   <main>
-    <figure><canvas aria-label="台北 101 · Taipei 101"></canvas><output hidden></output></figure>
+    <figure>
+      <canvas tabindex="0" aria-label="台北 101 · Taipei 101"></canvas><output hidden></output>
+      <div id="flightHud" hidden>
+        <div id="telemetry"></div>
+        <div class="stick" id="move"><i></i><span>前後左右</span></div>
+        <div class="stick" id="lift"><i></i><span>升降・轉向</span></div>
+      </div>
+    </figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 04</small>
+      <button id="lang">EN</button><small>XINYI / 05</small>
       <h1>私房煙火</h1>
       <p id="hint">拖曳環繞，雙指或滾輪縮放。拉動時間軸定格。</p>
       <div id="controls" hidden>
+        <nav id="modes">
+          <button id="orbit" aria-pressed="true">環繞取景</button
+          ><button id="fly" aria-pressed="false">自由飛行</button>
+        </nav>
+        <nav id="pilot" hidden>
+          <button id="aim">看向 101</button><button id="lock" aria-pressed="false">鎖定 101</button
+          ><button id="home">回起點</button>
+        </nav>
         <nav id="views">
           <button id="hill">望象山</button><button id="street">街廓</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="reset">重設</button>
         </nav>
         <div class="score">
           <select id="chapter" aria-label="選擇演出段落 · Jump to act"></select>
+          <button id="shuffle" aria-pressed="false">⇄ 隨機</button>
           <button id="loop" aria-pressed="false">↻ 循環播放</button>
         </div>
+        <div id="sequence" hidden></div>
         <label class="timeline">
           <input
             id="seek"
@@ -302,16 +467,24 @@
     const $ = (s) => document.querySelector(s)
     const en = new URLSearchParams(location.search).has('en')
     if (en) {
+      $('#move span').textContent = 'Move'
+      $('#lift span').textContent = 'Lift · Turn'
       document.documentElement.lang = 'en'
       const labels = [
         '中文',
         'Midnight Spot',
         'Drag to orbit. Pinch to zoom. Scrub to freeze.',
+        'Orbit',
+        'Free flight',
+        'Face 101',
+        'Lock 101',
+        'Return',
         'Xiangshan',
         'Blocks',
         'Air',
         'Tower',
         'Reset',
+        '⇄ Mix',
         '↻ Loop',
         'Light the sky',
         'Freeze',

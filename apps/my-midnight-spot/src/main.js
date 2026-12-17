@@ -1,4 +1,6 @@
 import { creditPNG } from './credits.js'
+import { flightControls } from './flight.js'
+import { createShuffle } from './playlist.js'
 import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
 import { random, taipei } from './taipei.js'
@@ -28,8 +30,35 @@ export async function start($, en, fallback) {
   const update = taipei(scene, data, grid, mobile)
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
   const chapter = $('#chapter')
-  for (const [index, [start, zh, english]] of chapters.entries()) {
-    chapter.add(new Option(String(index + 1).padStart(2, '0') + '  ' + (en ? english : zh), start))
+  const nextOrder = createShuffle()
+  let mixed = false,
+    starts = []
+  function arrange() {
+    const order = mixed ? nextOrder() : chapters.map((_, i) => i)
+    let cursor = 0
+    const offsets = []
+    chapter.replaceChildren()
+    starts = order.map((id) => {
+      const [start, zh, english] = chapters[id]
+      offsets[id] = cursor
+      chapter.add(new Option(String(id + 1).padStart(2, '0') + '  ' + (en ? english : zh), cursor))
+      cursor = Math.round((cursor + (chapters[id + 1]?.[0] ?? duration) - start) * 100) / 100
+      return offsets[id]
+    })
+    fireworksAt.arrange(chapters, offsets, mixed ? duration : Infinity)
+    $('#sequence').hidden = !mixed
+    $('#sequence').textContent = order.map((id) => id + 1).join(' › ')
+  }
+  arrange()
+  $('#shuffle').onclick = () => {
+    mixed = !mixed
+    $('#shuffle').setAttribute('aria-pressed', String(mixed))
+    arrange()
+    time = running ? 0 : -1
+    previous = performance.now()
+    if (!running) pause()
+    show(time)
+    draw()
   }
   const loop = $('#loop')
   let repeat = false
@@ -51,7 +80,7 @@ export async function start($, en, fallback) {
     update(t, fireworksAt(t), duration)
     const section = Math.max(
       0,
-      chapters.findLastIndex(([start]) => start <= t),
+      starts.findLastIndex((start) => start <= t),
     )
     if (chapter.selectedIndex !== section) chapter.selectedIndex = section
     slider.value = Math.max(0, t)
@@ -100,23 +129,29 @@ export async function start($, en, fallback) {
     renderer.setSize(w, Math.round((w * 16) / 9), false)
     draw()
   }
+  let lastMove = 0
+  function wake() {
+    if (frame == null) frame = requestAnimationFrame(tick)
+  }
+  const flight = flightControls({ $, en, camera, orbit, canvas, data, grid, wake, scene })
   function tick(now) {
-    if (!running) return
-    if (mobile && now - previous < 30) {
-      frame = requestAnimationFrame(tick)
-      return
+    frame = null
+    if (mobile && now - lastMove < 30) return wake()
+    const moving = flight.step(Math.min(0.065, (now - lastMove) / 1000))
+    lastMove = now
+    if (running) {
+      const elapsed = time + Math.max(0, now - previous) / 1000
+      if (mixed && repeat && elapsed >= duration) arrange()
+      time = repeat ? elapsed % duration : Math.min(duration, elapsed)
+      previous = now
+      show(time)
+      if (time >= duration) pause()
     }
-    const elapsed = time + Math.max(0, now - previous) / 1000
-    time = repeat ? elapsed % duration : Math.min(duration, elapsed)
-    previous = now
-    show(time)
     draw()
-    if (time < duration) frame = requestAnimationFrame(tick)
-    else pause()
+    if (running || moving) wake()
   }
   function pause() {
     running = false
-    cancelAnimationFrame(frame)
     $('#hold').disabled = time < 0 || time >= duration
     $('#hold').textContent = en ? 'Resume' : '繼續'
   }
@@ -126,10 +161,11 @@ export async function start($, en, fallback) {
     $('#hold').disabled = false
     $('#hold').textContent = en ? 'Freeze' : '定格'
     $('#play').textContent = en ? 'Replay' : '重播'
-    frame = requestAnimationFrame(tick)
+    wake()
   }
   $('#play').onclick = () => {
     pause()
+    if (mixed && time >= 0) arrange()
     time = 0
     show(time)
     draw()
@@ -143,6 +179,7 @@ export async function start($, en, fallback) {
   $('#back').onclick = () => dialog.close()
   dialog.onclose = () => URL.revokeObjectURL($('#download').href)
   $('#snap').onclick = () => {
+    flight.stop()
     pause()
     const button = $('#snap')
     button.disabled = true
@@ -167,11 +204,18 @@ export async function start($, en, fallback) {
   }
   canvas.addEventListener('webglcontextlost', () => {
     pause()
+    flight.dispose()
+    cancelAnimationFrame(frame)
+    orbit.dispose()
+    removeEventListener('resize', resize)
     fallback()
   })
   addEventListener('resize', resize)
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause()
+    if (document.hidden) {
+      pause()
+      flight.stop()
+    }
   })
   show(time)
   view('hill')
