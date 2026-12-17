@@ -10,10 +10,12 @@ import assert from 'node:assert/strict';
 const ctx = vm.createContext({});
 vm.runInContext(readFileSync(new URL('./Code.gs', import.meta.url), 'utf8'), ctx);
 const { CONFIG, generateSlots: gen0, monthRange, toLocalIso, validateBooking, checkLink, signLink, safeEqual,
-  bookingConflict, startPassed, resolveWebappUrl, scrubEmail } = ctx;
+  bookingConflict, startPassed, resolveWebappUrl, scrubEmail, tagServices: tag0, openWindowsFor: ow0, withinWindows } = ctx;
 
 // vm 裡建立的陣列屬於另一個 realm，deepStrictEqual 會因原型不同而判錯，所以展開成本地陣列
 const generateSlots = (...a) => [...gen0(...a)];
+const tagServices = (...a) => [...tag0(...a)];
+const openWindowsFor = (...a) => [...ow0(...a)].map((w) => ({ start: w.start, end: w.end }));
 const T = (iso) => Date.parse(iso);
 const MIN = 60000;
 
@@ -57,6 +59,65 @@ assert.ok(withBusy.includes('2027-01-04T11:30:00+08:00'), '上午不受影響');
 // 下個月：2 月只會出現 1/31 09:00 之前的部分 → 全空
 const [feb1, mar1] = monthRange('2027-02', 480);
 assert.deepEqual([...generateSlots(CONFIG, 30, [], now, feb1, mar1)], []);
+
+// ── 開放時段日曆（OPEN_CALENDAR_ID） ──
+const IDS = Object.keys(CONFIG.services);
+const NON_BNI = IDS.filter((id) => id !== 'bni');
+assert.deepEqual(tagServices('BNI 1對1', IDS), ['bni']);
+assert.deepEqual(tagServices('bni 時段', IDS), ['bni'], 'BNI 不分大小寫');
+assert.deepEqual(tagServices('一般預約', IDS), NON_BNI);
+assert.deepEqual(tagServices('General hours', IDS), NON_BNI);
+assert.deepEqual(tagServices('全部', IDS), IDS);
+assert.deepEqual(tagServices('Open: ALL', IDS), IDS, 'all 不分大小寫');
+assert.deepEqual(tagServices('small talk', IDS), [], 'small 不算 all');
+assert.deepEqual(tagServices('generally free', IDS), [], 'generally 不算 general');
+assert.deepEqual(tagServices('午餐', IDS), [], '沒有關鍵字');
+assert.deepEqual(tagServices('BNI＋一般', IDS), IDS, '多個關鍵字取聯集');
+
+const ev = (title, s, e, allDay = false) => ({ title, start: T(s), end: T(e), allDay });
+const events = [
+  ev('BNI', '2027-01-05T10:00:00+08:00', '2027-01-05T11:00:00+08:00'),
+  ev('一般', '2027-01-06T14:00:00+08:00', '2027-01-06T15:00:00+08:00'),
+  ev('一般', '2027-01-06T15:00:00+08:00', '2027-01-06T15:30:00+08:00'), // 與上一段相連 → 併成一段
+  ev('全部', '2027-01-07T20:00:00+08:00', '2027-01-07T21:00:00+08:00'), // 開放日曆可以開到晚上
+  ev('全部', '2027-01-08T00:00:00+08:00', '2027-01-09T00:00:00+08:00', true), // 全天活動忽略
+  ev('牙醫', '2027-01-08T10:00:00+08:00', '2027-01-08T11:00:00+08:00'),
+];
+assert.deepEqual(openWindowsFor(events, 'bni', IDS), [
+  { start: T('2027-01-05T10:00:00+08:00'), end: T('2027-01-05T11:00:00+08:00') },
+  { start: T('2027-01-07T20:00:00+08:00'), end: T('2027-01-07T21:00:00+08:00') },
+]);
+assert.deepEqual(openWindowsFor(events, 'coffee', IDS), [
+  { start: T('2027-01-06T14:00:00+08:00'), end: T('2027-01-06T15:30:00+08:00') },
+  { start: T('2027-01-07T20:00:00+08:00'), end: T('2027-01-07T21:00:00+08:00') },
+]);
+
+const ow = (svc) => openWindowsFor(events, svc, IDS);
+assert.deepEqual(generateSlots(CONFIG, 60, [], now, jan, feb, ow('bni')),
+  ['2027-01-05T10:00:00+08:00', '2027-01-07T20:00:00+08:00'], 'BNI 只開在 BNI／全部 時段，不受固定窗限制');
+assert.deepEqual(generateSlots(CONFIG, 60, [], now, jan, feb, ow('collab')),
+  ['2027-01-06T14:00:00+08:00', '2027-01-06T14:30:00+08:00', '2027-01-07T20:00:00+08:00'],
+  '60 分要整段落在窗內：14:00–15:30 → 14:00、14:30；相連的兩段可以跨');
+assert.deepEqual(generateSlots(CONFIG, 30, [], now, jan, feb, ow('coffee')).filter((s) => s.startsWith('2027-01-06')),
+  ['2027-01-06T14:00:00+08:00', '2027-01-06T14:30:00+08:00', '2027-01-06T15:00:00+08:00']);
+assert.deepEqual(generateSlots(CONFIG, 30, [], now, jan, feb, []), [], '開放日曆沒有活動＝沒有空檔（不退回固定時段）');
+assert.deepEqual(generateSlots(CONFIG, 30, [], now, jan, feb, openWindowsFor([events[4]], 'coffee', IDS)), [], '只有全天活動＝沒有空檔');
+// 主日曆忙碌照扣：1/6 14:30–15:00 有事 → 加 15 分緩衝後 14:00、14:30、15:00 都不行
+const busy6 = [{ start: T('2027-01-06T14:30:00+08:00'), end: T('2027-01-06T15:00:00+08:00') }];
+assert.deepEqual(generateSlots(CONFIG, 30, busy6, now, jan, feb, ow('coffee')).filter((s) => s.startsWith('2027-01-06')), []);
+// 最短提前量照扣：現在是 1/5 09:00 → 1/5 10:00 的 BNI 不到 24 小時
+assert.deepEqual(generateSlots(CONFIG, 60, [], T('2027-01-05T09:00:00+08:00'), jan, feb, ow('bni')), ['2027-01-07T20:00:00+08:00']);
+
+// 送單驗證：申請時間要整段落在該服務的開放時段內
+const coffeeWins = ow('coffee'), bniWins = ow('bni');
+const W = (s, min) => [T(s), T(s) + min * MIN];
+assert.equal(withinWindows(coffeeWins, ...W('2027-01-06T15:00:00+08:00', 30)), true);
+assert.equal(withinWindows(coffeeWins, ...W('2027-01-06T15:00:00+08:00', 60)), false, '超出開放時段末端');
+assert.equal(withinWindows(coffeeWins, ...W('2027-01-06T13:30:00+08:00', 30)), false, '開放時段之前');
+assert.equal(withinWindows(coffeeWins, ...W('2027-01-05T10:00:00+08:00', 30)), false, 'BNI 時段不給 coffee');
+assert.equal(withinWindows(bniWins, ...W('2027-01-06T14:00:00+08:00', 60)), false, '一般時段不給 bni');
+assert.equal(withinWindows(bniWins, ...W('2027-01-05T10:00:00+08:00', 60)), true);
+assert.equal(withinWindows([], ...W('2027-01-05T10:00:00+08:00', 60)), false, '沒有開放時段一律拒絕');
 
 // ── 欄位驗證 ──
 const good = { service: 'coffee', start: '2027-01-04T10:00:00+08:00', name: ' 王小明 ', email: 'a@example.com', note: 'hi', lang: 'en' };
