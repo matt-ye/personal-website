@@ -439,33 +439,98 @@ footer .container {
   border-bottom: 1px solid var(--color-border);
 }
 
-.about-roles, .about-awards, .about-strengths, .about-profiles {
+.about-roles, .about-strengths, .about-profiles, .cv-award-items {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.about-role-item, .about-award {
+.about-role-item {
   display: flex;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-md);
 }
 .about-role-icon { font-size: 1.2rem; line-height: 1.4; }
+.about-role-body { flex: 1; min-width: 0; }
+/* 職稱與期間同一行、期間靠右（履歷慣例）；放不下時期間掉到下一行 */
+.about-role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--spacing-sm);
+}
 /* h3 但視覺上維持內文大小——heading 是給爬蟲與螢幕閱讀器的結構宣告，
    不代表這裡需要一個放大的標題（同 .post-card-heading 的處理）。 */
 .about-role-title { font-weight: 600; font-size: 1rem; margin: 0; }
-.about-role-org, .about-award-meta { color: var(--color-text-muted); font-size: 0.9rem; }
-.about-period { font-variant-numeric: tabular-nums; }
+.about-role-org { color: var(--color-text-muted); font-size: 0.9rem; }
+.about-period {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .about-role-desc { margin: 0.3em 0 0; font-size: 0.9rem; line-height: 1.7; }
 
-.about-award-year {
-  flex: 0 0 3.2em;
+/* 履歷頁首：照片＋姓名＋聯絡方式＋列印鈕 */
+.cv-header { display: flex; gap: var(--spacing-md); align-items: flex-start; }
+.cv-photo {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+}
+.cv-header-text { flex: 1; min-width: 0; }
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.6em;
+  margin: var(--spacing-sm) 0 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.cv-contact span { color: var(--color-text-muted); }
+.cv-print {
+  margin-top: var(--spacing-sm);
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cv-print:hover { background: var(--color-accent-hover); }
+@media (max-width: 480px) {
+  .cv-header { flex-direction: column; }
+  .cv-photo { flex-basis: auto; width: 96px; height: 96px; }
+}
+
+.cv-subhead { font-size: 1rem; margin: 0 0 var(--spacing-sm); }
+.cv-links { display: flex; flex-wrap: wrap; gap: 0.5em 1.5em; margin-top: var(--spacing-sm); font-size: 0.9rem; }
+
+/* 獲獎紀錄：左欄年份、右欄同年各筆 */
+.cv-awards { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.cv-award-year { display: grid; grid-template-columns: 4em 1fr; gap: var(--spacing-sm); }
+.cv-year {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--color-accent);
+  line-height: 1.5;
 }
-.about-award-name { font-weight: 600; }
-.about-award-host { color: var(--color-text-muted); }
+.cv-award-items { display: flex; flex-direction: column; gap: var(--spacing-sm); min-width: 0; }
+.cv-award-title { display: flex; gap: 0.4em; align-items: baseline; line-height: 1.5; }
+.cv-award-name { font-weight: 700; }
+.cv-award-contest { font-size: 0.92rem; line-height: 1.55; }
+.cv-award-host { font-size: 0.85rem; color: var(--color-text-muted); }
+.cv-award-note { margin: 0.2em 0 0; font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6; }
+@media (max-width: 480px) {
+  .cv-award-year { grid-template-columns: 1fr; gap: 0.35rem; }
+}
 
 .about-strengths {
   display: grid;
@@ -2677,57 +2742,6 @@ footer .container {
   font-size: 0.82rem;
   color: var(--color-text-muted);
   line-height: 1.6;
-}
-
-/* ===== Personal Awards Timeline ===== */
-.awards-timeline { display: flex; flex-direction: column; gap: var(--spacing-md); }
-.award-year-block {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 1rem;
-  position: relative;
-}
-.award-year {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  padding-top: 2px;
-}
-.award-items {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  border-left: 2px solid var(--color-border);
-  padding-left: 1.1rem;
-}
-.award-item { position: relative; }
-.award-item::before {
-  content: '';
-  position: absolute;
-  left: calc(-1.1rem - 6px);
-  top: 7px;
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  border: 2px solid var(--color-bg);
-}
-.award-title {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem;
-  font-size: 0.98rem; line-height: 1.45; color: var(--color-text);
-  text-decoration: none;
-}
-.award-title-link:hover .award-comp { color: var(--color-accent); text-decoration: underline; }
-.award-icon { font-size: 1rem; }
-.award-name { font-weight: 700; color: var(--color-accent); }
-.award-comp { font-weight: 600; }
-.award-org { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.15rem; }
-.award-note { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.55; margin-top: 0.25rem; }
-
-@media (max-width: 560px) {
-  .award-year-block { grid-template-columns: 1fr; gap: 0.35rem; }
-  .award-items { border-left: none; padding-left: 0; }
-  .award-item::before { display: none; }
 }
 
 /* ===== Coaching Page ===== */

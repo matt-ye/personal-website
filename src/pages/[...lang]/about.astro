@@ -15,11 +15,21 @@
  * 維護點翻倍——那正是這次 i18n 遷移要消滅的問題。rest 參數傳 undefined 時
  * 該層路徑會消失，所以同一個檔案能同時產出 /about/ 與 /en/about/。
  *
- * 這頁是全站 i18n 遷移的試點（163 行、零 client script、資料全雙語，
- * 風險最低）。其餘頁面照同一個模式逐頁搬，見 docs/i18n-architecture-plan.md。
+ * 這頁是全站 i18n 遷移的試點，其餘頁面照同一個模式逐頁搬，見 docs/i18n-architecture-plan.md。
+ *
+ * ── 履歷格式（2026-12 起）─────────────────────────────────────────
+ * 首頁的「經歷與角色」「個人獎項」移到這裡，這頁改成 CV：簡介 → 數字 → 核心能力
+ * → 經歷 → 學歷與認證 → 獎項 → 演講與培訓 → 著作 → 聯絡。資料全部沿用 Sheet 快照
+ * 與共用元件（SpeechStats 與首頁共用），沒有另存一份。
+ * 「下載 PDF」走瀏覽器列印（window.print() ＋ 下方 @media print），不引入 PDF 套件。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../components/T.astro';
+import SpeechStats from '../../components/SpeechStats.astro';
+import { localeHref } from '../../lib/i18n';
+import { EMAIL } from '../../data/contact';
+import { Image } from 'astro:assets';
+import photo from '../../assets/photo-5.jpg';
 import { getSiteContent, getCoreStrengths, getExperienceRoles, getPersonalAwards } from '../../lib/sheets';
 
 export function getStaticPaths() {
@@ -33,9 +43,20 @@ export function getStaticPaths() {
 const isEn = Astro.currentLocale === 'en';
 
 const content = getSiteContent();
-const roles = getExperienceRoles();
+/* 學歷與認證從同一張 experience_roles 表分出來：表裡沒有「類型」欄，先用職稱判斷。
+   ponytail: 關鍵字判斷，Sheet 加一欄 type（education／work）後改讀那一欄。 */
+const isEducation = (r: { title: { zh: string; en: string } }) =>
+  /PhD|Certification|Degree|Master|Bachelor/i.test(r.title.en || r.title.zh);
+const allRoles = getExperienceRoles();
+const roles = allRoles.filter((r) => !isEducation(r));
+const education = allRoles.filter(isEducation);
 const strengths = getCoreStrengths();
 const awards = getPersonalAwards();
+/* 獎項依年份分組（新到舊）；getPersonalAwards 已依年份排好 */
+const awardYears = [...new Set(awards.map((a) => a.year))].map((year) => ({
+  year,
+  items: awards.filter((a) => a.year === year),
+}));
 
 const taglineKeys = ['hero_tagline_line1', 'hero_tagline_line2', 'hero_tagline_line3', 'hero_tagline_line4'].filter(
   (k) => content[k],
@@ -71,62 +92,42 @@ const description = isEn
   : '葉淨維（Matt Ye）的完整經歷、核心能力與獲獎紀錄。臺大職能治療學系博士候選人，研究 AI 輔助認知障礙診斷，並從事簡報教學與科學溝通。';
 ---
 
+
 <BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} hasEnglishVersion>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(profileLd)} />
 
-  <header class="about-header">
-    <h1><T zh="葉淨維 Matt Ye" en="Ching-Wei (Matt) Ye" /></h1>
-    <p class="about-role">
-      <T
-        zh="職能治療師 · 簡報教練 · AI 認知科學研究"
-        en="Occupational Therapist · Presentation Coach · AI & Cognitive Science Researcher"
-      />
-    </p>
-    <div class="about-tagline">
-      {taglineKeys.map((k) => (
-        <p><T zh={content[k].zh} en={content[k].en} /></p>
-      ))}
+  <header class="about-header cv-header">
+    <Image src={photo} alt={isEn ? "Portrait of Matt Ye" : "葉淨維 Matt Ye 照片"} class="cv-photo" width={240} widths={[120, 240]} sizes="120px"
+           format="webp" quality={80} loading="eager" />
+    <div class="cv-header-text">
+      <h1><T zh="葉淨維 Matt Ye" en="Ching-Wei (Matt) Ye" /></h1>
+      <p class="about-role">
+        <T
+          zh="職能治療師 · 簡報教練 · AI 認知科學研究"
+          en="Occupational Therapist · Presentation Coach · AI & Cognitive Science Researcher"
+        />
+      </p>
+      <div class="about-tagline">
+        {taglineKeys.map((k) => (
+          <p><T zh={content[k].zh} en={content[k].en} /></p>
+        ))}
+      </div>
+      <p class="cv-contact">
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://mattye.dev">mattye.dev</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener">ORCID 0009-0001-6085-8303</a>
+      </p>
+      <button type="button" class="cv-print" id="cv-print">
+        <T zh="下載 PDF／列印履歷" en="Download PDF / Print CV" />
+      </button>
     </div>
   </header>
 
   <section class="about-section">
-    <h2><T zh="經歷與角色" en="Experience & Roles" /></h2>
-    <ul class="about-roles">
-      {roles.map((r) => (
-        <li class="about-role-item">
-          <span class="about-role-icon" aria-hidden="true">{r.icon}</span>
-          <div>
-            {/* 用 h3 而不是 div：一筆經歷是「機構＋職稱＋描述段落」，本身就是
-                一個段落單位，爬蟲靠 heading 切分內容區塊。
-                下面的獎項則維持 div——那是「年份＋名稱」一行的記錄，不是段落，
-                做成 heading 只會稀釋標題結構。 */}
-            <h3 class="about-role-title"><T zh={r.title.zh} en={r.title.en} /></h3>
-            <div class="about-role-org">
-              <T zh={r.org.zh} en={r.org.en} />{r.period && <span class="about-period">　{r.period}</span>}
-            </div>
-            {/* description 有 5 筆含 <a> 連結。用 <T> 會被轉義成字面文字，
-                所以這裡改用 set:html——資料來源是自己維護的 Sheet，不是使用者輸入。
-                英文路由只輸出一份，中文路由維持雙 DOM（規則同 T.astro）。 */}
-            {(r.description.zh || r.description.en) && (
-              <p class="about-role-desc">
-                {isEn ? (
-                  <Fragment set:html={r.description.en || r.description.zh} />
-                ) : (
-                  <Fragment
-                    ><span class="lang-zh" lang="zh-TW" set:html={r.description.zh} /><span
-                      class="lang-en"
-                      lang="en"
-                      hidden
-                      set:html={r.description.en || r.description.zh}
-                    /></Fragment
-                  >
-                )}
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <h2><T zh="數字看見" en="By the Numbers" /></h2>
+    <SpeechStats part="numbers" />
   </section>
 
   <section class="about-section">
@@ -142,42 +143,120 @@ const description = isEn
     </ul>
   </section>
 
-  <section class="about-section">
-    <h2><T zh="獲獎紀錄" en="Awards" /></h2>
-    <ul class="about-awards">
-      {awards.map((a) => (
-        <li class="about-award">
-          <span class="about-award-year">{a.year}</span>
-          <div>
-            <div class="about-award-name">
-              {/* 有連結就做成連結——這些外連是第三方佐證，只渲染文字等於對爬蟲不存在 */}
-              {a.link ? (
-                <a href={a.link} target="_blank" rel="noopener">
-                  <T zh={a.contest.zh} en={a.contest.en} />
-                </a>
-              ) : (
-                <T zh={a.contest.zh} en={a.contest.en} />
+  {[
+    { zh: '經歷與角色', en: 'Experience & Roles', items: roles },
+    { zh: '學歷與認證', en: 'Education & Certifications', items: education },
+  ].filter((g) => g.items.length).map((g) => (
+    <section class="about-section">
+      <h2><T zh={g.zh} en={g.en} /></h2>
+      <ul class="about-roles">
+        {g.items.map((r) => (
+          <li class="about-role-item">
+            <span class="about-role-icon" aria-hidden="true">{r.icon}</span>
+            <div class="about-role-body">
+              {/* 一筆經歷是「職稱＋機構＋描述段落」，本身就是段落單位，所以用 h3 */}
+              <div class="about-role-head">
+                <h3 class="about-role-title"><T zh={r.title.zh} en={r.title.en} /></h3>
+                {r.period && <span class="about-period">{r.period}</span>}
+              </div>
+              <div class="about-role-org"><T zh={r.org.zh} en={r.org.en} /></div>
+              {/* description 有幾筆含 <a> 連結。用 <T> 會被轉義成字面文字，
+                  所以改用 set:html——資料來源是自己維護的 Sheet，不是使用者輸入。
+                  英文路由只輸出一份，中文路由維持雙 DOM（規則同 T.astro）。 */}
+              {(r.description.zh || r.description.en) && (
+                <p class="about-role-desc">
+                  {isEn ? (
+                    <Fragment set:html={r.description.en || r.description.zh} />
+                  ) : (
+                    <Fragment
+                      ><span class="lang-zh" lang="zh-TW" set:html={r.description.zh} /><span
+                        class="lang-en"
+                        lang="en"
+                        hidden
+                        set:html={r.description.en || r.description.zh}
+                      /></Fragment
+                    >
+                  )}
+                </p>
               )}
             </div>
-            <div class="about-award-meta">
-              <T zh={a.award.zh} en={a.award.en} />
-              {a.host.zh && <span class="about-award-host">　<T zh={a.host.zh} en={a.host.en} /></span>}
-            </div>
-          </div>
-        </li>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="about-section">
+    <h2><T zh="獲獎紀錄" en="Awards & Honors" /></h2>
+    {/* 依年份分組：左欄年份、右欄「獎項 — 競賽／頒發單位」。
+        獎項是一行紀錄不是段落，所以不做成 heading。 */}
+    <div class="cv-awards">
+      {awardYears.map((g) => (
+        <div class="cv-award-year">
+          <div class="cv-year">{g.year}</div>
+          <ul class="cv-award-items">
+            {g.items.map((a) => (
+              <li class="cv-award">
+                <div class="cv-award-title">
+                  {a.icon && <span class="cv-award-icon" aria-hidden="true">{a.icon}</span>}
+                  <b class="cv-award-name"><T zh={a.award.zh} en={a.award.en} /></b>
+                </div>
+                <div class="cv-award-contest">
+                  {/* 有連結就做成連結——這些外連是第三方佐證，只渲染文字等於對爬蟲不存在 */}
+                  {a.link ? (
+                    <a href={a.link} target="_blank" rel="noopener"><T zh={a.contest.zh} en={a.contest.en} /></a>
+                  ) : (
+                    <T zh={a.contest.zh} en={a.contest.en} />
+                  )}
+                </div>
+                {(a.host.zh || a.host.en) && (
+                  <div class="cv-award-host"><T zh={a.host.zh} en={a.host.en} /></div>
+                )}
+                {(a.note.zh || a.note.en) && (
+                  <p class="cv-award-note"><T zh={a.note.zh} en={a.note.en} /></p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   </section>
 
   <section class="about-section">
-    <h2><T zh="學術與社群身分" en="Academic & Social Profiles" /></h2>
+    <h2><T zh="演講與培訓" en="Speaking & Training" /></h2>
+    <h3 class="cv-subhead"><T zh="主要合作單位" en="Top Collaborating Organizations" /></h3>
+    <SpeechStats part="partners" />
+    <p class="cv-links">
+      <a href={localeHref('/speeches/', Astro.currentLocale)}><T zh="完整演講紀錄 →" en="Full speaking record →" /></a>
+      <a href={localeHref('/coaching/', Astro.currentLocale)}><T zh="培訓與學員獲獎 →" en="Coaching & mentee awards →" /></a>
+    </p>
+  </section>
+
+  <section class="about-section">
+    <h2><T zh="著作" en="Publications" /></h2>
+    <p>
+      <T zh="期刊論文（SCIE・SSCI）的完整清單與引用資訊見 " en="Full list of journal articles (SCIE · SSCI) with citation details on " /><a
+        href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener">ORCID</a><T zh="。" en="." />
+    </p>
+  </section>
+
+  <section class="about-section">
+    <h2><T zh="聯絡與學術／社群身分" en="Contact & Profiles" /></h2>
     <p class="about-profiles-note">
       <T
-        zh="以下帳號皆為本人所有，可供查證。"
-        en="All accounts below belong to me and can be independently verified."
+        zh="合作洽詢請來信；以下帳號皆為本人所有，可供查證。"
+        en="For collaborations, please email. All accounts below belong to me and can be independently verified."
       />
     </p>
     <ul class="about-profiles">
+      <li>
+        <a href={`mailto:${EMAIL}`}>
+          <span aria-hidden="true">✉️</span>
+          <b>Email</b>
+          <span class="about-profile-value">{EMAIL}</span>
+        </a>
+      </li>
       {profiles.map((p) => (
         <li>
           <a href={p.url} target="_blank" rel="noopener me">
@@ -190,3 +269,44 @@ const description = isEn
     </ul>
   </section>
 </BaseLayout>
+
+<script>
+  document.getElementById('cv-print')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+  /* 列印／另存 PDF（只載入在這一頁）：A4、拿掉導覽與互動元件、一律淺色。
+     連結保持原樣——Chrome 另存的 PDF 連結可點；紙本則靠頁首的信箱與 ORCID 文字。 */
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    html, html[data-theme='dark'] {
+      color-scheme: light;
+      --color-bg: #fff;
+      --color-surface: #fff;
+      --color-text: #111;
+      --color-text-muted: #555;
+      --color-border: #ddd;
+      --color-accent: #1d4ed8;
+      --color-tag-bg: #f3f5f8;
+      --card-bg: #fff;
+      --card-border: #ddd;
+      --card-shadow: none;
+    }
+    body { background: #fff; font-size: 10.5pt; }
+    body > header, footer, .cv-print, #sponsor-modal { display: none !important; }
+    main { padding: 0; }
+    .container { max-width: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    .about-section { margin-bottom: 1.4em; }
+    .about-section > h2 { font-size: 13pt; margin-bottom: 0.6em; break-after: avoid; }
+    .about-header { margin-bottom: 1.4em; }
+    .about-role-item, .cv-award, .bento-card, .about-strength, .org-row { break-inside: avoid; }
+    .about-role-item { margin-bottom: 0.7em; }
+    .bento-grid { gap: 0.5em; }
+    .bento-card { box-shadow: none; padding: 0.6em 0.8em; }
+    .about-strengths { gap: 0.6em; }
+    .about-strength { padding: 0.7em; }
+    .about-profiles a { padding: 0.2em 0.6em; }
+    .cv-links { display: none; }
+  }
+</style>
