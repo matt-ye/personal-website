@@ -1,0 +1,539 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../components/T.astro';
+import { localeHref } from '../../lib/i18n';
+import { EMAIL } from '../../data/contact';
+
+/* 預約會談。同時產出 /booking/ 與 /en/booking/。
+   資料流：本頁 → /api/booking/*（workers/booking-api：Turnstile、限流）
+          → Apps Script（apps-script/booking/Code.gs：日曆、試算表、寄信）。
+   送出後是「待確認」：Matt 在信裡按確認，訪客才會收到含 Google Meet 的日曆邀請。
+
+   ⚠ 上線前暫時 noindex、不進導覽與 sitemap（astro.config.mjs 的 sitemap filter）。
+   ⚠ PUBLIC_TURNSTILE_SITE_KEY 沒設（Cloudflare Pages 環境變數）就只顯示「尚未開放」，
+     build 照常成功。
+   ⚠ 服務 id 與時長要與 Code.gs 的 CONFIG.services、worker 的 SERVICES 一致（三處一起改）。
+   ⚠ 隱私權頁「預約會談時」一節描述了這裡收的欄位，改欄位要回去同步。 */
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+
+const isEn = Astro.currentLocale === 'en';
+const loc = Astro.currentLocale;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const LINE_URL = 'https://line.me/ti/p/or2AYzFUSq';
+
+const services = [
+  {
+    id: 'coffee', minutes: 30,
+    zh: 'Coffee chat', en: 'Coffee chat',
+    descZh: '想認識彼此、聊聊職涯、研究或簡報上的問題。',
+    descEn: 'Get to know each other, or talk through a question about careers, research or presenting.',
+  },
+  {
+    id: 'collab', minutes: 60,
+    zh: '合作洽詢', en: 'Collaboration inquiry',
+    descZh: '演講、工作坊、教練或專案合作，先把需求談清楚。',
+    descEn: 'Talks, workshops, coaching or a joint project: let us scope what you need.',
+  },
+];
+---
+<BaseLayout
+  title={isEn ? 'Book a conversation' : '預約會談'}
+  description={isEn
+    ? 'Pick a time for a coffee chat or a collaboration call with Matt Ye. Requests are confirmed by email, then you get a calendar invite with a Google Meet link.'
+    : '預約與葉淨維 Matt Ye 的 Coffee chat 或合作洽詢。選好時段送出後，我確認了你就會收到含 Google Meet 連結的日曆邀請。'}
+  lang={isEn ? 'en' : 'zh-TW'}
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <h1 class="bk-title"><T zh="預約會談" en="Book a conversation" /></h1>
+  <p class="bk-lead">
+    <T
+      zh="選一個服務和時段，留下聯絡方式。我看過之後會確認，你就會收到含 Google Meet 連結的日曆邀請。時間一律以台北時間（UTC+8）顯示。"
+      en="Choose a type of conversation and a time, then leave your details. Once I confirm, you will receive a calendar invitation with a Google Meet link. Times are shown in Taipei time (UTC+8)."
+    />
+  </p>
+
+  {!siteKey ? (
+    <p class="bk-closed">
+      <T zh="預約功能尚未開放。想約時間的話，請先寫信到 " en="Online booking is not open yet. To arrange a time, please email " /><a href={`mailto:${EMAIL}`}>{EMAIL}</a><T zh="。" en="." />
+    </p>
+  ) : (
+    <div id="bk" data-sitekey={siteKey}>
+      <noscript>
+        <p class="bk-closed">
+          <T zh="預約需要 JavaScript。也可以直接寫信到 " en="Booking needs JavaScript. You can also email " /><a href={`mailto:${EMAIL}`}>{EMAIL}</a><T zh="。" en="." />
+        </p>
+      </noscript>
+
+      <section class="bk-step" aria-labelledby="bk-s1">
+        <h2 id="bk-s1" class="bk-h"><span class="bk-num" aria-hidden="true">1</span><T zh="想聊什麼" en="What would you like to talk about?" /></h2>
+        <fieldset class="bk-services">
+          <legend class="sr-only"><T zh="服務" en="Type of conversation" /></legend>
+          {services.map((s) => (
+            <label class="bk-svc">
+              <input type="radio" name="service" value={s.id} data-minutes={s.minutes} data-label={isEn ? s.en : s.zh} />
+              <span class="bk-svc-name">
+                <T zh={s.zh} en={s.en} />
+                <span class="bk-svc-min"><T zh={`${s.minutes} 分鐘`} en={`${s.minutes} min`} /></span>
+              </span>
+              <span class="bk-svc-desc"><T zh={s.descZh} en={s.descEn} /></span>
+            </label>
+          ))}
+        </fieldset>
+      </section>
+
+      <section class="bk-step" id="bk-when" aria-labelledby="bk-s2" hidden>
+        <h2 id="bk-s2" class="bk-h"><span class="bk-num" aria-hidden="true">2</span><T zh="選日期與時段" en="Pick a date and time" /></h2>
+        <div class="bk-cal">
+          <div class="bk-cal-head">
+            <button type="button" class="bk-nav" id="bk-prev"><span aria-hidden="true">‹</span><span class="sr-only"><T zh="上個月" en="Previous month" /></span></button>
+            <h3 class="bk-month" id="bk-month" aria-live="polite"></h3>
+            <button type="button" class="bk-nav" id="bk-next"><span aria-hidden="true">›</span><span class="sr-only"><T zh="下個月" en="Next month" /></span></button>
+          </div>
+          <div class="bk-grid" id="bk-grid" role="group" aria-labelledby="bk-month"></div>
+          <p class="bk-hint"><T zh="可用方向鍵在日期間移動。" en="Arrow keys move between dates." /></p>
+        </div>
+        <div id="bk-slots-wrap" hidden>
+          <h3 class="bk-sub" id="bk-day-label"></h3>
+          <div class="bk-slots" id="bk-slots" role="group" aria-labelledby="bk-day-label"></div>
+        </div>
+      </section>
+
+      <p class="bk-status" id="bk-status" role="status" aria-live="polite"></p>
+
+      <form class="bk-step" id="bk-form" aria-labelledby="bk-s3" novalidate hidden>
+        <h2 id="bk-s3" class="bk-h"><span class="bk-num" aria-hidden="true">3</span><T zh="留下聯絡方式" en="Your details" /></h2>
+        <p class="bk-picked" id="bk-picked" tabindex="-1"></p>
+
+        <div class="bk-field">
+          <label for="bk-name"><T zh="姓名" en="Name" /></label>
+          <input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="bk-name-err" />
+          <p class="bk-err" id="bk-name-err"></p>
+        </div>
+        <div class="bk-field">
+          <label for="bk-email">Email</label>
+          <input id="bk-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="bk-email-hint bk-email-err" />
+          <p class="bk-help" id="bk-email-hint"><T zh="確認信與日曆邀請會寄到這裡。" en="The confirmation and calendar invite go here." /></p>
+          <p class="bk-err" id="bk-email-err"></p>
+        </div>
+        <div class="bk-field">
+          <label for="bk-company"><T zh="單位／公司（選填）" en="Organisation (optional)" /></label>
+          <input id="bk-company" name="company" type="text" autocomplete="organization" maxlength="120" aria-describedby="bk-company-err" />
+          <p class="bk-err" id="bk-company-err"></p>
+        </div>
+        <div class="bk-field">
+          <label for="bk-note"><T zh="想聊什麼" en="What would you like to discuss?" /></label>
+          <textarea id="bk-note" name="note" rows="5" maxlength="1000" aria-describedby="bk-note-hint bk-note-err"></textarea>
+          <p class="bk-help" id="bk-note-hint"><T zh="寫幾句背景，我可以先準備。最多 1000 字。" en="A few lines of context help me prepare. Up to 1000 characters." /></p>
+          <p class="bk-err" id="bk-note-err"></p>
+        </div>
+
+        <div class="bk-ts" id="bk-ts" tabindex="-1" role="group" aria-label={isEn ? 'Verification' : '真人驗證'} aria-describedby="bk-turnstile-err"></div>
+        <p class="bk-err" id="bk-turnstile-err"></p>
+
+        <button type="submit" class="bk-submit" id="bk-submit"><T zh="送出預約" en="Send request" /></button>
+        <p class="bk-help">
+          <T zh="送出即表示你同意我依" en="By sending, you agree to how I handle your details as described in the " /><a href={localeHref('/privacy/', loc) + '#booking'}><T zh="隱私權政策" en="privacy policy" /></a><T zh="處理這些資料。" en="." />
+        </p>
+      </form>
+
+      <section class="bk-done" id="bk-done" tabindex="-1" hidden>
+        <h2 class="bk-h"><T zh="已送出，等我確認" en="Sent. Waiting for my confirmation" /></h2>
+        <p id="bk-done-summary"></p>
+        <p>
+          <T
+            zh="你會先收到一封「已收到」的信。我確認後，你會收到含 Google Meet 連結的日曆邀請；如果時間不行，我也會寫信告訴你。"
+            en="You will get an acknowledgement email first. Once I confirm, a calendar invitation with a Google Meet link follows; if the time does not work, I will email you."
+          />
+        </p>
+        <p>
+          <a class="bk-line" href={LINE_URL} target="_blank" rel="noopener"><T zh="加我 LINE" en="Add me on LINE" /></a>
+        </p>
+      </section>
+    </div>
+  )}
+
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+</BaseLayout>
+
+<script>
+  const root = document.getElementById('bk');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const EN = document.documentElement.getAttribute('data-lang') === 'en';
+    const L = (zh: string, en: string) => (EN ? en : zh);
+    const locale = EN ? 'en' : 'zh-TW';
+    const TZ = 'Asia/Taipei';
+    const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+
+    const when = $('bk-when'), grid = $('bk-grid'), monthEl = $('bk-month');
+    const prev = $<HTMLButtonElement>('bk-prev'), next = $<HTMLButtonElement>('bk-next');
+    const slotsWrap = $('bk-slots-wrap'), slotsEl = $('bk-slots'), dayLabel = $('bk-day-label');
+    const status = $('bk-status'), form = $<HTMLFormElement>('bk-form'), picked = $('bk-picked');
+    const submit = $<HTMLButtonElement>('bk-submit'), done = $('bk-done');
+
+    const taipeiMonth = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7);
+    const thisMonth = taipeiMonth();
+    const state = {
+      service: '', minutes: 0, month: thisMonth, until: '',
+      byDate: new Map<string, string[]>(), date: '', start: '',
+    };
+
+    const dateObj = (d: string) => new Date(`${d}T12:00:00+08:00`);
+    const fmtDay = (d: string) =>
+      new Intl.DateTimeFormat(locale, { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'long' }).format(dateObj(d));
+    const fmtMonth = (m: string) =>
+      new Intl.DateTimeFormat(locale, { timeZone: TZ, year: 'numeric', month: 'long' }).format(dateObj(`${m}-15`));
+    // 訪客不在 UTC+8 時，時段按鈕旁附上當地時間
+    const showLocal = new Date().getTimezoneOffset() !== -480;
+    const localTime = (iso: string) =>
+      new Date(iso).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    const shiftMonth = (m: string, n: number) => {
+      const [y, mo] = m.split('-').map(Number);
+      const d = new Date(Date.UTC(y, mo - 1 + n, 1));
+      return d.toISOString().slice(0, 7);
+    };
+    const say = (msg: string) => { status.textContent = msg; };
+
+    // ── 1. 選服務 ──
+    root.querySelectorAll<HTMLInputElement>('input[name="service"]').forEach((r) =>
+      r.addEventListener('change', () => {
+        state.service = r.value;
+        state.minutes = Number(r.dataset.minutes);
+        state.month = thisMonth;
+        when.hidden = false;
+        loadMonth();
+      }),
+    );
+
+    // ── 2. 月曆 ──
+    async function loadMonth() {
+      state.date = ''; state.start = '';
+      slotsWrap.hidden = true; form.hidden = true;
+      monthEl.textContent = fmtMonth(state.month);
+      grid.innerHTML = '';
+      prev.disabled = next.disabled = true;
+      say(L('正在讀取可約時段…', 'Loading available times…'));
+      try {
+        const res = await fetch(`/api/booking/slots?service=${state.service}&month=${state.month}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        state.until = data.bookableUntil || '';
+        state.byDate = new Map();
+        for (const s of data.slots as string[]) {
+          const d = s.slice(0, 10);
+          state.byDate.set(d, [...(state.byDate.get(d) ?? []), s]);
+        }
+        renderMonth();
+        say(state.byDate.size
+          ? L(`${fmtMonth(state.month)}有 ${state.byDate.size} 天可約。`, `${state.byDate.size} days available in ${fmtMonth(state.month)}.`)
+          : L('這個月沒有可約的時段。', 'No times available this month.'));
+      } catch {
+        say(L('讀不到可約時段，請稍後再試，或直接寫信給我。', 'Could not load available times. Please try again later, or email me.'));
+      }
+      prev.disabled = state.month <= thisMonth;
+      next.disabled = !state.until || state.month >= state.until.slice(0, 7);
+    }
+
+    function renderMonth() {
+      const [y, m] = state.month.split('-').map(Number);
+      const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); // 0=週日
+      const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const heads = EN ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['一', '二', '三', '四', '五', '六', '日'];
+      const frag = document.createDocumentFragment();
+      for (const h of heads) {
+        const el = document.createElement('span');
+        el.className = 'bk-dow';
+        el.setAttribute('aria-hidden', 'true');
+        el.textContent = h;
+        frag.append(el);
+      }
+      for (let i = 0; i < (first + 6) % 7; i++) frag.append(document.createElement('span')); // 週一起排
+      for (let day = 1; day <= days; day++) {
+        const d = `${state.month}-${String(day).padStart(2, '0')}`;
+        const n = state.byDate.get(d)?.length ?? 0;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bk-day';
+        b.textContent = String(day);
+        b.dataset.date = d;
+        b.disabled = !n;
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', n
+          ? L(`${fmtDay(d)}，${n} 個時段`, `${fmtDay(d)}, ${n} times`)
+          : L(`${fmtDay(d)}，無可約時段`, `${fmtDay(d)}, unavailable`));
+        frag.append(b);
+      }
+      grid.replaceChildren(frag);
+    }
+
+    grid.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.bk-day');
+      if (b && !b.disabled) pickDate(b.dataset.date!);
+    });
+
+    // 方向鍵：左右到前後一個可約日，上下跳一週（那天不可約就不動）
+    grid.addEventListener('keydown', (e) => {
+      const cur = (e.target as HTMLElement).closest<HTMLButtonElement>('.bk-day');
+      if (!cur) return;
+      const enabled = [...grid.querySelectorAll<HTMLButtonElement>('.bk-day:not(:disabled)')];
+      const all = [...grid.querySelectorAll<HTMLButtonElement>('.bk-day')];
+      const i = enabled.indexOf(cur), j = all.indexOf(cur);
+      let target: HTMLButtonElement | undefined;
+      if (e.key === 'ArrowRight') target = enabled[i + 1];
+      else if (e.key === 'ArrowLeft') target = enabled[i - 1];
+      else if (e.key === 'ArrowDown') target = all[j + 7];
+      else if (e.key === 'ArrowUp') target = all[j - 7];
+      else return;
+      e.preventDefault();
+      if (target && !target.disabled) target.focus();
+    });
+
+    prev.addEventListener('click', () => { state.month = shiftMonth(state.month, -1); loadMonth(); });
+    next.addEventListener('click', () => { state.month = shiftMonth(state.month, 1); loadMonth(); });
+
+    function pickDate(d: string) {
+      state.date = d; state.start = '';
+      form.hidden = true;
+      grid.querySelectorAll('.bk-day').forEach((b) =>
+        b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.date === d)));
+      dayLabel.textContent = fmtDay(d);
+      slotsEl.replaceChildren(...(state.byDate.get(d) ?? []).map((iso) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bk-slot';
+        b.dataset.start = iso;
+        b.setAttribute('aria-pressed', 'false');
+        b.textContent = iso.slice(11, 16);
+        if (showLocal) {
+          const s = document.createElement('small');
+          s.textContent = L(`你的時間 ${localTime(iso)}`, `your time ${localTime(iso)}`);
+          b.append(s);
+        }
+        return b;
+      }));
+      slotsWrap.hidden = false;
+      say(L(`${fmtDay(d)}，請選時段。`, `${fmtDay(d)}: choose a time.`));
+    }
+
+    slotsEl.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.bk-slot');
+      if (!b) return;
+      state.start = b.dataset.start!;
+      slotsEl.querySelectorAll('.bk-slot').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      picked.textContent = summary();
+      form.hidden = false;
+      renderTurnstile();
+      say('');
+      picked.focus();
+    });
+
+    function summary(prefix = true) {
+      const name = root.querySelector<HTMLInputElement>('input[name="service"]:checked')?.dataset.label ?? state.service;
+      const t = state.start.slice(11, 16);
+      const text = L(
+        `${name}，${fmtDay(state.date)} ${t}（台北時間，${state.minutes} 分鐘）`,
+        `${name}, ${fmtDay(state.date)} at ${t} (Taipei time, ${state.minutes} min)`,
+      );
+      return prefix ? L('已選：', 'Selected: ') + text : text;
+    }
+
+    // ── 3. 表單 ──
+    // 表單出現後才渲染 Turnstile：藏在 hidden 容器裡渲染，widget 可能量不到尺寸
+    let tsId: string | undefined;
+    function renderTurnstile() {
+      const ts = (window as any).turnstile;
+      if (tsId !== undefined || !ts) return;
+      tsId = ts.render('#bk-ts', {
+        sitekey: root.dataset.sitekey,
+        language: EN ? 'en' : 'zh-tw',
+        theme: 'auto',
+        callback: () => setErr('turnstile', ''),
+      });
+    }
+
+    const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[^\s@<>()[\],;:"]{2,}$/;
+    const fieldMsg: Record<string, string> = {
+      name: L('請填姓名（80 字以內）。', 'Please enter your name (up to 80 characters).'),
+      email: L('請填有效的 Email。', 'Please enter a valid email address.'),
+      company: L('單位／公司最多 120 字。', 'Organisation is limited to 120 characters.'),
+      note: L('最多 1000 字。', 'Up to 1000 characters.'),
+      turnstile: L('請先完成下方的真人驗證。', 'Please complete the verification below.'),
+    };
+
+    // Turnstile 沒有自己的 input，聚焦到它的容器 #bk-ts（tabindex=-1）
+    function focusField(field: string) {
+      document.getElementById(field === 'turnstile' ? 'bk-ts' : `bk-${field}`)?.focus();
+    }
+
+    function setErr(field: string, msg: string) {
+      const err = document.getElementById(`bk-${field}-err`);
+      if (err) err.textContent = msg;
+      const input = document.getElementById(`bk-${field}`);
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const v = (k: string) => String(fd.get(k) ?? '').trim();
+      const body = {
+        service: state.service, start: state.start,
+        name: v('name'), email: v('email'), company: v('company'), note: v('note'),
+        lang: EN ? 'en' : 'zh', turnstileToken: (window as any).turnstile?.getResponse(tsId) ?? '',
+      };
+      const bad: string[] = [];
+      if (!body.name || body.name.length > 80) bad.push('name');
+      if (!EMAIL_RE.test(body.email)) bad.push('email');
+      if (body.company.length > 120) bad.push('company');
+      if (body.note.length > 1000) bad.push('note');
+      if (!body.turnstileToken) { bad.push('turnstile'); renderTurnstile(); }
+      for (const f of ['name', 'email', 'company', 'note', 'turnstile']) setErr(f, bad.includes(f) ? fieldMsg[f] : '');
+      if (bad.length) {
+        focusField(bad[0]);
+        // 只有驗證沒過時，把具體原因放進 aria-live；其他欄位的錯誤由 aria-describedby 讀出
+        say(bad[0] === 'turnstile' ? fieldMsg.turnstile : L('有欄位需要修正。', 'Some fields need attention.'));
+        return;
+      }
+
+      submit.disabled = true;
+      say(L('送出中…', 'Sending…'));
+      let res: Response | null = null, data: any = {};
+      try {
+        res = await fetch('/api/booking/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        data = await res.json();
+      } catch { /* 下面統一處理 */ }
+      submit.disabled = false;
+
+      if (res?.ok && data.ok) {
+        $('bk-done-summary').textContent = summary(false);
+        root.querySelectorAll<HTMLElement>('.bk-step').forEach((s) => (s.hidden = true));
+        say('');
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      (window as any).turnstile?.reset(tsId);
+      if (data.error === 'slot_unavailable') {
+        say(L('這個時段剛剛被約走了，請重新選一個。', 'That time was just taken. Please pick another.'));
+        loadMonth();
+      } else if (data.error === 'email_pending') {
+        setErr('email', L('你已有一筆待確認的預約。', 'You already have a booking waiting for confirmation.'));
+        say(L('你已有一筆待確認的預約，請等我回覆後再約下一次。', 'You already have a booking waiting for confirmation. Please wait for my reply before booking another.'));
+        focusField('email');
+      } else if (data.error === 'invalid_field' && fieldMsg[data.field]) {
+        setErr(data.field, fieldMsg[data.field]);
+        say(L('有欄位需要修正。', 'Some fields need attention.'));
+        focusField(data.field);
+      } else if (data.error === 'turnstile_failed') {
+        const msg = L('驗證沒有通過，請再試一次。', 'Verification failed. Please try again.');
+        setErr('turnstile', msg);
+        say(msg);
+        focusField('turnstile');
+      } else if (data.error === 'rate_limited') {
+        say(L('送出次數太多，請一小時後再試，或直接寫信給我。', 'Too many attempts. Please try again in an hour, or email me.'));
+      } else {
+        say(L('送出失敗，請稍後再試，或直接寫信給我。', 'Something went wrong. Please try again later, or email me.'));
+      }
+    });
+  }
+</script>
+
+<style>
+  /* .bk-day／.bk-dow／.bk-slot 由 client script 產生，沒有 scoped 屬性，所以用 :global() 掛在模板裡的父層 */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .bk-title { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--spacing-xs); }
+  .bk-lead { margin-bottom: var(--spacing-md); color: var(--color-text-muted); }
+  .bk-closed { padding: var(--spacing-sm); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+
+  .bk-step { margin-bottom: var(--spacing-lg); }
+  .bk-h { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-h3); margin-bottom: var(--spacing-sm); }
+  .bk-num {
+    display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none;
+    border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-fg);
+    font-size: var(--fs-small); font-weight: 700;
+  }
+  .bk-sub { font-size: 1rem; margin: var(--spacing-md) 0 var(--spacing-xs); }
+
+  .bk-services { border: 0; padding: 0; margin: 0; display: grid; gap: var(--spacing-xs); }
+  .bk-svc {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; align-items: baseline;
+    padding: var(--spacing-sm); border: 1px solid var(--card-border); border-radius: var(--radius);
+    background: var(--card-bg); cursor: pointer;
+  }
+  .bk-svc:has(input:checked) { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+  .bk-svc:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .bk-svc input { accent-color: var(--color-accent); }
+  .bk-svc-name { font-weight: 600; }
+  .bk-svc-min { margin-left: 0.5rem; font-weight: 400; font-size: var(--fs-small); color: var(--color-text-muted); }
+  .bk-svc-desc { grid-column: 2; font-size: var(--fs-small); color: var(--color-text-muted); }
+
+  .bk-cal { border: 1px solid var(--card-border); border-radius: var(--radius); padding: var(--spacing-sm); background: var(--card-bg); }
+  .bk-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-xs); }
+  .bk-month { font-size: 1rem; margin: 0; }
+  .bk-nav {
+    min-width: 44px; min-height: 44px; font-size: 1.4rem; line-height: 1;
+    border: 1px solid var(--color-border); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer;
+  }
+  .bk-nav:disabled { opacity: 0.35; cursor: default; }
+  .bk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .bk-grid :global(.bk-dow) { text-align: center; font-size: var(--fs-small); color: var(--color-text-muted); padding: 0.25rem 0; }
+  .bk-grid :global(.bk-day) {
+    min-height: 44px; border-radius: var(--radius); border: 1px solid var(--color-border);
+    background: var(--color-surface); color: var(--color-text); font: inherit; cursor: pointer;
+  }
+  .bk-grid :global(.bk-day:disabled) { background: transparent; border-color: transparent; color: var(--color-text-muted); opacity: 0.5; cursor: default; }
+  .bk-grid :global(.bk-day:not(:disabled):hover) { border-color: var(--color-accent); }
+  .bk-grid :global(.bk-day[aria-pressed="true"]), .bk-slots :global(.bk-slot[aria-pressed="true"]) {
+    background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg);
+  }
+  .bk-grid :global(.bk-day:focus-visible), .bk-slots :global(.bk-slot:focus-visible), .bk-nav:focus-visible, .bk-submit:focus-visible {
+    outline: 2px solid var(--color-accent); outline-offset: 2px;
+  }
+  .bk-hint { font-size: var(--fs-small); color: var(--color-text-muted); margin: var(--spacing-xs) 0 0; }
+
+  .bk-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--spacing-xs); }
+  .bk-slots :global(.bk-slot) {
+    min-height: 44px; padding: 0.4rem; border-radius: var(--radius); border: 1px solid var(--color-border);
+    background: var(--color-surface); color: var(--color-text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer;
+  }
+  .bk-slots :global(.bk-slot small) { display: block; font-size: 0.75rem; opacity: 0.8; }
+  .bk-slots :global(.bk-slot:hover) { border-color: var(--color-accent); }
+
+  .bk-status { min-height: 1.5em; font-size: var(--fs-small); color: var(--color-text-muted); }
+  .bk-picked { margin-bottom: var(--spacing-sm); padding: 0.6rem var(--spacing-sm); border-left: 3px solid var(--color-accent); background: var(--color-surface); border-radius: var(--radius); }
+
+  .bk-field { margin-bottom: var(--spacing-sm); }
+  .bk-field label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+  .bk-field input, .bk-field textarea {
+    width: 100%; padding: 0.6rem 0.75rem; font: inherit; color: var(--color-text);
+    background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius);
+  }
+  .bk-field input:focus-visible, .bk-field textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .bk-field [aria-invalid="true"] { border-color: var(--color-danger); }
+  .bk-help { font-size: var(--fs-small); color: var(--color-text-muted); margin: 0.3rem 0 0; }
+  .bk-err { font-size: var(--fs-small); color: var(--color-danger); margin: 0.3rem 0 0; }
+  .bk-err:empty { display: none; }
+  .bk-ts { margin: var(--spacing-sm) 0 0; }
+
+  .bk-submit, .bk-line {
+    display: inline-block; margin-top: var(--spacing-sm); min-height: 44px; padding: 0.7rem 1.5rem;
+    border: 0; border-radius: var(--radius); background: var(--color-accent); color: var(--color-accent-fg);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .bk-submit:hover, .bk-line:hover { background: var(--color-accent-hover); }
+  .bk-submit:disabled { opacity: 0.6; cursor: progress; }
+
+  .bk-done { padding: var(--spacing-md); border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card-bg); }
+  .bk-done p { margin-bottom: var(--spacing-sm); }
+</style>

@@ -21,6 +21,8 @@ export const MIGRATED_PATHS = [
   '/about/',
   '/sponsor/',
   '/privacy/',
+  /* 預約會談（上線前 noindex、不進 sitemap） */
+  '/booking/',
   '/projects/',
   '/writing/winter-visit/',
   '/coaching/',
