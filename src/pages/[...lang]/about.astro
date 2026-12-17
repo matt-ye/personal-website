@@ -15,12 +15,27 @@
  * 維護點翻倍——那正是這次 i18n 遷移要消滅的問題。rest 參數傳 undefined 時
  * 該層路徑會消失，所以同一個檔案能同時產出 /about/ 與 /en/about/。
  *
- * 這頁是全站 i18n 遷移的試點（163 行、零 client script、資料全雙語，
- * 風險最低）。其餘頁面照同一個模式逐頁搬，見 docs/i18n-architecture-plan.md。
+ * 這頁是全站 i18n 遷移的試點，其餘頁面照同一個模式逐頁搬，見 docs/i18n-architecture-plan.md。
+ *
+ * ── 履歷格式（2026-12 起）─────────────────────────────────────────
+ * 首頁的「經歷與角色」「個人獎項」移到這裡，這頁改成 CV：簡介 → 數字 → 核心能力
+ * → 學歷 → 證照與認證 → 經歷 → 學術與專業服務 → 獎項 → 著作 → 演講與培訓 → 聯絡。
+ * 學歷／證照／服務／著作各有自己的 Sheet 分頁（publications、education、certifications、
+ * service），其餘沿用既有 Sheet 快照與共用元件（SpeechStats 與首頁共用），沒有另存一份。
+ * 「下載 PDF」走瀏覽器列印（window.print() ＋ 下方 @media print），不引入 PDF 套件。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../components/T.astro';
-import { getSiteContent, getCoreStrengths, getExperienceRoles, getPersonalAwards } from '../../lib/sheets';
+import SpeechStats from '../../components/SpeechStats.astro';
+import { localeHref } from '../../lib/i18n';
+import { EMAIL } from '../../data/contact';
+import { Image } from 'astro:assets';
+import photo from '../../assets/photo-5.jpg';
+import {
+  getSiteContent, getCoreStrengths, getExperienceRoles, getPersonalAwards,
+  getPublications, getEducation, getCertifications, getService, authorsHtml, escapeHtml,
+  type Publication, type Bilingual,
+} from '../../lib/sheets';
 
 export function getStaticPaths() {
   return [
@@ -36,6 +51,90 @@ const content = getSiteContent();
 const roles = getExperienceRoles();
 const strengths = getCoreStrengths();
 const awards = getPersonalAwards();
+/* 獎項依年份分組（新到舊）；getPersonalAwards 已依年份排好 */
+const awardYears = [...new Set(awards.map((a) => a.year))].map((year) => ({
+  year,
+  items: awards.filter((a) => a.year === year),
+}));
+
+const ORCID_URL = 'https://orcid.org/0009-0001-6085-8303';
+
+/* 英文缺值退回中文（Sheet 的 *_eng 可以先空著） */
+const en = (b: Bilingual) => b.en || b.zh;
+
+const education = getEducation();
+
+/* 證照、服務依 category 分組，順序固定；沒有資料的組不輸出 */
+const certifications = getCertifications();
+const CERT_VISIBLE = 6;
+const certGroups = [
+  { key: 'license', zh: '專業證照', en: 'Professional Licenses' },
+  { key: 'teaching', zh: '教學認證', en: 'Teaching Certifications' },
+  { key: 'ai', zh: 'AI 證照', en: 'AI Certifications' },
+  { key: 'programming', zh: '程式與資料科學', en: 'Programming & Data Science' },
+  { key: 'other', zh: '其他', en: 'Other' },
+].map((g) => {
+  // 組內依日期由新到舊（date 已是 YYYY.MM.DD，字串比較即可）；超過 CERT_VISIBLE 筆時其餘收進 <details>
+  const items = certifications.filter((c) => c.category === g.key).sort((a, b) => b.date.localeCompare(a.date));
+  const chunks = [{ Tag: 'div', items: items.slice(0, CERT_VISIBLE) }];
+  if (items.length > CERT_VISIBLE) chunks.push({ Tag: 'details', items: items.slice(CERT_VISIBLE) });
+  return { ...g, total: items.length, chunks };
+}).filter((g) => g.total);
+
+const service = getService();
+const serviceGroups = [
+  { key: 'campus', zh: '校內服務', en: 'Campus Service' },
+  { key: 'professional', zh: '學會服務', en: 'Professional Society Service' },
+  { key: 'mc', zh: '主持司儀', en: 'Master of Ceremonies' },
+].map((g) => ({ ...g, items: service.filter((s) => s.category === g.key) })).filter((g) => g.items.length);
+
+/* 著作：期刊、研討會兩小節，各自依年份分組（getPublications 已依年月新到舊排好） */
+const publications = getPublications();
+const byYear = (items: Publication[]) =>
+  [...new Set(items.map((p) => p.year))].map((year) => ({ year, items: items.filter((p) => p.year === year) }));
+const pubSections = [
+  { key: 'journal', zh: '期刊論文', en: 'Journal Articles' },
+  { key: 'conference', zh: '研討會發表', en: 'Conference Presentations' },
+].map((g) => {
+  const items = publications.filter((p) => p.type === g.key);
+  return { ...g, count: items.length, years: byYear(items) };
+}).filter((g) => g.count);
+
+const STATUS_LABEL: Record<string, Bilingual> = {
+  accepted: { zh: '已接受', en: 'Accepted' },
+  'in press': { zh: '付印中', en: 'In press' },
+  'under review': { zh: '審查中', en: 'Under review' },
+};
+const PRESENTATION_LABEL: Record<string, Bilingual> = {
+  oral: { zh: '口頭報告', en: 'Oral' },
+  poster: { zh: '海報', en: 'Poster' },
+};
+
+/* 引用格式。標點跟著該篇的語言走（中文篇用全形），不翻譯內容。
+   期刊：作者（年）。標題。期刊名，卷（期），頁碼。
+   研討會：作者。標題。會議名，地點，年.月。
+   回傳的是 HTML（作者裡的本人名字要加粗），所有欄位先轉義。 */
+function citeHtml(p: Publication): string {
+  const zh = p.lang === 'zh';
+  const comma = zh ? '，' : ', ';
+  const end = zh ? '。' : '.';
+  const sep = zh ? '。' : '. ';
+  const authors = authorsHtml(p.authors);
+  const title = escapeHtml(p.title);
+  const venue = `<i>${escapeHtml(p.venue)}</i>`;
+  if (p.type === 'journal') {
+    let src = venue;
+    if (p.volume) src += `${comma}${escapeHtml(p.volume)}`;
+    if (p.issue) src += zh ? `（${escapeHtml(p.issue)}）` : `(${escapeHtml(p.issue)})`;
+    if (p.pages) src += `${comma}${escapeHtml(p.pages)}`;
+    const year = zh ? `（${p.year}）` : ` (${p.year})`;
+    return `${authors}${year}${sep}${title}${sep}${src}${end}`;
+  }
+  const ym = p.month ? `${p.year}.${String(p.month).padStart(2, '0')}` : String(p.year);
+  const tail = [venue, p.location && escapeHtml(p.location), ym].filter(Boolean).join(comma);
+  return `${authors}${sep}${title}${sep}${tail}${end}`;
+}
+const pubLink = (p: Publication) => (p.doi ? `https://doi.org/${p.doi}` : p.url);
 
 const taglineKeys = ['hero_tagline_line1', 'hero_tagline_line2', 'hero_tagline_line3', 'hero_tagline_line4'].filter(
   (k) => content[k],
@@ -71,62 +170,42 @@ const description = isEn
   : '葉淨維（Matt Ye）的完整經歷、核心能力與獲獎紀錄。臺大職能治療學系博士候選人，研究 AI 輔助認知障礙診斷，並從事簡報教學與科學溝通。';
 ---
 
+
 <BaseLayout title={title} description={description} lang={isEn ? 'en' : 'zh-TW'} hasEnglishVersion>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(profileLd)} />
 
-  <header class="about-header">
-    <h1><T zh="葉淨維 Matt Ye" en="Ching-Wei (Matt) Ye" /></h1>
-    <p class="about-role">
-      <T
-        zh="職能治療師 · 簡報教練 · AI 認知科學研究"
-        en="Occupational Therapist · Presentation Coach · AI & Cognitive Science Researcher"
-      />
-    </p>
-    <div class="about-tagline">
-      {taglineKeys.map((k) => (
-        <p><T zh={content[k].zh} en={content[k].en} /></p>
-      ))}
+  <header class="about-header cv-header">
+    <Image src={photo} alt={isEn ? "Portrait of Matt Ye" : "葉淨維 Matt Ye 照片"} class="cv-photo" width={240} widths={[120, 240]} sizes="120px"
+           format="webp" quality={80} loading="eager" />
+    <div class="cv-header-text">
+      <h1><T zh="葉淨維 Matt Ye" en="Ching-Wei (Matt) Ye" /></h1>
+      <p class="about-role">
+        <T
+          zh="職能治療師 · 簡報教練 · AI 認知科學研究"
+          en="Occupational Therapist · Presentation Coach · AI & Cognitive Science Researcher"
+        />
+      </p>
+      <div class="about-tagline">
+        {taglineKeys.map((k) => (
+          <p><T zh={content[k].zh} en={content[k].en} /></p>
+        ))}
+      </div>
+      <p class="cv-contact">
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://mattye.dev">mattye.dev</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener">ORCID 0009-0001-6085-8303</a>
+      </p>
+      <button type="button" class="cv-print" id="cv-print">
+        <T zh="下載 PDF／列印履歷" en="Download PDF / Print CV" />
+      </button>
     </div>
   </header>
 
   <section class="about-section">
-    <h2><T zh="經歷與角色" en="Experience & Roles" /></h2>
-    <ul class="about-roles">
-      {roles.map((r) => (
-        <li class="about-role-item">
-          <span class="about-role-icon" aria-hidden="true">{r.icon}</span>
-          <div>
-            {/* 用 h3 而不是 div：一筆經歷是「機構＋職稱＋描述段落」，本身就是
-                一個段落單位，爬蟲靠 heading 切分內容區塊。
-                下面的獎項則維持 div——那是「年份＋名稱」一行的記錄，不是段落，
-                做成 heading 只會稀釋標題結構。 */}
-            <h3 class="about-role-title"><T zh={r.title.zh} en={r.title.en} /></h3>
-            <div class="about-role-org">
-              <T zh={r.org.zh} en={r.org.en} />{r.period && <span class="about-period">　{r.period}</span>}
-            </div>
-            {/* description 有 5 筆含 <a> 連結。用 <T> 會被轉義成字面文字，
-                所以這裡改用 set:html——資料來源是自己維護的 Sheet，不是使用者輸入。
-                英文路由只輸出一份，中文路由維持雙 DOM（規則同 T.astro）。 */}
-            {(r.description.zh || r.description.en) && (
-              <p class="about-role-desc">
-                {isEn ? (
-                  <Fragment set:html={r.description.en || r.description.zh} />
-                ) : (
-                  <Fragment
-                    ><span class="lang-zh" lang="zh-TW" set:html={r.description.zh} /><span
-                      class="lang-en"
-                      lang="en"
-                      hidden
-                      set:html={r.description.en || r.description.zh}
-                    /></Fragment
-                  >
-                )}
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <h2><T zh="數字看見" en="By the Numbers" /></h2>
+    <SpeechStats part="numbers" />
   </section>
 
   <section class="about-section">
@@ -142,42 +221,260 @@ const description = isEn
     </ul>
   </section>
 
-  <section class="about-section">
-    <h2><T zh="獲獎紀錄" en="Awards" /></h2>
-    <ul class="about-awards">
-      {awards.map((a) => (
-        <li class="about-award">
-          <span class="about-award-year">{a.year}</span>
-          <div>
-            <div class="about-award-name">
-              {/* 有連結就做成連結——這些外連是第三方佐證，只渲染文字等於對爬蟲不存在 */}
-              {a.link ? (
-                <a href={a.link} target="_blank" rel="noopener">
-                  <T zh={a.contest.zh} en={a.contest.en} />
-                </a>
-              ) : (
-                <T zh={a.contest.zh} en={a.contest.en} />
+  {education.length > 0 && (
+    <section class="about-section">
+      <h2><T zh="學歷" en="Education" /></h2>
+      <ul class="cv-entries">
+        {education.map((e) => (
+          <li class="cv-entry">
+            <div class="cv-year">{e.start}</div>
+            <div class="cv-entry-body">
+              <div class="about-role-head">
+                <b class="cv-entry-title">
+                  <T zh={`${e.dept.zh} ${e.degree.zh}`} en={`${en(e.degree)}, ${en(e.dept)}`} />
+                </b>
+                <span class="about-period"><T zh={e.period.zh} en={e.period.en} /></span>
+              </div>
+              <div class="cv-entry-sub"><T zh={e.school.zh} en={en(e.school)} /></div>
+              {e.advisor.zh && (
+                <div class="cv-entry-note"><T zh={`指導教授：${e.advisor.zh}`} en={`Advisor: ${en(e.advisor)}`} /></div>
+              )}
+              {e.thesis.zh && (
+                <div class="cv-entry-note"><T zh={`論文：${e.thesis.zh}`} en={`Thesis: ${en(e.thesis)}`} /></div>
+              )}
+              {e.note.zh && <div class="cv-entry-note"><T zh={e.note.zh} en={en(e.note)} /></div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {certGroups.length > 0 && (
+    <section class="about-section">
+      <h2><T zh="證照與認證" en="Licenses & Certifications" /></h2>
+      {certGroups.map((g) => (
+        <Fragment>
+          <h3 class="cv-subhead"><T zh={g.zh} en={g.en} /></h3>
+          {g.chunks.map(({ Tag, items }) => (
+          <Tag class={Tag === 'details' ? 'cv-more' : undefined}>
+          {Tag === 'details' && (
+            <summary><T zh={`顯示全部 ${g.total} 項`} en={`Show all ${g.total}`} /></summary>
+          )}
+          <ul class="cv-entries">
+            {items.map((c) => (
+              <li class="cv-entry">
+                <div class="cv-year">{c.year}</div>
+                <div class="cv-entry-body">
+                  <div class="about-role-head">
+                    <b class="cv-entry-title">
+                      {c.url ? (
+                        <a href={c.url} target="_blank" rel="noopener"><T zh={c.name.zh} en={en(c.name)} /></a>
+                      ) : (
+                        <T zh={c.name.zh} en={en(c.name)} />
+                      )}
+                    </b>
+                    {c.date && <span class="about-period">{c.date}</span>}
+                  </div>
+                  <div class="cv-entry-sub"><T zh={c.issuer.zh} en={en(c.issuer)} /></div>
+                  {c.expires && (
+                    <div class="cv-entry-note"><T zh={`有效至 ${c.expires}`} en={`Valid until ${c.expires}`} /></div>
+                  )}
+                  {c.note.zh && <div class="cv-entry-note"><T zh={c.note.zh} en={en(c.note)} /></div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          </Tag>
+          ))}
+        </Fragment>
+      ))}
+    </section>
+  )}
+
+  {roles.length > 0 && (
+    <section class="about-section">
+      <h2><T zh="經歷與角色" en="Experience & Roles" /></h2>
+      <ul class="about-roles">
+        {roles.map((r) => (
+          <li class="about-role-item">
+            <span class="about-role-icon" aria-hidden="true">{r.icon}</span>
+            <div class="about-role-body">
+              {/* 一筆經歷是「職稱＋機構＋描述段落」，本身就是段落單位，所以用 h3 */}
+              <div class="about-role-head">
+                <h3 class="about-role-title"><T zh={r.title.zh} en={r.title.en} /></h3>
+                {r.period && <span class="about-period">{r.period}</span>}
+              </div>
+              <div class="about-role-org"><T zh={r.org.zh} en={r.org.en} /></div>
+              {/* description 有幾筆含 <a> 連結。用 <T> 會被轉義成字面文字，
+                  所以改用 set:html——資料來源是自己維護的 Sheet，不是使用者輸入。
+                  英文路由只輸出一份，中文路由維持雙 DOM（規則同 T.astro）。 */}
+              {(r.description.zh || r.description.en) && (
+                <p class="about-role-desc">
+                  {isEn ? (
+                    <Fragment set:html={r.description.en || r.description.zh} />
+                  ) : (
+                    <Fragment
+                      ><span class="lang-zh" lang="zh-TW" set:html={r.description.zh} /><span
+                        class="lang-en"
+                        lang="en"
+                        hidden
+                        set:html={r.description.en || r.description.zh}
+                      /></Fragment
+                    >
+                  )}
+                </p>
               )}
             </div>
-            <div class="about-award-meta">
-              <T zh={a.award.zh} en={a.award.en} />
-              {a.host.zh && <span class="about-award-host">　<T zh={a.host.zh} en={a.host.en} /></span>}
-            </div>
-          </div>
-        </li>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {serviceGroups.length > 0 && (
+    <section class="about-section">
+      <h2><T zh="學術與專業服務" en="Academic & Professional Service" /></h2>
+      {serviceGroups.map((g) => (
+        <Fragment>
+          <h3 class="cv-subhead"><T zh={g.zh} en={g.en} /></h3>
+          <ul class="cv-entries">
+            {g.items.map((v) => (
+              <li class="cv-entry">
+                <div class="cv-year">{v.start}</div>
+                <div class="cv-entry-body">
+                  <div class="about-role-head">
+                    <b class="cv-entry-title"><T zh={v.title.zh} en={en(v.title)} /></b>
+                    <span class="about-period"><T zh={v.period.zh} en={v.period.en} /></span>
+                  </div>
+                  <div class="cv-entry-sub"><T zh={v.org.zh} en={en(v.org)} /></div>
+                  {v.note.zh && <div class="cv-entry-note"><T zh={v.note.zh} en={en(v.note)} /></div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
       ))}
-    </ul>
+    </section>
+  )}
+
+  <section class="about-section">
+    <h2><T zh="獲獎紀錄" en="Awards & Honors" /></h2>
+    {/* 依年份分組：左欄年份、右欄「獎項 — 競賽／頒發單位」。
+        獎項是一行紀錄不是段落，所以不做成 heading。 */}
+    <div class="cv-awards">
+      {awardYears.map((g) => (
+        <div class="cv-award-year">
+          <div class="cv-year">{g.year}</div>
+          <ul class="cv-award-items">
+            {g.items.map((a) => (
+              <li class="cv-award">
+                <div class="cv-award-title">
+                  {a.icon && <span class="cv-award-icon" aria-hidden="true">{a.icon}</span>}
+                  <b class="cv-award-name"><T zh={a.award.zh} en={a.award.en} /></b>
+                </div>
+                <div class="cv-award-contest">
+                  {/* 有連結就做成連結——這些外連是第三方佐證，只渲染文字等於對爬蟲不存在 */}
+                  {a.link ? (
+                    <a href={a.link} target="_blank" rel="noopener"><T zh={a.contest.zh} en={a.contest.en} /></a>
+                  ) : (
+                    <T zh={a.contest.zh} en={a.contest.en} />
+                  )}
+                </div>
+                {(a.host.zh || a.host.en) && (
+                  <div class="cv-award-host"><T zh={a.host.zh} en={a.host.en} /></div>
+                )}
+                {(a.note.zh || a.note.en) && (
+                  <p class="cv-award-note"><T zh={a.note.zh} en={a.note.en} /></p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {pubSections.length > 0 && (
+    <section class="about-section">
+      <h2><T zh="著作" en="Publications" /></h2>
+      {pubSections.map((g) => (
+        <Fragment>
+          <div class="cv-subhead-row">
+            <h3 class="cv-subhead">
+              <T zh={g.zh} en={g.en} /> <span class="cv-count">({g.count})</span>
+            </h3>
+            <a class="cv-subhead-link" href={ORCID_URL} target="_blank" rel="noopener">ORCID ↗</a>
+          </div>
+          <div class="cv-awards">
+            {g.years.map((y) => (
+              <div class="cv-award-year">
+                <div class="cv-year">{y.year}</div>
+                <ol class="cv-pub-items">
+                  {y.items.map((p) => (
+                    <li class="cv-pub" lang={p.lang === 'zh' ? 'zh-TW' : 'en'}>
+                      <span class="cv-pub-cite" set:html={citeHtml(p)} />
+                      {pubLink(p) && (
+                        <Fragment>
+                          {' '}<a class="cv-pub-link" href={pubLink(p)} target="_blank" rel="noopener">{p.doi ? `doi:${p.doi}` : pubLink(p)}</a>
+                        </Fragment>
+                      )}
+                      <span class="cv-tags" lang={isEn ? 'en' : 'zh-TW'}>
+                        {p.firstAuthor && <span class="cv-tag cv-tag-first"><T zh="第一作者" en="First author" /></span>}
+                        {p.status !== 'published' && STATUS_LABEL[p.status] && (
+                          <span class="cv-tag"><T zh={STATUS_LABEL[p.status].zh} en={STATUS_LABEL[p.status].en} /></span>
+                        )}
+                        {PRESENTATION_LABEL[p.presentation] && (
+                          <span class="cv-tag">
+                            <T zh={PRESENTATION_LABEL[p.presentation].zh} en={PRESENTATION_LABEL[p.presentation].en} />
+                          </span>
+                        )}
+                        {p.award && (
+                          <span
+                            class="cv-pub-award"
+                            role="img"
+                            aria-label={isEn ? en(p.award.award) : p.award.award.zh}
+                            title={isEn ? en(p.award.award) : p.award.award.zh}
+                          >{p.award.icon || '🏅'}</span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </Fragment>
+      ))}
+    </section>
+  )}
+
+  <section class="about-section">
+    <h2><T zh="演講與培訓" en="Speaking & Training" /></h2>
+    <h3 class="cv-subhead"><T zh="主要合作單位" en="Top Collaborating Organizations" /></h3>
+    <SpeechStats part="partners" />
+    <p class="cv-links">
+      <a href={localeHref('/speeches/', Astro.currentLocale)}><T zh="完整演講紀錄 →" en="Full speaking record →" /></a>
+      <a href={localeHref('/coaching/', Astro.currentLocale)}><T zh="培訓與學員獲獎 →" en="Coaching & mentee awards →" /></a>
+    </p>
   </section>
 
   <section class="about-section">
-    <h2><T zh="學術與社群身分" en="Academic & Social Profiles" /></h2>
+    <h2><T zh="聯絡與學術／社群身分" en="Contact & Profiles" /></h2>
     <p class="about-profiles-note">
       <T
-        zh="以下帳號皆為本人所有，可供查證。"
-        en="All accounts below belong to me and can be independently verified."
+        zh="合作洽詢請來信；以下帳號皆為本人所有，可供查證。"
+        en="For collaborations, please email. All accounts below belong to me and can be independently verified."
       />
     </p>
     <ul class="about-profiles">
+      <li>
+        <a href={`mailto:${EMAIL}`}>
+          <span aria-hidden="true">✉️</span>
+          <b>Email</b>
+          <span class="about-profile-value">{EMAIL}</span>
+        </a>
+      </li>
       {profiles.map((p) => (
         <li>
           <a href={p.url} target="_blank" rel="noopener me">
@@ -190,3 +487,51 @@ const description = isEn
     </ul>
   </section>
 </BaseLayout>
+
+<script>
+  document.getElementById('cv-print')?.addEventListener('click', () => window.print());
+  // 列印（按鈕或 Ctrl+P）前把收合的證照打開，PDF 才會完整
+  addEventListener('beforeprint', () => document.querySelectorAll('details.cv-more').forEach((d) => (d.open = true)));
+</script>
+
+<style is:global>
+  /* 列印／另存 PDF（只載入在這一頁）：A4、拿掉導覽與互動元件、一律淺色。
+     連結保持原樣——Chrome 另存的 PDF 連結可點；紙本則靠頁首的信箱與 ORCID 文字。 */
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    html, html[data-theme='dark'] {
+      color-scheme: light;
+      --color-bg: #fff;
+      --color-surface: #fff;
+      --color-text: #111;
+      --color-text-muted: #555;
+      --color-border: #ddd;
+      --color-accent: #1d4ed8;
+      --color-tag-bg: #f3f5f8;
+      --card-bg: #fff;
+      --card-border: #ddd;
+      --card-shadow: none;
+    }
+    body { background: #fff; font-size: 10.5pt; }
+    body > header, footer, .cv-print, #sponsor-modal { display: none !important; }
+    main { padding: 0; }
+    .container { max-width: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    .about-section { margin-bottom: 1.4em; }
+    .about-section > h2 { font-size: 13pt; margin-bottom: 0.6em; break-after: avoid; }
+    .about-header { margin-bottom: 1.4em; }
+    .about-role-item, .cv-award, .cv-entry, .cv-pub, .bento-card, .about-strength, .org-row { break-inside: avoid; }
+    .cv-subhead, .cv-subhead-row { break-after: avoid; }
+    .cv-tag { border: 1px solid #ccc; background: none; }
+    .about-role-item { margin-bottom: 0.7em; }
+    .bento-grid { gap: 0.5em; }
+    .bento-card { box-shadow: none; padding: 0.6em 0.8em; }
+    .about-strengths { gap: 0.6em; }
+    .about-strength { padding: 0.7em; }
+    .about-profiles a { padding: 0.2em 0.6em; }
+    .cv-links { display: none; }
+    /* 收合的證照在列印時全部展開（beforeprint 腳本負責打開，這裡只藏掉按鈕） */
+    .cv-more > summary { display: none; }
+  }
+  .cv-more > summary { cursor: pointer; color: var(--color-accent); margin: 0.2em 0 0.8em; }
+</style>

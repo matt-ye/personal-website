@@ -1,0 +1,16 @@
+# links.mattye.dev：從公開 Sheet 渲染 link tree（issue #357）。
+# 部署：GitHub Actions（.github/workflows/deploy-links-worker.yml），merge 到 main 且
+#   workers/links/** 有變更時自動部署。不需要任何 secret binding（Sheet 是公開鏡像）。
+# 自訂網域：custom_domain = true 會讓 Cloudflare 自動建 DNS 與憑證；
+#   CF_DEPLOY_TOKEN 權限不足時部署會失敗，改在 Cloudflare 後台手動綁定或補 token 權限。
+name = "links"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+
+# routes 必須放在任何 [table] 段落之前（見 workers/dashboard-api/wrangler.toml 的註解）。
+routes = [
+  { pattern = "links.mattye.dev", custom_domain = true }
+]
+
+[observability]
+enabled = true

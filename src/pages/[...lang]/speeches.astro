@@ -19,6 +19,11 @@ const speechList = getSpeeches().filter(
    查不到字典的單位 orgUrl 是空字串——渲染時就只顯示文字，不會產生空連結。 */
 const speechData = speechList.map((s) => ({
   date: s.date,
+  /* 排序用的鍵。Sheet 的日期是沒補零的字串（2026/9/4），直接拿 date 比字串
+     會把 10–12 月排在 9 月後面；改用解析後的日期轉成 YYYY-MM-DD 再比。 */
+  sortKey: s.dateObj
+    ? `${s.dateObj.getFullYear()}-${String(s.dateObj.getMonth() + 1).padStart(2, '0')}-${String(s.dateObj.getDate()).padStart(2, '0')}`
+    : '',   // 用年月日組，不用 toISOString()：那會換成 UTC，在台灣時區建置時變成前一天
   year: String(s.year || ''),
   org: s.host?.name ?? '',
   orgEn: s.host?.nameEn ?? '',
@@ -642,10 +647,10 @@ function applyFilters() {
   });
 
   switch (state.sort) {
-    case 'date-asc':      result = result.sort((a, b) => a.date.localeCompare(b.date)); break;
+    case 'date-asc':      result = result.sort((a, b) => a.sortKey.localeCompare(b.sortKey)); break;
     case 'audience-desc': result = result.sort((a, b) => b.audience - a.audience); break;
     case 'hours-desc':    result = result.sort((a, b) => b.hours - a.hours); break;
-    default:              result = result.sort((a, b) => b.date.localeCompare(a.date));
+    default:              result = result.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
   }
   return result;
 }

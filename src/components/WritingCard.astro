@@ -1,0 +1,61 @@
+---
+/* 一張「寫作」卡片：/writing/ 清單與首頁「近期文章」共用。
+   資料一律來自 lib/writing.ts 的 getWritingItems()（四個來源合併後的單一事實來源），
+   兩頁才不會再各自取資料而走岔——首頁原本只讀 Markdown 文章，
+   One More Step、行銷專欄這些手刻頁的新文章就永遠不會出現在首頁。 */
+import T from './T.astro';
+import { localeHref } from '../lib/i18n';
+import type { WritingItem } from '../lib/writing';
+
+interface Props {
+  item: WritingItem;
+  /* /writing/ 的 h1 底下直接是文章 → h2；首頁的「近期文章」本身是 h2 區塊 → h3 */
+  headingLevel?: 2 | 3;
+}
+
+const { item: it, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const isEn = Astro.currentLocale === 'en';
+
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+/* 卡片徽章有兩種語義混在同一個欄位：語言標示（中／EN）與分類名（行銷專欄／紀念）。
+   兩種在英文頁都要處理，但理由不同：
+     · 「中」是在告訴讀者「這篇是中文的」——資訊有用，只是字形本身是中文，換成 ZH
+     · 分類名單純是沒翻譯
+   對照表放在這裡而不是 lib/writing.ts，因為那份資料 RSS 也讀，
+   改那裡等於同時改了 feed 的內容。徽章是卡片的呈現，不是資料。 */
+const BADGE_EN: Record<string, string> = {
+  中: 'ZH', '中 · EN': 'ZH · EN', 行銷專欄: 'Marketing', 紀念: 'In Memoriam',
+};
+const badgeLabel = (b: string) => (isEn ? BADGE_EN[b] ?? b : b);
+---
+<li class="post-card" data-category={it.category}>
+  <div class="post-card-header">
+    {/* heading 用 .post-card-heading（display:contents）只提供語意、不影響排版。 */}
+    <Heading class="post-card-heading">
+      {/* 卡片連到跟本頁同語言的網址。已遷移的路徑在英文頁自動指向 /en/，
+          未遷移的維持中文——連回中文好過連到不存在的 /en/ 網址。 */}
+      <a href={localeHref(it.href, Astro.currentLocale)} class="post-card-title">
+        {it.titleAlt
+          ? <T zh={it.title} en={it.titleAlt} />
+          : (isEn ? <span lang="zh-TW">{it.title}</span> : it.title)}
+      </a>
+    </Heading>
+    <span class="post-card-date"><time datetime={it.date.toISOString()}>{fmt(it.date)}</time></span>
+    <span class={`lang-badge${it.kind === 'feature' ? ' feature-badge' : ''}`}>{badgeLabel(it.badge)}</span>
+  </div>
+  {/* 這行小字是中文頁的「英文副標」。英文頁的主標題本身就是英文了，
+      再印一次會變成同一句話連著出現兩次。 */}
+  {!isEn && it.titleEn && <p class="post-card-en">{it.titleEn}</p>}
+  <p class="post-card-desc">
+    {it.descAlt
+      ? <T zh={it.desc} en={it.descAlt} />
+      : (isEn ? <span lang="zh-TW">{it.desc}</span> : it.desc)}
+  </p>
+</li>
+
+<style>
+  .post-card-en { font-size: 0.8rem; color: var(--color-text-muted); margin: 0.1rem 0 0; }
+  .feature-badge { background: var(--color-accent-bg, rgba(124,94,248,.14)); color: var(--color-accent); }
+</style>
