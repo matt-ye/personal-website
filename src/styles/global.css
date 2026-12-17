@@ -439,7 +439,7 @@ footer .container {
   border-bottom: 1px solid var(--color-border);
 }
 
-.about-roles, .about-strengths, .about-profiles, .cv-award-items {
+.about-roles, .about-strengths, .about-profiles, .cv-award-items, .cv-entries, .cv-pub-items {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -528,8 +528,38 @@ footer .container {
 .cv-award-contest { font-size: 0.92rem; line-height: 1.55; }
 .cv-award-host { font-size: 0.85rem; color: var(--color-text-muted); }
 .cv-award-note { margin: 0.2em 0 0; font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6; }
+
+/* 學歷／證照／服務：與獲獎同一套「左欄年份、右欄內容」 */
+.cv-entries { display: flex; flex-direction: column; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+.cv-entry { display: grid; grid-template-columns: 4em 1fr; gap: var(--spacing-sm); }
+.cv-entry-body { min-width: 0; }
+.cv-entry-title { font-weight: 700; line-height: 1.5; }
+.cv-entry-sub { font-size: 0.92rem; line-height: 1.55; color: var(--color-text-muted); }
+.cv-entry-note { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6; }
+
+/* 著作：小節標題旁放篇數與 ORCID */
+.cv-subhead-row { display: flex; align-items: baseline; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
+.cv-subhead-row .cv-subhead { margin-bottom: var(--spacing-sm); }
+.cv-count { color: var(--color-text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.cv-subhead-link { font-size: 0.85rem; }
+.cv-pub-items { display: flex; flex-direction: column; gap: var(--spacing-sm); min-width: 0; }
+.cv-pub { font-size: 0.92rem; line-height: 1.6; overflow-wrap: anywhere; }
+.cv-pub strong { font-weight: 700; }
+.cv-pub-link { font-size: 0.85rem; }
+.cv-tags { display: inline-flex; flex-wrap: wrap; gap: 0.3em; margin-left: 0.3em; vertical-align: baseline; }
+.cv-tag {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0 0.5em;
+  border-radius: var(--radius-pill);
+  background: var(--color-tag-bg);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.cv-tag-first { color: var(--color-accent); }
+.cv-pub-award { cursor: help; }
 @media (max-width: 480px) {
-  .cv-award-year { grid-template-columns: 1fr; gap: 0.35rem; }
+  .cv-award-year, .cv-entry { grid-template-columns: 1fr; gap: 0.35rem; }
 }
 
 .about-strengths {

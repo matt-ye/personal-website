@@ -1,0 +1,44 @@
+[
+  {
+    "order": "1",
+    "category": "license",
+    "name": "職能治療師證書",
+    "name_eng": "Certified Occupational Therapist",
+    "issuer": "中華民國衛生主管機關",
+    "issuer_eng": "Department of Health, Taiwan, ROC",
+    "date": "",
+    "expires": "",
+    "url": "",
+    "note": "",
+    "note_eng": "",
+    "show": "TRUE"
+  },
+  {
+    "order": "2",
+    "category": "teaching",
+    "name": "24 小時教學技巧工作坊認證（ISW）",
+    "name_eng": "24-hour Instructional Skills Workshop (ISW) Certification",
+    "issuer": "國立臺灣大學教學發展中心暨數位學習中心",
+    "issuer_eng": "NTU Center for Teaching and Learning Development & Digital Learning Center",
+    "date": "2023-05-20",
+    "expires": "",
+    "url": "https://www.dlc.ntu.edu.tw/2023/01/10/isw2023spring/",
+    "note": "",
+    "note_eng": "",
+    "show": "TRUE"
+  },
+  {
+    "order": "3",
+    "category": "ai",
+    "name": "（範例）AI 證照名稱",
+    "name_eng": "(Example) AI certificate name",
+    "issuer": "發證單位",
+    "issuer_eng": "Issuer",
+    "date": "2027-01-01",
+    "expires": "",
+    "url": "https://驗證連結",
+    "note": "這列是範例，show 為 FALSE 不會顯示；可直接改成真資料再把 show 改 TRUE",
+    "note_eng": "",
+    "show": "FALSE"
+  }
+]
