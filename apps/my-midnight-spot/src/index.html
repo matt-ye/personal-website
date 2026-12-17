@@ -139,16 +139,35 @@
         padding: 9px;
       }
     }
+    details {
+      font-size: 12px;
+      color: #bbc4d8;
+    }
+    details a {
+      padding: 0;
+      border: none;
+      text-decoration: underline;
+      background: transparent;
+    }
+    summary {
+      cursor: pointer;
+    }
+    @media (max-width: 420px) {
+      nav button {
+        padding: 8px 6px;
+        font-size: 14px;
+      }
+    }
   </style>
   <main>
     <figure><canvas aria-label="台北 101 · Taipei 101"></canvas><output hidden></output></figure>
     <section>
-      <button id="lang">EN</button><small>TAIPEI / 01</small>
+      <button id="lang">EN</button><small>XINYI / 02</small>
       <h1>私房煙火</h1>
       <p id="hint">拖曳環繞，雙指或滾輪縮放。隨時按下快門。</p>
       <div id="controls" hidden>
         <nav>
-          <button id="hill">山邊</button><button id="street">街廓</button><button id="air">空拍</button
+          <button id="hill">望象山</button><button id="street">街廓</button><button id="air">空拍</button
           ><button id="reset">重設</button>
         </nav>
         <nav>
@@ -160,6 +179,20 @@
         <p id="note">預設照片 · 靜態模式</p>
         <nav><a href="taipei.png" download id="save">下載預設照片</a></nav>
       </div>
+      <details>
+        <summary>© OpenStreetMap contributors · 內政部地政司</summary>
+        <div>
+          <a href="https://www.openstreetmap.org/copyright">OSM</a> · Geofabrik Taiwan 2026-12-16
+          <a download href="xinyi.json">街廓資料 / Data</a> ·
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+          <br />部分樓高與路寬為估算。Some heights and road widths are estimated.
+          <br />地形改作自內政部地政司
+          <a href="https://data.gov.tw/dataset/178729">2026 年版全臺灣20公尺網格數值地形模型DTM資料</a>。
+          此開放資料依政府資料開放授權條款 (Open Government Data License)
+          進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+          <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>
+        </div>
+      </details>
     </section>
   </main>
   <dialog>
@@ -178,7 +211,7 @@
         '中文',
         'Midnight Spot',
         'Drag to orbit. Pinch or scroll to zoom.',
-        'Hills',
+        'Xiangshan',
         'Blocks',
         'Air',
         'Reset',
@@ -190,7 +223,9 @@
         'Back',
         'Save PNG',
       ]
-      document.querySelectorAll('button,h1,p,a').forEach((e, i) => (e.textContent = labels[i]))
+      document
+        .querySelectorAll('button,h1,p,a:not(details a)')
+        .forEach((e, i) => (e.textContent = labels[i]))
     }
     $('#lang').onclick = () => (location.search = en ? '' : '?en')
     function fallback() {

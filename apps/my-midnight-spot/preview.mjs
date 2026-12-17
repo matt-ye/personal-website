@@ -5,6 +5,7 @@ const types = {
   '.js': 'text/javascript',
   '.html': 'text/html',
   '.png': 'image/png',
+  '.json': 'application/json',
   '.txt': 'text/plain',
 }
 createServer(async (req, res) => {

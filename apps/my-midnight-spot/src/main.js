@@ -1,3 +1,4 @@
+import { creditPNG } from './credits.js'
 import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
 import { random, taipei } from './taipei.js'
@@ -86,7 +87,7 @@ function fireworks(scene) {
   }
 }
 
-export function start($, en, fallback) {
+export async function start($, en, fallback) {
   const canvas = $('canvas'),
     scene = new T.Scene()
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
@@ -94,11 +95,18 @@ export function start($, en, fallback) {
   const orbit = new OrbitControls(camera, canvas)
   orbit.enablePan = false
   orbit.minDistance = 148
-  orbit.maxDistance = 224
+  orbit.maxDistance = 280
   orbit.minPolarAngle = 0.72
-  orbit.maxPolarAngle = 1.68
+  orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
-  taipei(scene)
+  const [data, grid] = await Promise.all(
+    ['xinyi', 'terrain'].map(async (id) => {
+      const res = await fetch('./' + id + '.json')
+      if (!res.ok) throw Error(id)
+      return res.json()
+    }),
+  )
+  taipei(scene, data, grid)
   const show = fireworks(scene)
   const debug = location.search.includes('stats')
   $('output').hidden = !debug
@@ -107,7 +115,7 @@ export function start($, en, fallback) {
     previous,
     frame,
     preset = 'hill'
-  const presets = { hill: [85, 74, 145], street: [17, 38, 170], air: [-94, 166, 102] }
+  const presets = { hill: [-106, 86, -154], street: [117, 46, 126], air: [-92, 212, -174] }
   function draw() {
     renderer.render(scene, camera)
     const info = renderer.info.render
@@ -175,7 +183,7 @@ export function start($, en, fallback) {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(blob)
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob))
         dialog.showModal()
       }, 'image/png')
     } catch {

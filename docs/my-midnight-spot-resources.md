@@ -1,6 +1,6 @@
 # My Midnight Spot｜可重用資源與授權
 
-台北試片採用 [three@0.187.0](https://www.npmjs.com/package/three/v/0.187.0) 原版，MIT，© 2010–2026 three.js authors。授權全文在 `apps/my-midnight-spot/node_modules/three/LICENSE`，已核對本機建置輸出 `dist/vendor/three-license.txt` 也附上全文。場景幾何與煙火自製，未匯入下列範例程式、模型或圖磚。後續新增素材時，逐項記下來源、版本、作者、修改、再分發與照片匯出條件及通知檔位置。
+台北試片採用 [three@0.187.0](https://www.npmjs.com/package/three/v/0.187.0) 原版，MIT，© 2010–2026 three.js authors。授權全文在 `apps/my-midnight-spot/node_modules/three/LICENSE`，已核對本機建置輸出 `dist/vendor/three-license.txt` 也附上全文。101 主塔、燈光與煙火自製，第二版已採用 OSM 道路與建築、內政部地形。未匯入他人範例程式或材質。詳見[信義區實作、顯名與限制](../apps/my-midnight-spot/tools/xinyi.md)。後續新增素材時，逐項記下來源、版本、作者、修改、再分發與照片匯出條件及通知檔位置。
 
 ## 台北試片的開源調查與下一步
 
@@ -47,8 +47,8 @@
 | [國土測繪中心 114 年三維建物成果](https://www.nlsc.gov.tw/NLSC_Content.aspx?n=11987&s=339861&sms=9680) | 官方付費申購／服務，部分更新範圍含臺北市；再發布條件未核實 | **參考原型，不放進開源 repo 或下載照片。** 可瀏覽、可購買或有網路服務，都不代表可把 mesh 拷貝到自己的服務；如需正式使用另查特定圖幅、使用同意書與照片匯出條款。 |
 | [臺北市建築執照套繪圖](https://data.gov.tw/dataset/151936) | 政府資料開放授權第 1 版；TWD97 SHP，目錄列樓層欄位 | **街廓第二選項**。裁小區、抽樣檢查品質、以樓層推估背景量體。不是完整現況實測，也不是現成 3D；缺值標成估算，不用它生成 101 主模型。 |
 | [信義區街道漫遊](https://github.com/POUND0423/GAT-Taiwan-Pound/blob/main/ATTRIBUTION.md) | 專案作者明列衍生 city/roads JSON 為 ODbL 1.0；Three.js MIT；自有程式、美術沒有通用授權 | 很直接的本地先例：OSM 輪廓＋估算高度＋Three.js 鳥瞰。可研究資料拆法，但不複製整站或材質；原始 OSM 日期不明。如果要用 ODbL 資料，先確認可交付衍生資料庫與照片署名的方式。 |
-| [OSM](https://www.openstreetmap.org/copyright) ／ [Overture Buildings](https://docs.overturemaps.org/guides/buildings/) | 建物資料 ODbL；保留來源署名，並檢查衍生資料庫相同授權要求 | 後續多城市時用少量輪廓與可取得的高度／樓層；未核實信義區高度覆蓋。採資料下載，不抓公開地圖圖磚，不把估算當測量。 |
+| [OSM](https://www.openstreetmap.org/copyright) ／ [Overture Buildings](https://docs.overturemaps.org/guides/buildings/) | 建物資料 ODbL；保留來源署名，並檢查衍生資料庫相同授權要求 | 後續多城市時用少量輪廓與可取得的高度／樓層；第二版已統計 OSM 高度欄位，未使用 Overture。採資料下載，不抓公開地圖圖磚，不把估算當測量。 |
 | [OSM2World](https://github.com/tordanik/OSM2World/blob/master/LICENSE.txt) | 目前主分支程式 MIT；OSM 資料與外部預設材質／模型分別適用自己的授權 | 可做離線「輪廓→3D」快速試片。正式成品若採用，須鎖定所用版本與素材授權；首版用原創幾何，無需整套地圖轉換器。 |
 | [sheethub/tpe3d](https://github.com/sheethub/tpe3d) ／ [ronnywang/taipei-3d-building](https://github.com/ronnywang/taipei-3d-building) | 台灣社群把歷史的臺北近似 3D 模型轉成 GeoJSON 的先例；目前未核實原始批次資料有效授權與再分發條件 | **參考而不匯入**歷史模型、程式、轉檔產物或非官方備份。不能因 GitHub 可看就當作可用網格。 |
 
-**採用順序：** 原創 101＋原創簡化山稜先做快門試片；如果實機上看不出象山與信義的相對關係，再用官方 DTM 裁一小塊校正山形。只有街廓過於空泛才加北市輪廓。再往後才評估 ODbL 城市資料或自動生成。第一版的乾淨 PNG 優先用自有／可自由匯出的素材；若使用需署名的資料，先確定署名方式也涵蓋輸出的照片，不能預設作品頁寫一行就夠。
+**第一版原始評估（第二版現況見頁首）：** 原創 101＋原創簡化山稜先做快門試片；如果實機上看不出象山與信義的相對關係，再用官方 DTM 裁一小塊校正山形。只有街廓過於空泛才加北市輪廓。再往後才評估 ODbL 城市資料或自動生成。第一版的乾淨 PNG 優先用自有／可自由匯出的素材；若使用需署名的資料，先確定署名方式也涵蓋輸出的照片，不能預設作品頁寫一行就夠。
