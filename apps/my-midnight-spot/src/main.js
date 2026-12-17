@@ -3,90 +3,7 @@ import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
 import { random, taipei } from './taipei.js'
 
-function fireworks(scene) {
-  const rand = random(2027),
-    sparks = []
-  const cues = [
-    [0, -14, 77, 8, 0xffaf48],
-    [0.55, 17, 92, -2, 0x76efff],
-    [1, 0, 107, 4, 0xffc252],
-    [2, -25, 86, -5, 0xff6f95],
-    [2.7, 13, 79, 12, 0xffbb55],
-    [3.5, -18, 105, 6, 0x76efff],
-    [4.1, 15, 101, -4, 0xff7891],
-    [4.55, 0, 111, 0, 0xffcf75],
-    [4.85, -20, 85, 9, 0xffad4f],
-    [5, 22, 83, 7, 0xffd883],
-  ]
-  for (const [start, x, y, z, tint] of cues) {
-    for (let i = 0; i < 175; i++) {
-      const a = rand() * Math.PI * 2,
-        b = 2 * rand() - 1,
-        r = 15 + rand() * 11
-      const k = r * Math.sqrt(1 - b * b)
-      sparks.push({
-        start: start + rand() * 0.06,
-        x,
-        y,
-        z,
-        dx: k * Math.cos(a),
-        dy: r * b,
-        dz: k * Math.sin(a),
-        life: 1.25 + rand() * 0.85,
-        c: new T.Color(rand() < 0.16 ? 0xfff3cf : tint),
-      })
-    }
-  }
-  const geometry = new T.BufferGeometry()
-  const p = new T.BufferAttribute(new Float32Array(sparks.length * 36), 3)
-  const c = new T.BufferAttribute(new Float32Array(p.array.length), 3)
-  geometry.setAttribute('position', p)
-  geometry.setAttribute('color', c)
-  const opts = {
-    vertexColors: true,
-    transparent: true,
-    depthWrite: false,
-    blending: T.AdditiveBlending,
-    fog: false,
-  }
-  const tile = document.createElement('canvas')
-  tile.width = tile.height = 32
-  const ctx = tile.getContext('2d')
-  const glow = ctx.createRadialGradient(16, 16, 0, 16, 16, 16)
-  glow.addColorStop(0, '#fff')
-  glow.addColorStop(0.25, '#ffffff44')
-  glow.addColorStop(1, '#ffffff00')
-  ctx.fillStyle = glow
-  ctx.fillRect(0, 0, 32, 32)
-  for (const o of [
-    new T.LineSegments(geometry, new T.LineBasicMaterial(opts)),
-    new T.Points(
-      geometry,
-      new T.PointsMaterial({ ...opts, size: 2.8, map: new T.CanvasTexture(tile), opacity: 0.48 }),
-    ),
-  ]) {
-    o.frustumCulled = false
-    scene.add(o)
-  }
-  return (t) => {
-    let n = 0
-    for (const s of sparks) {
-      const age = t - s.start
-      if (age < 0 || age > s.life) continue
-      for (let j = 0; j < 6; j++)
-        for (const q of [j, j + 1]) {
-          const a = Math.max(0, age - q * 0.045),
-            r = 1 - Math.exp(-1.9 * a)
-          const f = (1 - q / 6) ** 3 * (1 - age / s.life) ** 1.5
-          p.setXYZ(n, s.x + r * s.dx, s.y + r * s.dy - 6 * a * a, s.z + r * s.dz)
-          c.setXYZ(n++, s.c.r * f, s.c.g * f, s.c.b * f)
-        }
-    }
-    geometry.setDrawRange(0, n)
-    p.needsUpdate = c.needsUpdate = true
-  }
-}
-
+import { fireworks, duration } from './show.js'
 export async function start($, en, fallback) {
   const canvas = $('canvas'),
     scene = new T.Scene()
@@ -106,8 +23,23 @@ export async function start($, en, fallback) {
       return res.json()
     }),
   )
-  taipei(scene, data, grid)
-  const show = fireworks(scene)
+  const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
+  const update = taipei(scene, data, grid, mobile)
+  const fireworksAt = fireworks(scene, mobile)
+  const slider = $('#seek')
+  slider.max = duration
+  function show(t) {
+    update(t, fireworksAt(t))
+    slider.value = Math.max(0, t)
+    $('#stamp').textContent = Math.max(0, t).toFixed(1) + ' / ' + duration + ' s'
+  }
+  slider.oninput = () => {
+    time = Number(slider.value)
+    $('#play').textContent = en ? 'Replay' : '重播'
+    pause()
+    show(time)
+    draw()
+  }
   const debug = location.search.includes('stats')
   $('output').hidden = !debug
   let time = -1,
@@ -115,7 +47,12 @@ export async function start($, en, fallback) {
     previous,
     frame,
     preset = 'hill'
-  const presets = { hill: [-106, 86, -154], street: [117, 46, 126], air: [-92, 212, -174] }
+  const presets = {
+    hill: [-106, 86, -154],
+    street: [117, 46, 126],
+    air: [-92, 212, -174],
+    closeup: [38, 64, 55],
+  }
   function draw() {
     renderer.render(scene, camera)
     const info = renderer.info.render
@@ -125,28 +62,37 @@ export async function start($, en, fallback) {
   }
   function view(id) {
     preset = id
+    for (const key of Object.keys(presets)) $('#' + key).setAttribute('aria-pressed', String(key === id))
+    orbit.minDistance = id === 'closeup' ? 48 : 148
     camera.position.set(...presets[id])
     orbit.update()
     draw()
   }
   function resize() {
-    const w = Math.min(720, Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio)))
+    const w = Math.min(
+      mobile ? 540 : 720,
+      Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio)),
+    )
     renderer.setSize(w, Math.round((w * 16) / 9), false)
     draw()
   }
   function tick(now) {
     if (!running) return
-    time += Math.max(0, now - previous) / 1000
+    if (mobile && now - previous < 30) {
+      frame = requestAnimationFrame(tick)
+      return
+    }
+    time = Math.min(duration, time + Math.max(0, now - previous) / 1000)
     previous = now
     show(time)
     draw()
-    if (time < 7.2) frame = requestAnimationFrame(tick)
+    if (time < duration) frame = requestAnimationFrame(tick)
     else pause()
   }
   function pause() {
     running = false
     cancelAnimationFrame(frame)
-    $('#hold').disabled = time < 0 || time >= 7.2
+    $('#hold').disabled = time < 0 || time >= duration
     $('#hold').textContent = en ? 'Resume' : '繼續'
   }
   function play() {
@@ -160,6 +106,8 @@ export async function start($, en, fallback) {
   $('#play').onclick = () => {
     pause()
     time = 0
+    show(time)
+    draw()
     play()
   }
   $('#hold').onclick = () => (running ? pause() : play())

@@ -30,6 +30,24 @@ async (page) => {
   )
     throw Error('Capture failed')
   await page.click('#back')
+  await page.click('#closeup')
+  const seek = async (t) => page.locator('#seek').evaluate((slider, time) => {
+    slider.value = time
+    slider.dispatchEvent(new Event('input'))
+    // Capture before WebGL clears the default framebuffer.
+    return document.querySelector('canvas').toDataURL()
+  }, t)
+  const jets = await seek(4.7)
+  const willow = await seek(10.97)
+  if (jets === willow || jets !== await seek(4.7)) throw Error('Scrub did not reproduce the frame')
+  await seek(20)
+  if (!await page.locator('#hold').isDisabled()) throw Error('Unexpected resume at end')
+  const replay = await page.evaluate(() => {
+    document.querySelector('#play').click()
+    document.querySelector('#hold').click()
+    return document.querySelector('canvas').toDataURL()
+  })
+  if (replay !== await seek(0)) throw Error('Stale frame on immediate replay')
   await page.click('#air')
   await page.click('#play')
   await page.emulateMedia({ reducedMotion: 'reduce' })
