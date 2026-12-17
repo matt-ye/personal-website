@@ -27,6 +27,8 @@ var CONFIG = {
   timeZone: 'Asia/Taipei',
   // 台灣沒有日光節約時間，所以用固定位移算時間。換到有 DST 的時區要改寫時間計算。
   utcOffsetMin: 480,
+  // 下面兩項只在沒設 Script Property OPEN_CALENDAR_ID 時使用（過渡用）；
+  // 設了之後，可約時段＝開放時段日曆上的活動，見 openWindowsFor()
   workDays: [1, 2, 3, 4, 5],                      // 0=週日 … 6=週六
   windows: [['10:00', '12:00'], ['14:00', '18:00']], // 每天可約的時間窗（會談要整段落在窗內）
   bufferMin: 15,        // 與既有行程前後至少隔多久
@@ -69,27 +71,72 @@ function bookableUntil(cfg, nowMs) {
 }
 
 /**
+ * 開放時段日曆的活動標題 → 開放給哪些服務。
+ * 'BNI'（不分大小寫）→ 只有 bni；'一般'／general → bni 以外；'全部'／all → 全部。
+ * 英文關鍵字要是完整單字（'small' 不算 all）。多個關鍵字取聯集；都沒有回 []。
+ */
+function tagServices(title, serviceIds) {
+  var t = String(title || '');
+  var all = /全部/.test(t) || /\ball\b/i.test(t);
+  var bni = all || /bni/i.test(t);
+  var general = all || /一般/.test(t) || /\bgeneral\b/i.test(t);
+  return serviceIds.filter(function (id) { return id === 'bni' ? bni : general; });
+}
+
+/**
+ * 開放時段日曆的活動 → 某服務可用的時間窗 [{start, end}]（UTC 毫秒，已排序、相連或重疊的併成一段）。
+ * events：[{ title, start, end, allDay }]。全天活動忽略（不然一個「全部」全天活動會把半夜也開放）。
+ */
+function openWindowsFor(events, service, serviceIds) {
+  var wins = (events || []).filter(function (ev) {
+    return !ev.allDay && ev.end > ev.start && tagServices(ev.title, serviceIds).indexOf(service) >= 0;
+  }).map(function (ev) { return { start: ev.start, end: ev.end }; })
+    .sort(function (a, b) { return a.start - b.start; });
+  var out = [];
+  wins.forEach(function (w) {
+    var last = out[out.length - 1];
+    if (last && w.start <= last.end) last.end = Math.max(last.end, w.end);
+    else out.push(w);
+  });
+  return out;
+}
+
+/** [startMs, endMs) 是否整段落在某個開放時間窗內（送單時伺服器端驗證用） */
+function withinWindows(wins, startMs, endMs) {
+  return wins.some(function (w) { return startMs >= w.start && endMs <= w.end; });
+}
+
+/** 沒設開放日曆時的固定時間窗（CONFIG.workDays × CONFIG.windows），回 [{start, end}] */
+function fixedWindows(cfg, fromMs, toMs) {
+  var OFF = cfg.utcOffsetMin * MIN, out = [];
+  for (var day = Math.floor((fromMs + OFF) / DAY) * DAY - OFF; day < toMs; day += DAY) {
+    if (cfg.workDays.indexOf(new Date(day + OFF).getUTCDay()) < 0) continue;
+    for (var w = 0; w < cfg.windows.length; w++) {
+      out.push({ start: day + hmToMs(cfg.windows[w][0]), end: day + hmToMs(cfg.windows[w][1]) });
+    }
+  }
+  return out;
+}
+
+/**
  * 產生 [fromMs, toMs) 之間可約的起始時間。
  * busy：[{start, end}]（UTC 毫秒），來自 FreeBusy；前後各加 bufferMin 當作不可用。
+ * openWins：開放時段日曆給這個服務的時間窗；null／undefined＝沒設開放日曆，用固定時間窗。
+ * 起始時間從每個時間窗的開頭每 slotStepMin 一格，會談要整段落在窗內。
  */
-function generateSlots(cfg, durationMin, busy, nowMs, fromMs, toMs) {
-  var OFF = cfg.utcOffsetMin * MIN;
+function generateSlots(cfg, durationMin, busy, nowMs, fromMs, toMs, openWins) {
   var earliest = Math.max(fromMs, nowMs + cfg.minNoticeHours * HOUR);
   var latest = Math.min(toMs, bookableUntil(cfg, nowMs));
   var out = [];
   if (earliest >= latest) return out;
   var buf = cfg.bufferMin * MIN, dur = durationMin * MIN, step = cfg.slotStepMin * MIN;
-  // 從 earliest 所在那一天的當地午夜開始逐日走
-  for (var day = Math.floor((earliest + OFF) / DAY) * DAY - OFF; day < latest; day += DAY) {
-    if (cfg.workDays.indexOf(new Date(day + OFF).getUTCDay()) < 0) continue;
-    for (var w = 0; w < cfg.windows.length; w++) {
-      var ws = day + hmToMs(cfg.windows[w][0]), we = day + hmToMs(cfg.windows[w][1]);
-      for (var s = ws; s + dur <= we; s += step) {
-        if (s < earliest || s >= latest) continue;
-        var e = s + dur;
-        var clash = busy.some(function (b) { return s < b.end + buf && e + buf > b.start; });
-        if (!clash) out.push(toLocalIso(s, cfg.utcOffsetMin));
-      }
+  var wins = openWins == null ? fixedWindows(cfg, earliest, latest) : openWins;
+  for (var w = 0; w < wins.length; w++) {
+    for (var s = wins[w].start; s + dur <= wins[w].end; s += step) {
+      if (s < earliest || s >= latest) continue;
+      var e = s + dur;
+      var clash = busy.some(function (b) { return s < b.end + buf && e + buf > b.start; });
+      if (!clash) out.push(toLocalIso(s, cfg.utcOffsetMin));
     }
   }
   return out;
@@ -223,10 +270,14 @@ function doPost(e) {
   }
 }
 
-/** 查 FreeBusy，回 [{start, end}]（UTC 毫秒）。primary 一定算進去，暫留事件才擋得住後來的人。 */
+/**
+ * 查 FreeBusy，回 [{start, end}]（UTC 毫秒）。primary 一定算進去，暫留事件才擋得住後來的人。
+ * 開放時段日曆一定排除：它的活動是「可約」，算成忙碌會把自己全部擋掉。
+ */
 function busyBetween_(fromMs, toMs) {
+  var openId = String(prop_('OPEN_CALENDAR_ID') || '').trim();
   var ids = (prop_('BUSY_CALENDAR_IDS') || 'primary').split(',')
-    .map(function (s) { return s.trim(); }).filter(Boolean);
+    .map(function (s) { return s.trim(); }).filter(function (s) { return s && s !== openId; });
   if (ids.indexOf('primary') < 0) ids.push('primary');
   var res = Calendar.Freebusy.query({
     timeMin: new Date(fromMs).toISOString(),
@@ -244,6 +295,39 @@ function busyBetween_(fromMs, toMs) {
   return busy;
 }
 
+/**
+ * 讀開放時段日曆，回某服務在 [fromMs, toMs) 的時間窗。
+ * 沒設 OPEN_CALENDAR_ID → null（呼叫端改用固定時間窗）。
+ * 設了但讀不到（ID 錯、沒權限）→ []（沒有空檔），不退回固定時間窗，免得放出沒打算開的時間。
+ * 一次請求只呼叫一次 Events.list（有分頁才會多翻幾頁），不逐日查。
+ */
+function openWindows_(service, fromMs, toMs) {
+  var id = String(prop_('OPEN_CALENDAR_ID') || '').trim();
+  if (!id) return null;
+  try {
+    var events = [], token;
+    do {
+      var res = Calendar.Events.list(id, {
+        timeMin: new Date(fromMs).toISOString(), timeMax: new Date(toMs).toISOString(),
+        singleEvents: true, orderBy: 'startTime', maxResults: 2500, pageToken: token,
+      });
+      (res.items || []).forEach(function (ev) {
+        if (ev.status === 'cancelled') return;
+        var allDay = !(ev.start && ev.start.dateTime);
+        events.push({
+          title: ev.summary || '', allDay: allDay,
+          start: allDay ? 0 : Date.parse(ev.start.dateTime), end: allDay ? 0 : Date.parse(ev.end.dateTime),
+        });
+      });
+      token = res.nextPageToken;
+    } while (token);
+    return openWindowsFor(events, service, Object.keys(CONFIG.services));
+  } catch (err) {
+    console.error('讀不到開放時段日曆（OPEN_CALENDAR_ID=' + id + '）：' + scrubEmail(err && err.message));
+    return [];
+  }
+}
+
 function handleSlots_(body) {
   var svc = CONFIG.services[body.service];
   var range = monthRange(body.month, CONFIG.utcOffsetMin);
@@ -254,7 +338,8 @@ function handleSlots_(body) {
   var from = Math.max(range[0], now), to = Math.min(range[1], until);
   if (from < to) {
     var pad = CONFIG.bufferMin * MIN;
-    slots = generateSlots(CONFIG, svc.minutes, busyBetween_(from - pad, to + pad), now, range[0], range[1]);
+    slots = generateSlots(CONFIG, svc.minutes, busyBetween_(from - pad, to + pad), now, range[0], range[1],
+      openWindows_(body.service, from, to));
   }
   return { ok: true, timeZone: CONFIG.timeZone, slots: slots, bookableUntil: toLocalIso(until, CONFIG.utcOffsetMin) };
 }
@@ -272,7 +357,10 @@ function handleRequest_(body) {
     var OFF = CONFIG.utcOffsetMin * MIN;
     var dayStart = Math.floor((startMs + OFF) / DAY) * DAY - OFF;
     var pad = CONFIG.bufferMin * MIN;
-    var slots = generateSlots(CONFIG, svc.minutes, busyBetween_(dayStart - pad, dayStart + DAY + pad), Date.now(), dayStart, dayStart + DAY);
+    var wins = openWindows_(d.service, dayStart, dayStart + DAY);
+    // 有開放日曆時，申請的時間要整段落在給這個服務的開放時段內（防止直接打 API 約到沒開放的時間）
+    if (wins && !withinWindows(wins, startMs, endMs)) return { ok: false, error: 'slot_unavailable' };
+    var slots = generateSlots(CONFIG, svc.minutes, busyBetween_(dayStart - pad, dayStart + DAY + pad), Date.now(), dayStart, dayStart + DAY, wins);
     if (slots.indexOf(d.start) < 0) return { ok: false, error: 'slot_unavailable' };
     // FreeBusy 之外再查試算表：同一 email 只能有一筆 pending，且不能與 pending／confirmed 的預約重疊
     // （暫留事件若被手動刪掉，FreeBusy 就看不到它，試算表是第二道）
