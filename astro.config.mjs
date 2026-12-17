@@ -1060,8 +1060,7 @@ export default defineConfig({
     sitemap({
       // keep unlinked prototype/lab pages out of the sitemap (also noindex'd)
       // /templates/ 是版型審閱頁（#342），noindex，不進 sitemap
-      // /booking/ 上線前 noindex（預約模組），正式開放時連同頁面的 robots meta 一起拿掉
-      filter: (page) => !page.includes('/booking/') && !page.includes('/projects/globe-lab') && !page.includes('/dashboard') && !page.includes('/templates/') && !page.includes('/agent-skills/workshop'),
+      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard') && !page.includes('/templates/') && !page.includes('/agent-skills/workshop'),
       serialize(item) {
         const d = lastmodByUrl.get(item.url);
         if (d) item.lastmod = new Date(`${d}T00:00:00+08:00`).toISOString();

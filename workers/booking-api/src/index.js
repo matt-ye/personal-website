@@ -5,7 +5,7 @@
 // ⚠ 三個 secret 與請求內容都不寫進 log：BOOKING_GAS_URL 本身就是可呼叫後端的網址。
 
 // 與 Code.gs 的 CONFIG.services、booking.astro 的選項一致（三處一起改）
-const SERVICES = ['coffee', 'collab'];
+const SERVICES = ['coffee', 'collab', 'talk', 'research', 'mentoring', 'bni'];
 const SLOTS_TTL = 120;
 const RATE_LIMIT = 5;          // 同 IP 每小時最多送單次數
 const RATE_WINDOW = 3600;
