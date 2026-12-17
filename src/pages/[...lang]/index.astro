@@ -1,22 +1,31 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../components/T.astro';
-import PostCard from '../../components/PostCard.astro';
+import WritingCard from '../../components/WritingCard.astro';
 import Tour from '../../components/Tour.astro';
-import { getPostsByLocale } from '../../lib/writing';
+import { getWritingItems } from '../../lib/writing';
+import { getProjectRows } from '../../lib/projectRows';
 import { localeHref } from '../../lib/i18n';
 import { EMAIL } from '../../data/contact';
 import { Image } from 'astro:assets';
-import { projects } from '../../data/projects';
 /* hero 照片放 src/assets/ 而非 public/：只有前者會經過 Astro 的圖片最佳化。
    原始檔是相機直出的 6.5–7.5 MB，直接送出去就是首頁 20.8 MB 的來源。 */
 import photoPointing from '../../assets/photo-pointing.jpg';
 import photoStanding from '../../assets/photo-standing.jpg';
 import photo5 from '../../assets/photo-5.jpg';
 
-const posts = (await getPostsByLocale(Astro.currentLocale))
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-  .slice(0, 3);
+/* 近期文章與工具專案都讀跟 /writing、/projects 同一份資料，首頁只取前幾筆。
+   兩區原本各自取資料：文章只讀 Markdown（漏掉 One More Step 等手刻頁），
+   專案是寫死順序的主清單（漏掉 moreProjects、也不看最近更新），所以新內容上不了首頁。 */
+const posts = (await getWritingItems()).slice(0, 3);   // 已依日期新到舊排好
+const homeProjects = (await getProjectRows(Astro.currentLocale)).rows
+  .map((p, i) => ({ p, i }))
+  /* 有更新日的依日期新到舊；沒有的排後面，彼此維持 projects.ts 的原順序 */
+  .sort((a, b) => (b.p.updated ?? '').localeCompare(a.p.updated ?? '') || a.i - b.i)
+  .slice(0, 6)
+  .map(({ p }) => p);
+const fmtUpdated = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
 import speechesRaw from '../../data/sheets/speeches.json';
 import siteContentRaw from '../../data/sheets/site-content.json';
@@ -135,6 +144,11 @@ const awards = getPersonalAwards();
             <a href="https://www.linkedin.com/in/ching-wei-ye" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon-btn">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a href="https://line.me/ti/p/or2AYzFUSq" target="_blank" rel="noopener" aria-label="LINE" class="social-icon-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1l-.6 2.7 3.6-2.6c4.3-.6 7.5-3.6 7.5-7.2 0-4-4-7.2-9-7.2z"/><path d="M7.5 9v3.5h2"/><path d="M11.5 9v3.5"/><path d="M14 12.5V9l2.5 3.5V9"/>
               </svg>
             </a>
             <a href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener" aria-label="ORCID" class="social-icon-btn">
@@ -293,7 +307,7 @@ const awards = getPersonalAwards();
           </div>
         ))}
       </div>
-      <a href="/speeches/" class="section-cta" style="margin-top:1rem"><T zh="查看所有演講 →" en="View all speeches →" /></a>
+      <a href={localeHref('/speeches/', Astro.currentLocale)} class="section-cta" style="margin-top:1rem"><T zh="查看所有演講 →" en="View all speeches →" /></a>
     </section>
 
     <!-- ⑥ Projects — 首頁原本完全沒有指向專案的連結，各個 hub 只能經由
@@ -302,20 +316,22 @@ const awards = getPersonalAwards();
     <section style="margin-top: var(--spacing-xl)">
       <h2 class="section-heading"><T zh="工具與專案" en="Tools & Projects" /></h2>
       <div class="home-projects">
-        {projects.map(p => (
+        {homeProjects.map(p => (
           <a
-            href={p.internal ? localeHref(p.url, Astro.currentLocale) : p.url}
+            href={p.href}
             class="home-project"
-            {...(p.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+            {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             {/* 專案名是清單項標題：這一區的 h2 是「工具與專案」，所以卡片用 h3。
-            .card-heading 是 display:contents，不影響原本的排版。 */}
-        <h3 class="card-heading"><span class="home-project-title"><T zh={p.title} en={p.titleEn} /></span></h3>
-            <span class="home-project-desc"><T zh={p.description} en={p.descriptionEn} /></span>
+            .card-heading 是 display:contents，不影響原本的排版。
+            getProjectRows 已依本頁語言給好標題、描述與網址。 */}
+            <h3 class="card-heading"><span class="home-project-title">{p.title}</span></h3>
+            <span class="home-project-desc">{p.desc}</span>
+            {p.updated && <span class="home-project-updated"><T zh="最近更新 " en="Updated " /><time datetime={p.updated}>{fmtUpdated(p.updated)}</time></span>}
           </a>
         ))}
       </div>
-      <a href="/projects/" class="section-cta" style="margin-top:1rem"><T zh="查看所有專案 →" en="View all projects →" /></a>
+      <a href={localeHref('/projects/', Astro.currentLocale)} class="section-cta" style="margin-top:1rem"><T zh="查看所有專案 →" en="View all projects →" /></a>
     </section>
 
     <!-- ⑦ Recent Writing -->
@@ -323,17 +339,8 @@ const awards = getPersonalAwards();
       <section style="margin-top: var(--spacing-xl)">
         <h2 class="section-heading"><T zh="近期文章" en="Recent Writing" /></h2>
         <ul class="post-list">
-          {/* 取到的已經是本頁語言的那一份（getPostsByLocale 分流），
-              所以標題與描述直接用，不需要再退回中文、也不需要 titleLang。 */}
-          {posts.map(post => (
-            <PostCard
-              id={post.slug}
-              title={post.data.title}
-              description={post.data.description}
-              pubDate={post.data.pubDate}
-              lang={post.data.lang}
-            />
-          ))}
+          {/* 跟 /writing 同一份清單：英文頁有英文標題的用英文，沒有的顯示中文並標 lang。 */}
+          {posts.map(it => <WritingCard item={it} />)}
         </ul>
         <a href={localeHref('/writing/', Astro.currentLocale)} class="section-cta"><T zh="所有文章 →" en="All posts →" /></a>
       </section>
