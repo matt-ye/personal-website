@@ -1,3 +1,4 @@
+import { listener } from './listener.js'
 import { cloudMap } from './atmosphere.js'
 import { smoke } from './smoke.js'
 import { creditPNG } from './credits.js'
@@ -34,6 +35,7 @@ export async function start($, en, fallback) {
   const update = taipei(scene, data, grid, mobile, map)
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
   const plumes = smoke(scene, mobile, map, fireworksAt.cues)
+  const sound = listener($, en, mobile, fireworksAt.cues, camera)
   const clouds = $('#clouds')
   $('#weather').hidden = false
   if (en) $('#weather span').textContent = 'Clouds & smoke'
@@ -42,11 +44,13 @@ export async function start($, en, fallback) {
     draw()
   }
   let wind = 0
-  function bridge() {
+  function bridge(keepSound = false) {
+    if (!keepSound) sound.reset()
     fireworksAt.bridge(time)
     plumes.bridge()
   }
   function clearBridge() {
+    sound.reset()
     fireworksAt.clearBridge()
     plumes.clearBridge()
   }
@@ -84,7 +88,7 @@ export async function start($, en, fallback) {
     const slot = sectionAt(time),
       id = order[slot],
       offset = time - starts[slot]
-    if (running) bridge()
+    if (running) bridge(true)
     mixed = !mixed
     $('#shuffle').setAttribute('aria-pressed', String(mixed))
     arrange()
@@ -155,6 +159,7 @@ export async function start($, en, fallback) {
     closeup: [38, 64, 55],
   }
   function draw() {
+    sound.display()
     renderer.render(scene, camera)
     const info = renderer.info.render
     if (debug)
@@ -199,7 +204,10 @@ export async function start($, en, fallback) {
         ? 'Camera follows the fireworks. Choose an orbit speed.'
         : '鏡頭跟隨煙火調整高度與遠近。下方可調環繞速度。'
       if (!running) {
-        if (time < 0 || time >= duration) time = 0
+        if (time < 0 || time >= duration) {
+          sound.reset()
+          time = 0
+        }
         play()
       }
     } else {
@@ -237,22 +245,36 @@ export async function start($, en, fallback) {
     lastMove = now
     if (running) {
       const elapsed = time + Math.max(0, now - previous) / 1000
-      if (mixed && repeat && elapsed >= duration) arrange()
+      const wrap = repeat && elapsed >= duration
+      const from = time
+      if (wrap) {
+        sound.step(from, duration, duration - from)
+        if (mixed) arrange()
+      }
       time = repeat ? elapsed % duration : Math.min(duration, elapsed)
       previous = now
       trafficTime = (trafficTime + delta) % duration
       show(time, delta)
-      if (time >= duration) pause()
+      const start = wrap ? 0 : from
+      sound.step(start, time, time - start)
+      if (time >= duration) pause(true)
+    } else if (time >= duration && sound.pending) {
+      sound.step(duration, duration, delta)
     }
     draw()
-    if (running || moving) wake()
+    if (running || moving || (time >= duration && sound.pending)) wake()
   }
-  function pause() {
+  function pause(ended = false) {
+    if (!ended) {
+      if (time >= duration) sound.reset()
+      sound.pause()
+    }
     running = false
     $('#hold').disabled = time < 0 || time >= duration
     $('#hold').textContent = en ? 'Resume' : '繼續'
   }
   function play() {
+    sound.resume()
     running = true
     previous = performance.now()
     $('#hold').disabled = false
@@ -305,6 +327,7 @@ export async function start($, en, fallback) {
   }
   canvas.addEventListener('webglcontextlost', () => {
     pause()
+    sound.dispose()
     flight.dispose()
     cancelAnimationFrame(frame)
     orbit.dispose()
