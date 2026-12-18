@@ -1,3 +1,4 @@
+import { junctions } from './traffic13.js'
 import { addRetail } from './skywalk.js'
 import { music, shot, scoreMV } from './mv.js'
 import { listener } from './listener.js'
@@ -39,6 +40,8 @@ export async function start($, en, fallback) {
   // Apply before creating either the render meshes or the flight clearance grid.
   for (const [index, metres] of heights) data.buildings[index][0] = metres
   const params = new URLSearchParams(location.search)
+  data.v12 = ['v10', 'v11', 'v12'].some((id) => params.has(id))
+  if (params.has('v12')) $('section small').textContent = 'XINYI / 12'
   if (!params.has('v10')) addRetail(data, podiums, skywalk)
   else $('section small').textContent = 'XINYI / 10'
   if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
@@ -300,11 +303,36 @@ export async function start($, en, fallback) {
       $('output').textContent =
         info.triangles + ' tris · ' + info.calls + ' calls · ' + time.toFixed(2) + 's'
   }
+  const selector = $('#crossing')
+  const names = en
+    ? [
+        'Xinyi × Songzhi',
+        'Songshou × Songzhi',
+        'Songshou × Shifu',
+        'Xinyi × Zhuangjing',
+        'Songzhi crossing',
+      ]
+    : [
+        '信義路五段 × 松智路',
+        '松壽路 × 松智路',
+        '松壽路 × 市府路',
+        '信義路五段 × 莊敬路',
+        '松智路行穿線',
+      ]
+  names.forEach((label, i) => selector.add(new Option(label, i)))
+  selector.selectedIndex = Math.min(
+    names.length - 1,
+    Math.max(0, parseInt(params.get('junction')) || 0),
+  )
+  selector.onchange = () => view('junction')
   function view(id) {
+    selector.hidden = id !== 'junction'
+    const index = selector.selectedIndex
+    const spot = junctions[index]
     preset = id
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
-    if (id === 'junction') orbit.target.set(12.3, 0, 17)
+    if (id === 'junction') orbit.target.set(spot.x / 5 - 6.3, 0, spot.z / 5 - 6.4)
     else if (id === 'bridge') orbit.target.set(42.6, 2.24, -74.5)
     else if (id === 'mirror') orbit.target.set(41, 40, -16)
     else orbit.target.set(0, id === 'avenue' ? 6 : 55, id === 'avenue' ? 13 : 0)
@@ -317,7 +345,19 @@ export async function start($, en, fallback) {
           : id === 'closeup' || id === 'avenue'
             ? 48
             : 148
-    camera.position.set(...presets[id])
+    if (id === 'junction' && index)
+      camera.position.copy(orbit.target).add(
+        new T.Vector3(
+          ...[
+            [0, 0, 0],
+            [2, 18, 12],
+            [-2, 18, 12],
+            [13, 18, 1],
+            [3, 13, 10],
+          ][index],
+        ),
+      )
+    else camera.position.set(...presets[id])
     orbit.update()
     draw()
   }

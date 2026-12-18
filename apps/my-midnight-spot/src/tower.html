@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台北 101 · 微縮建築展｜私房煙火</title
+  ><link rel="icon" href="data:," />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101929;
+      color: #eef3f6;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+      --line: #c7e3f549;
+      --dim: #b5c6d4;
+      --accent: #ffd29b;
+      --plate: #132133da;
+      --ink: #17202e;
+      --pad: clamp(20px, 4vw, 86px);
+    }
+    body.day {
+      background: #dce7e7;
+      color: #183644;
+      --line: #23405040;
+      --accent: #1b5864;
+      --plate: #f9fcfbd9;
+      --dim: #405b67;
+      --ink: white;
+    }
+    canvas {
+      width: 100%;
+      height: 100dvh;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    header,
+    aside,
+    footer,
+    .scale {
+      position: fixed;
+    }
+    header {
+      top: 4vh;
+      left: var(--pad);
+      right: var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    a,
+    button {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      pointer-events: auto;
+    }
+    a:hover,
+    button:hover {
+      color: var(--accent);
+    }
+    a {
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+    header div {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    #photo {
+      border: 1px solid var(--line);
+      padding: 9px 18px;
+      border-radius: 50px;
+      background: var(--plate);
+    }
+    aside {
+      top: 49%;
+      left: var(--pad);
+      transform: translateY(-50%);
+      width: min(24vw, 280px);
+      pointer-events: none;
+    }
+    small {
+      font:
+        600 11px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+    h1 {
+      font:
+        normal clamp(40px, 4vw, 78px)/1.06 Georgia,
+        serif;
+      margin: 12px 0 32px;
+      letter-spacing: -0.04em;
+    }
+    nav {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+      max-width: 208px;
+    }
+    nav button {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 48px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      letter-spacing: 0.05em;
+    }
+    nav span {
+      font: 12px monospace;
+      color: var(--dim);
+    }
+    nav [aria-pressed='true'] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    nav [aria-pressed='true']:after {
+      content: '';
+      margin-left: auto;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    #note {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--dim);
+      max-width: 220px;
+      min-height: 5.4em;
+    }
+    .scale {
+      right: var(--pad);
+      top: 29%;
+      height: 38%;
+      width: 4rem;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 10px;
+      font: 12px monospace;
+      color: var(--dim);
+    }
+    #height {
+      accent-color: var(--accent);
+      writing-mode: vertical-lr;
+      direction: rtl;
+      height: 100%;
+      cursor: pointer;
+      width: 26px;
+      margin: 0;
+    }
+    footer {
+      bottom: max(3.4vh, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+    footer div {
+      display: inline-flex;
+      align-items: center;
+      background: var(--plate);
+      border-radius: 50px;
+      padding: 5px;
+      border: 1px solid var(--line);
+    }
+    footer button {
+      border-radius: 30px;
+      min-width: 70px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+    footer button[aria-pressed='true'] {
+      background: var(--accent);
+      color: var(--ink);
+    }
+    #spin {
+      margin-left: 8px;
+      background: var(--plate);
+      border: 1px solid var(--line);
+    }
+    #spin[aria-pressed='true'] {
+      background: var(--accent);
+    }
+    footer small {
+      display: block;
+      color: var(--dim);
+      letter-spacing: 0.035em;
+      margin: 10px 0 0;
+      font: 12px system-ui;
+    }
+    #stamp {
+      position: fixed;
+      right: var(--pad);
+      bottom: 5vh;
+      color: var(--dim);
+      font: 11px monospace;
+    }
+    @media (min-width: 851px) and (min-height: 621px) {
+      body:before {
+        position: fixed;
+        content: '';
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(90deg, #0b192bdb, transparent 31%);
+      }
+      body.day:before {
+        background: linear-gradient(90deg, #dce7e7ed, transparent 31%);
+      }
+    }
+    @media (max-width: 850px), (max-height: 620px) {
+      header {
+        top: 15px;
+      }
+      header div {
+        gap: 7px;
+      }
+      #photo {
+        padding: 8px 13px;
+      }
+      aside {
+        top: auto;
+        bottom: calc(86px + env(safe-area-inset-bottom));
+        width: 100%;
+        left: 0;
+        transform: none;
+        display: grid;
+        justify-items: center;
+      }
+      aside > small,
+      h1,
+      #note,
+      #stamp {
+        display: none;
+      }
+      nav {
+        flex-direction: row;
+        max-width: none;
+        width: min(95vw, 490px);
+        justify-content: space-evenly;
+        background: var(--plate);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+      nav button {
+        flex-direction: column;
+        gap: 3px;
+        font-size: 13px;
+        padding: 6px 4px;
+        border: 0;
+        letter-spacing: 0;
+      }
+      nav [aria-pressed='true']:after,
+      footer small {
+        display: none;
+      }
+      footer {
+        bottom: calc(20px + env(safe-area-inset-bottom));
+      }
+      footer button {
+        min-width: 0;
+        padding: 10px clamp(8px, 3vw, 16px);
+        font-size: 13px;
+      }
+      .scale {
+        right: 2px;
+        top: 27%;
+        width: 46px;
+        font-size: 10px;
+      }
+    }
+    @media (max-height: 520px) {
+      aside {
+        left: 13px;
+        width: 120px;
+        top: 52%;
+        bottom: auto;
+        transform: translateY(-50%);
+      }
+      nav {
+        flex-direction: column;
+        width: 110px;
+      }
+      nav button {
+        flex-direction: row;
+        gap: 8px;
+        padding: 2px 10px;
+        min-height: 32px;
+      }
+      footer {
+        bottom: 8px;
+      }
+    }
+  </style>
+  <body class="day">
+    <canvas aria-label="Taipei 101" tabindex="0"></canvas>
+    <header>
+      <a id="city" href="./">← 回信義區</a>
+      <div>
+        <button id="version" title="比較同鏡位">V12 ⇄</button><a id="lang" href="?en">EN</a
+        ><button id="photo">下載照片 ↓</button>
+      </div>
+    </header>
+    <aside>
+      <small>XINYI　/　MODEL 13</small>
+      <h1>Taipei 101</h1>
+      <nav aria-label="View"></nav>
+      <p id="note"></p>
+    </aside>
+    <label class="scale"
+      ><span id="alt">高度</span
+      ><input
+        id="height"
+        type="range"
+        min="0"
+        max="508"
+        aria-label="Focus height" /><output></output
+    ></label>
+    <footer>
+      <div id="sky"></div>
+      <button id="spin">⟳ 自動環繞</button
+      ><small id="tip">拖曳旋轉　·　滾輪或雙指縮放　·　右側調整觀看高度</small>
+    </footer>
+    <span id="stamp">25°02′ N　121°34′ E</span>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+    <script type="module" src="./exhibit.js"></script>
+  </body>
+</html>

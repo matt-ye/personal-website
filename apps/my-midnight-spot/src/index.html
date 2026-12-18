@@ -132,6 +132,20 @@
     #delay {
       font-variant-numeric: tabular-nums;
     }
+    #exhibit {
+      display: inline-block;
+      color: #ffda9f;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 5px 0;
+      border-bottom: 1px solid #ffda9f77;
+    }
+    #exhibit:hover {
+      color: white;
+    }
+    #hint {
+      margin: 6px 0 10px;
+    }
     #weather {
       color: #bdc9e2;
       font-size: 14px;
@@ -208,6 +222,15 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
+    }
+    #crossing {
+      grid-column: 1/-1;
+      padding: 8px 12px;
+      background: #17243d;
+      border: 1px solid #ffda9f70;
+      color: #ffdfb0;
+      font: inherit;
+      border-radius: 10px;
     }
     #views button {
       padding: 8px 4px;
@@ -535,11 +558,12 @@
       </div>
     </figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 12</small>
+      <button id="lang">EN</button><small>XINYI / 13</small>
       <label id="weather" hidden
         ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
       >
       <h1>私房煙火</h1>
+      <a id="exhibit" href="./tower.html">101 建築展示 ↗</a>
       <p id="hint">拖曳環繞，雙指或滾輪縮放。按「定格」暫停。</p>
       <div id="controls" hidden>
         <div id="music">
@@ -598,7 +622,8 @@
           ><button id="avenue">信義路</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="mirror">倒影</button
           ><button id="bridge">空橋</button><button id="junction">路口</button
-          ><button id="reset">重設</button>
+          ><button id="reset">重設</button
+          ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <div class="score">
           <span id="shot" hidden></span>
@@ -685,6 +710,8 @@
       Array.from($('#style').options).forEach(
         (o, i) => (o.textContent = ['Auto edit', 'Panorama', 'Flyby', 'Beat cuts'][i]),
       )
+      $('#exhibit').href = './tower.html?en'
+      $('#exhibit').textContent = '101 · Model viewer ↗'
       $('#phase span').textContent = 'Beat 1'
       $('#move span').textContent = 'Move'
       $('#lift span').textContent = 'Lift · Turn'
@@ -712,6 +739,7 @@
         'Tower',
         'Glass',
         'Walk',
+        'Crossing',
         'Reset',
         '⇄ Mix',
         '↻ Loop',
@@ -724,7 +752,7 @@
         'Save PNG',
       ]
       document
-        .querySelectorAll('button,h1,p,a:not(details a)')
+        .querySelectorAll('button,h1,p,a:not(details a, #exhibit)')
         .forEach((e, i) => (e.textContent = labels[i]))
     }
     $('#lang').onclick = () => (location.search = en ? '' : '?en')

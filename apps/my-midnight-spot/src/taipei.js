@@ -1,3 +1,4 @@
+import { tower as legacyTower } from './tower12.js'
 import { glass } from './glass.js'
 import { nightSky } from './atmosphere.js'
 import { tower } from './tower.js'
@@ -69,7 +70,7 @@ export function taipei(scene, data, grid, mobile, map, cues) {
   const facade = glass(mobile, cues)
   const traffic = district(surroundings, data, grid, batch, rand, mobile, facade, random(318))
   scene.add(surroundings)
-  const illuminate = tower(scene, batch, mobile)
+  const illuminate = (data.v12 ? legacyTower : tower)(scene, batch, mobile)
   return (time, light, duration, clock, on, timecode, lit) => {
     sky(clock, on)
     facade.update(timecode, light, lit)
