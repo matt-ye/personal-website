@@ -21,7 +21,7 @@ export function fireworks(scene, mobile, score) {
         color: new T.Color(rand() < 0.15 ? 0xfff2db : tint),
       })
     }
-    cues.push({ glitter, time, original: time, count, life: life + spread, trail, rays })
+    cues.push({ tint, glitter, time, original: time, count, life: life + spread, trail, rays })
   }
   score(patterns(cue))
   const steps = mobile ? 3 : 5
@@ -106,7 +106,8 @@ export function fireworks(scene, mobile, score) {
       const dt = old ? cue.elapsed + ageOfCut : time - cue.time
       const intensity = old ? 1 - blend : gain * blend
       if (dt < 0 || dt > cue.life || !intensity) continue
-      light += intensity * Math.min(0.8, cue.count / 200) * Math.min(1, dt * 18) * Math.exp(-3.4 * dt)
+      light +=
+        intensity * Math.min(0.8, cue.count / 200) * Math.min(1, dt * 18) * Math.exp(-3.4 * dt)
       for (const ray of cue.rays) {
         const age = dt - ray.delay
         if (age < 0 || age >= ray.life || (old && ray.delay > cue.elapsed)) continue
@@ -167,5 +168,6 @@ export function fireworks(scene, mobile, score) {
       cue.time = cue.original + (offsets[id] - chapters[id][0])
     }
   }
+  render.cues = cues
   return render
 }

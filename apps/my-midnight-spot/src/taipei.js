@@ -1,3 +1,4 @@
+import { nightSky } from './atmosphere.js'
 import { tower } from './tower.js'
 import { district } from './district.js'
 import * as T from 'three'
@@ -46,25 +47,9 @@ function batch() {
   return { face, box, mesh, tri }
 }
 
-export function taipei(scene, data, grid, mobile) {
+export function taipei(scene, data, grid, mobile, map) {
   const rand = random(101)
-  scene.fog = new T.FogExp2(0x554773, 0.00155)
-  const sky = new T.Mesh(
-    new T.SphereGeometry(1100, 48, 32),
-    new T.ShaderMaterial({
-      side: T.BackSide,
-      depthWrite: false,
-      vertexShader:
-        'varying vec3 v;void main(){v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 v;
-      void main(){
-        float y=normalize(v).y;
-        vec3 c=mix(vec3(.55,.31,.37),vec3(.085,.108,.24),smoothstep(-.1,.14,y));
-        gl_FragColor=vec4(mix(c,vec3(.016,.035,.115),smoothstep(.07,.47,y)),1.);
-      }`,
-    }),
-  )
-  scene.add(sky)
+  const sky = nightSky(scene, map)
   const stars = []
   for (let i = 0; i < 4600; i++) {
     const a = rand() * 6.283
@@ -84,7 +69,8 @@ export function taipei(scene, data, grid, mobile) {
   const traffic = district(surroundings, data, grid, batch, rand, mobile, flash, random(318))
   scene.add(surroundings)
   const illuminate = tower(scene, batch, mobile)
-  return (time, light, duration) => {
+  return (time, light, duration, clock, on) => {
+    sky(clock, on)
     flash.value = light
     illuminate(light)
     traffic(time, duration)
