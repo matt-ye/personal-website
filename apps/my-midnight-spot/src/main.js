@@ -25,8 +25,8 @@ export async function start($, en, fallback) {
   orbit.minPolarAngle = 0.72
   orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
-  const [data, grid, trees, lamps, heights, podiums, skywalk] = await Promise.all(
-    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk'].map(
+  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = await Promise.all(
+    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
       async (id) => {
         const res = await fetch('./' + id + '.json')
         if (!res.ok) throw Error(id)
@@ -41,6 +41,9 @@ export async function start($, en, fallback) {
   const params = new URLSearchParams(location.search)
   if (!params.has('v10')) addRetail(data, podiums, skywalk)
   else $('section small').textContent = 'XINYI / 10'
+  if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
+  else if (!params.has('v10')) data.lanes = lanes
+  if (en) $('#junction').textContent = 'Crossing'
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
@@ -280,6 +283,7 @@ export async function start($, en, fallback) {
     frame,
     preset = 'hill'
   const presets = {
+    junction: [23, 14, 24],
     hill: [-106, 86, -154],
     street: [117, 46, 126],
     avenue: [67, 14, 19],
@@ -300,12 +304,19 @@ export async function start($, en, fallback) {
     preset = id
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
-    if (id === 'bridge') orbit.target.set(42.6, 2.24, -74.5)
+    if (id === 'junction') orbit.target.set(12.3, 0, 17)
+    else if (id === 'bridge') orbit.target.set(42.6, 2.24, -74.5)
     else if (id === 'mirror') orbit.target.set(41, 40, -16)
     else orbit.target.set(0, id === 'avenue' ? 6 : 55, id === 'avenue' ? 13 : 0)
     orbit.maxPolarAngle = id === 'mirror' ? 2.78 : 1.61
     orbit.minDistance =
-      id === 'bridge' ? 3 : id === 'mirror' ? 24 : id === 'closeup' || id === 'avenue' ? 48 : 148
+      id === 'junction' || id === 'bridge'
+        ? 3
+        : id === 'mirror'
+          ? 24
+          : id === 'closeup' || id === 'avenue'
+            ? 48
+            : 148
     camera.position.set(...presets[id])
     orbit.update()
     draw()
@@ -498,19 +509,22 @@ export async function start($, en, fallback) {
   })
   show(time)
   view(
-    params.has('bridge')
-      ? 'bridge'
-      : params.has('mirror')
-        ? 'mirror'
-        : params.has('avenue')
-          ? 'avenue'
-          : 'hill',
+    params.has('junction')
+      ? 'junction'
+      : params.has('bridge')
+        ? 'bridge'
+        : params.has('mirror')
+          ? 'mirror'
+          : params.has('avenue')
+            ? 'avenue'
+            : 'hill',
   )
   if (params.has('dark')) {
     lights.checked = false
     lights.onchange()
   }
   if (params.has('mirror')) jump(14.02)
+  else if (params.has('junction')) jump(3.1)
   resize()
   pause()
   if (time < 0) $('#hold').textContent = en ? 'Freeze' : '定格'

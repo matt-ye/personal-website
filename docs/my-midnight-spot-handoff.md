@@ -1,6 +1,11 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第十二版 · 車道、立體車流與空橋內低飛
+
+- 開 `/?junction` 按繼續看信義路五段與松智路車流，`/?junction&v11` 同鏡位切回舊道路，`/?flyby` 先走橋內。
+- 重建時核對 [lanes.json 索引](../apps/my-midnight-spot/tools/lanes.md)。執行 `node check-roads.mjs` 驗證兩種車隊規模、示範路口紅燈與循環，`node check-mv.mjs` 驗證橋面、欄杆及橫樑淨空。
+
 ## 第十一版 · 空橋和裙樓
 
 - 本機開 `/?flyby` 看快速穿越，瀏覽器阻擋自動播放時按「繼續」。選「空橋」切到固定構圖。用 `/?bridge&v10` 和 `/?bridge` 比較相同鏡位，附加 `&stats` 看繪製成本。

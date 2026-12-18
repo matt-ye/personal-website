@@ -96,6 +96,24 @@ export function skywalks(scene, data, level, batch, glass, mobile) {
         flat(trim, -w, width, 3.22, 0x404967, start, end)
         for (let j = 0; j < bays; j++) {
           const a = (length * j) / bays
+          if (data.lanes && id === 1339401653) {
+            const endBay = a + length / bays
+            for (const sign of [-1, 1]) {
+              const edge = sign * (w - 0.14)
+              side(trim, edge, 0, 3.22, 0x95a8b5, a, a + 0.13)
+              side(trim, edge, 0.94, 0.07, 0xffdc97, a, endBay)
+              side(trim, edge, 0.05, 0.16, 0x293a53, a, endBay)
+              flat(trim, sign * (w - 0.47), sign * 0.27, 0.018, 0x75656a, a, endBay)
+              flat(trim, sign * (w - 0.52), sign * 0.06, 0.021, 0xffd69c, a, endBay)
+              flat(trim, sign * (w - 0.42), sign * 0.36, 3.14, 0x283854, a, endBay)
+            }
+            flat(trim, -w, width, 3.12, 0x27334e, a, a + 0.14)
+            for (let j = 0; j < 4; j++) {
+              const p = a + (j * length) / bays / 4
+              flat(trim, -w, width, 0.012, 0x87746b, p, p + 0.034)
+            }
+            for (let j = -1; j <= 1; j++) flat(trim, j * 1.14, 0.031, 0.013, 0x87746b, a, endBay)
+          }
           flat(trim, -0.18, 0.36, 3.19, 0xffdea6, a + 0.16, a + length / bays - 0.16)
         }
         for (let j = 0; j < bays; j++)

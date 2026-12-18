@@ -168,6 +168,33 @@ V10 圖片及影片另使用臺北市政府工務局公園處[行道樹及公園
 | 空拍 | 196,087 / 39 | 208,660 / 41 |
 | 街廓 | 247,116 / 51 | 259,077 / 53 |
 
+## V12｜從信義路的停止線飛進空橋
+
+上一版能沿著百貨商圈飛，但從橋上往下看，路面只有一條中線和兩道光。這次選信義路五段與松智路口做近景，先把分向道路、車道線、停止線、行穿線和人行道畫出來。第一輪把車畫成平面色塊，Matt 想看立體車，於是再做一輛有車窗、車輪、頭尾燈的微縮小車，整個車隊共用模型。近景可以看見黃色、藍色和白色車身，遠景保留光軌。
+
+![信義路五段與松智路口，左 V11，右 V12](midnight-gallery/v12-junction.png)
+
+左圖用 `?junction&v11` 關閉 V12 道路層，右圖用 `?junction`，使用相同相機 (23, 14, 24)、目標 (12.3, 0, 17)、3.10 秒與 1440 × 1080 視窗。另有[信義路 2.25 秒](midnight-gallery/v12-avenue.png)與[空拍 7.35 秒](midnight-gallery/v12-air.png)對照。第十一版原始碼另存於下方索引。
+
+### 哪些是圖資，哪些是推估
+
+- [道路研究](../apps/my-midnight-spot/tools/roads-research.md)記錄 Migu 的路寬估算、跨折點虛線、近遠車流分工及參考原始碼。市府計畫道路寬度可能包含行人空間，這版未直接套用。
+- [圖資重建與欄位](../apps/my-midnight-spot/tools/lanes.md)沿用 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 臺灣資料。2,234 段逐點對回舊版中心線，985 段有車道總數，12 段有明示寬度。先取總數或分向數，再用同名、相同單雙向路段的中位數或道路等級補值。無寬度時，每車道暫估 3.25 公尺，巷道 2.65 公尺，另留 0.6 公尺。人行道依左右標記和道路等級簡化。
+- 3,218 個行穿線候選點及 1,063 個號誌點包含整個底圖，實際只畫出距離範圍內、可對上主要道路的點位。斑馬紋、停止線、燈桿及時制為示意。道路範圍內與模型衝突的樹和燈不顯示，原始清冊保留。
+- 車流沿推算車道中心行駛，遵循單行方向。第一輪松智路有車搶在紅燈結束前越線，調整車隊相位後以每秒 60 次檢查一輪 16 秒燈相，並確認 32 秒循環首尾一致。只校準信義路五段與松智路口，其他路段仍可能有號誌與車流不同步、增減車道時跳位的情形。轉彎、排隊停等與跨年交管未模擬。
+
+### 穿越機和手機
+
+開 `?flyby` 後，前八拍在 OSM 1339401653 的有頂步道內向西飛 58 公尺。為了讓低飛有速度感，在欄杆內側加扶手燈、地磚和橫樑。接著沿 A9、A11 和 A8、微風松高飛過，回到 101。這是一段預設航線，自由飛行仍有防撞限制。
+
+手機設定下，立體車限定在地圖原點 225 公尺內，以一次 instancing 繪製，960 個取樣點有 42 至 54 輛。Chrome 390 × 844 視窗測得下表，實機幀率、耗電及發熱未確認。
+
+| 鏡位 | V11 三角形 / 繪製次數 | V12 三角形 / 繪製次數 |
+| --- | ---: | ---: |
+| 路口 | 180,297 / 27 | 185,691 / 32 |
+| 信義路 | 221,779 / 42 | 227,173 / 47 |
+| 空拍 | 208,660 / 41 | 212,604 / 46 |
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -199,6 +226,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V9 | [742e82d](https://github.com/matt-ye/personal-website/tree/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，另附 MV 示範畫格 |
 | V10 | [b40e876](https://github.com/matt-ye/personal-website/tree/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 街廓 29.29 秒，建築開燈 |
 | V11 | [a2175bf](https://github.com/matt-ye/personal-website/tree/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
+| V12 | [f8a4523](https://github.com/matt-ye/personal-website/tree/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 

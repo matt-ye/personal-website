@@ -1,5 +1,7 @@
 # 信義區微縮街景圖資評估與候選清單
 
+V12 已加入 [OSM 道路屬性、行穿線及號誌點](lanes.md)。[市府計畫道路寬度](roads-research.md)仍保留作後續校準。
+
 V11 已加入[人行空橋](skywalk.md)與[百貨裙樓](podiums.md)，其他高架道路仍待評估。
 
 V10 已整合行道樹、路燈、建照套繪及使用執照摘要。下方保留 V9 研究時的排序。當時未用的項目包括公園樹、Overture 建物分部、空橋與高架、道路實寬、森林林型、電塔線纜、照片與街景、衛星配色。保留原有 DTM，沒有引入新的地形圖層。Migu 混合資料包及 GlobalBuildingAtlas 高度暫不納入。另可評估[臺北市都發局三維建物服務](https://udd.gov.taipei/QA/primary-services/urban-measurement)，離線重製及再散布權利未確認。

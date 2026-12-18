@@ -9,7 +9,7 @@ export function random(seed) {
 }
 
 // Collect the static faces into one draw per block and detail tier.
-function batch() {
+export function batch() {
   const pos = [],
     rgb = []
   function face(a, b, c, d, color) {

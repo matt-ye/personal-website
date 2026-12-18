@@ -36,11 +36,37 @@ export function shot(camera, constrain, beat, style) {
     y = 101 + 47 * Math.sin(b * 0.22)
     focus = 62
   } else if (type === 'fly') {
+    // Inside covered way 1339401653, heading west towards 101. Stay between
+    // the two junctions, clear of the tree canopy near the eastern landing.
+    // Mixed mode has three flyby slots per cycle. Alternate the two mall gaps.
+    let pass = phrase % 4
+    if (style === 'mix') {
+      if (phrase % 8 === 1) pass = 0
+      else if (phrase % 8 === 4) pass = phrase % 16 === 4 ? 2 : 1
+      else pass = 3
+    }
+    if (pass === 0) {
+      const u = (b % 8) / 8
+      const x = 98 - 58 * u
+      const t = (x - 33.2) / 87.2
+      const sway = Math.sin(u * 2 * Math.PI)
+      const z = -78.4 + 1.4 * t + 0.53 * sway
+      // The deck interpolates terrain at its endpoints (metres above datum).
+      const y = 6.5 + 0.788 - 0.0795 * t + 1.65 - 0.22 * Math.sin(Math.PI * u)
+      camera.position.set(x / 5 - 6.3, y / 5, z / 5 - 6.4)
+      camera.lookAt(
+        camera.position.x - 2,
+        camera.position.y - 0.06,
+        camera.position.z - 0.032 + 0.22 * Math.cos(u * 2 * Math.PI) + 0.65 * u ** 8,
+      )
+      camera.rotateZ(0.085 * sway)
+      return type
+    }
     // A fixed rail through the mall gap, validated separately against the
     // actual outlines. The free-flight safety field deliberately spans this gap.
-    if (style === 'fly' ? phrase % 3 !== 2 : phrase % 8 !== 6) {
+    if (pass !== 3) {
       const u = (b % 8) / 8
-      const north = style === 'fly' ? phrase % 3 === 1 : phrase % 8 === 4
+      const north = pass === 2
       const x = north ? 262 - 1.8 * u : 245 - 1.6 * u
       const z = north ? -566 + 118 * u : -399 + 142 * u
       const y = 25 - 6 * Math.sin(Math.PI * u) + 7 * u ** 4
@@ -74,7 +100,9 @@ async function detect(blob) {
   const ctx = new OfflineAudioContext(1, 1, 11025)
   const decoded = await ctx.decodeAudioData(await blob.slice(0, 4 * 1024 * 1024).arrayBuffer())
   const pcm = decoded.getChannelData(0).slice(0, 90 * 11025)
-  const worker = new Worker(new URL('./beat-worker.js', import.meta.url), { type: 'module' })
+  const worker = new Worker(new URL('./beat-worker.js', import.meta.url), {
+    type: 'module',
+  })
   try {
     return await new Promise((resolve, reject) => {
       worker.onmessage = (e) => resolve(e.data)
