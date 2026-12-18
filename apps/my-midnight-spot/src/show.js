@@ -3,7 +3,7 @@ import { patterns, travel, fall } from './patterns.js'
 // Each cue owns a seed. Lower particle counts preserve the first rays of every cue.
 export function fireworks(scene, mobile, score) {
   const cues = []
-  function cue(time, tint, count, life, trail, spread, sample, glitter = false) {
+  function cue(time, tint, count, life, trail, spread, sample, glitter = false, sound = 'shell') {
     let seed = 2311 + cues.length
     const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
     const rays = []
@@ -21,7 +21,17 @@ export function fireworks(scene, mobile, score) {
         color: new T.Color(rand() < 0.15 ? 0xfff2db : tint),
       })
     }
-    cues.push({ tint, glitter, time, original: time, count, life: life + spread, trail, rays })
+    cues.push({
+      sound,
+      tint,
+      glitter,
+      time,
+      original: time,
+      count,
+      life: life + spread,
+      trail,
+      rays,
+    })
   }
   score(patterns(cue))
   const steps = mobile ? 3 : 5

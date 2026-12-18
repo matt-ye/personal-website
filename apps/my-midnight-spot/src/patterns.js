@@ -3,7 +3,12 @@ export const travel = (age) => (1 - Math.exp(-1.25 * age)) * 0.8
 export const fall = (age) => 5.1 * age * age
 const turn = Math.PI * 2
 export function patterns(emit) {
-  function jet(time, mount, tint, { willow = false, offset = 0, width = 0.62, count = 14 } = {}) {
+  function jet(
+    time,
+    mount,
+    tint,
+    { willow = false, offset = 0, width = 0.62, count = 14, sound = 'jet' } = {},
+  ) {
     emit(
       time,
       tint,
@@ -17,11 +22,17 @@ export function patterns(emit) {
         return [...mount.at, Math.cos(a) * speed, (willow ? 3 : 14) + r() * 13, Math.sin(a) * speed]
       },
       willow,
+      willow ? 'willow' : sound,
     )
   }
   function fan(time, mount, tint, direction = 1) {
     for (let i = 0; i < 9; i++)
-      jet(time + i * 0.074, mount, tint, { offset: direction * (i - 4) * 0.28, width: 0.09, count: 7 })
+      jet(time + i * 0.074, mount, tint, {
+        offset: direction * (i - 4) * 0.28,
+        width: 0.09,
+        count: 7,
+        sound: 'fan',
+      })
   }
   function rotate(time, levels, palette, interval = 0.09, reverse = false) {
     let step = 0
@@ -60,6 +71,7 @@ export function patterns(emit) {
         ]
       },
       glitter,
+      ring ? 'ring' : glitter ? 'crackle' : 'shell',
     )
   }
   function rings(time, at, palette) {
@@ -78,7 +90,17 @@ export function patterns(emit) {
       const a = (turn * i) / 9
       const v = [32 * Math.cos(a), 7 + 16 * Math.sin(2 * a), 32 * Math.sin(a)]
       const age = 0.69 + 0.04 * (i % 3)
-      emit(time, tint, 6, age + 0.25, 0.58, 0.018, (r) => [...at, ...v.map((s) => s + (r() - 0.5) * 2)])
+      emit(
+        time,
+        tint,
+        6,
+        age + 0.25,
+        0.58,
+        0.018,
+        (r) => [...at, ...v.map((s) => s + (r() - 0.5) * 2)],
+        false,
+        'rise',
+      )
       const origin = at.map((x, j) => x + v[j] * travel(age) - (j === 1 ? fall(age) : 0))
       burst(time + age, origin, i % 3 === 0 ? tint : child, { speed: 11, count: 32, glitter: true })
     }

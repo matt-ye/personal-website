@@ -25,6 +25,32 @@
     section {
       width: 362px;
     }
+    .audio {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #bdc9e2;
+      font-size: 13px;
+      accent-color: #f5cd93;
+      margin: 6px 0;
+    }
+    .audio label {
+      cursor: pointer;
+      padding: 6px 0;
+      color: #f5cd93;
+    }
+    .audio input {
+      margin: 0;
+      vertical-align: middle;
+    }
+    #volume {
+      flex: 1;
+      min-width: 40px;
+      width: 70px;
+    }
+    #delay {
+      font-variant-numeric: tabular-nums;
+    }
     #weather {
       color: #bdc9e2;
       font-size: 14px;
@@ -423,13 +449,28 @@
       </div>
     </figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 07</small>
+      <button id="lang">EN</button><small>XINYI / 08</small>
       <label id="weather" hidden
-        ><input type="checkbox" checked id="clouds" /><span>&#38642;&#38695;</span></label
+        ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
       >
       <h1>私房煙火</h1>
       <p id="hint">拖曳環繞，雙指或滾輪縮放。按「定格」暫停。</p>
       <div id="controls" hidden>
+        <div class="audio">
+          <label
+            ><input type="checkbox" id="sound" />
+            <span>煙火音效</span></label
+          >
+          <input
+            id="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="68"
+            aria-label="Volume / 音量"
+          />
+          <span id="delay"></span>
+        </div>
         <nav id="modes">
           <button id="orbit" aria-pressed="true">環繞取景</button
           ><button id="fly" aria-pressed="false">自由飛行</button>
@@ -504,6 +545,7 @@
     const $ = (s) => document.querySelector(s)
     const en = new URLSearchParams(location.search).has('en')
     if (en) {
+      $('.audio label span').textContent = 'Fireworks audio'
       $('#move span').textContent = 'Move'
       $('#lift span').textContent = 'Lift · Turn'
       document.documentElement.lang = 'en'
