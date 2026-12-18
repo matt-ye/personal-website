@@ -1,6 +1,7 @@
 import { creditPNG } from './credits.js'
 import { flightControls } from './flight.js'
 import { createShuffle } from './playlist.js'
+import { director } from './director.js'
 import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
 import { random, taipei } from './taipei.js'
@@ -31,10 +32,14 @@ export async function start($, en, fallback) {
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
   const chapter = $('#chapter')
   const nextOrder = createShuffle()
+  let order,
+    trafficTime = 0,
+    auto = null,
+    pace = 1
   let mixed = false,
     starts = []
   function arrange() {
-    const order = mixed ? nextOrder() : chapters.map((_, i) => i)
+    order = mixed ? nextOrder() : chapters.map((_, i) => i)
     let cursor = 0
     const offsets = []
     chapter.replaceChildren()
@@ -50,15 +55,27 @@ export async function start($, en, fallback) {
     $('#sequence').textContent = order.map((id) => id + 1).join(' › ')
   }
   arrange()
+  const sectionAt = (t) =>
+    Math.max(
+      0,
+      starts.findLastIndex((start) => start <= t),
+    )
   $('#shuffle').onclick = () => {
+    const slot = sectionAt(time),
+      id = order[slot],
+      offset = time - starts[slot]
+    if (running) fireworksAt.bridge(time)
     mixed = !mixed
     $('#shuffle').setAttribute('aria-pressed', String(mixed))
     arrange()
-    time = running ? 0 : -1
-    previous = performance.now()
-    if (!running) pause()
-    show(time)
-    draw()
+    if (time >= 0 && time < duration) time = starts[order.indexOf(id)] + offset
+    else time = -1
+    if (!running) {
+      fireworksAt.clearBridge()
+      pause()
+      show(time)
+      draw()
+    }
   }
   const loop = $('#loop')
   let repeat = false
@@ -67,31 +84,40 @@ export async function start($, en, fallback) {
     loop.setAttribute('aria-pressed', String(repeat))
     if (repeat && time >= duration) $('#play').click()
   }
+  function jump(to) {
+    if (running) {
+      fireworksAt.bridge(time)
+      time = to
+      previous = performance.now()
+    } else {
+      time = to
+      fireworksAt.clearBridge()
+      trafficTime = Math.max(0, time)
+      pause()
+      show(time)
+      draw()
+    }
+  }
   chapter.onchange = () => {
-    time = Number(chapter.value)
-    show(time)
-    draw()
+    jump(Number(chapter.value))
     if (!running) play()
-    else previous = performance.now()
   }
   const slider = $('#seek')
   slider.max = duration
-  function show(t) {
-    update(t, fireworksAt(t), duration)
-    const section = Math.max(
-      0,
-      starts.findLastIndex((start) => start <= t),
-    )
+  function show(t, dt = 0) {
+    update(trafficTime, fireworksAt(t, dt), duration)
+    const section = sectionAt(t)
+    if (auto && dt > 0) {
+      const length = (starts[section + 1] ?? duration) - starts[section]
+      auto(order[section], (t - starts[section]) / length, dt, pace)
+    }
     if (chapter.selectedIndex !== section) chapter.selectedIndex = section
     slider.value = Math.max(0, t)
     $('#stamp').textContent = Math.max(0, t).toFixed(1) + ' / ' + duration + ' s'
   }
   slider.oninput = () => {
-    time = Number(slider.value)
     $('#play').textContent = en ? 'Replay' : '重播'
-    pause()
-    show(time)
-    draw()
+    jump(Number(slider.value))
   }
   const debug = location.search.includes('stats')
   $('output').hidden = !debug
@@ -134,17 +160,65 @@ export async function start($, en, fallback) {
     if (frame == null) frame = requestAnimationFrame(tick)
   }
   const flight = flightControls({ $, en, camera, orbit, canvas, data, grid, wake, scene })
+  const orbitHint = $('#hint').textContent
+  const saved = camera.clone()
+  function mode(id) {
+    if (id === 'auto') {
+      if (auto) return
+      const start = camera.clone()
+      flight.toggle(false)
+      saved.copy(camera)
+      camera.copy(start)
+      orbit.enabled = false
+      auto = director(camera, flight.constrain)
+      $('#views').hidden = true
+      $('#hint').textContent = en
+        ? 'Camera follows the fireworks. Choose an orbit speed.'
+        : '鏡頭跟隨煙火調整高度與遠近。下方可調環繞速度。'
+      if (!running) {
+        if (time < 0 || time >= duration) time = 0
+        play()
+      }
+    } else {
+      const current = auto && camera.clone()
+      if (auto) {
+        auto = null
+        camera.copy(saved)
+        orbit.enabled = true
+        $('#views').hidden = false
+        $('#hint').textContent = orbitHint
+      }
+      flight.toggle(id === 'fly')
+      if (current && id === 'fly') {
+        camera.copy(current)
+        flight.takeOver()
+      }
+    }
+    $('#pace').hidden = !auto
+    for (const name of ['orbit', 'fly', 'auto'])
+      $('#' + name).setAttribute('aria-pressed', String(id === name))
+    wake()
+  }
+  for (const id of ['orbit', 'fly', 'auto']) $('#' + id).onclick = () => mode(id)
+  const speeds = $('#pace').querySelectorAll('button')
+  for (const button of speeds)
+    button.onclick = () => {
+      pace = Number(button.dataset.speed)
+      for (const opt of speeds) opt.setAttribute('aria-pressed', String(opt === button))
+    }
   function tick(now) {
     frame = null
     if (mobile && now - lastMove < 30) return wake()
-    const moving = flight.step(Math.min(0.065, (now - lastMove) / 1000))
+    const delta = Math.max(0, Math.min(0.1, (now - lastMove) / 1000))
+    const moving = flight.step(Math.min(0.065, delta))
     lastMove = now
     if (running) {
       const elapsed = time + Math.max(0, now - previous) / 1000
       if (mixed && repeat && elapsed >= duration) arrange()
       time = repeat ? elapsed % duration : Math.min(duration, elapsed)
       previous = now
-      show(time)
+      trafficTime = (trafficTime + delta) % duration
+      show(time, delta)
       if (time >= duration) pause()
     }
     draw()
@@ -164,7 +238,11 @@ export async function start($, en, fallback) {
     wake()
   }
   $('#play').onclick = () => {
-    pause()
+    if (running) fireworksAt.bridge(time)
+    else {
+      trafficTime = 0
+      fireworksAt.clearBridge()
+    }
     if (mixed && time >= 0) arrange()
     time = 0
     show(time)
@@ -224,4 +302,9 @@ export async function start($, en, fallback) {
   $('#hold').textContent = en ? 'Freeze' : '定格'
   $('#fallback').hidden = true
   $('#controls').hidden = false
+  if (new URLSearchParams(location.search).has('cinema')) {
+    $('#shuffle').click()
+    $('#loop').click()
+    mode('auto')
+  }
 }
