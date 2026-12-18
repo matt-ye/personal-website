@@ -386,6 +386,21 @@
         width: min(48svh, 40vw);
       }
     }
+    #pace button {
+      font-size: 14px;
+      padding: 8px 4px;
+    }
+    #pace [aria-pressed='true'] {
+      color: #ffda9f;
+      border-color: #ffda9f;
+      background: #302936;
+    }
+    @media (max-width: 720px) {
+      #pace button {
+        padding: 6px;
+        font-size: 13px;
+      }
+    }
   </style>
   <main>
     <figure>
@@ -397,13 +412,19 @@
       </div>
     </figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 05</small>
+      <button id="lang">EN</button><small>XINYI / 06</small>
       <h1>私房煙火</h1>
-      <p id="hint">拖曳環繞，雙指或滾輪縮放。拉動時間軸定格。</p>
+      <p id="hint">拖曳環繞，雙指或滾輪縮放。按「定格」暫停。</p>
       <div id="controls" hidden>
         <nav id="modes">
           <button id="orbit" aria-pressed="true">環繞取景</button
           ><button id="fly" aria-pressed="false">自由飛行</button>
+          <button id="auto" aria-pressed="false">自動運鏡</button>
+        </nav>
+        <nav id="pace" hidden aria-label="環繞速度 · Camera speed">
+          <button data-speed=".6" aria-pressed="false">慢速</button>
+          <button data-speed="1" aria-pressed="true">標準</button>
+          <button data-speed="1.4" aria-pressed="false">快速</button>
         </nav>
         <nav id="pilot" hidden>
           <button id="aim">看向 101</button><button id="lock" aria-pressed="false">鎖定 101</button
@@ -473,9 +494,13 @@
       const labels = [
         '中文',
         'Midnight Spot',
-        'Drag to orbit. Pinch to zoom. Scrub to freeze.',
+        'Drag to orbit. Pinch to zoom. Tap Freeze to pause.',
         'Orbit',
         'Free flight',
+        'Auto camera',
+        'Slow',
+        'Normal',
+        'Fast',
         'Face 101',
         'Lock 101',
         'Return',

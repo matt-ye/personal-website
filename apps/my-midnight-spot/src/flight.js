@@ -175,8 +175,6 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     lock(false)
     wake()
   }
-  $('#fly').onclick = () => toggle(true)
-  $('#orbit').onclick = () => toggle(false)
   $('#lock').onclick = () => {
     lock(!locked)
     wake()
@@ -212,6 +210,15 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     return Boolean(dx || forward || up || turn || tilt)
   }
   return {
+    toggle,
+    constrain(position) {
+      constrain ??= flightBounds(data, grid)
+      constrain(position)
+    },
+    takeOver() {
+      angles()
+      readout()
+    },
     step,
     stop,
     dispose() {

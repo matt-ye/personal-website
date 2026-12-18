@@ -79,22 +79,50 @@ export function fireworks(scene, mobile, score) {
   const streak = layer(false),
     head = layer(true)
   let fadeAt = Infinity
-  function render(time) {
+  let outgoing = [],
+    ageOfCut = 0
+  function render(time, seconds = 0) {
+    ageOfCut += seconds
+    if (ageOfCut >= 0.36) outgoing.length = 0
+    const blend = outgoing.length ? ageOfCut / 0.36 : 1
     const gain = Math.max(0, Math.min(1, (fadeAt - time) / 0.42))
+    // Split the existing particle budget across both sides of a dissolve.
+    // Thin rays evenly, instead of dropping the end of the outgoing pattern.
+    let candidates = 0
+    if (outgoing.length) {
+      for (const cue of cues)
+        if (time >= cue.time && time <= cue.time + cue.life) candidates += cue.rays.length
+      for (const cue of outgoing) candidates += cue.rays.length
+    }
+    const thinning = candidates > cap
+    let carry = 0
     let n = 0,
       m = 0,
       light = 0
-    for (const cue of cues) {
-      const dt = time - cue.time
-      if (dt < 0 || dt > cue.life || !gain) continue
-      light += Math.min(0.8, cue.count / 200) * Math.min(1, dt * 18) * Math.exp(-3.4 * dt)
+    for (let i = 0; i < cues.length + outgoing.length; i++) {
+      const old = i >= cues.length
+      if (i === cues.length) carry = 0
+      const cue = old ? outgoing[i - cues.length] : cues[i]
+      const dt = old ? cue.elapsed + ageOfCut : time - cue.time
+      const intensity = old ? 1 - blend : gain * blend
+      if (dt < 0 || dt > cue.life || !intensity) continue
+      light += intensity * Math.min(0.8, cue.count / 200) * Math.min(1, dt * 18) * Math.exp(-3.4 * dt)
       for (const ray of cue.rays) {
         const age = dt - ray.delay
-        if (age < 0 || age >= ray.life) continue
+        if (age < 0 || age >= ray.life || (old && ray.delay > cue.elapsed)) continue
+        if (thinning) {
+          carry += old ? 1 - blend : blend
+          if (carry < 1) continue
+          carry--
+        }
+        if (m >= cap) break
         const sparkle = cue.glitter
           ? 0.08 + 2.6 * (0.5 + 0.5 * Math.sin(age * (10 + ray.life * 2) + ray.vx * 29)) ** 4
           : 1
-        const power = gain * sparkle * (1 - age / ray.life) ** (cue.glitter ? 0.82 : 1.3)
+        const power =
+          (thinning ? Math.sqrt(intensity) : intensity) *
+          sparkle *
+          (1 - age / ray.life) ** (cue.glitter ? 0.82 : 1.3)
         const { r, g, b } = ray.color
         for (let j = 0; j <= steps; j++) {
           const a = Math.max(0, age - (j * cue.trail) / steps)
@@ -116,7 +144,20 @@ export function fireworks(scene, mobile, score) {
     }
     streak.finish(n)
     head.finish(m)
-    return gain * Math.min(1, light)
+    return Math.min(1, light)
+  }
+  // Reuse existing rays and buffer space. During fast scrubs keep just one tail.
+  render.clearBridge = () => {
+    outgoing.length = 0
+  }
+  render.bridge = (time) => {
+    if (outgoing.length && ageOfCut < 0.18) return
+    outgoing.length = 0
+    ageOfCut = 0
+    for (const cue of cues) {
+      const elapsed = time - cue.time
+      if (elapsed >= 0 && elapsed < cue.life) outgoing.push({ ...cue, elapsed })
+    }
   }
   // Shift launch times, not the simulation clock. Sparks keep falling across cuts.
   render.arrange = (chapters, offsets, end) => {
