@@ -195,6 +195,43 @@ V10 圖片及影片另使用臺北市政府工務局公園處[行道樹及公園
 | 信義路 | 221,779 / 42 | 227,173 / 47 |
 | 空拍 | 208,660 / 41 | 212,604 / 46 |
 
+## V13｜把相機放到三道脊旁邊
+
+Matt 在上一版看到四角只剩一條脊，想看更清楚的側牆和塔頂。第一次找到的 CTBUH 網址已經失效，改以國震中心收錄的永峻工程簡報第 8 頁和多角度照片交叉檢查。沿著上層平面圖的外緣走，每個角有兩次內凹，形成三道凸脊。[結構圖、照片、夜景空拍與取捨](../apps/my-midnight-spot/tools/tower.md)另記。
+
+![左 V12，右 V13，斜看兩面玻璃之間的三道脊](midnight-gallery/v13-corner.png)
+
+### 白天先看形，晚上再看光
+
+獨立的 `tower.html` 和城市共用同一座塔。五個鏡位可檢查全塔、圓章、三脊、如意與塔冠。按右上角的版本鍵保留相機位置，切換兩代模型，還能自動環繞、調整觀看高度與下載無介面照片。白天比較時，V12 沿用舊色並關閉發光層，V13 有日光材質。展示圖為同一 1200 × 920 畫面等量裁切。
+
+- [如意與竹節收邊](midnight-gallery/v13-detail.png)用雙捲、細柄和圓墜重畫。玻璃窗框起初在梯形牆的對角線折彎，改以當地牆寬計算窗格，八層窗能連續貼合外擴面。
+- [塔冠](midnight-gallery/v13-crown.png)分成外張的小竹節、挑簷、百葉、圓盤、方柱、環台及球帽。肩部補支架與設備架。尺寸、窗格數與設備配置仍為近似。
+- [夜間塔身 14.85 秒](midnight-gallery/v13-closeup.png)、[空拍 7.35 秒](midnight-gallery/v13-air.png)、[街廓 29.29 秒](midnight-gallery/v13-street.png)都以相同城市相機與時間比對。煙火照亮折角時依各面法向、視線和亮度估算反光。
+
+### 停在紅燈前的車隊
+
+![信義路五段與松智路，7.50 秒，左 V12，右 V13](midnight-gallery/v13-junction.png)
+
+參考 [Migu 的煞停與循環做法](../apps/my-midnight-spot/tools/roads-research.md)，沿用 [V12 的 OSM 圖資](../apps/my-midnight-spot/tools/lanes.md)，為信義松智、松壽松智、松壽市府、信義莊敬四個路口及松智路上行穿線設定不同燈相。車輛依預排時刻減速，跟著前車保持間隔，亮煞車燈，綠燈後依序出發。右轉車閃方向燈，沿曲線駛入下一條車道。各點的進出路線分別安排，沒有模擬全區連續導航、臨時阻塞或左轉。轉向許可和真實燈時未確認。
+
+以 32 秒為一輪，桌機 120 車次，手機 86 車次，保留 14 次右轉。原先按距離挑 64 輛，車輛在畫面上突然消失，最後改為預先減少整趟車次。每秒取樣 60 次，手機同時有 46 至 61 輛立體車，桌機 66 至 86 輛。測試覆蓋綠燈越線、起步、間距、跳時、循環。
+
+### 從空橋看塔
+
+橋內雨遮擋住高樓，保留前八拍的橋內低飛，接著切到威秀跨松壽路和 A8 往 A9 的空橋上方。兩段南飛時都先交代前景的橋，再仰拍塔冠，最後掠過塔頂。原百貨穿越段落留在後續循環。驗收檢查雨遮淨空及直式畫面中的塔身、塔冠位置。
+
+### 手機視窗測試
+
+Chrome 390 × 844，固定鏡位和時間，比較三角形與繪製次數。實機 FPS、發熱與耗電未確認。
+
+| 取景 | V12 | V13 |
+| --- | ---: | ---: |
+| 路口 | 185,587 / 32 | 177,995 / 32 |
+| 塔身 | 243,495 / 53 | 251,311 / 55 |
+| 空拍 | 212,604 / 46 | 221,342 / 48 |
+| 街廓 | 263,671 / 58 | 271,099 / 60 |
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -227,6 +264,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V10 | [b40e876](https://github.com/matt-ye/personal-website/tree/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 街廓 29.29 秒，建築開燈 |
 | V11 | [a2175bf](https://github.com/matt-ye/personal-website/tree/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 | V12 | [f8a4523](https://github.com/matt-ye/personal-website/tree/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
+| V13 | [73780f5](https://github.com/matt-ye/personal-website/tree/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方七組對照 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 

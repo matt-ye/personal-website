@@ -1,6 +1,11 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第十三版 · 展示模式、車隊與空橋追塔
+
+- 開 `/tower.html?view=2` 看三脊，`?view=4` 看塔冠，加入 `&night`、`&show` 或 `&spin`。按版本鍵比對。城市用 `/?junction` 選路口，加 `&v12` 比較舊模型與車流。7.5 秒看排隊，8 至 11 秒看起步，18 至 20 秒看右轉。開 `/?flyby` 看前三段空橋鏡頭。
+- 跑 `node check-tower.mjs`、`node check-traffic13.mjs`、`node check-mv.mjs` 與 `exhibit-smoke.cjs`（Playwright CLI）。修改路線時注意保留完整車次和端點漸入，避免循環或手機車數限制引起跳車。
+
 ## 第十二版 · 車道、立體車流與空橋內低飛
 
 - 開 `/?junction` 按繼續看信義路五段與松智路車流，`/?junction&v11` 同鏡位切回舊道路，`/?flyby` 先走橋內。

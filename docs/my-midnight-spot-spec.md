@@ -1,7 +1,11 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第十二版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-18 · Astra 第十三版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+
+## 第十三版現場操作
+
+「101 建築展示」可逐面檢查三脊、窗格和塔冠。城市「路口」可選五個取景位置，MV 快速穿越加入兩段空橋追塔。[同角度比較](midnight-gallery/v13-corner.png)及[結構圖與照片依據](../apps/my-midnight-spot/tools/tower.md)。
 
 ## 第十二版現場操作
 
