@@ -36,6 +36,18 @@ export function shot(camera, constrain, beat, style) {
     y = 101 + 47 * Math.sin(b * 0.22)
     focus = 62
   } else if (type === 'fly') {
+    // A fixed rail through the mall gap, validated separately against the
+    // actual outlines. The free-flight safety field deliberately spans this gap.
+    if (style === 'fly' ? phrase % 3 !== 2 : phrase % 8 !== 6) {
+      const u = (b % 8) / 8
+      const north = style === 'fly' ? phrase % 3 === 1 : phrase % 8 === 4
+      const x = north ? 262 - 1.8 * u : 245 - 1.6 * u
+      const z = north ? -566 + 118 * u : -399 + 142 * u
+      const y = 25 - 6 * Math.sin(Math.PI * u) + 7 * u ** 4
+      camera.position.set(x / 5 - 6.3, y / 5, z / 5 - 6.4)
+      camera.lookAt(north ? 45.8 : 42.55, 1.95 + u ** 4 * 5, (z + 44) / 5 - 6.4)
+      return type
+    }
     // Fly past the tower on a tangent, keeping the crown in the frame.
     const u = (b % 8) / 8
     const x = (u - 0.5) * 365

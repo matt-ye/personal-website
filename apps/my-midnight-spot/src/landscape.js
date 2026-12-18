@@ -93,7 +93,7 @@ export function landscape(scene, data, level, batch, rand, mobile) {
     colors.push(shade, shade, shade)
   }
   crown.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-  lighting(scene, data.lamps, level, batch, mobile)
+  lighting(scene, data.lamps, level, batch, mobile, !!data.skywalk)
   const street = spaced(data.trees, mobile ? 1150 : 3150, mobile ? 16 : 9)
   const capacity = street.length + (mobile ? 650 : 1450)
   const trees = new T.InstancedMesh(
@@ -160,7 +160,10 @@ export function landscape(scene, data, level, batch, rand, mobile) {
   }
   for (const [x, z, h, r] of street) {
     blocked.add(cell(x, z))
-    plant(x, z, r / 5, true, h)
+    // Trim the illustrated canopy around the elevated pedestrian corridor.
+    const arcade = data.skywalk && x > 229 && x < 278 && z < -218 && z > -552
+    if (arcade && (Math.abs(z + 344.5) < 11 || Math.abs(z + 524) < 7)) continue
+    plant(x, z, arcade ? Math.min(r, 2.15) / 5 : r / 5, true, arcade ? Math.min(h, 9) : h)
   }
   // Scatter groups on the elevated southeastern slope. Positions are art direction,
   // not a survey of individual trees. Use the actual elevation field for every crown.

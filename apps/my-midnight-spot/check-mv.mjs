@@ -1,3 +1,4 @@
+import { addRetail } from './src/skywalk.js'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import { readFileSync } from 'node:fs'
@@ -7,13 +8,43 @@ import { fireworks } from './src/show.js'
 import { taipeiScore } from './src/taipei-score.js'
 
 const data = (name) => JSON.parse(readFileSync('src/' + name + '.json'))
-const constrain = flightBounds(data('xinyi'), data('terrain'))
+const city = data('xinyi')
+for (const [id, h] of data('heights10')) city.buildings[id][0] = h
+addRetail(city, data('podiums'), data('skywalk'))
+const constrain = flightBounds(city, data('terrain'))
+const near = city.buildings.filter(([h, , ring]) =>
+  ring.some(([x, z]) => x > 140 && x < 350 && z < -190 && z > -660),
+)
+function clearRail(p) {
+  const x = (p.x + 6.3) * 5,
+    z = (p.z + 6.4) * 5,
+    y = p.y * 5
+  assert(y > 18 && y < 34)
+  for (const [height, , ring] of near) {
+    if (height + 2 < y) continue
+    let inside = false
+    for (let k = 0; k < ring.length; k++) {
+      const [a, b] = ring[k],
+        [c, d] = ring[(k + 1) % ring.length]
+      if (b > z !== d > z && x < ((c - a) * (z - b)) / (d - b) + a) inside = !inside
+      const u = Math.max(
+        0,
+        Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2 || 1)),
+      )
+      assert(Math.hypot(x - a - u * (c - a), z - b - u * (d - b)) > 1.8)
+    }
+    assert(!inside)
+  }
+}
+
 const camera = new T.PerspectiveCamera()
 const kinds = new Set()
 for (let i = 0; i < 64 * 30; i++) {
-  kinds.add(shot(camera, constrain, i / 30, 'mix'))
+  const type = shot(camera, constrain, i / 30, 'mix')
+  kinds.add(type)
   assert(camera.position.toArray().every(Number.isFinite))
-  assert(camera.position.distanceTo(constrain(camera.position.clone())) < 1e-6)
+  if (type === 'fly' && camera.position.y < 8) clearRail(camera.position)
+  else assert(camera.position.distanceTo(constrain(camera.position.clone())) < 1e-6)
 }
 assert.equal(kinds.size, 3)
 for (const mobile of [true, false]) {
