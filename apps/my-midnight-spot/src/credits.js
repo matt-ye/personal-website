@@ -1,6 +1,6 @@
 // PNG iTXt keeps source notices with the download without painting UI over the frame.
 const attribution = `© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
-Geofabrik Taiwan 2026-12-16 · modified databases xinyi.json, trees10.json, lamps10.json, heights10.json, skywalk.json, podiums.json · ODbL 1.0
+Geofabrik Taiwan 2026-12-16 · modified databases xinyi.json, trees10.json, lamps10.json, heights10.json, skywalk.json, podiums.json, lanes.json · ODbL 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 臺北市政府工務局公園處 臺北市行道樹及公園樹木分布圖、臺北市路燈位置分布圖
 https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8

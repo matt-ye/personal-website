@@ -182,5 +182,5 @@ export function landscape(scene, data, level, batch, rand, mobile) {
   trees.count = count
   scene.add(trees)
   scene.add(trunks.mesh())
-  return traffic(scene, data, level, rand, mobile)
+  if (!data.lanes) return traffic(scene, data, level, rand, mobile)
 }

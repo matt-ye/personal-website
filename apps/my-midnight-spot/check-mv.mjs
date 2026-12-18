@@ -15,10 +15,40 @@ const constrain = flightBounds(city, data('terrain'))
 const near = city.buildings.filter(([h, , ring]) =>
   ring.some(([x, z]) => x > 140 && x < 350 && z < -190 && z > -660),
 )
+const span = city.skywalk.find(({ id }) => id === 1339401653)
+assert(span.covered)
+const [[ax, az], [bx, bz]] = span.path.slice(1, 3)
+const { n, step, heights } = data('terrain')
+function ground(x, z) {
+  const m = (n - 1) / 2
+  const u = x / step + m,
+    v = z / step + m
+  const i = Math.floor(u),
+    j = Math.floor(v),
+    k = i + j * n
+  const a = u - i,
+    b = v - j
+  return (
+    heights[k] * (1 - Math.max(a, b)) +
+    heights[k + n + 1] * Math.min(a, b) +
+    heights[k + (a > b ? 1 : n)] * Math.abs(a - b) -
+    heights[m * n + m]
+  )
+}
+const west = ground(ax, az),
+  east = ground(bx, bz)
 function clearRail(p) {
   const x = (p.x + 6.3) * 5,
     z = (p.z + 6.4) * 5,
     y = p.y * 5
+  if (y < 12) {
+    const t = (x - ax) / (bx - ax)
+    const deck = span.height + west + (east - west) * t
+    assert(x > ax + 6 && x < bx - 20)
+    assert(Math.abs(z - az - (bz - az) * t) < span.width / 2 - 1.8)
+    assert(y - deck > 1.35 && deck + 3.12 - y > 1.35)
+    return
+  }
   assert(y > 18 && y < 34)
   for (const [height, , ring] of near) {
     if (height + 2 < y) continue
@@ -38,6 +68,11 @@ function clearRail(p) {
 }
 
 const camera = new T.PerspectiveCamera()
+for (let i = 0; i < 32 * 60; i++) {
+  shot(camera, constrain, i / 60, 'fly')
+  if (i < 8 * 60) assert(camera.position.y * 5 < 12)
+  if (i < 24 * 60) clearRail(camera.position)
+}
 const kinds = new Set()
 for (let i = 0; i < 64 * 30; i++) {
   const type = shot(camera, constrain, i / 30, 'mix')
