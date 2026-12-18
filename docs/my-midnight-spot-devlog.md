@@ -1,0 +1,141 @@
+# 私房煙火開發誌｜從一張 101 跨年照，到會自己取景的微縮台北
+
+2026-12-18 · My Midnight Spot · 台北信義試片
+
+如果跨年當晚不用卡位，能把鏡頭停在任何一扇窗外，會想從哪裡拍 101？一開始我們想做一個能帶到開發者聚會的小作品。選台北、找角度、在煙火最好看時按下快門，帶走一張直式照片。做著做著，連「如果我不碰螢幕，這座城市還能演多久」也變成了設計問題。
+
+這篇按討論順序整理需求、試作結果與限制，對話為意譯。程式與圖檔以 Git 快照核對。測試數值出自各版[交接紀錄](./my-midnight-spot-handoff.md)，不同版本的場景與取景條件各異。
+
+## 最初的兩個取捨
+
+先讓一張照片成立，再擴充觀賞模式。早期[提案](https://github.com/matt-ye/personal-website/commit/4553942)和[照片優先的決定](https://github.com/matt-ye/personal-website/commit/652f9d1)把第一個交付物收斂到可定格、可構圖、可下載的照片。試片在個人網站 repo 的獨立目錄開發，建置時把 Three.js 和授權文件一起帶上。
+
+第二個問題是手機得畫多少東西。討論一開始就提到，眼前的樹可以多幾個面，遠山上的樹只需要輪廓。我們先把這個想法放到建築窗格與屋頂，讓鏡頭移動時能量出差異。後來加樹、粒子、雲和煙，每次都回來問哪一層細節最值得留。
+
+## V1｜用一個虛構的街區，先試快門
+
+第一版有山邊、街廓、空拍三個取景起點，能繞塔、縮放、定格、拍照。從空中看，101 周圍還是為試構圖生成的城市。這一版最有用的對照是同一個鏡位把遠處窗格和屋頂設備關掉，看有多少三角形可以省。
+
+桌面 Chrome 1280 × 720、空拍、未施放煙火時，三角形從 121,256 降至 95,844，繪製呼叫由 43 降至 30。兩邊都保留視野外裁切。遠處細節仍占記憶體，拉近時切回的距離也刻意錯開，避免在臨界點晃動時一直閃。
+
+## V2｜從象山的方向認出信義區
+
+第二輪決定保留微縮風格、延後自由飛行，先把街道與山放對位置。以 101 為中心，街廓裁 4.8 × 4.8 公里，地形留 6 × 6 公里。兩套資料對齊到同一個投影基準，每個場景單位代表 5 公尺。「望象山」的鏡頭在西北方，朝東南拍塔和山。
+
+資料有 2,234 條道路折線、13,930 個建物輪廓。只有 935 個輪廓帶可解析高度，4,398 個按樓層推估，另 8,597 個先給 12 公尺。微縮風格容得下這些簡化，寫文章時仍應把估算的樓高和有來源的街廓分清楚。地形原始網格間距 20 公尺，試片以 40 公尺取樣。詳見[街廓處理](../apps/my-midnight-spot/tools/xinyi.md)與[地形校驗](../apps/my-midnight-spot/tools/terrain.md)。
+
+## V3｜把 101 拉近看，才發現窗框和節間比金邊重要
+
+大家喜歡遠景，近看的塔卻太像玩具。討論提到 Alex Honnold 攀登 101 的近景。我們從公開預告和報導辨認深青玻璃、外挑平台、兩道細邊中間的暗槽，依八個外傾單元做窗列。平台還有第二個用途，剛好可以當煙火逐層發射的起點。[塔身觀察筆記](../apps/my-midnight-spot/tools/tower.md)列了看過的片段和仍靠美術判斷的尺寸。
+
+南山廣場、世貿一館、君悅與國貿大樓補上各自的輪廓或窗列，山坡和路邊開始長樹，道路出現紅白光軌。20 秒演出讓附近樓面跟著煙火變亮。此時先延後雲霧，因為想保住遠景，也想把手機的預算花在更明顯的變化上。精簡版樹冠上限從桌機的 2,400 降到 1,050，預覽寬度最高 540 像素，拍照仍重畫成 1080 × 1920。
+
+## V4｜一場煙火秀，能不能搬到別棟樓？
+
+回看跨年長片時，最值得記下的是兩波煙火交接的瞬間。2024 年影片約一分鐘處，上層的金色碎光還在往下落，下方的金白斜束已經冒出來。這個觀察促成一個很實用的分工，煙火知道怎麼飛，建築提供發射位置，演出表決定什麼時候點火。[2024、2025 長片觀察](../apps/my-midnight-spot/tools/years.md)保留了時間碼和辨識限制，演出為原創編排。
+
+[效果模組](../apps/my-midnight-spot/src/patterns.js)提供定點噴射、旋轉、整層齊放、扇面、環形及二次綻放等動作。[台北演出表](../apps/my-midnight-spot/src/taipei-score.js)把它們編成九段，串起 32 秒。二次綻放先算母彈飛到哪裡，子彈再從那個位置開花。塔冠與天線也在這輪收細，車流配合演出循環。
+
+| 秒數 | 段落 | 建議觀察 |
+|---:|---|---|
+| 0 | 層層點亮 | 八層平台的間隔 |
+| 2.8 | 冰藍螺旋 | 發射位置如何繞塔上升 |
+| 6 | 扇面掃射 | 相鄰層的掃射方向 |
+| 9 | 二次綻放 | 第一波末端接出第二波 |
+| 12.5 | 雙向星環 | 不同傾角的環 |
+| 16 | 銀河閃爍 | 塔身兩側的明暗節奏 |
+| 20 | 黃金流蘇 | 下墜的長尾 |
+| 24 | 交錯花束 | 煙火在塔的前後交替 |
+| 27 | 金色終章 | 多種效果重疊後收尾 |
+
+## V5｜自己飛，也讓演出每輪都不同
+
+環繞模式留著，另加自由飛行。桌機和手機都能平移、升降、轉向、調俯仰，還能先停住煙火再移動鏡頭。飛行範圍以模型比例計算，水平距塔最多 1,800 公尺，高度上限 1,150 公尺。地形和樓高形成保守的最低飛行高度，窄巷裡可能提早抬升。
+
+另一個提議是把九段用拉丁方洗牌。每輪九段各一次，每組九輪各段都在每一個位置出現一次，連續播放跨輪也不會立即重複。這裡有個容易寫錯的細節，位置均衡不等於所有前後配對都唯一。組內 72 次段間轉場涵蓋 63 種有向配對。手動跳段自然也可能讓同一段再出現。[排列邏輯](../apps/my-midnight-spot/src/playlist.js)與[驗證程式](../apps/my-midnight-spot/check-playlist.mjs)都留在 repo。
+
+## V6｜交給鏡頭飛，還要隨時能接手
+
+如果想把試片放在聚會現場循環播放，觀眾不必一直當飛手。這次讓[自動運鏡](../apps/my-midnight-spot/src/director.js)依煙火類型改變半徑、高度、注視點和角速度。螺旋向上、星環俯拍、終章退遠。洗牌後用原段落身分找運鏡，換序也能跟上。
+
+另一個要求是播放中切段、拖曳或洗牌，畫面要繼續走。車流與鏡頭保留自己的進度，上一段的火星最多多留 0.36 秒，新舊共用原有粒子額度。這也改變了快門的操作習慣。想找精確畫格，先按定格再拖曳。想看連播，開本機的 `/?cinema` 入口。
+
+## V7｜讓上一波煙火留在空氣裡
+
+把第三版暫緩的天空補回來時，有個條件一直沒變，山稜和遠方街道要看得清楚。地平線加暖霞，遠景霧密度由 0.00155 降到 0.00135。兩層流雲與殘煙共用一張 256 × 256 的單通道雜訊貼圖。煙從發射位置冒出來，往上飄、擴散，下一波閃光會把附近舊煙染成新的顏色。
+
+最直觀的測試是「望象山」定格在 14.85 秒，切換雲霧。Chrome 390 × 844 模擬中，同一畫格從 40 次繪製呼叫增加到 41 次，增加 64 個三角形。手機最多同時畫 32 片煙，桌機 80 片，滿載時優先保留新煙。透明層重疊仍會消耗像素處理能力，手機實機長時間的溫度、耗電和幀率未確認。[雲霧參考與取捨](../apps/my-midnight-spot/tools/atmosphere.md)
+
+## V8｜煙火已經亮了，聲音還在路上
+
+做完殘煙後，下一個問題是站在象山和貼近塔身的人，應該聽見同一個瞬間嗎？我們給鏡頭一雙耳朵。每次發射都留下時間與位置。空拍機繼續飛，聲波也繼續往外傳。每一幀都用當下鏡頭的位置檢查它是否已經抵達。鏡頭往塔靠，可能提早撞上前一發的聲波。
+
+我們找到 [hendmik 的街區實錄](https://freesound.org/people/hendmik/sounds/197316/)及 [Rudmer_Rotteveel 的遠近煙火](https://freesound.org/people/Rudmer_Rotteveel/sounds/334041/)。兩頁都標示 CC0。後者作者提到部分段落混有音樂和談話。長錄音自帶場地、回音和施放節奏，要跟九段重新洗牌的煙火對齊，還要切成單發並排除背景干擾。這版沒把錄音包進網站，改用 [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode) 在裝置上合成短音，重複使用同一批取樣。
+
+| 視覺動作 | 聲音設計 |
+|---|---|
+| 沿平台點亮、螺旋 | 逐層短噴，帶下降的哨音 |
+| 扇面掃射 | 密集、短促的氣流 |
+| 二次綻放 | 母彈升調，子彈接細碎爆響 |
+| 空中大花、雙向環 | 低沉的主爆與較亮的環狀脆響 |
+| 閃爍、流蘇 | 前者爆開後劈啪作響，後者用較長的沙沙聲收尾 |
+
+聲速採每秒 343 公尺作為模擬常數。每 5 公尺為一個場景單位，距離用三維直線計算。越遠音量越小，高頻也越少。介面用塔身中段估計等待時間，實際每一發依發射點計算。同時同類的齊射合併到中心，437 個視覺事件縮成 176 個聲音事件。七份單聲道樣本共 841,924 位元組。手機以十個聲部為上限。沒有模擬逐棟建築反射或遮蔽。
+
+試聽時選「塔身」，打開「煙火音效」再播放，然後換「空拍」重播。Chrome 手機尺寸測試中，第一次啟動音源約為按下播放後 1.19 秒與 4.00 秒。量測點是瀏覽器開始播放音源，喇叭、耳機和藍牙的額外延遲未確認。
+
+討論又從現場感走向剪輯。假如配上〈打上花火〉，能不能在副歌換成穿越鏡頭？[Issue #375](https://github.com/matt-ye/personal-website/issues/375) 把這個想法拆成本機選曲、節拍標記、環景與快速穿越、最後才做影片匯出。曲目使用授權未確認，本版沒有內附歌曲。[配樂與 API 研究](../apps/my-midnight-spot/tools/music-mv.md)
+
+## 版本與影像索引
+
+### 八版對照圖
+
+V1、V2 為當版空拍原圖的縮圖，V3 至 V8 由各版示範影片擷取。V8 以 V7 的固定運鏡畫面配上第八版的離線音效混音，片尾多留三秒。這組圖特別挑出不同階段的視角，和下表的靜態備用照分開保存。點圖可以開啟個別檔案。
+
+| V1 微縮試景 | V2 真實街廓 | V3 塔身與夜景 | V4 煙火編排 |
+|---|---|---|---|
+| [![V1](midnight-gallery/v1.png)](midnight-gallery/v1.png) | [![V2](midnight-gallery/v2.png)](midnight-gallery/v2.png) | [![V3](midnight-gallery/v3.png)](midnight-gallery/v3.png) | [![V4](midnight-gallery/v4.png)](midnight-gallery/v4.png) |
+| **V5 自由飛行** | **V6 自動運鏡** | **V7 雲霧** | **V8 煙火音效** |
+| [![V5](midnight-gallery/v5.png)](midnight-gallery/v5.png) | [![V6](midnight-gallery/v6.png)](midnight-gallery/v6.png) | [![V7](midnight-gallery/v7.png)](midnight-gallery/v7.png) | [![V8](midnight-gallery/v8.png)](midnight-gallery/v8.png) |
+
+V2 起街廓 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，地形改作自內政部地政司 2026 年版 20 公尺 DTM。完整來源與授權見文末。
+
+### 原始提交與預設照片
+
+V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 Git 物件核對，七份 `src/taipei.png` 共五張不同圖片。V4 到 V6 的預設照完全相同，單看那三張圖無法展示自由飛行和自動運鏡。每版連結都指向當時的提交，往後替換同名檔也能回看。
+
+| 版本 | 程式快照 | 當版預設照 | 圖片物件前七碼 | 補充 |
+|---|---|---|---|---|
+| V1 | [6c493c8](https://github.com/matt-ye/personal-website/tree/6c493c8f8a7c57efd22b03b7b52657317bb2089c/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/6c493c8f8a7c57efd22b03b7b52657317bb2089c/apps/my-midnight-spot/src/taipei.png) | 14789a5 | [第一版空拍](./my-midnight-spot-aerial.png) |
+| V2 | [0b5b12f](https://github.com/matt-ye/personal-website/tree/0b5b12fcf5e580493f8041fefad78c871bd2c9d7/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/0b5b12fcf5e580493f8041fefad78c871bd2c9d7/apps/my-midnight-spot/src/taipei.png) | ae2433c | [信義區空拍](./my-midnight-spot-xinyi-air.png) |
+| V3 | [7be3b47](https://github.com/matt-ye/personal-website/tree/7be3b47c1ca1cae77b770edf2b6c0893d46bc632/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/7be3b47c1ca1cae77b770edf2b6c0893d46bc632/apps/my-midnight-spot/src/taipei.png) | 2e35685 | 望象山，約 1.08 秒 |
+| V4 | [a9d37ed](https://github.com/matt-ye/personal-website/tree/a9d37ed0bcda7af0f0550e11c99888827abd373c/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/a9d37ed0bcda7af0f0550e11c99888827abd373c/apps/my-midnight-spot/src/taipei.png) | 55e6f40 | 街廓金色終章 |
+| V5 | [5976898](https://github.com/matt-ye/personal-website/tree/59768983b3a08d82f45838e78baa82fde0ff03ba/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/59768983b3a08d82f45838e78baa82fde0ff03ba/apps/my-midnight-spot/src/taipei.png) | 55e6f40 | 沿用 V4 |
+| V6 | [d911659](https://github.com/matt-ye/personal-website/tree/d91165933a53c730400ee1d17b1cf02dc8179b3f/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/d91165933a53c730400ee1d17b1cf02dc8179b3f/apps/my-midnight-spot/src/taipei.png) | 55e6f40 | 沿用 V4 |
+| V7 | [7edabf2](https://github.com/matt-ye/personal-website/tree/7edabf211dd8725537b712452959fe612e8dcb75/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/7edabf211dd8725537b712452959fe612e8dcb75/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 更新雲霧與殘煙 |
+| V8 | [01722a7](https://github.com/matt-ye/personal-website/tree/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，新增聲音 |
+
+另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
+
+若想重取某版，從 repo 根目錄執行下列唯讀指令。第一行列出當版圖片物件，第二行印出當版建置設定。其餘版本可替換提交代碼。
+
+```powershell
+git ls-tree -r d911659 -- apps/my-midnight-spot/src/taipei.png
+git show d911659:apps/my-midnight-spot/package.json
+```
+
+## 開源與圖資怎麼記
+
+| 用途 | 實際採用或參考 | 文章裡應交代的事 |
+|---|---|---|
+| 3D 引擎與環繞 | 採用 [Three.js](https://github.com/mrdoob/three.js) 0.187.0 與 OrbitControls | MIT 授權全文隨建置輸出 |
+| 道路與建築 | 採用 [Geofabrik Taiwan](https://download.geofabrik.de/asia/taiwan.html) 的 OSM 擷取檔 | [衍生街廓資料](../apps/my-midnight-spot/src/xinyi.json)依 ODbL 1.0 提供，樓高有估算 |
+| 山形 | 採用內政部地政司 2026 年版 DTM | 原始取樣間距與顯示網格不同，詳見下方圖說 |
+| 微縮、鏡頭與靜幀 | 參考 Migu 的 [mini-taiwan-terrain](https://github.com/ianlkl11234s/mini-taiwan-terrain) 與上游 [monolith-terrain](https://github.com/kaolti/monolith-terrain) | 借鏡操作方式。資料另行取得。[某處](https://somewhere.itsmigu.com/web/)僅作介面觀察，重用授權未確認 |
+| 煙火、植栽與減面 | 調查 [toddegray/fireworks](https://github.com/toddegray/fireworks)、[EZ-Tree](https://github.com/dgreenheck/ez-tree)、[meshoptimizer](https://github.com/zeux/meshoptimizer) | 參考粒子、層級與簡化思路。試片的主塔、煙火與樹木另行製作 |
+| 雲與煙 | 參考 [Drei Cloud](https://github.com/pmndrs/drei/blob/master/src/core/Cloud.tsx) 和 Three.js 範例 | 自行產生雜訊，未引入 React 或外部雲圖 |
+| 建築與節奏 | [攀登預告及建築資料](../apps/my-midnight-spot/tools/tower.md)、[煙火影像觀察](../apps/my-midnight-spot/tools/fireworks.md) | 僅做觀察，影片、音樂、劇照未匯入試片 |
+
+更多評估過但未採用的專案見[資源與授權清單](./my-midnight-spot-resources.md)。正式寫網誌時可先並排兩張空拍圖，再放二次綻放、自由飛行與雲霧切換的短片。V2 起的截圖或影片建議在圖說保留以下來源，因為轉貼平台可能移除 PNG 中繼資料。
+
+> 街廓 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，經 Geofabrik 取得，衍生資料依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。地形改作自內政部地政司 [2026 年版全臺灣20公尺網格數值地形模型DTM資料](https://data.gov.tw/dataset/178729)。此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。[政府資料開放授權條款第 1 版](https://data.gov.tw/license)

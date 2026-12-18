@@ -1,6 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第八版 · 煙火音效
+
+- src/patterns.js 標記聲音種類，src/sound.js 將同時同類齊射合併，跟隨 cue.time 的洗牌結果。按目前鏡位檢查聲波抵達時間。換鏡、洗牌與循環保留傳播中的聲音，手動跳段與重播則清除。單輪結尾允許傳完最後一波。
+- src/listener.js 在手勢後建立音訊環境，定格和切到背景時暫停。重複使用七組 24 kHz 單聲道樣本，手機限制十聲部，桌機十八聲部，密集扇面保留兩個位置給其他音效。預設靜音。使用者自行選曲與配樂快切見 [#375](https://github.com/matt-ye/personal-website/issues/375)，未納入 V8。
+- 執行 node check-sound.mjs 測試音色、距離、移動、跨輪與清除。Playwright CLI run-code --filename=sound-smoke.cjs 比對塔身與空拍首聲，檢查定格、繼續及靜音。手機實機、裝置輸出延遲與耗電未確認。詳見[八版開發誌](./my-midnight-spot-devlog.md)。
+
 ## 第七版 · 天空、薄霧與餘煙
 
 - src/atmosphere.js 啟動時產生 256 × 256 單通道循環雜訊。兩層天空取樣與煙共用一張貼圖。暖霞集中在地平線，距離霧密度由 0.00155 降到 0.00135，保留山形。播放時雲層持續移動，暫停拖曳時按時間重建。
