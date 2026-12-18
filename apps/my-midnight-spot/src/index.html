@@ -25,6 +25,87 @@
     section {
       width: 362px;
     }
+
+    #music {
+      border-block: 1px solid #ffffff24;
+      padding: 6px 0;
+      font-size: 13px;
+      color: #edcf9e;
+    }
+    #music nav {
+      align-items: center;
+      margin: 0;
+      gap: 5px;
+    }
+    #music button,
+    #music select,
+    #bpm {
+      font: inherit;
+      padding: 6px 8px;
+      background: #1b2746;
+      color: #f8e7cc;
+      border: 1px solid #ffffff38;
+      border-radius: 10px;
+    }
+    #music #demo {
+      background: #e8bf86;
+      color: #151c35;
+    }
+    #track {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #mvSettings nav {
+      margin: 5px 0;
+    }
+    #musicLevel {
+      width: 54px;
+      accent-color: #edcf9e;
+    }
+    #bpm {
+      width: 76px;
+    }
+    @media (max-width: 360px) {
+      #musicLevel {
+        width: 40px;
+      }
+      #music select {
+        max-width: 104px;
+      }
+    }
+    #music small {
+      letter-spacing: 0;
+      font-size: 11px;
+    }
+    .directing :is(#modes, #views, #pilot, #pace, #chapter, #shuffle, #sequence) {
+      display: none;
+    }
+    .directing .score {
+      margin-top: 4px;
+    }
+    .directing #loop {
+      margin-left: auto;
+    }
+    #phase {
+      align-self: center;
+      color: #bdc9e2;
+      font-size: 12px;
+    }
+    #offset {
+      width: 57px;
+      background: #101934;
+      color: inherit;
+      border: 1px solid #ffffff40;
+      border-radius: 7px;
+      padding: 5px 2px;
+    }
+    #shot {
+      align-self: center;
+      color: #f5cd93;
+      font-size: 13px;
+    }
     .audio {
       display: flex;
       align-items: center;
@@ -449,26 +530,45 @@
       </div>
     </figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 08</small>
+      <button id="lang">EN</button><small>XINYI / 09</small>
       <label id="weather" hidden
         ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
       >
       <h1>私房煙火</h1>
       <p id="hint">拖曳環繞，雙指或滾輪縮放。按「定格」暫停。</p>
       <div id="controls" hidden>
+        <div id="music">
+          <nav>
+            <strong>MV</strong><button id="demo" title="EDM Detection Mode">♫ 示範曲</button
+            ><button id="choose">本機選曲</button><button id="leave" hidden>退出</button>
+          </nav>
+          <input hidden type="file" accept="audio/*" id="file" />
+          <span id="track" role="status"></span>
+          <div id="mvSettings" hidden>
+            <nav>
+              <select id="style" aria-label="MV camera">
+                <option value="mix">自動剪輯</option>
+                <option value="orbit">環景巡航</option>
+                <option value="fly">快速穿越</option>
+                <option value="cut">重拍快切</option>
+              </select>
+              <label>BPM <input id="bpm" type="number" min="40" max="240" step="any" /></label>
+              ♫
+              <input
+                id="musicLevel"
+                type="range"
+                value="70"
+                aria-label="Music volume"
+                min="0"
+                max="100"
+              />
+            </nav>
+            <small id="by">Kevin MacLeod · incompetech.com · CC BY 4.0 · Edit</small>
+          </div>
+        </div>
         <div class="audio">
-          <label
-            ><input type="checkbox" id="sound" />
-            <span>煙火音效</span></label
-          >
-          <input
-            id="volume"
-            type="range"
-            min="0"
-            max="100"
-            value="68"
-            aria-label="Volume / 音量"
-          />
+          <label><input type="checkbox" id="sound" /> <span>煙火音效</span></label>
+          <input id="volume" type="range" min="0" max="100" value="68" aria-label="Volume / 音量" />
           <span id="delay"></span>
         </div>
         <nav id="modes">
@@ -491,6 +591,10 @@
           ><button id="reset">重設</button>
         </nav>
         <div class="score">
+          <span id="shot" hidden></span>
+          <label id="phase" hidden
+            ><span>首拍</span> <input id="offset" type="number" min="0" step="0.01" /> s</label
+          >
           <select id="chapter" aria-label="選擇演出段落 · Jump to act"></select>
           <button id="shuffle" aria-pressed="false">⇄ 隨機</button>
           <button id="loop" aria-pressed="false">↻ 循環播放</button>
@@ -520,6 +624,12 @@
       <details>
         <summary>© OpenStreetMap contributors · 內政部地政司</summary>
         <div>
+          <a
+            href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1500026"
+            >EDM Detection Mode</a
+          >
+          — Kevin MacLeod (incompetech.com) ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · excerpt / mix<br />
           <a href="https://www.openstreetmap.org/copyright">OSM</a> · Geofabrik Taiwan 2026-12-16
           <a download href="xinyi.json">街廓資料 / Data</a> ·
           <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
@@ -546,6 +656,10 @@
     const en = new URLSearchParams(location.search).has('en')
     if (en) {
       $('.audio label span').textContent = 'Fireworks audio'
+      Array.from($('#style').options).forEach(
+        (o, i) => (o.textContent = ['Auto edit', 'Panorama', 'Flyby', 'Beat cuts'][i]),
+      )
+      $('#phase span').textContent = 'Beat 1'
       $('#move span').textContent = 'Move'
       $('#lift span').textContent = 'Lift · Turn'
       document.documentElement.lang = 'en'
@@ -553,6 +667,9 @@
         '中文',
         'Midnight Spot',
         'Drag to orbit. Pinch to zoom. Tap Freeze to pause.',
+        '♫ Demo',
+        'Local audio',
+        'Exit',
         'Orbit',
         'Free flight',
         'Auto camera',

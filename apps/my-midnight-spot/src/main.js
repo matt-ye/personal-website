@@ -1,3 +1,4 @@
+import { music, shot, scoreMV } from './mv.js'
 import { listener } from './listener.js'
 import { cloudMap } from './atmosphere.js'
 import { smoke } from './smoke.js'
@@ -106,7 +107,7 @@ export async function start($, en, fallback) {
   loop.onclick = () => {
     repeat = !repeat
     loop.setAttribute('aria-pressed', String(repeat))
-    if (repeat && time >= duration) $('#play').click()
+    if (repeat && (mv ? song.audio.ended : time >= duration)) $('#play').click()
   }
   function jump(to) {
     if (running) {
@@ -127,6 +128,108 @@ export async function start($, en, fallback) {
     if (!running) play()
   }
   const slider = $('#seek')
+  let mv = false,
+    restoreMode
+  const song = music(
+    $,
+    en,
+    () => {
+      if (!mv) {
+        restoreMode = auto ? 'auto' : orbit.enabled ? 'orbit' : 'fly'
+        mode('orbit')
+        saved.copy(camera)
+      }
+      mv = true
+      orbit.enabled = false
+      $('#controls').classList.add('directing')
+      $('#phase').hidden = $('#mvSettings').hidden = $('#shot').hidden = false
+      $('#hint').textContent = en
+        ? 'Music sets the tempo. Adjust BPM if needed.'
+        : '跟著拍點運鏡，可手動修正 BPM。'
+      scoreMV(fireworksAt.cues)
+      slider.max = song.audio.duration
+      if (document.hidden) {
+        pause()
+        frameMV(0, true)
+        draw()
+      } else $('#play').click()
+    },
+    () => {
+      pause()
+      $('#hint').textContent = en ? 'Tap play to start.' : '按播放開始。'
+    },
+  )
+  function leave() {
+    song.unload()
+    $('#leave').hidden = true
+    if (!mv) return
+    mv = false
+    $('#controls').classList.remove('directing')
+    $('#phase').hidden = $('#mvSettings').hidden = $('#shot').hidden = true
+    camera.copy(saved)
+    orbit.enabled = true
+    $('#hint').textContent = orbitHint
+    slider.max = duration
+    const offsets = []
+    order.forEach((id, i) => (offsets[id] = starts[i]))
+    fireworksAt.arrange(chapters, offsets, mixed ? duration : Infinity)
+    pause()
+    jump(0)
+    mode(restoreMode)
+  }
+  $('#leave').onclick = leave
+  function loadTrack(file) {
+    leave()
+    pause()
+    $('#leave').hidden = false
+    $('#by').hidden = !!file
+    song.load(file)
+  }
+  $('#demo').onclick = () => loadTrack()
+  $('#choose').onclick = () => $('#file').click()
+  $('#file').onchange = (e) => {
+    const file = e.target.files[0]
+    if (file) loadTrack(file)
+    e.target.value = ''
+  }
+  function frameMV(dt, seek = false) {
+    const beat = song.beat
+    const before = time
+    time = beat < 0 ? -1 : (beat % 64) / 2
+    if (seek) {
+      clearBridge()
+      wind = song.audio.currentTime
+      trafficTime = wind % duration
+      $('#hold').disabled = song.audio.ended
+    } else if (time >= 0) {
+      if (time < before) sound.step(before, duration, 0)
+      sound.step(Math.max(0, time < before ? 0 : before), time, dt)
+    }
+    const kind = shot(camera, flight.constrain, beat, $('#style').value)
+    const label =
+      $('#style option[value="' + kind + '"]').textContent +
+      ' · ' +
+      ((Math.floor(Math.max(0, beat)) % 4) + 1) +
+      '/4'
+    if ($('#shot').textContent !== label) $('#shot').textContent = label
+    show(time, dt)
+    slider.value = song.audio.currentTime
+    $('#stamp').textContent =
+      song.audio.currentTime.toFixed(1) + ' / ' + song.audio.duration.toFixed(1) + ' s'
+  }
+  $('#style').onchange = () => {
+    if (mv) {
+      frameMV(0)
+      draw()
+    }
+  }
+  $('#offset').onchange = $('#bpm').onchange = (event) => {
+    song.calibrate(event.target)
+    if (mv) {
+      frameMV(0, true)
+      draw()
+    }
+  }
   slider.max = duration
   function show(t, dt = 0) {
     wind += dt
@@ -137,13 +240,18 @@ export async function start($, en, fallback) {
       const length = (starts[section + 1] ?? duration) - starts[section]
       auto(order[section], (t - starts[section]) / length, dt, pace)
     }
+    if (mv) return
     if (chapter.selectedIndex !== section) chapter.selectedIndex = section
     slider.value = Math.max(0, t)
     $('#stamp').textContent = Math.max(0, t).toFixed(1) + ' / ' + duration + ' s'
   }
   slider.oninput = () => {
     $('#play').textContent = en ? 'Replay' : '重播'
-    jump(Number(slider.value))
+    if (mv) {
+      song.audio.currentTime = Number(slider.value)
+      frameMV(0, true)
+      draw()
+    } else jump(Number(slider.value))
   }
   const debug = location.search.includes('stats')
   $('output').hidden = !debug
@@ -243,7 +351,14 @@ export async function start($, en, fallback) {
     const delta = Math.max(0, Math.min(0.1, (now - lastMove) / 1000))
     const moving = flight.step(Math.min(0.065, delta))
     lastMove = now
-    if (running) {
+    if (running && mv) {
+      trafficTime = (trafficTime + delta) % duration
+      frameMV(delta)
+      if (song.audio.ended) {
+        if (repeat) $('#play').click()
+        else pause()
+      }
+    } else if (running) {
       const elapsed = time + Math.max(0, now - previous) / 1000
       const wrap = repeat && elapsed >= duration
       const from = time
@@ -270,10 +385,12 @@ export async function start($, en, fallback) {
       sound.pause()
     }
     running = false
-    $('#hold').disabled = time < 0 || time >= duration
+    if (mv) song.audio.pause()
+    $('#hold').disabled = mv ? song.audio.ended : time < 0 || time >= duration
     $('#hold').textContent = en ? 'Resume' : '繼續'
   }
   function play() {
+    if (mv) song.play()
     sound.resume()
     running = true
     previous = performance.now()
@@ -283,6 +400,16 @@ export async function start($, en, fallback) {
     wake()
   }
   $('#play').onclick = () => {
+    if (mv) {
+      $('#hint').textContent = en
+        ? 'Music sets the tempo. Adjust BPM if needed.'
+        : '跟著拍點運鏡，可手動修正 BPM。'
+      song.audio.currentTime = 0
+      frameMV(0, true)
+      draw()
+      play()
+      return
+    }
     if (running) bridge()
     else {
       wind = trafficTime = 0
@@ -327,6 +454,7 @@ export async function start($, en, fallback) {
   }
   canvas.addEventListener('webglcontextlost', () => {
     pause()
+    song.unload()
     sound.dispose()
     flight.dispose()
     cancelAnimationFrame(frame)
@@ -348,7 +476,8 @@ export async function start($, en, fallback) {
   $('#hold').textContent = en ? 'Freeze' : '定格'
   $('#fallback').hidden = true
   $('#controls').hidden = false
-  if (new URLSearchParams(location.search).has('cinema')) {
+  if (new URLSearchParams(location.search).has('mv')) loadTrack()
+  else if (new URLSearchParams(location.search).has('cinema')) {
     $('#shuffle').click()
     $('#loop').click()
     mode('auto')
