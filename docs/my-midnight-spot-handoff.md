@@ -1,6 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第九版 · 音樂驅動 MV
+
+- src/mv.js 處理 Blob URL 釋放、音檔中繼資料、拍格與三種鏡位。採歌曲時間為準，64 拍對應原演出 32 秒，整首歌播完才檢查循環。退出時用原順序還原煙火 cue。單鏡頭沿用飛行限制。視覺固定拍格，音效沿用距離傳播。
+- src/beat-worker.js 呼叫 src/beat.js。用起音強度與低頻變化估算固定 4/4 拍。開頭 4 MiB 的解碼若失敗，能播放的曲目提供 120 BPM 手動起點。資料夾應以 HTTP 服務並允許同源 Worker、Blob 音訊與 MP3。配樂與影像署名見[素材清冊](../apps/my-midnight-spot/tools/demo.md)。
+- 建置後跑 node check-beat.mjs 及 node check-mv.mjs，驗證合成鼓點、鏡位、粒子上限。另以 Playwright CLI run-code --filename=mv-smoke.cjs 驗證示範曲、選檔、三種鏡頭、拍照、跨輪、無效檔、英文手機尺寸。手機實機未確認。街景圖資只做[研究](../apps/my-midnight-spot/tools/maps9.md)。
+
 ## 第八版 · 煙火音效
 
 - src/patterns.js 標記聲音種類，src/sound.js 將同時同類齊射合併，跟隨 cue.time 的洗牌結果。按目前鏡位檢查聲波抵達時間。換鏡、洗牌與循環保留傳播中的聲音，手動跳段與重播則清除。單輪結尾允許傳完最後一波。

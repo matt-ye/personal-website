@@ -86,9 +86,27 @@
 
 討論又從現場感走向剪輯。假如配上〈打上花火〉，能不能在副歌換成穿越鏡頭？[Issue #375](https://github.com/matt-ye/personal-website/issues/375) 把這個想法拆成本機選曲、節拍標記、環景與快速穿越、最後才做影片匯出。曲目使用授權未確認，本版沒有內附歌曲。[配樂與 API 研究](../apps/my-midnight-spot/tools/music-mv.md)
 
+## V9｜把指揮棒交給音樂
+
+之前是先安排好 32 秒煙火，讓空拍機去追。這次改從一段音樂開始。選取本機音檔後，瀏覽器估計鼓點、速度和第一個重拍。播放器的秒數決定現在是第幾拍，畫面掉幾幀也能在下一幀回到歌曲進度。用戶的音樂留在裝置上，不需登入或串流 API。
+
+我們挑了 [Kevin MacLeod 的〈EDM Detection Mode〉](../apps/my-midnight-spot/tools/demo.md) 做對照。作者標示 128 BPM，Chrome 讀取節錄檔得到 127.98 BPM。前八拍沿著城市環景巡航，再用八拍從塔側掠過。第十六拍之後每兩拍切一個角度。可以把模式鎖在環景，聽同一段音樂帶來的不同節奏。煙火的主要起點對齊拍格，扇面連射和母彈到子彈的時間差仍留在動作裡。每 64 拍回到第一段，歌曲繼續往下走。
+
+[![V9 配樂示範畫格](midnight-gallery/v9.png)](midnight-gallery/v9.png)
+
+拍點對齊之後，兩段扇面會擠在同一拍，終章大花也和子彈重疊。我們將第四組扇面和終章大花各延一拍。以每次施放時尚在存活區間的粒子預算加總，手機峰值從 424 降至 363，低於上限 404。桌機峰值降到 974，上限 1,076。
+
+手機只渲染一個鏡頭。先取檔案開頭最多 4 MiB 解碼，把第一聲道最多 90 秒的 11,025 Hz 樣本交給 Worker 分析。速度以固定四拍估計，變速、切分、弱鼓點可能誤判，部分需要完整索引的檔案也可能只能播放。可手動校正 BPM 和首拍秒數。示範曲第一下鼓點約在 0.03 秒，分析器採用約 0.50 秒起算，兩者相差一拍，可以切換比較。這版沒有自動辨認主歌副歌，也沒有加入使用者端影片匯出。Chrome 手機尺寸模擬驗證選曲、切鏡、播放、定格、拍照、循環與退出。實機耗電及 Safari 支援未確認。
+
+配樂由 Kevin MacLeod (incompetech.com) 創作，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，使用 45 秒節錄，調整音量、淡入淡出並配影。畫面圖資顯名見文末。
+
+### 下一步的街景調查
+
+後續查到 Migu 的 [某處原始碼](https://github.com/ianlkl11234s/taiwan-diorama) 與象山、信義示範包。程式和資料各自授權，作者說明混合資料包限非商業用途。這次只整理[圖資評估 #377](https://github.com/matt-ye/personal-website/issues/377)，建議先核對行道樹、路燈、建照樓層，再評估空橋和材質。V9 未更動街景。
+
 ## 版本與影像索引
 
-### 八版對照圖
+### 前八版對照圖（第九版見上節）
 
 V1、V2 為當版空拍原圖的縮圖，V3 至 V8 由各版示範影片擷取。V8 以 V7 的固定運鏡畫面配上第八版的離線音效混音，片尾多留三秒。這組圖特別挑出不同階段的視角，和下表的靜態備用照分開保存。點圖可以開啟個別檔案。
 
@@ -114,6 +132,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V6 | [d911659](https://github.com/matt-ye/personal-website/tree/d91165933a53c730400ee1d17b1cf02dc8179b3f/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/d91165933a53c730400ee1d17b1cf02dc8179b3f/apps/my-midnight-spot/src/taipei.png) | 55e6f40 | 沿用 V4 |
 | V7 | [7edabf2](https://github.com/matt-ye/personal-website/tree/7edabf211dd8725537b712452959fe612e8dcb75/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/7edabf211dd8725537b712452959fe612e8dcb75/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 更新雲霧與殘煙 |
 | V8 | [01722a7](https://github.com/matt-ye/personal-website/tree/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，新增聲音 |
+| V9 | [742e82d](https://github.com/matt-ye/personal-website/tree/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，另附 MV 示範畫格 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
@@ -131,7 +150,7 @@ git show d911659:apps/my-midnight-spot/package.json
 | 3D 引擎與環繞 | 採用 [Three.js](https://github.com/mrdoob/three.js) 0.187.0 與 OrbitControls | MIT 授權全文隨建置輸出 |
 | 道路與建築 | 採用 [Geofabrik Taiwan](https://download.geofabrik.de/asia/taiwan.html) 的 OSM 擷取檔 | [衍生街廓資料](../apps/my-midnight-spot/src/xinyi.json)依 ODbL 1.0 提供，樓高有估算 |
 | 山形 | 採用內政部地政司 2026 年版 DTM | 原始取樣間距與顯示網格不同，詳見下方圖說 |
-| 微縮、鏡頭與靜幀 | 參考 Migu 的 [mini-taiwan-terrain](https://github.com/ianlkl11234s/mini-taiwan-terrain) 與上游 [monolith-terrain](https://github.com/kaolti/monolith-terrain) | 借鏡操作方式。資料另行取得。[某處](https://somewhere.itsmigu.com/web/)僅作介面觀察，重用授權未確認 |
+| 微縮、鏡頭與靜幀 | 參考 Migu 的 [mini-taiwan-terrain](https://github.com/ianlkl11234s/mini-taiwan-terrain) 與上游 [monolith-terrain](https://github.com/kaolti/monolith-terrain) | 借鏡操作方式。資料另行取得。[某處](https://somewhere.itsmigu.com/web/)早期僅作介面觀察。V9 已補查程式與圖資授權，見 #377 |
 | 煙火、植栽與減面 | 調查 [toddegray/fireworks](https://github.com/toddegray/fireworks)、[EZ-Tree](https://github.com/dgreenheck/ez-tree)、[meshoptimizer](https://github.com/zeux/meshoptimizer) | 參考粒子、層級與簡化思路。試片的主塔、煙火與樹木另行製作 |
 | 雲與煙 | 參考 [Drei Cloud](https://github.com/pmndrs/drei/blob/master/src/core/Cloud.tsx) 和 Three.js 範例 | 自行產生雜訊，未引入 React 或外部雲圖 |
 | 建築與節奏 | [攀登預告及建築資料](../apps/my-midnight-spot/tools/tower.md)、[煙火影像觀察](../apps/my-midnight-spot/tools/fireworks.md) | 僅做觀察，影片、音樂、劇照未匯入試片 |
