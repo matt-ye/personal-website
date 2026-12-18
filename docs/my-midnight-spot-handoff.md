@@ -1,6 +1,11 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第十一版 · 空橋和裙樓
+
+- 本機開 `/?flyby` 看快速穿越，瀏覽器阻擋自動播放時按「繼續」。選「空橋」切到固定構圖。用 `/?bridge&v10` 和 `/?bridge` 比較相同鏡位，附加 `&stats` 看繪製成本。
+- 更新地圖時依[步道](../apps/my-midnight-spot/tools/skywalk.md)與[裙樓](../apps/my-midnight-spot/tools/podiums.md)重新產生兩份 JSON，確認靠牆走道與門位。跑 `node check-bounds.mjs` 及 `node check-mv.mjs` 後再試飛兩段低空鏡頭，查看欄杆、雨遮及植栽有無穿模。一般飛行的保守高度限制仍保留。
+
 ## 第十版 · 清冊街景、熄燈與倒影
 
 - 讀取 heights10、trees10、lamps10 三份 JSON。更動 xinyi.json 時必須重新配對索引與遮罩。資料來源與重建步驟見 [樓高](../apps/my-midnight-spot/tools/heights10.md)、[樹](../apps/my-midnight-spot/tools/trees10.md)、[路燈](../apps/my-midnight-spot/tools/lamps10.md)。正式打包請在乾淨的建置目錄進行，只發布應用與 vendor，不發布本機暫存及原始資料。
