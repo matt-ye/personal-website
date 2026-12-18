@@ -26,7 +26,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     yaw = euler.y
   }
   function aim() {
-    camera.lookAt(orbit.target)
+    camera.lookAt(0,55,0)
     angles()
   }
   function lock(on) {

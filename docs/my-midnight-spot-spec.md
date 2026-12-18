@@ -1,7 +1,11 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第九版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-18 · Astra 第十版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+
+## 第十版現場操作
+
+[信義路](http://127.0.0.1:4178/?avenue)看樹冠、路燈與街廓。[熄燈看倒影](http://127.0.0.1:4178/?mirror&dark)從 14.02 秒定格開始，按「繼續」播放。「建築燈光」可在任何模式切換，保留車流和路燈。[同鏡位比較](./my-midnight-spot-devlog.md)
 
 ## 第九版現場操作
 
@@ -9,7 +13,7 @@
 
 ## 第八版現場操作
 
-先在一般入口勾選「煙火音效」，用「塔身」播放，再切換「空拍」重播。音量滑桿旁顯示塔身中段到鏡頭的預估延遲。自動運鏡入口也預設靜音，勾選後從下一發開始計算，遠景需等待數秒。[九版開發誌與圖庫](./my-midnight-spot-devlog.md) · [配樂與 MV 後續提案](https://github.com/matt-ye/personal-website/issues/375)
+先在一般入口勾選「煙火音效」，用「塔身」播放，再切換「空拍」重播。音量滑桿旁顯示塔身中段到鏡頭的預估延遲。自動運鏡入口也預設靜音，勾選後從下一發開始計算，遠景需等待數秒。[十版開發誌與圖庫](./my-midnight-spot-devlog.md) · [配樂與 MV 後續提案](https://github.com/matt-ye/personal-website/issues/375)
 
 「雲霧」預設開啟。從「望象山」拖到 14.85 秒，切換開關比較山稜與塔頂的殘煙。從「街廓」播放 6 至 9 秒，觀察扇面逐層點亮前一波煙霧。關閉後回到原有天空與距離霧。風向與天色為美術設定，沒有串接氣象資料。[開源做法與效能取捨](../apps/my-midnight-spot/tools/atmosphere.md)
 

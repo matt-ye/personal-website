@@ -104,6 +104,46 @@
 
 後續查到 Migu 的 [某處原始碼](https://github.com/ianlkl11234s/taiwan-diorama) 與象山、信義示範包。程式和資料各自授權，作者說明混合資料包限非商業用途。這次只整理[圖資評估 #377](https://github.com/matt-ye/personal-website/issues/377)，建議先核對行道樹、路燈、建照樓層，再評估空橋和材質。V9 未更動街景。
 
+## V10｜沿信義路看樹，轉身看煙火落在玻璃上
+
+第九版讓鏡頭飛過街道，也讓人看見樹排得太整齊、樓頂一樣高。這次參考 Migu「某處」先在離線階段套合圖資的做法，自己從市府清冊整理資料。接著討論又多了兩個問題。假如跨年時辦公室全熄燈，街道還剩多少光？轉身背對 101，還看得到煙火嗎？
+
+### 同一個位置，兩種台北
+
+以下左圖為第九版，右圖為第十版。信義路是新增鏡位，拍攝時只替第九版指定同樣的相機位置與注視點。相機在 (67,14,19)，看向 (0,6,13)。採相同桌機尺寸、視角、0 秒與 1080 × 1920 輸出，再並排縮圖。另有[望象山 14.85 秒](midnight-gallery/v10-hill.png)和[空拍 7.35 秒](midnight-gallery/v10-air.png)對照。隨機樹形與車流相位會因資料改變而不同。
+
+![信義路，左 V9 右 V10](midnight-gallery/v10-avenue.png)
+
+| 圖層 | 整理結果 | 保留的限制 |
+|---|---|---|
+| [建築執照套繪圖與歷年使用執照摘要](../apps/my-midnight-spot/tools/heights10.md) | 以建字號、層數及輪廓重疊篩選。309 棟改用使照登載高度，43 棟用地上層數乘 3.2 公尺 | 登載高度與現況可能不同。13,930 個原始輪廓中其餘沿用 V9，含 OSM 高度、樓層推估與預設值。地標仍保留手工模型 |
+| [行道樹](../apps/my-midnight-spot/tools/trees10.md) | 6,912 筆位置與樹高。去掉落在建物、道路中央的點，保留間斷與疏密 | 樹冠依樹種與樹高估算，未納入公園樹，象山仍是示意植被 |
+| [路燈](../apps/my-midnight-spot/tools/lamps10.md) | 13,736 處座標，當中 8,870 處有桿高，4,866 處用中位數補值 | 瓦數調節光點尺寸，光池是視覺效果。取樣範圍跨行政區，數字不是信義區總數 |
+
+### 留住地面上的光
+
+街廓 29.29 秒，左為開燈，右為關燈。101 關閉輪廓燈與窗光，樓面保留環境光與瞬間染光。車燈、路燈及煙火繼續運作。
+
+![同一波金色終章，開燈與熄燈](midnight-gallery/v10-lights.png)
+
+![南山廣場玻璃上的煙火](midnight-gallery/v10.png)
+
+「倒影」讓鏡頭仰望南山廣場。近處街區依立面方向、視線和爆點位置估算反射，將煙火顏色與放射紋投到窗格。手機取當下最亮的一組，桌機取兩組。這是近似效果，沒有逐顆粒子鏡射、建築互相遮蔽或多重反彈。101 本體沿用染光。
+
+### 手機預算
+
+手機取 1,150 株行道樹、2,000 處燈點，近處最多 450 組樹幹及 480 組燈桿和光池，避免逐燈建立動態光源。Chrome 390 × 844 模擬測得以下數字。少畫部分道路裝飾抵銷了新增模型的三角形。透明發光和玻璃著色另有像素成本，實機幀率及耗電未確認。
+
+| 鏡位 | V9 三角形 / 繪製呼叫 | V10 三角形 / 繪製呼叫 |
+|---|---:|---:|
+| 信義路 | 220,289 / 35 | 213,409 / 38 |
+| 望象山 | 211,569 / 42 | 204,379 / 45 |
+| 空拍 | 203,213 / 36 | 196,087 / 39 |
+
+V10 圖片及影片另使用臺北市政府工務局公園處[行道樹及公園樹木分布圖](https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8)、[路燈位置分布圖](https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616)及臺北市建築管理工程處[建築執照套繪圖](https://data.gov.tw/dataset/151936)、[歷年使用執照摘要](https://data.gov.tw/dataset/128203)，適用文末政府資料開放授權條款及街廓顯名。
+
+未使用的資料已列在[街景資源清單](../apps/my-midnight-spot/tools/maps9.md)。下一輪可先比較空橋與裙樓輪廓對穿越鏡頭的影響。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -133,6 +173,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V7 | [7edabf2](https://github.com/matt-ye/personal-website/tree/7edabf211dd8725537b712452959fe612e8dcb75/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/7edabf211dd8725537b712452959fe612e8dcb75/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 更新雲霧與殘煙 |
 | V8 | [01722a7](https://github.com/matt-ye/personal-website/tree/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，新增聲音 |
 | V9 | [742e82d](https://github.com/matt-ye/personal-website/tree/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，另附 MV 示範畫格 |
+| V10 | [b40e876](https://github.com/matt-ye/personal-website/tree/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 街廓 29.29 秒，建築開燈 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
