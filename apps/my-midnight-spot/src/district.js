@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { landscape } from './landscape.js'
-import { landmark, reflectedLight } from './landmarks.js'
+import { landmark } from './landmarks.js'
 
 // TM2 metres east and south of Taipei 101. One world unit is five metres.
-export function district(scene, data, grid, batch, rand, mobile, flash, treeRandom) {
+export function district(scene, data, grid, batch, rand, mobile, glass, treeRandom) {
   const { n, step, heights: h } = grid
   const mid = (n - 1) / 2,
     datum = h[mid * n + mid]
@@ -23,9 +23,12 @@ export function district(scene, data, grid, batch, rand, mobile, flash, treeRand
     return (m - datum) / 5
   }
   const ground = batch(),
-    asphalt = batch(),
-    lamps = batch()
-  const vertex = (i, j) => [((i - mid) * step) / 5, (h[j * n + i] - datum) / 5, ((j - mid) * step) / 5]
+    asphalt = batch()
+  const vertex = (i, j) => [
+    ((i - mid) * step) / 5,
+    (h[j * n + i] - datum) / 5,
+    ((j - mid) * step) / 5,
+  ]
   for (let j = 0; j < n - 1; j++)
     for (let i = 0; i < n - 1; i++) {
       const a = vertex(i, j),
@@ -101,22 +104,14 @@ export function district(scene, data, grid, batch, rand, mobile, flash, treeRand
         }
         strip(-w, w, 0.18, rank >= 3 ? 0x614452 : 0x393147)
         if (rank >= 2) {
-          strip(-0.66, 0.66, 0.22, rank >= 3 ? 0xffaa4f : 0xcd7141)
-          if (L / count > 8) {
-            const o = w * (rand() < 0.5 ? 1 : -1)
-            lamps.face(
-              at(a, o, 0.26),
-              at(a + 0.17 / count, o, 0.26),
-              at(a + 0.17 / count, o + 1.7, 0.26),
-              at(a, o + 1.7, 0.26),
-              0xffdf97,
-            )
-          }
+          strip(-0.24, 0.24, 0.22, rank >= 3 ? 0xcb8849 : 0x956040)
+          // Preserve the seed sequence used by V9 for facade colours.
+          if (L / count > 8) rand()
         }
       }
     }
   }
-  scene.add(asphalt.mesh(), lamps.mesh())
+  scene.add(asphalt.mesh())
   const blocks = new Map()
   const radius = mobile ? 260 : 350
   for (const [height, , ring] of data.buildings) {
@@ -136,7 +131,9 @@ export function district(scene, data, grid, batch, rand, mobile, flash, treeRand
       (roof, [east, south]) => Math.max(roof, level(east, south) + 0.2),
       level(x, z) + (trade ? 6.5 : height / 5),
     )
-    const tone = new T.Color([0x293855, 0x19273d, 0x293451, 0x233448, 0x282948][Math.floor(rand() * 5)])
+    const tone = new T.Color(
+      [0x293855, 0x19273d, 0x293451, 0x233448, 0x282948][Math.floor(rand() * 5)],
+    )
     if (feature) tone.set(trade ? 0x834e48 : hotel ? 0x75655b : 0x384e66)
     if (trade) {
       shell.box(-43, top, 1, 24, 1.1, 22, 0x574b58)
@@ -211,7 +208,7 @@ export function district(scene, data, grid, batch, rand, mobile, flash, treeRand
   const full = new URLSearchParams(location.search).has('full')
   for (const { u, v, shell, detail } of blocks.values()) {
     const base = shell.mesh()
-    if (Math.hypot(u, v) < 265) reflectedLight(base, flash)
+    glass.coat(base, Math.hypot(u, v) < (mobile ? 174 : 265))
     base.material.polygonOffset = true
     base.material.polygonOffsetFactor = 1
     base.material.polygonOffsetUnits = 1
@@ -224,6 +221,7 @@ export function district(scene, data, grid, batch, rand, mobile, flash, treeRand
     windows.material.polygonOffset = true
     windows.material.polygonOffsetFactor = -2
     windows.material.polygonOffsetUnits = -2
+    glass.windows.push(windows.material)
     lod.addLevel(windows, 0)
     if (!full) lod.addLevel(new T.Group(), mobile ? 212 : 260, 0.08)
     scene.add(lod)

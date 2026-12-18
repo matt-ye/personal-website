@@ -1,3 +1,4 @@
+import { glass } from './glass.js'
 import { nightSky } from './atmosphere.js'
 import { tower } from './tower.js'
 import { district } from './district.js'
@@ -47,7 +48,7 @@ function batch() {
   return { face, box, mesh, tri }
 }
 
-export function taipei(scene, data, grid, mobile, map) {
+export function taipei(scene, data, grid, mobile, map, cues) {
   const rand = random(101)
   const sky = nightSky(scene, map)
   const stars = []
@@ -65,14 +66,14 @@ export function taipei(scene, data, grid, mobile, map) {
   )
   const surroundings = new T.Group()
   surroundings.position.set(-6.3, 0, -6.4)
-  const flash = { value: 0 }
-  const traffic = district(surroundings, data, grid, batch, rand, mobile, flash, random(318))
+  const facade = glass(mobile, cues)
+  const traffic = district(surroundings, data, grid, batch, rand, mobile, facade, random(318))
   scene.add(surroundings)
   const illuminate = tower(scene, batch, mobile)
-  return (time, light, duration, clock, on) => {
+  return (time, light, duration, clock, on, timecode, lit) => {
     sky(clock, on)
-    flash.value = light
-    illuminate(light)
+    facade.update(timecode, light, lit)
+    illuminate(light, lit)
     traffic(time, duration)
   }
 }

@@ -25,7 +25,13 @@ export function tower(scene, batch, mobile) {
       return point(Math.cos(angle) * r, Math.sin(angle) * r)
     }
     for (let i = 0; i < steps; i++) {
-      shell.face(p(i, radius), p(i + 1, radius), p(i + 1, radius - width), p(i, radius - width), color)
+      shell.face(
+        p(i, radius),
+        p(i + 1, radius),
+        p(i + 1, radius - width),
+        p(i, radius - width),
+        color,
+      )
     }
   }
 
@@ -37,7 +43,13 @@ export function tower(scene, batch, mobile) {
       const gain = [0.95, 0.58, 0.7, 1.13][sideIndex]
       const pt = (s, t, inset = 0) => side(s * radius(t), y + t * h, radius(t) + inset)
       const panel = (s, end, t, last, inset, color, target = shell) => {
-        target.face(pt(s, t, inset), pt(end, t, inset), pt(end, last, inset), pt(s, last, inset), color)
+        target.face(
+          pt(s, t, inset),
+          pt(end, t, inset),
+          pt(end, last, inset),
+          pt(s, last, inset),
+          color,
+        )
       }
       // Blue-green panes with darker mechanical bays and groups of lit offices.
       for (let row = 0; row < rows; row++) {
@@ -130,8 +142,12 @@ export function tower(scene, batch, mobile) {
   }
   lights.box(0, 100.88, 0, 0.39, 0.38, 0.39, 0xff4440)
   const body = shell.mesh()
-  scene.add(body, lights.mesh())
-  return (light) => {
-    body.material.color.setRGB(1 + 3.2 * light, 1 + 1.3 * light, 1 + 0.62 * light)
+  const lighting = lights.mesh()
+  scene.add(body, lighting)
+  return (light, on) => {
+    lighting.visible = on
+    body.material.color
+      .setRGB(1 + 3.2 * light, 1 + 1.3 * light, 1 + 0.62 * light)
+      .multiplyScalar(on ? 1 : 0.36 + 0.3 * light)
   }
 }

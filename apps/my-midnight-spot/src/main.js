@@ -24,17 +24,27 @@ export async function start($, en, fallback) {
   orbit.minPolarAngle = 0.72
   orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
-  const [data, grid] = await Promise.all(
-    ['xinyi', 'terrain'].map(async (id) => {
+  const [data, grid, trees, lamps, heights] = await Promise.all(
+    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10'].map(async (id) => {
       const res = await fetch('./' + id + '.json')
       if (!res.ok) throw Error(id)
       return res.json()
     }),
   )
+  data.trees = trees
+  data.lamps = lamps
+  // Apply before creating either the render meshes or the flight clearance grid.
+  for (const [index, metres] of heights) data.buildings[index][0] = metres
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
-  const update = taipei(scene, data, grid, mobile, map)
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
+  const update = taipei(scene, data, grid, mobile, map, fireworksAt.cues)
+  const lights = $('#lights')
+  if (en) $('#lightSwitch span').textContent = 'Building lights'
+  lights.onchange = () => {
+    show(time)
+    draw()
+  }
   const plumes = smoke(scene, mobile, map, fireworksAt.cues)
   const sound = listener($, en, mobile, fireworksAt.cues, camera)
   const clouds = $('#clouds')
@@ -95,7 +105,7 @@ export async function start($, en, fallback) {
     arrange()
     if (time >= 0 && time < duration) time = starts[order.indexOf(id)] + offset
     else time = -1
-    slider.value = Math.max(0,time)
+    slider.value = Math.max(0, time)
     chapter.selectedIndex = sectionAt(time)
     if (!running) {
       clearBridge()
@@ -236,7 +246,7 @@ export async function start($, en, fallback) {
   slider.max = duration
   function show(t, dt = 0) {
     wind += dt
-    update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked)
+    update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked, t, lights.checked)
     plumes(t, clouds.checked, Math.min(1, (duration - t) / 1.2), dt)
     const section = sectionAt(t)
     if (auto && dt > 0) {
@@ -266,6 +276,8 @@ export async function start($, en, fallback) {
   const presets = {
     hill: [-106, 86, -154],
     street: [117, 46, 126],
+    avenue: [67, 14, 19],
+    mirror: [17, 13, -25],
     air: [-92, 212, -174],
     closeup: [38, 64, 55],
   }
@@ -281,7 +293,10 @@ export async function start($, en, fallback) {
     preset = id
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
-    orbit.minDistance = id === 'closeup' ? 48 : 148
+    if (id === 'mirror') orbit.target.set(41, 40, -16)
+    else orbit.target.set(0, id === 'avenue' ? 6 : 55, id === 'avenue' ? 13 : 0)
+    orbit.maxPolarAngle = id === 'mirror' ? 2.78 : 1.61
+    orbit.minDistance = id === 'mirror' ? 24 : id === 'closeup' || id === 'avenue' ? 48 : 148
     camera.position.set(...presets[id])
     orbit.update()
     draw()
@@ -473,10 +488,16 @@ export async function start($, en, fallback) {
     }
   })
   show(time)
-  view('hill')
+  const params = new URLSearchParams(location.search)
+  view(params.has('mirror') ? 'mirror' : params.has('avenue') ? 'avenue' : 'hill')
+  if (params.has('dark')) {
+    lights.checked = false
+    lights.onchange()
+  }
+  if (params.has('mirror')) jump(14.02)
   resize()
   pause()
-  $('#hold').textContent = en ? 'Freeze' : '定格'
+  if (time < 0) $('#hold').textContent = en ? 'Freeze' : '定格'
   $('#fallback').hidden = true
   $('#controls').hidden = false
   if (new URLSearchParams(location.search).has('mv')) loadTrack()
