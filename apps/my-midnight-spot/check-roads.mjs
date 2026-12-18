@@ -14,7 +14,7 @@ assert.equal(section({ forward: 1, backward: 2 }, 2).split, 2)
 assert.equal(section({ width: 8.4 }, 2).width, 8.4)
 for (const mobile of [true, false]) {
   const scene = new T.Scene()
-  const update = roadNetwork(scene, { roads, lanes }, () => 0, batch, mobile)
+  const update = roadNetwork(scene, { roads, lanes,v12:true }, () => 0, batch, mobile)
   const cars = scene.getObjectByName('Lane vehicles')
   let max = 0,
     min = Infinity
