@@ -95,6 +95,8 @@ export async function start($, en, fallback) {
     arrange()
     if (time >= 0 && time < duration) time = starts[order.indexOf(id)] + offset
     else time = -1
+    slider.value = Math.max(0,time)
+    chapter.selectedIndex = sectionAt(time)
     if (!running) {
       clearBridge()
       pause()
@@ -113,6 +115,7 @@ export async function start($, en, fallback) {
     if (running) {
       bridge()
       time = to
+      slider.value = time
       previous = performance.now()
     } else {
       time = to
