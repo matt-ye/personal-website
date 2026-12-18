@@ -91,6 +91,46 @@ if (mode === 'build') {
   process.exit(0);
 }
 
+if (mode === 'bing-snapshot') {
+  // Build and receipt must refer to the same revision, even if main advances.
+  const previous = loadManifest()?.pages ?? {};
+  const pending = Object.entries(fingerprints())
+    .filter(([url, hash]) => previous[url]?.hash !== hash)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([url, hash]) => ({ url, hash, previousHash: previous[url]?.hash ?? null }));
+  console.log(JSON.stringify(pending));
+  process.exit(0);
+}
+
+if (mode === 'bing-ack') {
+  const [file, today] = process.argv.slice(3);
+  if (!file || !/^\d{4}-\d{2}-\d{2}$/.test(today ?? '')) {
+    throw new Error('Usage: page-manifest.mjs bing-ack <receipt.json> <YYYY-MM-DD>');
+  }
+  const receipt = JSON.parse(readFileSync(file, 'utf8'));
+  if (!Array.isArray(receipt) || !receipt.every(({ url, hash, previousHash }) =>
+    typeof url === 'string' && url.startsWith(SITE + '/') &&
+    /^[a-f0-9]{16}$/.test(hash) &&
+    (previousHash === null || /^[a-f0-9]{16}$/.test(previousHash)))) {
+    throw new Error('Invalid Bing receipt');
+  }
+  const manifest = loadManifest() ?? { site: SITE, pages: {} };
+  let written = 0;
+  for (const { url, hash, previousHash } of receipt) {
+    const current = manifest.pages[url]?.hash ?? null;
+    if (current === hash) continue; // Receipt replay is idempotent.
+    if (current !== previousHash) {
+      console.warn(`Manifest already changed for ${url}; preserving the existing entry`);
+      continue;
+    }
+    manifest.pages[url] = { hash, lastChanged: today };
+    written++;
+  }
+  if (written) writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  console.error(`Recorded ${written} Bing acknowledgments`);
+  process.exit(0);
+}
+
 if (mode === 'diff') {
   const now = fingerprints();
   const manifest = loadManifest();
