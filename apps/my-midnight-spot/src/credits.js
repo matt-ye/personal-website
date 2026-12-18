@@ -1,11 +1,12 @@
 // PNG iTXt keeps source notices with the download without painting UI over the frame.
 const attribution = `© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
-Geofabrik Taiwan 2026-12-16 · modified databases xinyi.json, trees10.json, lamps10.json, heights10.json · ODbL 1.0
+Geofabrik Taiwan 2026-12-16 · modified databases xinyi.json, trees10.json, lamps10.json, heights10.json, skywalk.json, podiums.json · ODbL 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 臺北市政府工務局公園處 臺北市行道樹及公園樹木分布圖、臺北市路燈位置分布圖
 https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8
 https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 臺北市建築管理工程處 臺北市建築執照套繪圖 https://data.gov.tw/dataset/151936 臺北市歷年使用執照摘要 https://data.gov.tw/dataset/128203
+空橋校準參考臺北市政府工務局新建工程處 2025-07-01 人行天橋一覽表
 地形改作自內政部地政司 2026 年版全臺灣20公尺網格數值地形模型DTM資料 https://data.gov.tw/dataset/178729
 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
 政府資料開放授權條款第 1 版 https://data.gov.tw/license`

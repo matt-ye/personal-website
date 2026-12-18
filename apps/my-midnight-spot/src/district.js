@@ -1,3 +1,4 @@
+import { skywalks } from './skywalk.js'
 import * as T from 'three'
 import { landscape } from './landscape.js'
 import { landmark } from './landmarks.js'
@@ -114,7 +115,7 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
   scene.add(asphalt.mesh())
   const blocks = new Map()
   const radius = mobile ? 260 : 350
-  for (const [height, , ring] of data.buildings) {
+  for (const [height, source, ring, start = 0] of data.buildings) {
     const [x, z] = ring[0],
       u = Math.round(x / 450) * 90,
       v = Math.round(z / 450) * 90
@@ -153,15 +154,29 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
       const point = (t, y) => [(a + (c - a) * t) / 5, y, (b + (d - b) * t) / 5]
       const shade = 0.58 + 0.65 * Math.abs((c - a) / length)
       shell.face(
-        point(0, level(a, b) - 0.4),
-        point(1, level(c, d) - 0.4),
+        point(0, start ? level(x, z) + start / 5 - 0.2 : level(a, b) - 0.4),
+        point(1, start ? level(x, z) + start / 5 - 0.2 : level(c, d) - 0.4),
         point(1, top),
         point(0, top),
         tone.clone().multiplyScalar(shade),
       )
-      if (length < 5 || height < 6) continue
+      if (source === 3 || length < 5 || height < 6) continue
       function light(l, r, y, size, col, target) {
         target.face(point(l, y), point(r, y), point(r, y + size), point(l, y + size), col)
+      }
+      if (source === 4 && length > 8) {
+        for (let y = top - 0.8; y > level(x, z) + start / 5; y -= 0.96) {
+          light(0, 1, y, 0.045, 0x546077, shell)
+        }
+        for (let j = 1; j < length / 6; j++)
+          light(
+            (j * 6) / length - 0.007,
+            (j * 6) / length,
+            top - (height - start) / 5,
+            (height - start) / 5,
+            0x566883,
+            detail,
+          )
       }
       if (length >= 10 && rand() < 0.45) light(0.12, 0.6, top - 0.69, 0.22, 0xe4aa68, shell)
       if (feature) {
@@ -187,11 +202,11 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
       }
       if (Math.hypot(u, v) > radius) continue
       if (height > 80) {
-        for (let row = 2; row * 4 < height; row += 3)
+        for (let row = 2; row * 4 < height - start; row += 3)
           light(0.03, 0.97, top - row * 0.8, 0.23, row % 2 ? 0x649abb : 0xbda16c, shell)
       }
       const cols = Math.ceil(length / (mobile ? 10 : 7))
-      for (let row = 1; row * 4 < height; row++)
+      for (let row = 1; row * 4 < height - start; row++)
         for (let k = 0; k < cols; k++) {
           if (rand() < 0.67) continue
           light(
@@ -226,5 +241,6 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
     if (!full) lod.addLevel(new T.Group(), mobile ? 212 : 260, 0.08)
     scene.add(lod)
   }
+  if (data.skywalk) skywalks(scene, data, level, batch, glass, mobile)
   return landscape(scene, data, level, batch, treeRandom, mobile)
 }

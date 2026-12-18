@@ -1,3 +1,4 @@
+import { addRetail } from './skywalk.js'
 import { music, shot, scoreMV } from './mv.js'
 import { listener } from './listener.js'
 import { cloudMap } from './atmosphere.js'
@@ -24,17 +25,22 @@ export async function start($, en, fallback) {
   orbit.minPolarAngle = 0.72
   orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
-  const [data, grid, trees, lamps, heights] = await Promise.all(
-    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10'].map(async (id) => {
-      const res = await fetch('./' + id + '.json')
-      if (!res.ok) throw Error(id)
-      return res.json()
-    }),
+  const [data, grid, trees, lamps, heights, podiums, skywalk] = await Promise.all(
+    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk'].map(
+      async (id) => {
+        const res = await fetch('./' + id + '.json')
+        if (!res.ok) throw Error(id)
+        return res.json()
+      },
+    ),
   )
   data.trees = trees
   data.lamps = lamps
   // Apply before creating either the render meshes or the flight clearance grid.
   for (const [index, metres] of heights) data.buildings[index][0] = metres
+  const params = new URLSearchParams(location.search)
+  if (!params.has('v10')) addRetail(data, podiums, skywalk)
+  else $('section small').textContent = 'XINYI / 10'
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
@@ -278,6 +284,7 @@ export async function start($, en, fallback) {
     street: [117, 46, 126],
     avenue: [67, 14, 19],
     mirror: [17, 13, -25],
+    bridge: [42.7, 3.6, -86.35],
     air: [-92, 212, -174],
     closeup: [38, 64, 55],
   }
@@ -293,10 +300,12 @@ export async function start($, en, fallback) {
     preset = id
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
-    if (id === 'mirror') orbit.target.set(41, 40, -16)
+    if (id === 'bridge') orbit.target.set(42.6, 2.24, -74.5)
+    else if (id === 'mirror') orbit.target.set(41, 40, -16)
     else orbit.target.set(0, id === 'avenue' ? 6 : 55, id === 'avenue' ? 13 : 0)
     orbit.maxPolarAngle = id === 'mirror' ? 2.78 : 1.61
-    orbit.minDistance = id === 'mirror' ? 24 : id === 'closeup' || id === 'avenue' ? 48 : 148
+    orbit.minDistance =
+      id === 'bridge' ? 3 : id === 'mirror' ? 24 : id === 'closeup' || id === 'avenue' ? 48 : 148
     camera.position.set(...presets[id])
     orbit.update()
     draw()
@@ -488,8 +497,15 @@ export async function start($, en, fallback) {
     }
   })
   show(time)
-  const params = new URLSearchParams(location.search)
-  view(params.has('mirror') ? 'mirror' : params.has('avenue') ? 'avenue' : 'hill')
+  view(
+    params.has('bridge')
+      ? 'bridge'
+      : params.has('mirror')
+        ? 'mirror'
+        : params.has('avenue')
+          ? 'avenue'
+          : 'hill',
+  )
   if (params.has('dark')) {
     lights.checked = false
     lights.onchange()
@@ -500,7 +516,8 @@ export async function start($, en, fallback) {
   if (time < 0) $('#hold').textContent = en ? 'Freeze' : '定格'
   $('#fallback').hidden = true
   $('#controls').hidden = false
-  if (new URLSearchParams(location.search).has('mv')) loadTrack()
+  if (params.has('flyby')) $('#style').value = 'fly'
+  if (params.has('mv') || params.has('flyby')) loadTrack()
   else if (new URLSearchParams(location.search).has('cinema')) {
     $('#shuffle').click()
     $('#loop').click()

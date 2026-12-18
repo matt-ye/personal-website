@@ -1,7 +1,11 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第十版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-18 · Astra 第十一版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+
+## 第十一版現場操作
+
+選「空橋」觀察 A11 與 A9 之間的雙層橋，或用 MV 快速穿越沿商圈低飛。參見[同鏡位比較](midnight-gallery/v11-bridge.png)與[走線依據](../apps/my-midnight-spot/tools/skywalk.md)。橋面高度與百貨門位為推估。
 
 ## 第十版現場操作
 

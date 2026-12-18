@@ -144,6 +144,30 @@ V10 圖片及影片另使用臺北市政府工務局公園處[行道樹及公園
 
 未使用的資料已列在[街景資源清單](../apps/my-midnight-spot/tools/maps9.md)。下一輪可先比較空橋與裙樓輪廓對穿越鏡頭的影響。
 
+## V11｜從百貨之間飛過，再抬頭看 101
+
+第十版從信義路辨認樹和路燈，這次把相機移到商場二、三樓上方。第一輪試飛時，兩座商場之間有橋，沿牆的路卻消失在外牆和樹冠裡。於是先讓部分裙樓退縮，整理步道旁的樹冠，再用欄杆、雨遮、入口框和暖色店面交代人怎麼走進商場。快速穿越加了兩條低飛路徑，分別掠過 A11 與 A9、A8 與微風松高一帶，隨後回到塔身和煙火。
+
+![同鏡位左 V10、右 V11，A11 與 A9](midnight-gallery/v11-bridge.png)
+
+左側以 `?bridge&v10` 關閉新商圈圖層，右側為 `?bridge`。兩側使用相同的第十一版相機與第 0 秒畫面。另可比較[空拍 7.35 秒](midnight-gallery/v11-air.png)及[街廓 29.29 秒](midnight-gallery/v11-street.png)。三組都在 1440 × 1080 視窗輸出直式照片後並排縮圖。
+
+### 哪些地方有資料可查
+
+- 參考 [Migu 的高架步道做法與市府人行天橋一覽表](../apps/my-midnight-spot/tools/skywalk-research.md)，從同一批 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 資料獨立抽取 [17 條步道折線](../apps/my-midnight-spot/tools/skywalk.md)。約 1,918 公尺含沿牆路徑。市府資料用於比對橋寬與部分樓層。跨街處保留樓板高度，避免走到入口前突然落地。
+- [15 座裙樓與 25 塊上部量體](../apps/my-midnight-spot/tools/podiums.md)沿用原輪廓，搭配 OSM 分部、使用執照及樓層推算。衍生圖資隨程式提供，授權及重建步驟見各資料說明。
+- 主層與上層離地約 6.5、11.5 公尺是示意值。A8–A9、A9–A11、A13–寒舍艾美的上層走線為推估。13 個建物輪廓通過平面接觸檢查，精確門位、雨遮及三處末端的銜接未確認。另有一座 A9–A11 三樓橋待定位。後續可用現場照片核對入口與樓層。
+
+### 手機畫面成本
+
+近距離才顯示細部裝飾。Chrome 390 × 844 視窗以相同時間取樣，以下為三角形數與繪製次數。實機幀率、耗電及長時間發熱未確認。
+
+| 鏡位 | V10 | V11 |
+| --- | ---: | ---: |
+| 空橋 | 209,411 / 38 | 229,676 / 43 |
+| 空拍 | 196,087 / 39 | 208,660 / 41 |
+| 街廓 | 247,116 / 51 | 259,077 / 53 |
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -174,6 +198,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V8 | [01722a7](https://github.com/matt-ye/personal-website/tree/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/01722a703a9d3a2457fd11f4c0b7402a33102d81/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，新增聲音 |
 | V9 | [742e82d](https://github.com/matt-ye/personal-website/tree/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/742e82d67e03880c23d5eb7a0c57dc47280acba7/apps/my-midnight-spot/src/taipei.png) | 62cd201 | 沿用 V7，另附 MV 示範畫格 |
 | V10 | [b40e876](https://github.com/matt-ye/personal-website/tree/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/b40e87674a173da2a44ba9ec416ea5551ce9d5fd/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 街廓 29.29 秒，建築開燈 |
+| V11 | [a2175bf](https://github.com/matt-ye/personal-website/tree/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
