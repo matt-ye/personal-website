@@ -1,9 +1,11 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第六版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-18 · Astra 第七版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
 
-## 第六版現場操作
+## 第七版現場操作
+
+「雲霧」預設開啟。從「望象山」拖到 14.85 秒，切換開關比較山稜與塔頂的殘煙。從「街廓」播放 6 至 9 秒，觀察扇面逐層點亮前一波煙霧。關閉後回到原有天空與距離霧。風向與天色為美術設定，沒有串接氣象資料。[開源做法與效能取捨](../apps/my-midnight-spot/tools/atmosphere.md)
 
 [本機連播入口](http://127.0.0.1:4178/?cinema)自動開啟運鏡、隨機和循環。一般入口保留手動環繞起點。「自動運鏡」會開始或接續播放，慢速、標準、快速只調整繞塔速度。鏡頭跟著煙火類型移動，螺旋上升、星環俯拍、終章拉遠。切到自由飛行可直接接手，切回環繞會還原原先的環繞構圖。
 

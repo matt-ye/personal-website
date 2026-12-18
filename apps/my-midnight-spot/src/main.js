@@ -1,3 +1,5 @@
+import { cloudMap } from './atmosphere.js'
+import { smoke } from './smoke.js'
 import { creditPNG } from './credits.js'
 import { flightControls } from './flight.js'
 import { createShuffle } from './playlist.js'
@@ -28,8 +30,26 @@ export async function start($, en, fallback) {
     }),
   )
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
-  const update = taipei(scene, data, grid, mobile)
+  const map = cloudMap()
+  const update = taipei(scene, data, grid, mobile, map)
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
+  const plumes = smoke(scene, mobile, map, fireworksAt.cues)
+  const clouds = $('#clouds')
+  $('#weather').hidden = false
+  if (en) $('#weather span').textContent = 'Clouds & smoke'
+  clouds.onchange = () => {
+    show(time)
+    draw()
+  }
+  let wind = 0
+  function bridge() {
+    fireworksAt.bridge(time)
+    plumes.bridge()
+  }
+  function clearBridge() {
+    fireworksAt.clearBridge()
+    plumes.clearBridge()
+  }
   const chapter = $('#chapter')
   const nextOrder = createShuffle()
   let order,
@@ -64,14 +84,14 @@ export async function start($, en, fallback) {
     const slot = sectionAt(time),
       id = order[slot],
       offset = time - starts[slot]
-    if (running) fireworksAt.bridge(time)
+    if (running) bridge()
     mixed = !mixed
     $('#shuffle').setAttribute('aria-pressed', String(mixed))
     arrange()
     if (time >= 0 && time < duration) time = starts[order.indexOf(id)] + offset
     else time = -1
     if (!running) {
-      fireworksAt.clearBridge()
+      clearBridge()
       pause()
       show(time)
       draw()
@@ -86,13 +106,13 @@ export async function start($, en, fallback) {
   }
   function jump(to) {
     if (running) {
-      fireworksAt.bridge(time)
+      bridge()
       time = to
       previous = performance.now()
     } else {
       time = to
-      fireworksAt.clearBridge()
-      trafficTime = Math.max(0, time)
+      clearBridge()
+      wind = trafficTime = Math.max(0, time) % duration
       pause()
       show(time)
       draw()
@@ -105,7 +125,9 @@ export async function start($, en, fallback) {
   const slider = $('#seek')
   slider.max = duration
   function show(t, dt = 0) {
-    update(trafficTime, fireworksAt(t, dt), duration)
+    wind += dt
+    update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked)
+    plumes(t, clouds.checked, Math.min(1, (duration - t) / 1.2), dt)
     const section = sectionAt(t)
     if (auto && dt > 0) {
       const length = (starts[section + 1] ?? duration) - starts[section]
@@ -141,7 +163,8 @@ export async function start($, en, fallback) {
   }
   function view(id) {
     preset = id
-    for (const key of Object.keys(presets)) $('#' + key).setAttribute('aria-pressed', String(key === id))
+    for (const key of Object.keys(presets))
+      $('#' + key).setAttribute('aria-pressed', String(key === id))
     orbit.minDistance = id === 'closeup' ? 48 : 148
     camera.position.set(...presets[id])
     orbit.update()
@@ -238,10 +261,10 @@ export async function start($, en, fallback) {
     wake()
   }
   $('#play').onclick = () => {
-    if (running) fireworksAt.bridge(time)
+    if (running) bridge()
     else {
-      trafficTime = 0
-      fireworksAt.clearBridge()
+      wind = trafficTime = 0
+      clearBridge()
     }
     if (mixed && time >= 0) arrange()
     time = 0
