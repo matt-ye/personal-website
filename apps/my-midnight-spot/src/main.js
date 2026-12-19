@@ -309,10 +309,11 @@ export async function start($, en, fallback) {
     air: [-92, 212, -174],
     closeup: [38, 64, 55],
   }
-  function draw() {
+  function draw(dt = 0) {
     sound.display()
     if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
-    renderer.render(scene, camera)
+    const eye = flight.render(typeof dt === 'number' ? dt : 0, mv)
+    renderer.render(scene, eye)
     const info = renderer.info.render
     if (debug)
       $('output').textContent =
@@ -404,6 +405,9 @@ export async function start($, en, fallback) {
     wake()
   }
   $('#hover').onclick = () => hover(!hovering)
+  $('#here').addEventListener('click', () => {
+    pausedFlight = false
+  })
   const land = $('#land')
   land.addEventListener('click', () => {
     pausedFlight = false
@@ -489,7 +493,7 @@ export async function start($, en, fallback) {
     } else if (time >= duration && sound.pending) {
       sound.step(duration, duration, delta)
     }
-    draw()
+    draw(delta)
     if (running || moving || (time >= duration && sound.pending)) wake()
   }
   function pause(ended = false) {
@@ -626,6 +630,20 @@ export async function start($, en, fallback) {
   if (time < 0) $('#hold').textContent = en ? 'Pause' : '暫停'
   $('#fallback').hidden = true
   $('#controls').hidden = false
+  function corridor() {
+    mode('fly')
+    $('#pov').value = 'chase'
+    shot(camera, flight.constrain, 0.45, 'fly')
+    flight.takeOver()
+    pausedFlight = false
+    wake()
+  }
+  $('#corridor').onclick = corridor
+  if (['front', 'chase'].includes(params.get('pov'))) {
+    $('#pov').value = params.get('pov')
+    wake()
+  }
+  if (params.has('walk')) corridor()
   if (params.has('drone')) {
     $('#pov').value = 'chase'
     mode('fly')

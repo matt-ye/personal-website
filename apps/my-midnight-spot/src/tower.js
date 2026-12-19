@@ -434,6 +434,7 @@ export function tower(scene, batch, mobile) {
     `,
       )
   }
+  for (const part of [body, panes]) part.userData.contact = 'tower'
   scene.add(body, panes, lighting)
   return (light, on, daytime = false) => {
     day.value = daytime ? 1 : 0

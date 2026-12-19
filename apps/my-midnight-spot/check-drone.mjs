@@ -31,8 +31,12 @@ const flight = flightControls({
   wake() {},
   scene,
 })
+let eye
 const tick = (n) => {
-  for (let i = 0; i < n; i++) flight.step(1 / 30)
+  for (let i = 0; i < n; i++) {
+    flight.step(1 / 30)
+    eye = flight.render(1 / 30)
+  }
 }
 flight.toggle(true)
 tick(1)
@@ -47,10 +51,10 @@ tick(1)
 const craft = scene.children[0]
 assert.equal(craft.children.length, 6)
 assert(craft.position.equals(origin))
-assert(camera.position.clone().sub(origin).dot(dir) < 0)
+assert(eye.position.clone().sub(origin).dot(dir) < 0)
 $('#pov').value = 'front'
 tick(1)
-assert(camera.position.clone().sub(origin).dot(dir) > 0)
+assert(eye.position.clone().sub(origin).dot(dir) > 0)
 $('#land').onclick()
 tick(84)
 const pos = camera.position.clone(),

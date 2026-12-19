@@ -25,6 +25,25 @@
       font: 12px monospace;
       white-space: pre;
     }
+    #proximity {
+      position: absolute;
+      top: 14%;
+      left: 3%;
+      font:
+        600 12px/1.4 Consolas,
+        monospace;
+      color: #dcf4ff;
+      background: #0b1226dc;
+      padding: 4px 6px;
+      border-left: 2px solid currentColor;
+      pointer-events: none;
+    }
+    #proximity[data-close='true'] {
+      color: #ffd19b;
+    }
+    #flightHud:has(#miniMap.open) #proximity {
+      visibility: hidden;
+    }
     #flightHud::before {
       content: '＋';
       position: absolute;
@@ -314,8 +333,26 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
     }
-    #pov {
+    #here {
       grid-column: span 2;
+    }
+    #cameraBar {
+      font-size: 14px;
+    }
+    #cameraTitle {
+      color: var(--dim);
+    }
+    #corridor {
+      color: var(--ice);
+    }
+    .directing #corridor {
+      display: none;
+    }
+    #pilot #land {
+      padding-inline: 3px;
+    }
+    #pov {
+      min-width: 0;
     }
     #flightStatus {
       color: var(--ice);
@@ -492,6 +529,8 @@
     <figure>
       <canvas tabindex="0" aria-label="台北 101 · Taipei 101"></canvas><output hidden></output>
       <div id="flightHud" hidden>
+        <div id="proximity" hidden></div>
+        <div id="miniMap"></div>
         <div id="telemetry"></div>
         <div class="stick" id="move"><i></i><span>前後左右</span></div>
         <div class="stick" id="lift"><i></i><span>升降・轉向</span></div>
@@ -500,7 +539,7 @@
     <section>
       <header>
         <h1>私房煙火</h1>
-        <small>XINYI / 14</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        <small>XINYI / 15</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
         ><button id="lang">EN</button>
       </header>
 
@@ -544,11 +583,16 @@
           <button data-speed="1" aria-pressed="true">標準</button>
           <button data-speed="1.4" aria-pressed="false">快速</button>
         </nav>
-        <nav id="pilot" hidden>
-          <select id="pov" aria-label="無人機視角 / Drone camera">
+        <nav id="cameraBar">
+          <label for="pov" id="cameraTitle">無人機視角</label
+          ><select id="pov" aria-label="無人機視角 / Drone camera">
             <option value="fpv">第一人稱</option>
             <option value="chase">後方跟拍</option>
             <option value="front">正面跟拍</option></select
+          ><button id="corridor">空橋試飛</button>
+        </nav>
+        <nav id="pilot" hidden>
+          <button id="here" title="降落至正下方的平坦屋頂">原地降落</button
           ><button id="land">降落</button><span id="flightStatus" role="status"></span>
           <button id="aim">看向 101</button><button id="lock" aria-pressed="false">鎖定 101</button
           ><button id="home">回起點</button>
@@ -663,6 +707,10 @@
     const $ = (s) => document.querySelector(s)
     const en = new URLSearchParams(location.search).has('en')
     if (en) {
+      $('#here').textContent = 'Land here'
+      $('#here').title = 'Land on flat roof below'
+      $('#cameraTitle').textContent = 'Drone view'
+      $('#corridor').textContent = 'Skywalk'
       $('.audio label:not(#lightSwitch) span').textContent = 'Fireworks audio'
       Array.from($('#style').options).forEach(
         (o, i) => (o.textContent = ['Auto edit', 'Panorama', 'Flyby', 'Beat cuts'][i]),
