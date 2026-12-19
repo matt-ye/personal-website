@@ -59,12 +59,11 @@ export function taipei(scene, data, grid, mobile, map, cues) {
   }
   const g = new T.BufferGeometry()
   g.setAttribute('position', new T.Float32BufferAttribute(stars, 3))
-  scene.add(
-    new T.Points(
-      g,
-      new T.PointsMaterial({ size: 1.15, sizeAttenuation: false, fog: false, color: 0x8182a5 }),
-    ),
+  const legacyStars = new T.Points(
+    g,
+    new T.PointsMaterial({ size: 1.15, sizeAttenuation: false, fog: false, color: 0x8182a5 }),
   )
+  scene.add(legacyStars)
   const surroundings = new T.Group()
   surroundings.position.set(-6.3, 0, -6.4)
   const facade = glass(mobile, cues)
@@ -72,7 +71,8 @@ export function taipei(scene, data, grid, mobile, map, cues) {
   scene.add(surroundings)
   const illuminate = (data.v12 ? legacyTower : tower)(scene, batch, mobile)
   return (time, light, duration, clock, on, timecode, lit) => {
-    sky(clock, on)
+    sky(clock, on, data.sky)
+    legacyStars.visible = data.sky === 'dusk'
     facade.update(timecode, light, lit)
     illuminate(light, lit)
     traffic(time, duration)

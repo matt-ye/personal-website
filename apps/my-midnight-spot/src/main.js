@@ -41,6 +41,20 @@ export async function start($, en, fallback) {
   for (const [index, metres] of heights) data.buildings[index][0] = metres
   const params = new URLSearchParams(location.search)
   data.v12 = ['v10', 'v11', 'v12'].some((id) => params.has(id))
+  data.v13 = data.v12 || params.has('v13')
+  if (params.has('v13')) $('section small').textContent = 'XINYI / 13'
+  const sky = $('#sky')
+  sky.value = data.v13
+    ? 'dusk'
+    : ['stars', 'dusk'].includes(params.get('sky'))
+      ? params.get('sky')
+      : 'midnight'
+  data.sky = sky.value
+  sky.onchange = () => {
+    data.sky = sky.value
+    show(time)
+    draw()
+  }
   if (params.has('v12')) $('section small').textContent = 'XINYI / 12'
   if (!params.has('v10')) addRetail(data, podiums, skywalk)
   else $('section small').textContent = 'XINYI / 10'
@@ -230,7 +244,7 @@ export async function start($, en, fallback) {
       if (time < before) sound.step(before, duration, 0)
       sound.step(Math.max(0, time < before ? 0 : before), time, dt)
     }
-    const kind = shot(camera, flight.constrain, beat, $('#style').value)
+    const kind = shot(hovering ? parked : camera, flight.constrain, beat, $('#style').value)
     const label =
       $('#style option[value="' + kind + '"]').textContent +
       ' · ' +
@@ -261,7 +275,7 @@ export async function start($, en, fallback) {
     update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked, t, lights.checked)
     plumes(t, clouds.checked, Math.min(1, (duration - t) / 1.2), dt)
     const section = sectionAt(t)
-    if (auto && dt > 0) {
+    if (!hovering && auto && dt > 0) {
       const length = (starts[section + 1] ?? duration) - starts[section]
       auto(order[section], (t - starts[section]) / length, dt, pace)
     }
@@ -297,6 +311,7 @@ export async function start($, en, fallback) {
   }
   function draw() {
     sound.display()
+    if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
     renderer.render(scene, camera)
     const info = renderer.info.render
     if (debug)
@@ -326,6 +341,7 @@ export async function start($, en, fallback) {
   )
   selector.onchange = () => view('junction')
   function view(id) {
+    hover(false)
     selector.hidden = id !== 'junction'
     const index = selector.selectedIndex
     const spot = junctions[index]
@@ -374,9 +390,28 @@ export async function start($, en, fallback) {
     if (frame == null) frame = requestAnimationFrame(tick)
   }
   const flight = flightControls({ $, en, camera, orbit, canvas, data, grid, wake, scene })
+  let pausedFlight = false,
+    hovering = false
+  const parked = camera.clone()
+  function hover(on) {
+    if (hovering === on) return
+    hovering = on
+    flight.freeze(on)
+    orbit.enableRotate = orbit.enableZoom = !on
+    $('#hover').setAttribute('aria-pressed', String(on))
+    $('#hover').textContent = on ? (en ? 'Release' : '續飛') : en ? 'Hover' : '懸停'
+    if (mv && !on) frameMV(0)
+    wake()
+  }
+  $('#hover').onclick = () => hover(!hovering)
+  const land = $('#land')
+  land.addEventListener('click', () => {
+    pausedFlight = false
+  })
   const orbitHint = $('#hint').textContent
   const saved = camera.clone()
   function mode(id) {
+    hover(false)
     if (id === 'auto') {
       if (auto) return
       const start = camera.clone()
@@ -427,7 +462,7 @@ export async function start($, en, fallback) {
     frame = null
     if (mobile && now - lastMove < 30) return wake()
     const delta = Math.max(0, Math.min(0.1, (now - lastMove) / 1000))
-    const moving = flight.step(Math.min(0.065, delta))
+    const moving = flight.step(Math.min(0.065, delta), pausedFlight)
     lastMove = now
     if (running && mv) {
       trafficTime = (trafficTime + delta) % duration
@@ -468,12 +503,13 @@ export async function start($, en, fallback) {
     $('#hold').textContent = en ? 'Resume' : '繼續'
   }
   function play() {
+    pausedFlight = false
     if (mv) song.play()
     sound.resume()
     running = true
     previous = performance.now()
     $('#hold').disabled = false
-    $('#hold').textContent = en ? 'Freeze' : '定格'
+    $('#hold').textContent = en ? 'Pause' : '暫停'
     $('#play').textContent = en ? 'Replay' : '重播'
     wake()
   }
@@ -499,19 +535,35 @@ export async function start($, en, fallback) {
     draw()
     play()
   }
-  $('#hold').onclick = () => (running ? pause() : play())
+  $('#hold').onclick = () => {
+    if (running) {
+      pausedFlight = true
+      pause()
+    } else play()
+  }
   for (const id in presets) $('#' + id).onclick = () => view(id)
   $('#reset').onclick = () => view(preset)
   orbit.addEventListener('change', draw)
   const dialog = $('dialog')
   $('#back').onclick = () => dialog.close()
-  dialog.onclose = () => URL.revokeObjectURL($('#download').href)
+  let priorPause = false
+  function restoreFlight() {
+    pausedFlight = priorPause
+    wake()
+  }
+  dialog.onclose = () => {
+    URL.revokeObjectURL($('#download').href)
+    restoreFlight()
+  }
   $('#snap').onclick = () => {
     flight.stop()
+    priorPause = pausedFlight
+    pausedFlight = true
     pause()
     const button = $('#snap')
     button.disabled = true
     const failed = () => {
+      restoreFlight()
       $('#hint').textContent = en ? 'Capture failed. Try again.' : '拍攝失敗，請再試一次。'
       button.disabled = false
     }
@@ -564,12 +616,22 @@ export async function start($, en, fallback) {
     lights.onchange()
   }
   if (params.has('mirror')) jump(14.02)
-  else if (params.has('junction')) jump(3.1)
+  else if (params.has('junction')) jump(6.4)
+  else if (!location.search || location.search === '?en') {
+    jump(14.02)
+    $('#play').textContent = en ? 'Restart' : '重播'
+  }
   resize()
   pause()
-  if (time < 0) $('#hold').textContent = en ? 'Freeze' : '定格'
+  if (time < 0) $('#hold').textContent = en ? 'Pause' : '暫停'
   $('#fallback').hidden = true
   $('#controls').hidden = false
+  if (params.has('drone')) {
+    $('#pov').value = 'chase'
+    mode('fly')
+    $('#loop').click()
+    $('#play').click()
+  }
   if (params.has('flyby')) $('#style').value = 'fly'
   if (params.has('mv') || params.has('flyby')) loadTrack()
   else if (new URLSearchParams(location.search).has('cinema')) {

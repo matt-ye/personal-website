@@ -304,7 +304,7 @@ export function roadNetwork(scene, data, level, batch, mobile) {
           paint.face(corner(0, 0.65), corner(0.45, 0.65), corner(0.45, w), corner(0, w), 0xfff2dd)
         }
       })
-  const move = fleet(scene, batch, level, routes, mobile, modern)
+  const move = fleet(scene, batch, level, routes, mobile, modern, data.v13)
   scene.add(paint.mesh(), poles.mesh())
   const bulbs = lamps.map((list) => {
     const m = new T.InstancedMesh(

@@ -1,5 +1,7 @@
 // PNG iTXt keeps source notices with the download without painting UI over the frame.
-const attribution = `© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
+const attribution = `Drone by NateGazzard https://poly.pizza/m/DNbUoMtG3H · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · adapted mesh, baked colors and compressed geometry
+星表改編自 Astronexus HYG v4.1 https://github.com/astronexus/HYG-Database · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
 Geofabrik Taiwan 2026-12-16 · modified databases xinyi.json, trees10.json, lamps10.json, heights10.json, skywalk.json, podiums.json, lanes.json · ODbL 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 臺北市政府工務局公園處 臺北市行道樹及公園樹木分布圖、臺北市路燈位置分布圖
