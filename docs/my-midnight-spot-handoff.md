@@ -1,5 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
-2026-12-19 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+2026-12-20 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+
+## 第十五版現場操作
+
+- 開 `/?walk` 手動穿越，W 前進、S 後退、Q 降、E 升，手機用雙桿。開 `/?flyby&pov=chase` 看 MV 跟拍，`/?cinema&pov=front` 看自動運鏡正面機位。
+- 開 `/?drone` 點地圖選屋頂，再按「飛往屋頂」。也能在空中找平坦處，按「原地降落」。地圖和測距只供模型互動，不提供真實飛行判斷。
+
+執行 node check-contact15.mjs、node check-rig15.mjs、node check-drone.mjs。Playwright CLI 跑 roof-smoke.cjs 驗收橋內頂棚、選點、返降與視角切換。新增建築碰撞面請沿用無索引、只平移的幾何批次。
 
 ## 第十四版現場操作
 

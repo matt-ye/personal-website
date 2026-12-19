@@ -1,6 +1,6 @@
 # 私房煙火開發誌｜從一張 101 跨年照，到會自己取景的微縮台北
 
-2026-12-19 · My Midnight Spot · 台北信義試片
+2026-12-20 · My Midnight Spot · 台北信義試片
 
 如果跨年當晚不用卡位，能把鏡頭停在任何一扇窗外，會想從哪裡拍 101？一開始我們想做一個能帶到開發者聚會的小作品。選台北、找角度、在煙火最好看時按下快門，帶走一張直式照片。做著做著，連「如果我不碰螢幕，這座城市還能演多久」也變成了設計問題。
 
@@ -260,6 +260,37 @@ Chrome 390 × 844，固定鏡位和時間，比較三角形與繪製次數。實
 
 介面參考收藏中的 [avoid-ai-design](https://github.com/funboy322/avoid-ai-design) 和個人網站的字級、暗色底與系統字體。播放、暫停、懸停、拍照固定在控制區第一列。切到自由飛行，原本九格取景的位置才換成機位與降落控制。
 
+## V15 · 在空橋裡飛，自己選一座屋頂
+
+V14 的無人機有個破綻。手從搖桿移開，城市仍在動，螺旋槳卻停了。原因有兩個，沒有輸入時程式不再要求下一幀，懸停也會關掉旋翼更新。這次把機身動畫從飛行指令中分出來。外部視角只要還在空中，四片槳就持續對轉，直到腳架落地。機頭隨前進下壓、後退抬高，橫移會側傾。角度依位移平滑估算，尚未模擬真實的馬達與氣動力。
+
+### 同一個位置，現在知道自己朝哪裡
+
+![望象山後方跟拍，左 V14，右 V15，14.02 秒](midnight-gallery/v15-map.png)
+
+兩張皆用望象山的後方跟拍，固定時間在 14.02 秒。地圖上方朝北，藍綠箭頭代表機頭，金色圓點是目的地。展開後可選世貿一館或另外七處模型屋頂。按「飛往屋頂」會先垂直爬升再轉場。空橋頂棚若擋住上升路徑，無人機就停下來提示移到空曠處。
+
+也能自己飛到喜歡的位置，等「原地降落」亮起。程式會比對機身下方與半徑 2.4 公尺圓周上八點的屋面高度，並排除邊緣和鄰近的直立障礙。這次用手機尺寸選取第 4 號屋頂，降落後再起飛，改用原地降落，回到了相同座標。這些檢查只適用微縮模型，現場天線、設備與屋頂使用權均未確認。
+
+![手機空橋試飛與地圖展開](midnight-gallery/v15-mobile.png)
+
+### 從橋內看飛行
+
+![MV 快速穿越第 1.70 秒，左 V14，右 V15](midnight-gallery/v15-flyby.png)
+
+上圖用同一首示範曲的第 1.70 秒。下圖用街廓取景第 14.02 秒。兩組皆核對原始相機位置與朝向，V14 為機上畫面，V15 額外架一台相機到機身後方，所以畫面邊界有位移。切到正面跟拍也不會改變飛行路線。
+
+![街廓同機位，左 V14，右 V15](midnight-gallery/v15-cinema.png)
+
+原本只有保守的地面高度，無法分辨橋面和頂棚。現在直接利用場景三角面，用 15 公尺方格縮小搜尋範圍。畫面數字為機心到最近表面的模型距離，15 公尺內顯示，低於 1.5 公尺轉為橘色。飛行用 0.8 公尺半徑做分段碰撞檢查。跟拍位置太窄會暫時切回機上視角。樹木、路燈與動態車流未納入。
+
+手機與桌機模型均測試八段快速穿越，每段 240 個位置。橋內第一段最小距離約 1.42 公尺。手機沿用每秒約 30 幀的更新上限，地圖底圖快取、移動時每秒最多約 12.5 次重繪。手機實機幀率未確認。
+
+### 模型與資料出處
+
+- 沿用 NateGazzard 的 [Drone](https://poly.pizza/m/DNbUoMtG3H)，依 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 改作，包含壓縮、配色、旋翼軸心及姿態動畫。[模型轉檔](../apps/my-midnight-spot/tools/drone14.md)與[跟拍實作](../apps/my-midnight-spot/tools/rig15.md)。
+- 地圖沿用 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的道路、建築與公園。城市、101 和空橋沿用本專案的程序模型，沒有另載整座城市的網格。[地圖與授權](../apps/my-midnight-spot/tools/map15.md)及 [Three.js 碰撞計算](../apps/my-midnight-spot/tools/contact15.md)。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -294,6 +325,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V12 | [f8a4523](https://github.com/matt-ye/personal-website/tree/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 | V13 | [73780f5](https://github.com/matt-ye/personal-website/tree/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方七組對照 |
 | V14 | [4220f47](https://github.com/matt-ye/personal-website/tree/4220f4706f4bd1a4ebb65c31d052febc38e0b6ae/apps/my-midnight-spot) | [屋頂降落](midnight-gallery/v14-drone.png) | 4cf2979 | 沿用 V10 封面，另見三組對照 |
+| V15 | [2802391](https://github.com/matt-ye/personal-website/tree/28023918715557546f5b46b79fca4615a8138b18/apps/my-midnight-spot) | [小地圖](midnight-gallery/v15-map.png) | 4cf2979 | 沿用 V10 封面，另見三組對照和手機操作圖 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
