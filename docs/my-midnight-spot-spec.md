@@ -1,7 +1,11 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第十三版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-19 · Astra 第十四版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+
+## 第十四版現場操作
+
+開 `/?drone&sky=stars` 看後方跟拍，按「降落」前往世貿一館。按「懸停」等煙火、按「續飛」接回，或按「暫停」連演出一起停。可切正面或機上視角。開 `/?junction` 與 `/?junction&v13` 對照第 6.4 秒，夜色有深夜、澄澈星空和暮色。
 
 ## 第十三版現場操作
 

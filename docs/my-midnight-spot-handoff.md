@@ -1,5 +1,11 @@
 # My Midnight Spot｜開發交接與示意圖
-2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+2026-12-19 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+
+## 第十四版現場操作
+
+開 `/?drone&sky=stars` 看後方跟拍，按「降落」前往世貿一館。按「懸停」等煙火、按「續飛」接回，或按「暫停」連演出一起停。可切正面或機上視角。開 `/?junction` 與 `/?junction&v13` 對照第 6.4 秒，夜色有深夜、澄澈星空和暮色。
+
+在 app 目錄跑 node check-traffic13.mjs、node check-drone.mjs、node check-sky14.mjs，再用 Playwright CLI 跑 pilot-smoke.cjs。測試相機懸停、時間是否前進、全場暫停、降落起飛與四種視窗。發佈請從乾淨目錄建置，避免帶入本機 dist 暫存資料。
 
 ## 第十三版 · 展示模式、車隊與空橋追塔
 

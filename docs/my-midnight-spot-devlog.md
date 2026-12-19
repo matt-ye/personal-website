@@ -1,6 +1,6 @@
 # 私房煙火開發誌｜從一張 101 跨年照，到會自己取景的微縮台北
 
-2026-12-18 · My Midnight Spot · 台北信義試片
+2026-12-19 · My Midnight Spot · 台北信義試片
 
 如果跨年當晚不用卡位，能把鏡頭停在任何一扇窗外，會想從哪裡拍 101？一開始我們想做一個能帶到開發者聚會的小作品。選台北、找角度、在煙火最好看時按下快門，帶走一張直式照片。做著做著，連「如果我不碰螢幕，這座城市還能演多久」也變成了設計問題。
 
@@ -232,6 +232,34 @@ Chrome 390 × 844，固定鏡位和時間，比較三角形與繪製次數。實
 | 空拍 | 212,604 / 46 | 221,342 / 48 |
 | 街廓 | 263,671 / 58 | 271,099 / 60 |
 
+## V14 · 鏡頭停下來，城市還在動
+
+從前按「定格」，音樂和畫面會一起停下來。這次想做的，是飛到世貿一館上空，停在剛好能看清 101 的地方，等下一束煙火從塔角噴出。於是把時間和相機分開控制。「暫停」停住演出、音樂與自動飛行，「懸停」只固定位置與朝向。MV 的拍點在背景繼續走，按「續飛」就接回當下分鏡。
+
+![後方跟拍，世貿一館屋頂](midnight-gallery/v14-drone.png)
+
+自由飛行可選機上、後方或正面。正面跟拍時，按前進會朝鏡頭飛。模型改自 [NateGazzard 的 Drone](https://poly.pizza/m/DNbUoMtG3H)（[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)），重新處理顏色、光照、旋翼中心與壓縮格式，第一次用外部視角才載入。先選世貿一館作為唯一降落點，最後一段沿固定路徑降到屋頂。近障提示估算機身相對安全高度的餘裕，尚未逐面求牆距。[飛行與降落筆記](../apps/my-midnight-spot/tools/drone14.md)
+
+### 等對向車過了再轉
+
+下列三組都用同一台相機和同一秒，左 V13，右 V14。比較開關沿用 V13 車流與暮色，兩側共用新版介面。信義路五段與松智路的第 6.4 秒，看路口中央的藍車。
+
+![左 V13，右 V14，信義路五段與松智路左轉](midnight-gallery/v14-junction.png)
+
+參考 [Migu 的車輛程式](https://github.com/ianlkl11234s/taiwan-diorama/blob/4eafa1b2d6f1c13bd4df821330ebd35aca9de83b/web/vehicles.js)和 [SUMO 的路口模型](https://sumo.dlr.de/docs/Simulation/Intersections.html)，把五個號誌點間的四段路雙向串起。指定直行車能連過幾個路口，信義路會打方向燈換道，左轉依對向車通過時間預排。轉彎仍是局部路線，號誌和路權是模擬值。[車流筆記與測試方法](../apps/my-midnight-spot/tools/traffic14.md)
+
+32 秒循環每秒抽樣 60 次，兩種配置都沒測到車身矩形重疊。桌面同屏最多 89 輛，手機 47 輛。路口第 6.4 秒，手機尺寸 V13 與 V14 都是 32 次繪製。手機實機幀率未確認。
+
+### 遠方的紅光退下來了
+
+![望象山第 1.35 秒](midnight-gallery/v14-hill.png)
+
+![信義路第 14.02 秒](midnight-gallery/v14-avenue.png)
+
+預設「深夜」只留下最亮的一群星。右圖用「澄澈星空」，薄霧中保留山稜，拉低地平線紅光。兩者都用 [Astronexus HYG v4.1](https://github.com/astronexus/HYG-Database) 推算 2027 年元旦零時台北的星位。星表改作依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。亮度和能見度為美術設定。[星表推算與限制](../apps/my-midnight-spot/tools/sky14.md)
+
+介面參考收藏中的 [avoid-ai-design](https://github.com/funboy322/avoid-ai-design) 和個人網站的字級、暗色底與系統字體。播放、暫停、懸停、拍照固定在控制區第一列。切到自由飛行，原本九格取景的位置才換成機位與降落控制。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -265,6 +293,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V11 | [a2175bf](https://github.com/matt-ye/personal-website/tree/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 | V12 | [f8a4523](https://github.com/matt-ye/personal-website/tree/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 | V13 | [73780f5](https://github.com/matt-ye/personal-website/tree/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方七組對照 |
+| V14 | [4220f47](https://github.com/matt-ye/personal-website/tree/4220f4706f4bd1a4ebb65c31d052febc38e0b6ae/apps/my-midnight-spot) | [屋頂降落](midnight-gallery/v14-drone.png) | 4cf2979 | 沿用 V10 封面，另見三組對照 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 

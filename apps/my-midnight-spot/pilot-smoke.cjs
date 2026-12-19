@@ -1,4 +1,4 @@
-;async (page) => {
+async (page) => {
   const root = 'http://127.0.0.1:4178/?stats&'
   const snap = () =>
     page.evaluate(() => [
