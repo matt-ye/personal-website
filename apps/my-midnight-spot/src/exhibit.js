@@ -37,10 +37,13 @@ else lang.set('en', '')
 $('#lang').href = '?' + lang
 const structure = new T.Group()
 scene.add(structure)
+const particles = new T.Group()
+scene.add(particles)
+const sparks = fireworks(particles, mobile, taipeiScore)
 let illuminate
 function version() {
   structure.clear()
-  illuminate = (old ? oldTower : tower)(structure, batch, mobile)
+  illuminate = (old ? oldTower : tower)(structure, batch, mobile, sparks.trace)
   $('aside small').textContent = 'XINYI　/　MODEL ' + (old ? '12' : '13')
   $('#version').textContent = old ? 'V13 ⇄' : 'V12 ⇄'
   $('#version').title = en ? 'Compare with same camera' : '比較同鏡位'
@@ -55,9 +58,6 @@ $('#version').onclick = () => {
   version()
   refresh()
 }
-const particles = new T.Group()
-scene.add(particles)
-const sparks = fireworks(particles, mobile, taipeiScore)
 const sky = new T.Mesh(
   new T.PlaneGeometry(2, 2),
   new T.ShaderMaterial({
@@ -151,7 +151,7 @@ let look = 0,
   dirty = true
 function draw() {
   particles.visible = mode === 2
-  const power = particles.visible ? sparks(time, 0) : 0
+  const power = sparks(particles.visible ? time : -1, 0)
   illuminate(power, mode !== 0, mode === 0)
   // The archived viewer has no daylight parameter.
   if (old && mode === 0) {

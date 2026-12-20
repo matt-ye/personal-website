@@ -153,6 +153,8 @@ export function fireworks(scene, mobile, score) {
         }
       }
     }
+    render.trace.count = m
+    render.trace.version++
     streak.finish(n)
     head.finish(m)
     return Math.min(1, light)
@@ -178,6 +180,7 @@ export function fireworks(scene, mobile, score) {
       cue.time = cue.original + (offsets[id] - chapters[id][0])
     }
   }
+  render.trace = { version: 0, pos: streak.pos.array, rgb: streak.rgb.array, count: 0, steps }
   render.cues = cues
   return render
 }

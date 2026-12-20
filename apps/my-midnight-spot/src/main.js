@@ -64,7 +64,7 @@ export async function start($, en, fallback) {
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
   const fireworksAt = fireworks(scene, mobile, taipeiScore)
-  const update = taipei(scene, data, grid, mobile, map, fireworksAt.cues)
+  const update = taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {
@@ -374,7 +374,10 @@ export async function start($, en, fallback) {
           ][index],
         ),
       )
-    else camera.position.set(...presets[id])
+    else if(id==='closeup' && params.has('skyline')){
+      camera.position.set(58,38,18)
+      orbit.target.set(0,30,0)
+    }else camera.position.set(...presets[id])
     orbit.update()
     draw()
   }
@@ -605,21 +608,24 @@ export async function start($, en, fallback) {
   })
   show(time)
   view(
-    params.has('junction')
-      ? 'junction'
-      : params.has('bridge')
-        ? 'bridge'
-        : params.has('mirror')
-          ? 'mirror'
-          : params.has('avenue')
-            ? 'avenue'
-            : 'hill',
+    params.has('glass')
+      ? 'closeup'
+      : params.has('junction')
+        ? 'junction'
+        : params.has('bridge')
+          ? 'bridge'
+          : params.has('mirror')
+            ? 'mirror'
+            : params.has('avenue')
+              ? 'avenue'
+              : 'hill',
   )
   if (params.has('dark')) {
     lights.checked = false
     lights.onchange()
   }
-  if (params.has('mirror')) jump(14.02)
+  if (params.has('glass')) jump(7.35)
+  else if (params.has('mirror')) jump(14.02)
   else if (params.has('junction')) jump(6.4)
   else if (!location.search || location.search === '?en') {
     jump(14.02)

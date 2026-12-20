@@ -2,7 +2,10 @@ import * as T from 'three'
 
 // Coordinates are in 5 m units. Keep the eight terrace heights shared with
 // the launcher score. Dimensions of the fittings are estimates from photos.
-export function tower(scene, batch, mobile) {
+export function tower(scene, batch, mobile, trace, buildings) {
+  const tiers = []
+  const blocks = skyline(buildings, mobile ? 6 : 12)
+  const mirror = paneMirror(mobile, tiers)
   const shell = batch(),
     windows = batch(),
     lamps = batch()
@@ -82,6 +85,8 @@ export function tower(scene, batch, mobile) {
   // Two setbacks on every corner give three convex ridges. Share the same
   // outline between glass, spandrels and roof so the notches remain open.
   function section(y, h, bottom, top, rows, step, kind) {
+    const slope = (top - bottom) / h
+    tiers.push({ y, top: y + h, k: slope, b: bottom - y * slope })
     const podium = kind === 'base',
       crown = kind === 'crown'
     const outline = (r) =>
@@ -367,8 +372,19 @@ export function tower(scene, batch, mobile) {
     flash = { value: 0 }
   // Procedural curtain wall keeps the mullions and interior lights in one draw.
   // Anti-alias window seams by pixel footprint to avoid distant crawling.
+  panes.onBeforeRender = (_renderer, _scene, camera) =>
+    mirror.project(camera.position, day.value ? null : trace)
+  panes.material.addEventListener('dispose', () => mirror.texture.dispose())
+  panes.material.customProgramCacheKey = () => 'tower16-' + blocks.length
   panes.material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { day, power, flash })
+    Object.assign(shader.uniforms, {
+      day,
+      power,
+      flash,
+      mirrorMap: { value: mirror.texture },
+      blocks: { value: blocks.map((b) => b.center) },
+      halfSize: { value: blocks.map((b) => b.size) },
+    })
     shader.vertexShader =
       'attribute vec3 gridCell; varying vec3 coord; varying vec3 wall;\n' +
       shader.vertexShader.replace(
@@ -382,6 +398,11 @@ export function tower(scene, batch, mobile) {
     shader.fragmentShader =
       `
       uniform float day, power, flash;
+      uniform sampler2D mirrorMap;
+      #if ${blocks.length} > 0
+      uniform vec3 blocks[${blocks.length}];
+      uniform vec2 halfSize[${blocks.length}];
+      #endif
       varying vec3 coord;
       varying vec3 wall;
       float hashPane(vec2 p){
@@ -430,6 +451,34 @@ export function tower(scene, batch, mobile) {
       float reflectedFlare=pow(max(0.,dot(reflected,normalize(vec3(.72,.19,.68)))),9.);
       float blaze=flash*(.012+.032*sunlight+.27*reflectedFlare);
       glass+=vec3(1.,.55,.27)*blaze*(.55+.55*pane)*(1.-spandrel*.78);
+      float nearestBlock=10000.;
+       vec3 cityInk=vec3(0.);
+      #if ${blocks.length} > 0
+       for(int i=0;i<${blocks.length};i++){
+         vec3 centre=blocks[i];
+         vec2 inv=mix(vec2(-1.),vec2(1.),step(vec2(0.),reflected.xz))/max(abs(reflected.xz),vec2(.00001));
+         vec2 mid=(centre.xz-wall.xz)*inv;
+         vec2 extent=halfSize[i]*abs(inv);
+         vec2 lo=mid-extent,hi=mid+extent;
+         float d=max(lo.x,lo.y);
+         float alt=wall.y+reflected.y*d;
+         if(d>0. && d<nearestBlock && d<min(hi.x,hi.y) && alt>0. && alt<centre.y){
+           nearestBlock=d;
+           vec2 hit=wall.xz+reflected.xz*d-centre.xz;
+           vec2 unit=vec2(lo.x>lo.y?hit.y:hit.x,alt)*vec2(1.6,1.12);
+           float roomLight=step(.64,hashPane(floor(unit)+float(i)));
+           float aperture=step(.21,fract(unit.x))*step(.35,fract(unit.y));
+           cityInk=vec3(.007,.017,.035)+vec3(.12,.104,.068)*power*roomLight*aperture;
+         }
+       }
+      #endif
+       float silvering=(1.-seam)*(.86+.14*pane)*(1.-spandrel*.8)*(1.-office*.73);
+       if(nearestBlock<9999.)glass=mix(glass,cityInk,silvering*.68);
+       float side=step(abs(normalFace.z),abs(normalFace.x));
+       float lateralPos=mix(wall.x,wall.z,side);
+       vec2 st=vec2((side+.5+lateralPos/16.)*.5,wall.y/96.);
+       vec3 glint=texture2D(mirrorMap,st).rgb;
+       glass+=glint*silvering*(1.-day)*1.35;
       diffuseColor.rgb*=glass;
     `,
       )
@@ -445,4 +494,104 @@ export function tower(scene, batch, mobile) {
       .setRGB(1 + 2.4 * light, 1 + 1.16 * light, 1 + 0.5 * light)
       .multiplyScalar(daytime ? 1.12 : on ? 0.56 : 0.23)
   }
+}
+
+// Reflect live sparks across each sloping terrace, then intersect the
+// eye-to-virtual-spark line with that terrace. Two visible axes share one atlas.
+export function paneMirror(mobile, tiers) {
+  const w = mobile ? 64 : 128,
+    h = w * 6
+  const pixels = new Uint8Array(2 * w * h * 4)
+  const texture = new T.DataTexture(pixels, 2 * w, h)
+  texture.magFilter = texture.minFilter = T.LinearFilter
+  texture.needsUpdate = true
+  let dirty = false,
+    version = -1
+  const lastEye = new T.Vector3()
+  function splat(x, y, i, colors, strength) {
+    const X = Math.floor(x),
+      Y = Math.floor(y),
+      r = mobile ? 2 : 3
+    for (let v = Y - r; v <= Y + r; v++) {
+      if (v < 0 || v >= h) continue
+      for (let u = X - r; u <= X + r; u++) {
+        const d = (u - x) ** 2 + (v - y) ** 2
+        if (d > r * r) continue
+        if (u < 0 || u >= 2 * w) continue
+        const k = (v * 2 * w + u) * 4
+        const gain = strength / (1 + d * (mobile ? 0.94 : 0.54))
+        for (let c = 0; c < 3; c++)
+          pixels[k + c] = Math.min(255, pixels[k + c] + colors[i + c] * gain)
+      }
+    }
+  }
+  function project(eye, trace) {
+    if (!trace?.count && !dirty) return
+    if (
+      trace?.count &&
+      trace.version !== undefined &&
+      trace.version === version &&
+      lastEye.equals(eye)
+    )
+      return
+    version = trace?.version ?? -1
+    lastEye.copy(eye)
+    pixels.fill(0)
+    dirty = !!trace?.count
+    texture.needsUpdate = true
+    if (!dirty) return
+    const { pos, rgb, count, steps } = trace
+    for (let axis = 0; axis < 2; axis++) {
+      const depth = axis ? eye.x : eye.z,
+        lateral = axis ? eye.z : eye.x
+      const sign = Math.sign(depth)
+      for (const { y, top, k, b } of tiers) {
+        const cam = Math.abs(depth) - b - k * eye.y
+        if (cam <= 0) continue
+        for (let id = 0; id < count; id++) {
+          for (let j = 0; j < steps; j += mobile ? 2 : 1) {
+            const i = 6 * (id * steps + j)
+            const behind = sign * pos[i + (axis ? 0 : 2)] - b - k * pos[i + 1]
+            if (behind <= 0) continue
+            const t = cam / (cam + behind)
+            const px = lateral + (pos[i + (axis ? 2 : 0)] - lateral) * t
+            if (Math.abs(px) > 7.5) continue
+            const py = eye.y + (pos[i + 1] + (2 * k * behind) / (1 + k * k) - eye.y) * t
+            if (py < y || py > top) continue
+            splat((axis + 0.5 + px / 16) * w - 0.5, (py * h) / 96 - 0.5, i, rgb, j ? 110 : 260)
+          }
+        }
+      }
+    }
+  }
+  return { texture, project }
+}
+
+// Compact bounding volumes for the nearby skyline. We only need silhouette,
+// height and window rhythm, not a second set of city meshes.
+function skyline(buildings, limit) {
+  const blocks = []
+  for (const [height, , ring] of buildings ?? []) {
+    if (height < 30) continue
+    let x = Infinity,
+      z = Infinity,
+      X = -Infinity,
+      Z = -Infinity
+    for (const [a, b] of ring) {
+      x = Math.min(x, a)
+      z = Math.min(z, b)
+      X = Math.max(X, a)
+      Z = Math.max(Z, b)
+    }
+    const cx = (x + X) / 10 - 6.3,
+      cz = (z + Z) / 10 - 6.4
+    const d = Math.hypot(cx, cz)
+    if (d < 12 || d > 185) continue
+    blocks.push({
+      score: height / d,
+      center: new T.Vector3(cx, height / 5, cz),
+      size: new T.Vector2((X - x) / 10, (Z - z) / 10),
+    })
+  }
+  return blocks.sort((a, b) => b.score - a.score).slice(0, limit)
 }
