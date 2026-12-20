@@ -1,3 +1,4 @@
+import { road } from './src/span18.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Scene, Group, PerspectiveCamera, Vector3 } from 'three'
@@ -6,7 +7,7 @@ import { banks17 } from './src/banks17.js'
 import { bridge17 } from './src/bridge17.js'
 import { createContact } from './src/contact15.js'
 import { shot, tamsuiScore, chapters } from './src/tamsui17.js'
-import { row, span } from './src/tamsui-score.js'
+import { row } from './src/tamsui-score.js'
 import { fireworks } from './src/show.js'
 import { duration } from './src/taipei-score.js'
 
@@ -44,14 +45,14 @@ for (const mobile of [true, false]) {
     const pad = site.clone().add(new Vector3(0, 0.21, 0))
     assert(contact.move(top, pad.clone()).distanceTo(pad) < 1e-5, site.name)
   }
-  assert(contact.distance(new Vector3(0, 42.5, 0)) < 0.01)
+  assert(contact.distance(new Vector3(0, 40.3, 0)) < 0.01)
   for (const { at } of row) {
     const start = new Vector3(...at)
     const sky = start.clone().setY(70)
     assert(contact.move(start, sky.clone()).distanceTo(sky) < 1e-5, JSON.stringify(at))
   }
   for (const station of [-60, 26]) {
-    const deck = new Vector3(...span(station, 5.75, 2))
+    const deck = new Vector3(...road(station, 0, 2)).sub(new Vector3(339.6, 0, -277.7))
     assert(contact.distance(deck) < 0.01)
   }
   const camera = new PerspectiveCamera()

@@ -71,8 +71,9 @@ export async function start($, en, fallback) {
     else if (!params.has('v10')) data.lanes = lanes
     if (en) $('#junction').textContent = 'Crossing'
   } else {
-    $('section small').textContent = 'TAMSUI / 17'
+    $('section small').textContent = 'TAMSUI / 18'
     canvas.setAttribute('aria-label', '淡江大橋 · Danjiang Bridge')
+    for (const id of ['north', 'south', 'ferry']) $('#' + id).hidden = false
     for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
     $('#aim').textContent = en ? 'Face bridge' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : '鎖定主塔'
@@ -328,6 +329,7 @@ export async function start($, en, fallback) {
     frame,
     preset = 'hill'
   const presets = {
+    ...(river ? coast.views : {}),
     junction: [23, 14, 24],
     hill: [-106, 86, -154],
     street: [117, 46, 126],

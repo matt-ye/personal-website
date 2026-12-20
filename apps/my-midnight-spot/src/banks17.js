@@ -1,3 +1,4 @@
+import { feeders } from './span18.js'
 import * as T from 'three'
 import relief from './ridges17.json' with { type: 'json' }
 
@@ -37,6 +38,8 @@ function backdrop(scene, batch, mobile) {
 }
 
 import { duration } from './taipei-score.js'
+import { ground, relief18, floors } from './terrain18.js'
+import { traffic18 } from './traffic18.js'
 
 // OSM outlines in metres. The grading, planting, lighting and untagged heights are illustrative.
 export function banks17(scene, data, batch, mobile) {
@@ -44,6 +47,7 @@ export function banks17(scene, data, batch, mobile) {
   const land = batch(),
     blocks = batch(),
     lights = batch()
+  relief18(land)
   let seed = 17203
   const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
   const vec = (ring) => ring.map(([x, z]) => new T.Vector2(x / 5, z / 5))
@@ -53,7 +57,11 @@ export function banks17(scene, data, batch, mobile) {
     const faces = T.ShapeUtils.triangulateShape(ring, holes)
     const all = ring.concat(...holes)
     const tint = new T.Color(color)
-    for (const [a, b, c] of faces) target.tri(pos(all[a], y), pos(all[b], y), pos(all[c], y), tint)
+    for (const [a, b, c] of faces) {
+      const points = [pos(all[a], y), pos(all[b], y), pos(all[c], y)]
+      if (target === land && y === 0.656) drape(points, tint)
+      else target.tri(...points, tint)
+    }
     return faces
   }
   function segments(line, closed, draw) {
@@ -67,8 +75,38 @@ export function banks17(scene, data, batch, mobile) {
       draw(len, (s, y, d = 0) => [a.x + s * u - d * v, y, a.y + s * v + d * u], u, v)
     }
   }
-  const strip = (target, p, start, end, y, w, color) =>
-    target.face(p(start, y, -w), p(end, y, -w), p(end, y, w), p(start, y, w), color)
+  // Partition road and park polygons on the DTM grid before projecting them.
+  function drape(polygon, color, axis = 0) {
+    for (; axis < 3; axis++) {
+      const key = ([x, , z]) => (axis === 0 ? x : axis === 1 ? z : x - z)
+      const values = polygon.map(key)
+      const cut = Math.ceil((Math.min(...values) + 1e-6) / 12) * 12
+      if (cut >= Math.max(...values) - 1e-6) continue
+      const halves = [[], []]
+      for (let i = 0; i < polygon.length; i++) {
+        const j = (i + 1) % polygon.length,
+          a = polygon[i],
+          b = polygon[j],
+          u = values[i] - cut,
+          v = values[j] - cut
+        if (u <= 0) halves[0].push(a)
+        if (u >= 0) halves[1].push(a)
+        if (u * v < 0) {
+          const q = a.map((val, k) => val + ((b[k] - val) * u) / (u - v))
+          for (const half of halves) half.push(q)
+        }
+      }
+      for (const half of halves) drape(half, color, axis)
+      return
+    }
+    const raised = polygon.map(([x, y, z]) => [x, y + ground(x, z) - base, z])
+    for (let i = 2; i < raised.length; i++) land.tri(raised[0], raised[i - 1], raised[i], color)
+  }
+  const strip = (target, p, start, end, y, w, color) => {
+    const points = [p(start, y, -w), p(end, y, -w), p(end, y, w), p(start, y, w)]
+    if (y < 0.68) target.face(...points, color)
+    else drape(points, new T.Color(color))
+  }
   for (const [outer, ...holes] of data.banks) {
     const ring = vec(outer)
     fill(land, ring, base, 0x172637, holes.map(vec))
@@ -93,19 +131,21 @@ export function banks17(scene, data, batch, mobile) {
           .addScaledVector(tri.b, u * v)
           .addScaledVector(tri.c, u * (1 - v))
         const h = 0.6 + rand() * 1.3
-        land.box(x, 0.65, z, h * 0.7, h, h * 0.76, rand() < 0.5 ? 0x19443f : 0x103637, 0.48)
+        land.box(x, ground(x, z), z, h * 0.7, h, h * 0.76, rand() < 0.5 ? 0x19443f : 0x103637, 0.48)
       }
     }
   }
   const dots = [],
     colors = []
+  let streetCount = 0
   function bulb([x, y, z], color) {
     dots.push(x, y, z)
     const c = new T.Color(color)
     colors.push(c.r, c.g, c.b)
   }
   const routes = []
-  for (const [kind, line] of data.roads) {
+  const through = new Set(feeders.flat())
+  for (const [index, [kind, line]] of data.roads.entries()) {
     const w = [0.34, 0.65, 0.88, 1.12, 1.42][kind],
       y = 0.68 + 0.009 * kind
     let next = rand() * 6
@@ -116,35 +156,56 @@ export function banks17(scene, data, batch, mobile) {
       distance += len
       if (kind >= 2) route.push({ end: distance, x: p(len, y)[0], z: p(len, y)[2] })
       strip(land, p, -0.04, len + 0.04, y, w, kind ? 0x394052 : 0x455063)
-      if (kind >= 2) strip(land, p, 0, len, y + 0.005, 0.034, 0xa18e69)
+      if (through.has(index)) {
+        for (const d of [0.37, 1.33, 2.29, 3.25]) {
+          const offset = ((d - 2.35) * w) / 2.35
+          const marker = (s, h, v) => p(s, h, v + offset)
+          const solid = d === 0.37 || d === 3.25
+          for (let a = 0; a < len; a += solid ? len : 3)
+            strip(
+              land,
+              marker,
+              a,
+              solid ? len : Math.min(len, a + 1.45),
+              y + 0.009,
+              0.019,
+              d === 0.37 ? 0xffd08e : 0xe2ded6,
+            )
+        }
+      } else if (kind >= 2) strip(land, p, 0, len, y + 0.005, 0.034, 0xa18e69)
       for (; next < len; next += kind >= 2 ? 7 : 10) {
         const side = rand() > 0.5 ? w : -w,
           [x, , z] = p(next, y, side)
         const high = kind ? 1.45 : 0.8
         if (!mobile && Math.hypot(x - 339, z + 278) < 305)
-          land.box(x, y, z, 0.055, high, 0.055, 0x788085)
+          land.box(x, y + ground(x, z) - base, z, 0.055, high, 0.055, 0x788085)
         if (kind <= 1 && Math.hypot(x - 339, z + 278) < 270 && rand() < (mobile ? 0.22 : 0.42)) {
           const [tx, , tz] = p(next, y, side * 1.8)
-          land.box(tx, y, tz, 0.08, 0.52, 0.08, 0x392e37)
-          land.box(tx, y + 0.44, tz, 0.71, 0.83, 0.75, 0x27504b, 0.53)
+          land.box(tx, y + ground(tx, tz) - base, tz, 0.08, 0.52, 0.08, 0x392e37)
+          land.box(tx, y + ground(tx, tz) - base + 0.44, tz, 0.71, 0.83, 0.75, 0x27504b, 0.53)
         }
-        bulb([x, y + high, z], kind >= 2 ? 0xffcc85 : kind ? 0xffe4b0 : 0x9cdef2)
-        const r = kind ? 0.71 : 0.42
-        strip(
-          land,
-          (s, h, d) => p(s, h, d + side * 0.59),
-          next - r,
-          next + r,
-          y + 0.007,
-          r * 0.57,
-          kind ? 0x715849 : 0x466077,
+        bulb(
+          [x, y + ground(x, z) - base + high, z],
+          kind >= 2 ? 0xffcc85 : kind ? 0xffe4b0 : 0x9cdef2,
         )
+        const r = kind ? 0.71 : 0.42
+        if (!through.has(index))
+          strip(
+            land,
+            (s, h, d) => p(s, h, d + side * 0.59),
+            next - r,
+            next + r,
+            y + 0.007,
+            r * 0.57,
+            kind ? 0x715849 : 0x466077,
+          )
       }
       next -= len
     })
-    if (kind >= 2 && distance > 6) {
+    if (!through.has(index) && kind >= 2 && distance > 6) {
       for (let i = 0; i < Math.ceil(distance / (mobile ? 32 : 17)); i++) {
         routes.push({
+          kind,
           route,
           start: path[0],
           distance,
@@ -157,25 +218,7 @@ export function banks17(scene, data, batch, mobile) {
       }
     }
   }
-  // Pairs of lights follow the arc length of each OSM way.
-  const moving = new T.BufferGeometry()
-  const positions = new T.BufferAttribute(new Float32Array(routes.length * 6), 3).setUsage(
-    T.DynamicDrawUsage,
-  )
-  moving.setAttribute('position', positions)
-  moving.setAttribute(
-    'color',
-    new T.Float32BufferAttribute(
-      routes.flatMap(() => [1, 0.93, 0.74, 1, 0.065, 0.012]),
-      3,
-    ),
-  )
-  const traffic = new T.Points(
-    moving,
-    new T.PointsMaterial({ size: 1.9, sizeAttenuation: false, vertexColors: true }),
-  )
-  traffic.frustumCulled = false
-  scene.add(traffic)
+  const updateTraffic = traffic18(scene, routes, mobile, data.roads)
   for (const line of data.piers) {
     const path = vec(line)
     const closed = path[0].equals(path.at(-1))
@@ -186,23 +229,51 @@ export function banks17(scene, data, batch, mobile) {
       for (let s = 1; s < len; s += 6) bulb(p(s, 0.98), 0xffcc91)
     })
   }
-  for (const [height, known, outline] of data.buildings) {
+  streetCount = dots.length / 3
+  for (const [idx, [height, known, outline]] of data.buildings.entries()) {
     const ring = vec(outline)
     const outside = T.ShapeUtils.isClockWise(ring) ? 0.014 : -0.014
-    const h = known ? height / 5 : 1.45 + Math.floor(rand() * 4) * 0.67
+    const h = known ? height / 5 : 0.64 * floors[idx]
+    const levels = ring.map((p) => ground(p.x, p.y))
+    const base = Math.max(...levels),
+      foundation = Math.min(...levels) - 0.08
     const roof = base + h,
       tint = new T.Color([0x435068, 0x4f566a, 0x35435c, 0x514f60][Math.floor(rand() * 4)])
     fill(blocks, ring, roof, tint.clone().multiplyScalar(1.2))
     const near = Math.hypot(ring[0].x - 339, ring[0].y + 278) < (mobile ? 190 : 375)
     segments(ring, true, (len, p, u, v) => {
       blocks.face(
-        p(0, base),
-        p(len, base),
+        p(0, foundation),
+        p(len, foundation),
         p(len, roof),
         p(0, roof),
         tint.clone().multiplyScalar(0.58 + 0.23 * u - 0.17 * v),
       )
       if (len < 0.57) return
+      if (near && len > 1.1 && h > 1.1) {
+        const band = (y, height, offset, color) =>
+          blocks.face(
+            p(0, y, offset),
+            p(len, y, offset),
+            p(len, y + height, offset),
+            p(0, y + height, offset),
+            color,
+          )
+        band(roof - 0.09, 0.09, outside * 1.8, 0x8a92a0)
+        band(base + 0.08, 0.46, outside * 0.6, 0x203549)
+        if (!mobile || h > 3.4) {
+          band(base + 0.56, 0.09, outside * 5, 0x947254)
+          blocks.face(
+            p(0, base + 0.65),
+            p(len, base + 0.65),
+            p(len, base + 0.65, outside * 5),
+            p(0, base + 0.65, outside * 5),
+            0xc6a27c,
+          )
+          for (let y = base + 1.25; y < roof - 0.2; y += 1.28)
+            band(y, 0.045, outside * 0.8, 0x788592)
+        }
+      }
       const cols = Math.max(1, Math.floor(len / 0.8)),
         step = len / cols
       for (let y = base + 0.24; y < roof - 0.32; y += near ? 0.68 : 1.36) {
@@ -243,26 +314,11 @@ export function banks17(scene, data, batch, mobile) {
   )
   scene.add(terrain, town, windows, lamps)
   return (time, light, lit) => {
-    for (let i = 0; i < routes.length; i++) {
-      const { route, start, distance, offset, speed, side } = routes[i]
-      const dir = Math.sign(side)
-      const at = (((offset + (time % duration) * speed * dir) % distance) + distance) % distance
-      const j = route.findIndex((s) => s.end >= at)
-      const a = route[j - 1],
-        b = route[j]
-      const len = b.end - (a?.end ?? 0)
-      const dx = (b.x - (a?.x ?? start.x)) / len,
-        dz = (b.z - (a?.z ?? start.y)) / len
-      const x = b.x + (at - b.end) * dx - side * dz,
-        z = b.z + (at - b.end) * dz + side * dx
-      positions.setXYZ(i * 2, x + 0.34 * dx * dir, 0.934, z + 0.34 * dz * dir)
-      positions.setXYZ(i * 2 + 1, x - 0.34 * dx * dir, 0.934, z - 0.34 * dz * dir)
-    }
-    positions.needsUpdate = true
+    updateTraffic(time)
     const flash = Number.isFinite(light) ? Math.min(1, Math.max(0, light)) : 0
     terrain.material.color.setScalar(1 + flash * 0.65)
     town.material.color.setScalar(1 + flash)
-    lamps.material.opacity = lit === false ? 0.58 : 0.94
-    windows.material.color.setScalar(lit === false ? 0.52 : 1)
+    geo.setDrawRange(0, lit === false ? streetCount : dots.length / 3)
+    windows.visible = lit !== false
   }
 }
