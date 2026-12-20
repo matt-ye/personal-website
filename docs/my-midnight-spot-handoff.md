@@ -1,6 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-20 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第十六版現場操作
+
+開 `/?glass&dark` 直接看關燈後的塔身第 7.35 秒，按「繼續」或拖曳時間軸到第 14.85、17.85 秒。開 `/?glass&skyline` 看鄰棟剪影。獨立展示可用 `/tower.html?view=2&show`。台北篇至此收尾。後續選址參見[台灣](midnight-taiwan.md)、[海外](midnight-world.md)、[共用圖資](midnight-geodata.md)。
+
+跑 node check-mirror16.mjs 驗證交點、移動視角、清場與兩種紋理尺寸，另跑 exhibit-smoke.cjs 驗證無街區展示頁。
+
 ## 第十五版現場操作
 
 - 開 `/?walk` 手動穿越，W 前進、S 後退、Q 降、E 升，手機用雙桿。開 `/?flyby&pov=chase` 看 MV 跟拍，`/?cinema&pov=front` 看自動運鏡正面機位。

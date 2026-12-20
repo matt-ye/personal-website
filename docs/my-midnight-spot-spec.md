@@ -1,7 +1,11 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-20 · Astra 第十五版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-20 · Astra 第十六版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
 [開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+
+## 第十六版現場操作
+
+開 `/?glass&dark` 直接看關燈後的塔身第 7.35 秒，按「繼續」或拖曳時間軸到第 14.85、17.85 秒。開 `/?glass&skyline` 看鄰棟剪影。獨立展示可用 `/tower.html?view=2&show`。台北篇至此收尾。後續選址參見[台灣](midnight-taiwan.md)、[海外](midnight-world.md)、[共用圖資](midnight-geodata.md)。
 
 ## 第十五版現場操作
 

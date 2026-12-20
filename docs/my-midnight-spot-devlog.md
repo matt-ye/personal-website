@@ -291,6 +291,24 @@ V14 的無人機有個破綻。手從搖桿移開，城市仍在動，螺旋槳�
 - 沿用 NateGazzard 的 [Drone](https://poly.pizza/m/DNbUoMtG3H)，依 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 改作，包含壓縮、配色、旋翼軸心及姿態動畫。[模型轉檔](../apps/my-midnight-spot/tools/drone14.md)與[跟拍實作](../apps/my-midnight-spot/tools/rig15.md)。
 - 地圖沿用 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的道路、建築與公園。城市、101 和空橋沿用本專案的程序模型，沒有另載整座城市的網格。[地圖與授權](../apps/my-midnight-spot/tools/map15.md)及 [Three.js 碰撞計算](../apps/my-midnight-spot/tools/contact15.md)。
 
+## V16 · 把煙火映回 101，台北篇告一段落
+
+從「倒影」鏡位望向鄰棟，能看到隨煙火變化的光斑。把相機移到 101 旁邊，原來的玻璃只會隨整場演出泛暖光。兩種效果都沒有把大樓複製到另一面牆上。
+
+![左 V15，右 V16，塔身關燈，7.35 秒](midnight-gallery/v16-7.35.png)
+
+V16 共用演出中的粒子位置、顏色與尾跡。每節玻璃的傾斜角不同，先把粒子鏡射至窗後，再從觀看位置連向虛像，求出落在該節窗面的交點。最後依窗框、樓板和室內燈光調整反射強度。轉換到無人機跟拍時，採用實際拍攝機位。鄰棟則挑出投影較大的建物，從輪廓外框和高度估算剪影，窗光為程序生成。塔角細部沿用主牆面的近似，沒有重建每一扇窗的反射或遮擋。
+
+[14.85 秒紅金煙火](midnight-gallery/v16-14.85.png) · [17.85 秒銀河閃爍](midnight-gallery/v16-17.85.png)
+
+手機兩個可見方向共用 128 × 384 的 RGBA 紋理，約 192 KiB，鄰棟取六棟。桌面為 256 × 768，約 768 KiB，最多十二棟。塔身關燈第 7.35 秒的桌面比較，兩版同為 379,937 個三角形和 51 次繪製。紋理投影及取樣仍有成本，手機實機幀率未確認。建築展示沿用 V13 造型，沒有街區的展示頁只反射煙火。
+
+### 下一個城市怎麼挑
+
+- [台灣十站及施放紀錄](midnight-taiwan.md)先看淡水河口。若要最快做出水面倒影，先拿大稻埕試算，現有的台北市資料處理流程可沿用。
+- [海外十站及地方圖資](midnight-world.md)先看隅田川與橫濱港。日本兩站可共用 PLATEAU 匯入流程。原規劃的東京鐵塔本體跨年煙火未確認。
+- [共用圖資與驗收](midnight-geodata.md)把固定主景、沿街飛行、橋下穿越及屋頂降落分別評估。二十站皆停在盤點階段，尚未逐區測量圖資覆蓋率。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -326,6 +344,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V13 | [73780f5](https://github.com/matt-ye/personal-website/tree/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方七組對照 |
 | V14 | [4220f47](https://github.com/matt-ye/personal-website/tree/4220f4706f4bd1a4ebb65c31d052febc38e0b6ae/apps/my-midnight-spot) | [屋頂降落](midnight-gallery/v14-drone.png) | 4cf2979 | 沿用 V10 封面，另見三組對照 |
 | V15 | [2802391](https://github.com/matt-ye/personal-website/tree/28023918715557546f5b46b79fca4615a8138b18/apps/my-midnight-spot) | [小地圖](midnight-gallery/v15-map.png) | 4cf2979 | 沿用 V10 封面，另見三組對照和手機操作圖 |
+| V16 | [701f123](https://github.com/matt-ye/personal-website/tree/701f1230eadfd415c44c6a11c9936f296e433e39/apps/my-midnight-spot) | [塔身反射](midnight-gallery/v16-7.35.png) | 4cf2979 | 沿用 V10 封面，台北篇收尾 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
