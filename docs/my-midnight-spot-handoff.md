@@ -1,6 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-20 · 台北與淡水試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第十八版現場操作
+
+開 /?scene=tamsui&view=north 看淡水橋頭，改成 south 看八里端，ferry 看第 29.05 秒的渡輪。按「循環播放」再「繼續」即可目視檢查渡輪與車流跨過第 32 秒。其餘操作沿用 V17。
+
+建置後跑 node check-estuary.mjs、node check-tamsui.mjs 和 tamsui-smoke.cjs。若更換 tamsui.json，必須同步重建 terrain18.json 並重核 span18.js 的四條道路索引與端點。詳見[開發誌](my-midnight-spot-devlog.md)。
+
 ## 第十七版現場操作
 
 開 /?scene=tamsui 看第 29.05 秒，按「重播」從頭看。選「八里左岸」看引橋，「漁人碼頭」看情人橋。/?scene=tamsui&cinema 直接隨機循環。/?scene=tamsui&walk 進入手動橋下試飛，按 W 或推左搖桿向前。/?scene=tamsui&flyby&pov=chase 用示範曲自動跟拍。頁首切換城市時會重置播放和本機選曲。減少動態效果時改顯示各站靜態圖。
