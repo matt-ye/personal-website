@@ -309,6 +309,28 @@ V16 共用演出中的粒子位置、顏色與尾跡。每節玻璃的傾斜角�
 - [海外十站及地方圖資](midnight-world.md)先看隅田川與橫濱港。日本兩站可共用 PLATEAU 匯入流程。原規劃的東京鐵塔本體跨年煙火未確認。
 - [共用圖資與驗收](midnight-geodata.md)把固定主景、沿街飛行、橋下穿越及屋頂降落分別評估。二十站皆停在盤點階段，尚未逐區測量圖資覆蓋率。
 
+## V17 · 從塔身走到河面
+
+之前的煙火都圍著 101 往上跑。到了淡水，從八里看過去，主塔和煙火會疊在一起。把無人機轉到河上，六個施放點才沿著橋面排開。我把這兩個方向都留在預設鏡位裡，另加一條從橋下穿過的跟拍路線。
+
+![淡江大橋水面倒影、漁人碼頭與河口空拍](midnight-gallery/v17-river.png)
+
+### 哪些地方有紀錄
+
+[新北市府的活動規劃](https://www.ntpc.gov.tw/ch/home.jsp?dataserno=1a97157a0b82392b7d7a274e0415f8b8&id=e8ca970cde5c00e1)提到大橋兩側共六個燃放點和電腦燈光束。[事後紀錄](https://www.ntpc.gov.tw/ch/home.jsp?dataserno=165f8a0bd23b365970f1a284a6c64839&id=e8ca970cde5c00e1)記載 2025 年 12 月 31 日演出長 13 分 14 秒。小型模型協助抽查[前一年漁人碼頭影片](https://www.youtube.com/watch?v=NvzBaQvb_9o)，一個畫面可見暖色倒影、散開的光點和藍綠光束。播放器跳轉失敗，[迎 2026 影片](https://www.youtube.com/watch?v=uk3JixPp3Lc)也未能確認完整施放段落。逐秒節奏和實際座標未確認。[查證筆記](../apps/my-midnight-spot/tools/tamsui-film.md)
+
+因此這場 32 秒、九段的秀採原創編排。六個模擬點在橋軸兩側交錯，測試會檢查是否落在岸上。共用的 chase 負責交替、內收和追逐，lift 銜接升空與綻放，curtain 讓金、白火花沿橋相向落下。第 20 秒看瀑布，第 29 秒看河面與空中的花束疊在一起。光束跟著演出時間擺動。切換台北與淡水會重載場景，保留語言，音樂與鏡位重新開始。
+
+### 地圖能告訴我們多少
+
+依[工程資料與定位筆記](../apps/my-midnight-spot/tools/bridge17.md)近似 211 公尺主塔、94 條斜索、八里引橋、情人橋、飯店和情人塔。以 2025 年底為演出背景，主橋不放車流。兩岸沿道路移動的是車燈，沒有套用信義區的路口號誌模擬。
+
+[兩岸圖資腳本](../apps/my-midnight-spot/tools/tamsui.py)採用 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，Geofabrik Taiwan 2026-12-16，衍生資料 tamsui.json 採 ODbL 1.0。共 1,801 筆建物、1,333 條道路、223 處綠地、47 段碼頭。僅 228 筆建物有高度或樓層，其餘估算。植栽、窗光、船隻與街燈以程序配置。[遠山腳本](../apps/my-midnight-spot/tools/ridges17.py)取自[內政部地政司 2026 年版 20 公尺 DTM](https://data.gov.tw/dataset/178729)，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)改作。保留從橋塔看的山脊方位與仰角，壓縮距離，近岸 2.88 公里內仍為平地。
+
+### 手機上的取捨
+
+水面用鏡射相機重畫場景，再用波紋偏移取樣。桌機倒影 320 × 569，手機 192 × 341，手機連續動態更新上限約 16 次／秒，拍照時強制更新。倒影多一次繪製，畫面統計只顯示主畫面。遠山與植物在手機降密度，九段任意兩段接續的 72 種組合都沒有超出粒子容量。手機版和桌機版各有八個候選屋頂。已測瀏覽器窄螢幕，實體手機幀率與長時間耗電未確認。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -345,6 +367,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V14 | [4220f47](https://github.com/matt-ye/personal-website/tree/4220f4706f4bd1a4ebb65c31d052febc38e0b6ae/apps/my-midnight-spot) | [屋頂降落](midnight-gallery/v14-drone.png) | 4cf2979 | 沿用 V10 封面，另見三組對照 |
 | V15 | [2802391](https://github.com/matt-ye/personal-website/tree/28023918715557546f5b46b79fca4615a8138b18/apps/my-midnight-spot) | [小地圖](midnight-gallery/v15-map.png) | 4cf2979 | 沿用 V10 封面，另見三組對照和手機操作圖 |
 | V16 | [701f123](https://github.com/matt-ye/personal-website/tree/701f1230eadfd415c44c6a11c9936f296e433e39/apps/my-midnight-spot) | [塔身反射](midnight-gallery/v16-7.35.png) | 4cf2979 | 沿用 V10 封面，台北篇收尾 |
+| V17 | [8036fa0](https://github.com/matt-ye/personal-website/tree/8036fa0cfa1accc81e3d0b99dc48872d7bbd4aa5/apps/my-midnight-spot) | [河口三景](midnight-gallery/v17-river.png) | 8036fa0 | 台北與淡水切換、橋下試飛 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 

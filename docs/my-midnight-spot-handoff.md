@@ -1,5 +1,11 @@
 # My Midnight Spot｜開發交接與示意圖
-2026-12-20 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+2026-12-20 · 台北與淡水試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+
+## 第十七版現場操作
+
+開 /?scene=tamsui 看第 29.05 秒，按「重播」從頭看。選「八里左岸」看引橋，「漁人碼頭」看情人橋。/?scene=tamsui&cinema 直接隨機循環。/?scene=tamsui&walk 進入手動橋下試飛，按 W 或推左搖桿向前。/?scene=tamsui&flyby&pov=chase 用示範曲自動跟拍。頁首切換城市時會重置播放和本機選曲。減少動態效果時改顯示各站靜態圖。
+
+在 apps/my-midnight-spot 執行 npm run build、node check-tamsui.mjs，另開 node preview.mjs。用 Playwright CLI 開啟 http://127.0.0.1:4178/ 後執行 run-code --filename=tamsui-smoke.cjs。詳見[開發誌](my-midnight-spot-devlog.md)與[參考紀錄](../apps/my-midnight-spot/tools/tamsui-film.md)。
 
 ## 第十六版現場操作
 
