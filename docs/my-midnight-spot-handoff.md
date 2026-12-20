@@ -1,6 +1,12 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-20 · 台北與淡水試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 第十九版現場操作
+
+開 /?scene=tamsui&view=mangrove 看挖子尾，改成 boulevard 看路燈和行道樹，marina 看停泊船。按「繼續」看倒影移動。V18 的橋頭與渡輪鏡位仍在。完整比較見[開發誌](my-midnight-spot-devlog.md)。
+
+在 apps/my-midnight-spot 執行 npm run build、node check-riverlights.mjs、node check-estuary.mjs、node check-tamsui.mjs，再以 Playwright CLI 執行 tamsui-smoke.cjs。更新圖資需依 [lamps19](../apps/my-midnight-spot/tools/lamps19.md) 和 [trees19](../apps/my-midnight-spot/tools/trees19.md) 重建。下一站使用[馬公覆蓋率抽查及候選來源](midnight-lighting-vegetation.md)。
+
 ## 第十八版現場操作
 
 開 /?scene=tamsui&view=north 看淡水橋頭，改成 south 看八里端，ferry 看第 29.05 秒的渡輪。按「循環播放」再「繼續」即可目視檢查渡輪與車流跨過第 32 秒。其餘操作沿用 V17。

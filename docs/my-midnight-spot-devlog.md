@@ -359,6 +359,36 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 比較以 f124e95 的 V17 為基準，只加同一組相機入口。兩版在第 29.05 秒暫停，比對相機位置和四元數，固定九個取景點，挑出六組並排。通過 19 組 Node 檢查與瀏覽器桌機、390 像素窄螢幕操作測試。
 
+## V19 · 從挖子尾回望大橋，淡水篇收尾
+
+橋、車和船都到位了，Matt 想再看一眼岸邊。把鏡頭移到八里，V18 的前景是一整片空地。回到淡水，路面則有一格一格的矩形色塊。這一版把兩岸的夜景從近處重新看過。
+
+![左兩張為挖子尾，右兩張為淡水街道，各組依序為 V18、V19](midnight-gallery/v19-banks.png)
+
+### 先分清楚哪裡有燈、哪裡有樹
+
+[新北市路燈資料](https://data.gov.tw/dataset/123962)可以定位燈具。早先試查用主塔半徑 2 公里，僅計淡水、八里兩區。成品改用涵蓋港區與兩岸街廓的 3.15 公里取樣圈，也計入高灘地。從 7,129 筆候選點排除水面、過遠或無法對位的點以及重複網格，保留 5,535 盞。其中 1,997 盞為配合路肩或避開建物移位超過 10 公分，最多 8 公尺。3,961 盞使用來源高度，另 1,574 盞依道路等級估算。[重建路燈的方法](../apps/my-midnight-spot/tools/lamps19.md)
+
+[新北市行道樹資料](https://data.gov.tw/dataset/125339)提供路段和樹種統計。以 33 個具名路段的 18 種樹種配置 3,718 個行道樹位置，再加上 7,822 個綠地植栽與 2,313 個挖子尾低矮樹叢。這些是模型取樣數。紅樹林參考 OSM 自然保留區外環，只在場景陸域配置，未核實潮間帶的實際林線。[樹種和位置估算](../apps/my-midnight-spot/tools/trees19.md)
+
+![左兩張為遊艇泊區，右兩張為漁人碼頭](midnight-gallery/v19-marina.png)
+
+### 讓燈光落在地面和水上
+
+每個燈具保留一個光點，5,528 處加上沿地形投影的漸層光暈。距岸線太近的 7 處略過光暈，避免照到河面。水面另用鏡射相機捕捉港邊光點、船影和煙火，港內減弱波紋扭曲。停泊船改用有尖艏、船舷飾帶、艙窗、桅杆與繫纜的微縮模型。船型、泊位密度與照明強度是美術設定。
+
+![左兩張為八里左岸，右兩張為八里橋頭](midnight-gallery/v19-bali.png)
+
+### 手機在哪裡省面數
+
+第一輪手機測試把紅樹林也抽稀，結果一片林地變成幾個孤立小點。最後手機保留全部挖子尾樹叢並放寬簡化樹冠，遠處一般樹木按距離抽樣。實體燈桿以鏡頭為中心，手機上限 400、桌機 1,000，每水平移動 20 公尺更新。遠方仍然看得到光點。植栽、泊船與路燈以批次或實例繪製，未逐盞建立動態光源。
+
+比較基準是 42406a3 的 V18，只補入同一組相機入口。在第 29.05 秒擷取六組畫面，程式比對相機位置與四元數一致。通過 20 組 Node 檢查，以及桌機和 390 像素窄螢幕的場景切換、拍照、無人機及 MV 測試。實體手機的幀率與耗電未確認。
+
+### 下一站，澎湖馬公
+
+[路燈、植被和夜間步行地圖清單](midnight-lighting-vegetation.md)收錄新北之森、雙北資料、臺灣樹木專案、全球樹冠與地表圖層，並區分可參考的服務及有授權的程式。用同一份臺灣 OSM 檔抽查馬公，逐燈與逐樹標記很少，下一站先校正觀音亭、西瀛虹橋和海堤。V19 尚未建立澎湖場景。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -397,6 +427,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V16 | [701f123](https://github.com/matt-ye/personal-website/tree/701f1230eadfd415c44c6a11c9936f296e433e39/apps/my-midnight-spot) | [塔身反射](midnight-gallery/v16-7.35.png) | 4cf2979 | 沿用 V10 封面，台北篇收尾 |
 | V17 | [8036fa0](https://github.com/matt-ye/personal-website/tree/8036fa0cfa1accc81e3d0b99dc48872d7bbd4aa5/apps/my-midnight-spot) | [河口三景](midnight-gallery/v17-river.png) | 8036fa0 | 台北與淡水切換、橋下試飛 |
 | V18 | [8001778](https://github.com/matt-ye/personal-website/tree/80017781013313c69ba28cfd305e7c5747659d00/apps/my-midnight-spot) | [橋頭](midnight-gallery/v18-ramps.png) · [渡輪](midnight-gallery/v18-water.png) · [兩岸](midnight-gallery/v18-town.png) | 8001778 | 兩岸銜接、立體車流及尾流 |
+| V19 | [6e3c56c](https://github.com/matt-ye/personal-website/tree/6e3c56c4ce01b4d3be9000a475dd7bc89e9554cc/apps/my-midnight-spot) | [林地與街燈](midnight-gallery/v19-banks.png) · [港灣](midnight-gallery/v19-marina.png) · [八里](midnight-gallery/v19-bali.png) | 6e3c56c | 淡水篇收尾 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
