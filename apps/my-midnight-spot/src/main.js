@@ -1,6 +1,6 @@
 import { junctions } from './traffic13.js'
 import { addRetail } from './skywalk.js'
-import { music, shot, scoreMV } from './mv.js'
+import { music, shot as cityShot, scoreMV } from './mv.js'
 import { listener } from './listener.js'
 import { cloudMap } from './atmosphere.js'
 import { smoke } from './smoke.js'
@@ -10,10 +10,10 @@ import { createShuffle } from './playlist.js'
 import { director } from './director.js'
 import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
-import { random, taipei } from './taipei.js'
+import { batch, taipei } from './taipei.js'
 
 import { fireworks } from './show.js'
-import { duration, chapters, taipeiScore } from './taipei-score.js'
+import { duration, chapters as cityChapters, taipeiScore } from './taipei-score.js'
 export async function start($, en, fallback) {
   const canvas = $('canvas'),
     scene = new T.Scene()
@@ -26,20 +26,28 @@ export async function start($, en, fallback) {
   orbit.minPolarAngle = 0.72
   orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
-  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = await Promise.all(
-    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
-      async (id) => {
-        const res = await fetch('./' + id + '.json')
-        if (!res.ok) throw Error(id)
-        return res.json()
-      },
-    ),
-  )
-  data.trees = trees
-  data.lamps = lamps
-  // Apply before creating either the render meshes or the flight clearance grid.
-  for (const [index, metres] of heights) data.buildings[index][0] = metres
   const params = new URLSearchParams(location.search)
+  const river = params.get('scene') === 'tamsui'
+  const coast = river ? await import('./tamsui17.js') : null
+  const chapters = coast?.chapters ?? cityChapters
+  const shot = coast?.shot ?? cityShot
+  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = river
+    ? [await fetch('./tamsui.json').then((r) => r.json())]
+    : await Promise.all(
+        ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
+          async (id) => {
+            const res = await fetch('./' + id + '.json')
+            if (!res.ok) throw Error(id)
+            return res.json()
+          },
+        ),
+      )
+  if (!river) {
+    data.trees = trees
+    data.lamps = lamps
+    // Apply before creating either the render meshes or the flight clearance grid.
+    for (const [index, metres] of heights) data.buildings[index][0] = metres
+  }
   data.v12 = ['v10', 'v11', 'v12'].some((id) => params.has(id))
   data.v13 = data.v12 || params.has('v13')
   if (params.has('v13')) $('section small').textContent = 'XINYI / 13'
@@ -55,16 +63,36 @@ export async function start($, en, fallback) {
     show(time)
     draw()
   }
-  if (params.has('v12')) $('section small').textContent = 'XINYI / 12'
-  if (!params.has('v10')) addRetail(data, podiums, skywalk)
-  else $('section small').textContent = 'XINYI / 10'
-  if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
-  else if (!params.has('v10')) data.lanes = lanes
-  if (en) $('#junction').textContent = 'Crossing'
+  if (!river) {
+    if (params.has('v12')) $('section small').textContent = 'XINYI / 12'
+    if (!params.has('v10')) addRetail(data, podiums, skywalk)
+    else $('section small').textContent = 'XINYI / 10'
+    if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
+    else if (!params.has('v10')) data.lanes = lanes
+    if (en) $('#junction').textContent = 'Crossing'
+  } else {
+    $('section small').textContent = 'TAMSUI / 17'
+    canvas.setAttribute('aria-label', '淡江大橋 · Danjiang Bridge')
+    for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
+    $('#aim').textContent = en ? 'Face bridge' : '看向主塔'
+    $('#lock').textContent = en ? 'Lock bridge' : '鎖定主塔'
+    $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
+    $('summary').textContent = '© OpenStreetMap contributors · 內政部 DTM'
+    $('#hint').textContent = en
+      ? 'Drag to orbit. Pinch or scroll to zoom.'
+      : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
+  }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
-  const fireworksAt = fireworks(scene, mobile, taipeiScore)
-  const update = taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
+  const fireworksAt = fireworks(
+    scene,
+    mobile,
+    coast?.tamsuiScore ?? taipeiScore,
+    river ? 0 : -Infinity,
+  )
+  const update = river
+    ? coast.create(scene, data, mobile, map, batch)
+    : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {
@@ -72,7 +100,7 @@ export async function start($, en, fallback) {
     draw()
   }
   const plumes = smoke(scene, mobile, map, fireworksAt.cues)
-  const sound = listener($, en, mobile, fireworksAt.cues, camera)
+  const sound = listener($, en, mobile, fireworksAt.cues, camera, river)
   const clouds = $('#clouds')
   $('#weather').hidden = false
   if (en) $('#weather span').textContent = 'Clouds & smoke'
@@ -313,6 +341,7 @@ export async function start($, en, fallback) {
     sound.display()
     if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
     const eye = flight.render(typeof dt === 'number' ? dt : 0, mv)
+    update.water?.reflect(renderer, eye, typeof dt === 'number' ? dt : 0)
     renderer.render(scene, eye)
     const info = renderer.info.render
     if (debug)
@@ -343,12 +372,24 @@ export async function start($, en, fallback) {
   selector.onchange = () => view('junction')
   function view(id) {
     hover(false)
-    selector.hidden = id !== 'junction'
+    selector.hidden = river || id !== 'junction'
     const index = selector.selectedIndex
     const spot = junctions[index]
     preset = id
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
+    if (river) {
+      const [, , pos, target] = coast.views[id]
+      orbit.target.set(...target)
+      camera.position.set(...pos)
+      orbit.minPolarAngle = 0.14
+      orbit.maxPolarAngle = Math.PI / 2 - 0.01
+      orbit.minDistance = 12
+      orbit.maxDistance = 350
+      orbit.update()
+      draw()
+      return
+    }
     if (id === 'junction') orbit.target.set(spot.x / 5 - 6.3, 0, spot.z / 5 - 6.4)
     else if (id === 'bridge') orbit.target.set(42.6, 2.24, -74.5)
     else if (id === 'mirror') orbit.target.set(41, 40, -16)
@@ -374,10 +415,10 @@ export async function start($, en, fallback) {
           ][index],
         ),
       )
-    else if(id==='closeup' && params.has('skyline')){
-      camera.position.set(58,38,18)
-      orbit.target.set(0,30,0)
-    }else camera.position.set(...presets[id])
+    else if (id === 'closeup' && params.has('skyline')) {
+      camera.position.set(58, 38, 18)
+      orbit.target.set(0, 30, 0)
+    } else camera.position.set(...presets[id])
     orbit.update()
     draw()
   }
@@ -426,7 +467,7 @@ export async function start($, en, fallback) {
       saved.copy(camera)
       camera.copy(start)
       orbit.enabled = false
-      auto = director(camera, flight.constrain)
+      auto = director(camera, flight.constrain, river)
       $('#views').hidden = true
       $('#hint').textContent = en
         ? 'Camera follows the fireworks. Choose an orbit speed.'
@@ -580,7 +621,7 @@ export async function start($, en, fallback) {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, river))
         dialog.showModal()
       }, 'image/png')
     } catch {
@@ -593,6 +634,7 @@ export async function start($, en, fallback) {
     pause()
     song.unload()
     sound.dispose()
+    update.water?.dispose()
     flight.dispose()
     cancelAnimationFrame(frame)
     orbit.dispose()
@@ -608,23 +650,30 @@ export async function start($, en, fallback) {
   })
   show(time)
   view(
-    params.has('glass')
-      ? 'closeup'
-      : params.has('junction')
-        ? 'junction'
-        : params.has('bridge')
-          ? 'bridge'
-          : params.has('mirror')
-            ? 'mirror'
-            : params.has('avenue')
-              ? 'avenue'
-              : 'hill',
+    river
+      ? Object.hasOwn(coast.views, params.get('view'))
+        ? params.get('view')
+        : 'hill'
+      : params.has('glass')
+        ? 'closeup'
+        : params.has('junction')
+          ? 'junction'
+          : params.has('bridge')
+            ? 'bridge'
+            : params.has('mirror')
+              ? 'mirror'
+              : params.has('avenue')
+                ? 'avenue'
+                : 'hill',
   )
   if (params.has('dark')) {
     lights.checked = false
     lights.onchange()
   }
-  if (params.has('glass')) jump(7.35)
+  if (river) {
+    jump(29.05)
+    $('#play').textContent = en ? 'Restart' : '重播'
+  } else if (params.has('glass')) jump(7.35)
   else if (params.has('mirror')) jump(14.02)
   else if (params.has('junction')) jump(6.4)
   else if (!location.search || location.search === '?en') {

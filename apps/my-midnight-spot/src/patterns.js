@@ -105,5 +105,46 @@ export function patterns(emit) {
       burst(time + age, origin, i % 3 === 0 ? tint : child, { speed: 11, count: 32, glitter: true })
     }
   }
-  return { jet, fan, rotate, salvo, burst, rings, split }
+
+  // A row of launchers can chase, answer across the river or meet at centre.
+  function chase(time, mounts, colors, interval = 0.09, mode = 'forward') {
+    mounts.forEach((mount, i) => {
+      const beat =
+        mode === 'inward' ? Math.min(i, mounts.length - 1 - i) : mode === 'alternate' ? i % 2 : i
+      jet(time + beat * interval, mount, colors[beat % colors.length], { count: 18, width: 0.33 })
+    })
+  }
+  // Match comet trajectory to the burst centre, including drag and gravity.
+  function lift(time, at, tip, tint, delay = 0.88) {
+    const v = tip.map((a, i) => (a - at[i] + (i === 1 ? fall(delay) : 0)) / travel(delay))
+    emit(
+      time,
+      tint,
+      9,
+      delay * 1.21,
+      0.42,
+      0.035,
+      (r) => [...at, ...v.map((u) => u + 2.2 * (r() - 0.5))],
+      false,
+      'rise',
+    )
+  }
+  function curtain(time, from, to, tint, n = 24) {
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1)
+      const p = from.map((a, j) => a + (to[j] - a) * u)
+      emit(
+        time + 0.5 * u,
+        tint,
+        7,
+        1.34,
+        0.55,
+        0.32,
+        (r) => [...p, (r() - 0.5) * 3, -1 - r() * 2, (r() - 0.5) * 3],
+        true,
+        'willow',
+      )
+    }
+  }
+  return { jet, fan, rotate, salvo, burst, rings, split, chase, lift, curtain }
 }

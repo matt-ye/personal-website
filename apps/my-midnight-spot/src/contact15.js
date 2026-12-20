@@ -6,6 +6,7 @@ import { tradeRoof } from './drone.js'
 const cell = (x) => Math.floor(x / 3)
 const key = (x, z) => x + z * 1024
 export function createContact(scene, data, grid) {
+  const [ox, oz] = data.origin ?? [6.3, 6.4]
   const bins = new Map(),
     tri = new Triangle()
   const { a, b, c } = tri
@@ -89,7 +90,7 @@ export function createContact(scene, data, grid) {
       to.x *= 360 / len
       to.z *= 360 / len
     }
-    to.y = Math.min(230, to.y)
+    to.y = Math.min(230, data.river ? Math.max(r + 0.08, to.y) : to.y)
     const n = Math.ceil(from.distanceTo(to) / (r * 0.48))
     if (!n) return to
     step.subVectors(to, from).divideScalar(n)
@@ -116,6 +117,7 @@ export function createContact(scene, data, grid) {
   // Orbit cameras can be dragged into terrain. A roof above the camera is
   // solid here, except for covered walkways with a traversable interior.
   function spawn(p) {
+    if (data.river) p.y = Math.max(p.y, 0.3)
     const list = bins.get(key(cell(p.x), cell(p.z)))
     if (!list) return p
     ray.origin.set(p.x, 250, p.z)
@@ -157,18 +159,18 @@ export function createContact(scene, data, grid) {
     target.name = '自選屋頂'
     return target
   }
-  const sites = [Object.assign(tradeRoof(grid), { name: '世貿一館' })]
+  const sites = data.river ? [] : [Object.assign(tradeRoof(grid), { name: '世貿一館' })]
   const candidates = []
   for (const [height, , ring] of data.buildings) {
-    if (height < 21) continue
+    if (height < (data.river ? 10 : 21)) continue
     const p = new Vector3(0, 240, 0)
     for (const [x, z] of ring) {
       p.x += x
       p.z += z
     }
-    p.x = p.x / (5 * ring.length) - 6.3
-    p.z = p.z / (5 * ring.length) - 6.4
-    if (Math.hypot(p.x, p.z) < 110) candidates.push(p)
+    p.x = p.x / (5 * ring.length) - ox
+    p.z = p.z / (5 * ring.length) - oz
+    if (Math.hypot(p.x, p.z) < (data.river ? 310 : 110)) candidates.push(p)
   }
   candidates.sort((a, b) => a.lengthSq() - b.lengthSq())
   for (const p of candidates) {
@@ -179,7 +181,7 @@ export function createContact(scene, data, grid) {
       (p.x > 0 ? '東' : '西') +
       (p.z > 0 ? '南' : '北') +
       ' ' +
-      String.fromCharCode(64 + sites.length)
+      String.fromCharCode((data.river ? 65 : 64) + sites.length)
     sites.push(target)
     if (sites.length === 8) break
   }
