@@ -16,7 +16,8 @@ https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 export function creditPNG(blob, river = false) {
   const source = river
     ? attribution.split('Geofabrik')[0] +
-      'Geofabrik Taiwan 2026-12-16 · modified databases tamsui.json, terrain18.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' +
+      'Geofabrik Taiwan 2026-12-16 · modified databases tamsui.json, terrain18.json, trees19.json, lamps19.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' +
+      '\n新北市政府 路燈資料 https://data.gov.tw/dataset/123962 · 行道樹資料 https://data.gov.tw/dataset/125339' +
       attribution.slice(attribution.indexOf('\n地形改作'))
     : attribution
   const data = new TextEncoder().encode('iTXtCopyright\0\0\0\0\0' + source)

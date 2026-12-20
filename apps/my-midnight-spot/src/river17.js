@@ -41,12 +41,18 @@ export function riverSurface(scene, mobile) {
   vec4 clip=viewMirror*vec4(world,1.);
   vec2 uv=.5+.5*clip.xy/clip.w;
   vec2 delta=vec2(.008*(fine-.5),swell*.046*(.25+.75*smoothstep(0.,60.,d)))*clamp(230./max(d,1.),.32,1.6);
+  // Quieter water inside the marina keeps narrow hulls and short lamp streaks legible.
+  float harbour=1.-smoothstep(22.,48.,length((p-vec2(-118.,-169.))*vec2(.65,1.4)));
+  delta*=1.-.57*harbour;
   uv+=delta;
   vec3 c=texture2D(env,uv).rgb;
   vec3 bleed=texture2D(env,uv+vec2(0,.012)).rgb+texture2D(env,uv-vec2(0,.012)).rgb;
   vec3 dark=vec3(.003,.012,.029)*(.78+.44*longWave);
   float grazing=pow(1.-abs(eye.y),3.);
   vec3 light=(c*.77+.115*bleed)*vec3(.68,.83,.94)*(.55+.36*grazing)*(.62+1.1*ripple);
+  // Pull a little of each bright source into a vertical ripple without a bloom pass.
+  vec3 shimmer=max(bleed-vec3(.23),vec3(0.));
+  light+=shimmer*(.045+.14*harbour)*(.3+ripple);
   float edge=smoothstep(.0,.04,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
   gl_FragColor=vec4(mix(dark,dark+light,edge),1.);
   #include <colorspace_fragment>

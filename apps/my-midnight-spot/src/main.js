@@ -71,14 +71,15 @@ export async function start($, en, fallback) {
     else if (!params.has('v10')) data.lanes = lanes
     if (en) $('#junction').textContent = 'Crossing'
   } else {
-    $('section small').textContent = 'TAMSUI / 18'
+    $('section small').textContent = 'TAMSUI / 19'
     canvas.setAttribute('aria-label', '淡江大橋 · Danjiang Bridge')
-    for (const id of ['north', 'south', 'ferry']) $('#' + id).hidden = false
+    for (const id of ['north', 'south', 'ferry', 'marina', 'mangrove', 'boulevard'])
+      $('#' + id).hidden = false
     for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
     $('#aim').textContent = en ? 'Face bridge' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : '鎖定主塔'
     $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
-    $('summary').textContent = '© OpenStreetMap contributors · 內政部 DTM'
+    $('summary').textContent = '© OpenStreetMap contributors · 內政部 · 新北市'
     $('#hint').textContent = en
       ? 'Drag to orbit. Pinch or scroll to zoom.'
       : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
@@ -343,6 +344,7 @@ export async function start($, en, fallback) {
     sound.display()
     if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
     const eye = flight.render(typeof dt === 'number' ? dt : 0, mv)
+    update.focusDetail?.(eye)
     update.water?.reflect(renderer, eye, typeof dt === 'number' ? dt : 0)
     renderer.render(scene, eye)
     const info = renderer.info.render

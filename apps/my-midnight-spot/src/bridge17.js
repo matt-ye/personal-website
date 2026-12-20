@@ -287,15 +287,77 @@ export function bridge17(scene, batch, mobile) {
     [241.06, -461.84, 18.4],
   ]) {
     const dock = frame(x, z, -0.17, 1)
-    block(port, dock, len / 2, 0, 0, len, 0.32, 0.6, 0xa6765a)
-    for (let s = 2; s < len; s += mobile ? 4 : 2.4)
+    // Keep the fingers on the mapped pontoons. Each slip shares the same
+    // static batches as the harbour, including its reflection and collision mesh.
+    block(port, dock, len / 2, 0, 0, len, 0.49, 0.61, 0x916c54)
+    for (const sign of sides)
+      block(port, dock, len / 2, 0.48, 0.28 * sign, len, 0.04, 0.045, 0xffc38a)
+    const step = mobile ? 3.6 : 2.4
+    for (let s = 1.35, j = 0; s < len - 0.42; s += step, j++) {
+      block(port, dock, s, 0.45, 0, 0.14, 0.36, 0.14, 0x465773)
+      block(port, dock, s, 0.81, 0, 0.15, 0.09, 0.15, white)
       for (const side of sides) {
-        const w = side * 1.78
-        block(port, dock, s, -0.08, w, 1, 0.39, 2.75, 0xbac4df, 1.18)
-        block(port, dock, s, 0.31, w, 0.82, 0.32, 1.38, 0x39324e, 0.82)
-        block(port, dock, s, 0.63, w, 0.77, 0.09, 1.33, white)
-        if (side === 1) stay(dock(s, 0.63, w), dock(s, 2.67, w), 0.026, ice)
+        const id = Math.floor(x) + j * 7 + side
+        const sail = id % 3 === 0,
+          scale = 0.9 + 0.045 * (id % 4)
+        const accent = [0x1d6475, 0xda6e44, 0x3c5179, 0x283554, 0xaa554c][id % 5]
+        // Local fore-aft axis points out of the berth.
+        const point = (u, y, v = 0) => dock(s + v * side * scale, y, side * (1.82 + u * scale))
+        const outline = [
+          [-1.26, -0.37],
+          [-1, -0.5],
+          [0.45, -0.5],
+          [1.06, -0.33],
+          [1.49, 0],
+          [1.06, 0.33],
+          [0.45, 0.5],
+          [-1, 0.5],
+          [-1.26, 0.37],
+        ]
+        const rail = (h, k) =>
+          outline.map(([u, v]) => point(u * k, h + Math.max(u, 0) * 0.067, v * k))
+        let prev = rail(-0.055, 0.78)
+        for (const [h, k, c] of [
+          [0.075, 0.94, 0x253651],
+          [0.14, 0.96, accent],
+          [0.36, 1, 0xd7e2ed],
+        ]) {
+          const next = rail(h, k)
+          join(port, prev, next, [c])
+          prev = next
+        }
+        for (let i = 0; i < prev.length; i++)
+          port.face(prev[i], prev[(i + 1) % prev.length], point(0, 0.36), point(0, 0.36), 0xe2d3b6)
+        block(port, point, -0.08, 0.36, 0, 1.43, 0.13, 0.79, 0xdee9fb, 0.92)
+        block(port, point, -0.08, 0.49, 0, 1.27, sail ? 0.17 : 0.28, 0.715, 0x233950, 0.77)
+        const h = sail ? 0.66 : 0.77
+        block(port, point, -0.11, h, 0, 1.12, 0.059, 0.67, id % 4 === 0 ? accent : 0xfff7dc)
+        if (sail) {
+          stay(point(0.08, h), point(0.08, 3.15), 0.019, ice)
+          stay(point(0.08, 0.98), point(-1.09, 0.96), 0.033, accent)
+          if (!mobile)
+            for (const u of [-1.15, 1.37]) stay(point(0.08, 3.07), point(u, 0.45), 0.008, 0x90a5be)
+        } else if (!mobile) {
+          block(port, point, 0.01, h + 0.06, 0, 0.31, 0.1, 0.24, 0xe6eaf2)
+          stay(point(0.13, h + 0.09), point(0.13, 1.24), 0.018, ice)
+        }
+        for (const sign of sides) {
+          if (id % 4 !== 1)
+            block(port, point, -0.19, 0.52, sign * 0.348, 0.45, 0.084, 0.02, 0xffc477)
+          if (mobile) continue
+          stay(
+            point(-1.23, 0.39, 0.31 * sign),
+            dock(s + 0.64 * sign * side, 0.55, 0.25 * side),
+            0.011,
+            0xc3ac89,
+          )
+          for (const u of [-0.74, 0.16])
+            block(port, point, u, 0.15, 0.506 * sign, 0.082, 0.26, 0.082, 0x556886)
+          stay(point(0.53, 0.55, 0.46 * sign), point(1.41, 0.63), 0.013, white)
+          stay(point(0.53, 0.41, 0.46 * sign), point(0.53, 0.55, 0.46 * sign), 0.013, white)
+        }
       }
+    }
   }
   let material
   for (const b of [structure, lights, port, walkway]) {

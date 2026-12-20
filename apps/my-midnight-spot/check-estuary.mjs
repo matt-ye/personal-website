@@ -93,7 +93,7 @@ for (const mobile of [true, false]) {
   }
   console.log({ mobile, clearance, separation })
   assert(clearance > 3.35 && separation > 6.7)
-  const fleet = world.children.find((o) => o.isInstancedMesh)
+  const fleet = world.getObjectByName('vehicle-fleet')
   assert(fleet.count > 76)
   const lights = world.children.find(
     (o) => o.isPoints && o.geometry.attributes.position.count === fleet.count * 2,
