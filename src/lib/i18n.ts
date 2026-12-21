@@ -24,6 +24,7 @@ export const MIGRATED_PATHS = [
   /* 預約會談（上線前 noindex、不進 sitemap） */
   '/booking/',
   '/projects/',
+  '/projects/my-midnight-spot/',
   '/writing/winter-visit/',
   '/coaching/',
   '/speeches/',

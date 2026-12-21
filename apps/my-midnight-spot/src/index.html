@@ -768,7 +768,7 @@
   </script>
   <script type="module">
     const $ = (s) => document.querySelector(s)
-    const en = new URLSearchParams(location.search).has('en')
+    const en = document.documentElement.lang === 'en' || new URLSearchParams(location.search).has('en')
     if (en) {
       $('#here').textContent = 'Land here'
       $('#here').title = 'Land on flat roof below'
@@ -853,6 +853,11 @@
     $('#' + active).setAttribute('aria-current', 'page')
     document.title = place[en ? 3 : 2] + ' · ' + $('h1').textContent
     $('#lang').onclick = () => {
+      if (location.pathname.endsWith('/projects/my-midnight-spot/')) {
+        query.delete('en')
+        location.href = (en ? '' : '/en') + '/projects/my-midnight-spot/?' + query
+        return
+      }
       if (en) query.delete('en')
       else query.set('en', '')
       location.search = query.toString()

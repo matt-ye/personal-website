@@ -11,6 +11,11 @@ const PHONES = 'public/images/winter-visit/';
 
 export const ogProjects = [
   {
+    // 私房煙火的三站實機預設照片，與減少動態效果時的靜態圖相同。
+    slug: 'my-midnight-spot', visual: 'phones',
+    args: { shots: ['taipei.png','tamsui.png','penghu21.png'].map(f=>'apps/my-midnight-spot/src/'+f) },
+  },
+  {
     // 冬夜來信的實機畫面：2D 名片 → 雪地小徑 → 3D 小屋內部（中英文介面各一組）
     slug: 'winter-visit', visual: 'phones',
     args: { shots: ['winter.png', 'trail.png', 'cabin.png'].map((f) => PHONES + f) },
