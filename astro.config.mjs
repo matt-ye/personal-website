@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
+import { cpSync, readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
 import { join, relative, sep, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { htmlToMarkdown } from './scripts/lib/html-to-markdown.mjs';
@@ -1067,6 +1067,40 @@ export default defineConfig({
         return item;
       },
     }),
+    {
+      name: 'midnight-assets',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const target = join(fileURLToPath(dir), 'projects/my-midnight-spot');
+          const app = join(__dirname, 'apps/my-midnight-spot/src');
+          const english = join(fileURLToPath(dir), 'en/projects/my-midnight-spot');
+          for (const f of readdirSync(app)) {
+            if (f !== 'index.html') cpSync(join(app, f), join(target, f));
+          }
+          const three = join(__dirname, 'node_modules/three');
+          const vendor = join(target, 'vendor');
+          mkdirSync(vendor, { recursive: true });
+          for (const f of ['three.core.js', 'three.module.js'])
+            cpSync(join(three, 'build', f), join(vendor, f));
+          cpSync(join(three, 'examples/jsm/controls/OrbitControls.js'), join(vendor, 'OrbitControls.js'));
+          cpSync(join(three, 'LICENSE'), join(vendor, 'three-license.txt'));
+          cpSync(target, english, {recursive: true, filter: src => src !== join(target, 'index.html')});
+          // Local standalone previews use relative links. The site checks root-relative hrefs.
+          for (const folder of [target, english]) {
+            for (const file of ['index.html', 'tower.html']) {
+              const path = join(folder, file);
+              const base = new URL('/' + relative(fileURLToPath(dir), path).split(sep).join('/'), SITE);
+              const html = readFileSync(path, 'utf8').replace(/(<a\b[^>]*?\bhref=")([^"]+)"/gi, (match, prefix, href) => {
+                if (/^(?:[a-z]+:|\/|#)/i.test(href)) return match;
+                const url = new URL(href, base);
+                return prefix + url.pathname.replace(/\/index\.html$/, '/') + url.search + url.hash + '"';
+              });
+              writeFileSync(path, html);
+            }
+          }
+        },
+      },
+    },
     flattenHtmlRoutes(),
     autoLinkWeekRefs(),
     /* 這兩個都在 astro:build:done 改寫 dist 的 HTML。

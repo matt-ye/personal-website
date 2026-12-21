@@ -2,7 +2,7 @@
 // 子 hub（縮短點擊深度），但清單只能有一份，不然兩邊會各自漂移。
 // `internal: true` 代表站內路徑，外部連結要另外加 target/rel。
 //
-// - `projects`：首頁與 /projects/ 都列的 8 個專案
+// - `projects`：首頁與 /projects/ 都列的專案
 // - `moreProjects`：只在 /projects/ 列的 Agent Skills 與三個寫作連載
 // 兩份合起來就是 /projects/ 的全部項目（組裝在 src/lib/projectRows.ts，
 // /templates/projects/ 也讀同一份）。
@@ -59,6 +59,19 @@ export function projectShareImage(slug: string, en: boolean): { src: string; alt
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'my-midnight-spot',
+    title: '私房煙火',
+    titleEn: 'My Midnight Spot',
+    description: '從西瀛虹橋下飛出去，抬頭剛好遇上煙火。換到淡水河口或台北 101，試試同一場夜色還能怎麼拍。',
+    descriptionEn: 'Fly beneath Penghu’s Rainbow Bridge and look up as the fireworks open. Then find a different angle over Tamsui or Taipei 101.',
+    status: 'live',
+    url: '/projects/my-midnight-spot/',
+    internal: true,
+    kind: 'works',
+    updated: '2026-12-21',
+    image: projectImage('my-midnight-spot', '台北 101、淡江大橋與澎湖西瀛虹橋的煙火夜景', 'Fireworks over Taipei 101, Danjiang Bridge and Penghu’s Rainbow Bridge'),
+  },
   {
     slug: 'winter-visit',
     title: '冬夜來信',
