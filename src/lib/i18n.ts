@@ -50,6 +50,7 @@ export const MIGRATED_PATHS = [
      這批和上面的手刻頁不同，網址是從檔案推導出來的——所以 [slug].astro 的
      getStaticPaths 有一道守衛：中文檔沒有英文對應檔就讓 build 失敗，
      避免這份清單宣稱有英文版、hreflang 卻指到 404。 */
+  '/writing/my-midnight-spot/',
   '/writing/hello-world/',
   '/writing/hardcore-presentation-00-roadmap/',
   '/writing/management-3r-01-manifesto/',
