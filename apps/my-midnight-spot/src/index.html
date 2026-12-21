@@ -368,6 +368,7 @@
       gap: 18px;
     }
     .scene {
+      flex-wrap: wrap;
       border-top: 1px solid var(--line);
       padding-top: 14px;
     }
@@ -577,7 +578,7 @@
     <section>
       <header>
         <h1>私房煙火</h1>
-        <small>XINYI / 20</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        <small>XINYI / 21</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
         ><button id="lang">EN</button>
       </header>
       <nav id="scenes" aria-label="場景 / Scene">
@@ -644,10 +645,10 @@
           ><button id="avenue">信義路</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="mirror">倒影</button
           ><button id="bridge">空橋</button><button id="junction">路口</button
-          ><button hidden id="north"></button><button hidden id="south"></button
-          ><button hidden id="ferry"></button><button hidden id="marina"></button
-          ><button hidden id="mangrove"></button><button hidden id="boulevard"></button
-          ><button id="reset">重設</button
+          ><button hidden id="formation"></button><button hidden id="north"></button
+          ><button hidden id="south"></button><button hidden id="ferry"></button
+          ><button hidden id="marina"></button><button hidden id="mangrove"></button
+          ><button hidden id="boulevard"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
@@ -658,6 +659,8 @@
             <option value="dusk">暮色</option></select
           ><label id="weather" hidden
             ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
+          ><label id="swarmSwitch" hidden
+            ><input type="checkbox" id="swarm" checked /><span>無人機燈光秀</span></label
           ><label id="lightSwitch"
             ><input type="checkbox" id="lights" checked /> <span>建築燈光</span></label
           >
@@ -832,7 +835,7 @@
     const place = places.find(([key]) => query.get('scene') === key) ?? places[0]
     const [scene, active] = place
     if (scene !== 'taipei') {
-      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 20' : 'TAMSUI / 20'
+      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 21' : 'TAMSUI / 21'
     }
     if (scene === 'penghu') {
       $('#penghuSources').hidden = false
@@ -858,9 +861,10 @@
       $('#controls').hidden = true
       $('#hint').hidden = true
       $('#fallback').hidden = false
-      $('#save').href = scene + '.png'
+      const poster = scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
+      $('#save').href = poster
       const still = new Image()
-      still.src = scene + '.png'
+      still.src = poster
       still.alt = place[en ? 3 : 2] + (en ? ' fireworks' : '煙火')
       $('figure').replaceChildren(still)
     }

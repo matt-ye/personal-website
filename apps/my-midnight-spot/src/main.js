@@ -96,8 +96,22 @@ export async function start($, en, fallback, place = 'taipei') {
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
   const fireworksAt = fireworks(scene, mobile, coast?.score ?? taipeiScore, river ? 0 : -Infinity)
+  const legacy = penghu && params.has('v20')
+  if (penghu) {
+    const toggle = $('#swarm')
+    $('#swarmSwitch').hidden = legacy
+    $('#formation').hidden = legacy
+    if (en) $('#swarmSwitch span').textContent = 'Drone lights'
+    if (legacy) $('section small').textContent = 'MAGONG / 20'
+    toggle.checked = data.swarm = !params.has('solo')
+    toggle.onchange = () => {
+      data.swarm = toggle.checked
+      show(time)
+      draw()
+    }
+  }
   const update = river
-    ? coast.create(scene, data, mobile, map, batch)
+    ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
@@ -659,7 +673,8 @@ export async function start($, en, fallback, place = 'taipei') {
   show(time)
   view(
     river
-      ? Object.hasOwn(coast.views, params.get('view'))
+      ? Object.hasOwn(coast.views, params.get('view')) &&
+        !(legacy && params.get('view') === 'formation')
         ? params.get('view')
         : 'hill'
       : params.has('glass')

@@ -46,7 +46,7 @@ for (const mobile of [true, false]) {
     assert(contact.roof(top)?.distanceTo(site) < 0.001, site.name)
     clear(top, site.clone().add(new Vector3(0, 0.21, 0)), site.name)
   }
-  assert.equal(Object.keys(views).length, 11)
+  assert.equal(Object.keys(views).length, 12)
   for (const [id, [, , pos, target]] of Object.entries(views)) {
     const p = new Vector3(...pos)
     check(p, id)
