@@ -427,6 +427,20 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 [一鏡穿城](midnight-missions.md)先讓玩家用八秒拍一段澎湖穿橋 MV，再去淡水追渡輪、台北穿空橋。評分結合取景、節拍和避險。這版只寫企劃，觀景模式仍可自由飛行。
 
+## V22 · 一鏡穿城，八秒拍下西瀛虹橋
+
+第一關先試一件事。把前進速度交給遊戲，讓玩家決定怎麼從橋影抬頭看見主花。觀景模式照舊，在景點列下方點「一鏡穿城」才進入獨立任務。直接開啟可用 `?scene=penghu&mission=1`。按「觀景」回澎湖，離開後不保留這次錄影。
+
+![手機寬度下的光門、穿橋回看與成績](midnight-gallery/v22-mission.png)
+
+倒數兩秒後自動前進八秒，取用澎湖煙火第 21.6 至 29.6 秒，搭配原示範曲。倒數時就能把左搖桿往右推，對準第一道青色光門後鬆手。穿過第二門才往左移，避開出口的紅色煙火。右手上下拖曳微調雲台，鍵盤用方向鍵或 WASD 控制機身，Q、E 控制俯仰。自動抬頭在第三門附近開始，玩家仍可改變構圖。
+
+三道門各占 20 分，越接近中心越好。最後 1.3 秒以鏡頭與主花中心的夾角計算 40 分。紅色煙火是額外設計的兩個虛構危險區。橋體沿用三角網格碰撞，水面、錯過光門及碰撞都結束當次拍攝，允許整段重試。這不是現實航線。
+
+回看把記憶體裡的機位與俯仰角插值後重新渲染，隱藏光門、準星與操控桿。沒有上傳、影片匯出或跨次存檔。音訊解鎖受瀏覽器限制，音樂無法播放時仍能飛行。完整設計與後續關卡見[支線企劃](midnight-missions.md)。
+
+驗收時，桌面鍵盤在公開預覽完成 90 分並回看。390 × 844 的 Chrome 用指標操作左搖桿，先撞煙火，再重試完成 92 分並退出觀景。兩種地景細節各以 15、30、60 FPS 模擬相同路徑，分數都是 91，刻意壓低鏡頭則是 61。手機實機效能未確認。重跑可用 `node check-mission22.mjs`。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -468,6 +482,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V19 | [6e3c56c](https://github.com/matt-ye/personal-website/tree/6e3c56c4ce01b4d3be9000a475dd7bc89e9554cc/apps/my-midnight-spot) | [林地與街燈](midnight-gallery/v19-banks.png) · [港灣](midnight-gallery/v19-marina.png) · [八里](midnight-gallery/v19-bali.png) | 6e3c56c | 淡水篇收尾 |
 | V20 | [6e07e6a](https://github.com/matt-ye/personal-website/tree/6e07e6a84a2ad09a00338923d5d978c8e7957b7a/apps/my-midnight-spot) | [馬公三景](midnight-gallery/v20-penghu.png) | 6e07e6a | 三站切換與海上花火 |
 | V21 | [bf777a0](https://github.com/matt-ye/personal-website/tree/bf777a02ed502bbaebe49e36df51ca0833e57408/apps/my-midnight-spot) | [同鏡位](midnight-gallery/v21-penghu.png) · [街景](midnight-gallery/v21-bay.png) · [燈光秀](midnight-gallery/v21-sky.png) | bf777a0 | 澎湖海空共演 |
+| V22 | [e14150b](https://github.com/matt-ye/personal-website/tree/e14150bf7110c206bd57370a0f85e60370c3e241/apps/my-midnight-spot) | [澎湖拍攝任務](midnight-gallery/v22-mission.png) | e14150b | 一鏡穿城 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
