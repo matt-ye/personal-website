@@ -1085,6 +1085,19 @@ export default defineConfig({
           cpSync(join(three, 'examples/jsm/controls/OrbitControls.js'), join(vendor, 'OrbitControls.js'));
           cpSync(join(three, 'LICENSE'), join(vendor, 'three-license.txt'));
           cpSync(target, english, {recursive: true, filter: src => src !== join(target, 'index.html')});
+          // Local standalone previews use relative links. The site checks root-relative hrefs.
+          for (const folder of [target, english]) {
+            for (const file of ['index.html', 'tower.html']) {
+              const path = join(folder, file);
+              const base = new URL('/' + relative(fileURLToPath(dir), path).split(sep).join('/'), SITE);
+              const html = readFileSync(path, 'utf8').replace(/(<a\b[^>]*?\bhref=")([^"]+)"/gi, (match, prefix, href) => {
+                if (/^(?:[a-z]+:|\/|#)/i.test(href)) return match;
+                const url = new URL(href, base);
+                return prefix + url.pathname.replace(/\/index\.html$/, '/') + url.search + url.hash + '"';
+              });
+              writeFileSync(path, html);
+            }
+          }
         },
       },
     },
