@@ -527,6 +527,12 @@
       }
     }
 
+    #missionLink {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; color:#93f9ea; background:#103037;
+      border-left: 3px solid #5aedd7; text-decoration:none; font-size:14px;
+    }
+    #missionLink:hover {background:#16444d}
     #scenes {
       display: flex;
       gap: 0;
@@ -581,7 +587,7 @@
     <section>
       <header>
         <h1>私房煙火</h1>
-        <small>XINYI / 21</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        <small>XINYI / 22</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
         ><button id="lang">EN</button>
       </header>
       <nav id="scenes" aria-label="場景 / Scene">
@@ -589,6 +595,7 @@
         ><a id="penghu" href="?scene=penghu">澎湖馬公</a>
       </nav>
 
+      <a hidden id="missionLink" href="?scene=penghu&mission=1"><strong>一鏡穿城 · 澎湖</strong><span>8 秒穿橋任務 ↗</span></a>
       <div id="controls" hidden>
         <div id="music">
           <nav>
@@ -838,7 +845,7 @@
     const place = places.find(([key]) => query.get('scene') === key) ?? places[0]
     const [scene, active] = place
     if (scene !== 'taipei') {
-      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 21' : 'TAMSUI / 21'
+      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 22' : 'TAMSUI / 22'
     }
     if (scene === 'penghu') {
       $('#penghuSources').hidden = false
@@ -876,7 +883,7 @@
       still.alt = place[en ? 3 : 2] + (en ? ' fireworks' : '煙火')
       $('figure').replaceChildren(still)
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fallback()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && !(scene==='penghu' && query.has('mission'))) fallback()
     else
       import('./main.js')
         .then((m) => m.start($, en, fallback, scene))

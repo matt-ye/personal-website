@@ -113,6 +113,18 @@ export async function start($, en, fallback, place = 'taipei') {
   const update = river
     ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
+  if (penghu && !legacy && params.has('mission')) {
+    orbit.dispose()
+    const {mission} = await import('./mission22.js')
+    return mission({scene, data, camera, renderer, canvas, update, fireworksAt, en, mobile})
+  }
+  const taskLink = $('#missionLink')
+  taskLink.hidden = legacy
+  if (en) {
+    taskLink.href += '&en'
+    taskLink.querySelector('strong').textContent = 'One Take · Penghu'
+    taskLink.querySelector('span').textContent = '8 s bridge run ↗'
+  }
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {
