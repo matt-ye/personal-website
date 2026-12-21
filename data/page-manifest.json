@@ -2,16 +2,16 @@
   "site": "https://mattye.dev",
   "pages": {
     "https://mattye.dev/about/": {
-      "hash": "42215f15414b1b0d",
-      "lastChanged": "2026-12-18"
+      "hash": "d296e7f291a1ae00",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/coaching/": {
       "hash": "5a9aca9346f74cd6",
       "lastChanged": "2026-12-18"
     },
     "https://mattye.dev/en/about/": {
-      "hash": "c22c43534cbfc085",
-      "lastChanged": "2026-12-18"
+      "hash": "e8ff576d2e840fcf",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/coaching/": {
       "hash": "82e616b49e7146ae",
@@ -210,12 +210,12 @@
       "lastChanged": "2026-12-18"
     },
     "https://mattye.dev/en/projects/": {
-      "hash": "c59122317fe6ae03",
-      "lastChanged": "2026-12-18"
+      "hash": "adabd5f398f33e22",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/speeches/": {
-      "hash": "c7388d8bbfd2df9a",
-      "lastChanged": "2026-12-20"
+      "hash": "43ff09522e0221d8",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/sponsor/": {
       "hash": "aeb2d20ac9228a78",
@@ -226,52 +226,52 @@
       "lastChanged": "2026-12-18"
     },
     "https://mattye.dev/en/writing/family-investing-01-why-invest/": {
-      "hash": "2d0d78823f183320",
-      "lastChanged": "2026-12-18"
+      "hash": "95849bb902920fd6",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-02-inflation/": {
-      "hash": "f10e5e24445ffbe8",
-      "lastChanged": "2026-12-18"
+      "hash": "9a889b6b57d6d1fa",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-03-interest-rate/": {
-      "hash": "c36eca708a3174a3",
-      "lastChanged": "2026-12-18"
+      "hash": "5137455a3d97566a",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-04-what-is-stock/": {
-      "hash": "d67ca3c4608d8447",
-      "lastChanged": "2026-12-18"
+      "hash": "93d027e2aba41aab",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-05-etf-dca/": {
-      "hash": "3a3f5a6f8e8185f1",
-      "lastChanged": "2026-12-18"
+      "hash": "2e189a4cf523c92f",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-06-economic-moat/": {
-      "hash": "d2112d9784efdbe8",
-      "lastChanged": "2026-12-18"
+      "hash": "2e2ae9a3f12b4646",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-07-financial-statements/": {
-      "hash": "a807a3d5e9c3c766",
-      "lastChanged": "2026-12-18"
+      "hash": "9e8bd0649bfc1547",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/family-investing-08-capital-allocation-intro/": {
-      "hash": "76e1fad60a6ab795",
-      "lastChanged": "2026-12-18"
+      "hash": "c2b634b89524e70a",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/hardcore-presentation-00-roadmap/": {
-      "hash": "bbb6318058afb96b",
-      "lastChanged": "2026-12-18"
+      "hash": "c414597cb6732332",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/hello-world/": {
-      "hash": "31852f6a8430a3bf",
-      "lastChanged": "2026-12-18"
+      "hash": "7bd7ccdc9cde87bf",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/management-3r-01-manifesto/": {
-      "hash": "074634f4b1c0c0ca",
-      "lastChanged": "2026-12-18"
+      "hash": "1be30dc2ada1cc09",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/seo-rules-with-sources/": {
-      "hash": "fc1503e6ae0518f4",
-      "lastChanged": "2026-12-18"
+      "hash": "877da82b7398b531",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/writing/symbolic-reminder/": {
       "hash": "b2cc8e640cb0eb8d",
@@ -282,16 +282,16 @@
       "lastChanged": "2026-12-18"
     },
     "https://mattye.dev/en/writing/": {
-      "hash": "0ac1c9c996f90a1f",
-      "lastChanged": "2026-12-18"
+      "hash": "d597902921b46555",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/en/": {
-      "hash": "447013c1785e7c6e",
-      "lastChanged": "2026-12-18"
+      "hash": "9a18cc94188321c3",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/": {
-      "hash": "ae646ff43d1ff632",
-      "lastChanged": "2026-12-18"
+      "hash": "3884318a884579a9",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/privacy/": {
       "hash": "e0ad2bf1f48f33c4",
@@ -490,12 +490,12 @@
       "lastChanged": "2026-12-19"
     },
     "https://mattye.dev/projects/": {
-      "hash": "a6f66131f7b3a95e",
-      "lastChanged": "2026-12-18"
+      "hash": "2fe7732128eeab98",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/speeches/": {
-      "hash": "912e2180a4775bae",
-      "lastChanged": "2026-12-19"
+      "hash": "7216ab9a73753fc8",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/sponsor/": {
       "hash": "acf4e1efc8a6e4a6",
@@ -506,52 +506,52 @@
       "lastChanged": "2026-12-19"
     },
     "https://mattye.dev/writing/family-investing-01-why-invest/": {
-      "hash": "5cabe5425a9cbf21",
-      "lastChanged": "2026-12-19"
+      "hash": "2d90f23a154b5497",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-02-inflation/": {
-      "hash": "7e767267a153bbc0",
-      "lastChanged": "2026-12-19"
+      "hash": "8f4c382d6b59b252",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-03-interest-rate/": {
-      "hash": "cb4dbbf0ad7b8e42",
-      "lastChanged": "2026-12-19"
+      "hash": "de4077a90d05319c",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-04-what-is-stock/": {
-      "hash": "6d8b69ecde34ac2e",
-      "lastChanged": "2026-12-19"
+      "hash": "51a5075929771386",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-05-etf-dca/": {
-      "hash": "49f570f962a06e6a",
-      "lastChanged": "2026-12-19"
+      "hash": "d06158106a790a9e",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-06-economic-moat/": {
-      "hash": "1df78752f2a4114e",
-      "lastChanged": "2026-12-19"
+      "hash": "cee7ad0c33d4f40b",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-07-financial-statements/": {
-      "hash": "2327d1274fac5f4e",
-      "lastChanged": "2026-12-19"
+      "hash": "fd87af3b434f241e",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/family-investing-08-capital-allocation-intro/": {
-      "hash": "f5fa0eb42b54d837",
-      "lastChanged": "2026-12-19"
+      "hash": "b69f45fb3810d1d9",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/hardcore-presentation-00-roadmap/": {
-      "hash": "433f193ceaf1f253",
-      "lastChanged": "2026-12-19"
+      "hash": "19b8d3523fdade67",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/hello-world/": {
-      "hash": "96fd51543aac62ed",
-      "lastChanged": "2026-12-19"
+      "hash": "e9ab62b62c3fd2b7",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/management-3r-01-manifesto/": {
-      "hash": "3410110d5e3cc58c",
-      "lastChanged": "2026-12-19"
+      "hash": "7e50b98acb96d872",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/seo-rules-with-sources/": {
-      "hash": "f80242ff668c6888",
-      "lastChanged": "2026-12-19"
+      "hash": "0998304cd3b68827",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/writing/symbolic-reminder/": {
       "hash": "c699e4e11099b792",
@@ -562,8 +562,8 @@
       "lastChanged": "2026-12-19"
     },
     "https://mattye.dev/writing/": {
-      "hash": "c54bc5008828c0f4",
-      "lastChanged": "2026-12-19"
+      "hash": "dd474c3b6e2e2282",
+      "lastChanged": "2026-12-21"
     },
     "https://mattye.dev/booking/": {
       "hash": "40d47248f5d2dc70",
@@ -580,6 +580,22 @@
     "https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/": {
       "hash": "03887e3cce20a8f9",
       "lastChanged": "2026-12-19"
+    },
+    "https://mattye.dev/en/projects/my-midnight-spot/": {
+      "hash": "a1e8e9e18f22051a",
+      "lastChanged": "2026-12-21"
+    },
+    "https://mattye.dev/en/writing/my-midnight-spot/": {
+      "hash": "6a30d2022ee449d0",
+      "lastChanged": "2026-12-21"
+    },
+    "https://mattye.dev/projects/my-midnight-spot/": {
+      "hash": "b5618f76af0a36a6",
+      "lastChanged": "2026-12-21"
+    },
+    "https://mattye.dev/writing/my-midnight-spot/": {
+      "hash": "29f3843bc39a4db6",
+      "lastChanged": "2026-12-21"
     }
   }
 }
