@@ -19,6 +19,7 @@
 | [`seo-architecture-audit.md`](docs/seo-architecture-audit.md) | **架構與 SEO 總盤點**：Sheet 驅動內容的可見性問題、優先序、待決策 | 待評估 |
 | [`i18n-architecture-plan.md`](docs/i18n-architecture-plan.md) | 中英雙語改分頁的完整規劃（三方案、Phase、坑） | 待評估 |
 | [`analytics-pipeline.md`](docs/analytics-pipeline.md) | GA4＋Cloudflare＋GitHub 每日快照管線的設定 | 運行中 |
+| [`EVOLUTION.md`](docs/EVOLUTION.md) | 開發演進里程碑樹：把已合併 PR 歸納成 19 個里程碑與一張 Mermaid 圖，細節留在各 PR | 維護中（完成里程碑時更新） |
 | [`marketing-roadmap/`](docs/marketing-roadmap/) | 行銷專欄的課綱與大綱 | 連載中 |
 
 歷次大修的紀錄在 PR 說明裡，重要的幾個：
