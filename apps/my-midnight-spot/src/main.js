@@ -113,18 +113,32 @@ export async function start($, en, fallback, place = 'taipei') {
   const update = river
     ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
-  if (penghu && !legacy && params.has('mission')) {
+  if (!legacy && !data.v13 && params.has('mission')) {
     orbit.dispose()
-    const {mission} = await import('./mission22.js')
-    return mission({scene, data, camera, renderer, canvas, update, fireworksAt, en, mobile})
+    const { mission } = await import('./mission22.js')
+    return mission({
+      place,
+      grid,
+      scene,
+      data,
+      camera,
+      renderer,
+      canvas,
+      update,
+      fireworksAt,
+      en,
+      mobile,
+    })
   }
   const taskLink = $('#missionLink')
-  taskLink.hidden = legacy
-  if (en) {
-    taskLink.href += '&en'
-    taskLink.querySelector('strong').textContent = 'One Take · Penghu'
-    taskLink.querySelector('span').textContent = '8 s bridge run ↗'
-  }
+  taskLink.hidden = legacy || data.v13
+  taskLink.href = '?scene=' + place + '&mission=1' + (en ? '&en' : '')
+  taskLink.querySelector('strong').textContent = en ? 'One Take · 8 s' : '一鏡穿城 · 8 秒'
+  taskLink.querySelector('span').textContent = {
+    taipei: en ? 'Skywalk ↗' : '台北穿空橋 ↗',
+    tamsui: en ? 'Ferry chase ↗' : '淡水追船 ↗',
+    penghu: en ? 'Bridge run ↗' : '澎湖穿橋 ↗',
+  }[place]
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {

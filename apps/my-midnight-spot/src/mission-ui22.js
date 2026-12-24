@@ -16,7 +16,12 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
 #missionHUD .timer:before{content:"";display:inline-block;background:#ff596e;border-radius:50%;width:7px;height:7px;margin-right:6px}
 #missionHUD .progress{position:absolute;top:0;width:100%;height:3px;background:#ffffff32}
 #missionHUD .progress b{display:block;height:100%;transform-origin:left;background:#8dffec}
-#missionHUD .sheet{position:absolute;bottom:0;width:100%;padding:22% 6% 6%;background:linear-gradient(transparent,#061022ed 28%,#061022 86%)}
+#missionHUD .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1em}
+#missionHUD .stages a{display:grid;align-content:center;gap:4px;min-height:49px;min-width:0;color:#b5c5da;background:#0c1d32;border-bottom:2px solid #40526a;text-decoration:none;padding:5px 7px;font-size:.86em;font-weight:600}
+#missionHUD .stages small{font:11px monospace;color:#b5c5da;line-height:1}
+#missionHUD .stages a[aria-current],#missionHUD .stages a:hover{color:#a4f4eb;border-color:currentColor;background:#15373e}
+#missionHUD .target{position:absolute;width:41px;height:27px;transform:translate(-50%,-50%);border:2px solid #ffda86;clip-path:polygon(0 0,31% 0,31% 33%,69% 33%,69% 0,100% 0,100% 100%,69% 100%,69% 67%,31% 67%,31% 100%,0 100%);pointer-events:none}
+#missionHUD .sheet{position:absolute;bottom:0;width:100%;padding:17% 6% 5%;background:linear-gradient(transparent,#061022ed 28%,#061022 86%)}
 #missionHUD .eyebrow{color:#8df3e8;font:600 .83em/1.4 ui-monospace,monospace;letter-spacing:.1em}
 #missionHUD h2{font-size:1.85em;line-height:1.18;margin:.36em 0}
 #missionHUD .note{line-height:1.56;color:#e3eaf8}
@@ -43,6 +48,7 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
  #missionHUD h2{font-size:1.45em}
  #missionHUD .note{line-height:1.35}
  #missionHUD .actions{margin-top:7px}
+ #missionHUD .stages a{padding:4px 2px;font-size:10px}
  #missionHUD .pads{bottom:11%}
  #missionStick{width:27dvh}
  #missionTilt{height:27dvh;width:48px}
@@ -53,7 +59,7 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
 }
 `
 
-export function missionUI({ en, start, replay, exit }) {
+export function missionUI({ en, place, label, intro, start, replay, exit }) {
   const tr = (zh, english) => (en ? english : zh)
   const css = document.createElement('style')
   css.textContent = styles
@@ -69,14 +75,14 @@ export function missionUI({ en, start, replay, exit }) {
         <div class="timer"></div>
       </div>
     </div>
-    <div class="courseTip"></div>
+    <div class="target" hidden></div><div class="courseTip"></div>
     <div class="count"></div>
     <div class="pads">
       <div id="missionStick"><b></b><span>${tr('左右・升降', 'Steer / lift')}</span></div>
       <div id="missionTilt"><b></b><span>${tr('雲台', 'Tilt')}</span></div>
     </div>
     <div class="sheet">
-      <div class="eyebrow"></div>
+      <nav class="stages"></nav><div class="eyebrow"></div>
       <h2 aria-live="polite"></h2>
       <p class="note"></p>
       <div class="actions">
@@ -87,6 +93,28 @@ export function missionUI({ en, start, replay, exit }) {
   document.body.classList.add('onRun')
   document.querySelector('figure').append(hud)
   const $ = (selector) => hud.querySelector(selector)
+  const target = $('.target')
+  const stages = $('.stages')
+  stages.setAttribute('aria-label', tr('選擇關卡', 'Choose mission'))
+  const bestKey = (id) => 'midnight.v23.' + id
+  for (const [i, [id, name]] of [
+    ['penghu', tr('澎湖', 'Penghu')],
+    ['tamsui', tr('淡水', 'Tamsui')],
+    ['taipei', tr('台北', 'Taipei')],
+  ].entries()) {
+    const link = document.createElement('a')
+    link.href = '?scene=' + id + '&mission=1' + (en ? '&en' : '')
+    link.dataset.stage = id
+    if (id === place) link.setAttribute('aria-current', 'page')
+    const badge = document.createElement('small')
+    badge.textContent = '0' + (i + 1)
+    try {
+      const best = localStorage.getItem(bestKey(id))
+      if (best !== null) badge.textContent += ' · ★ ' + best
+    } catch {}
+    link.append(badge, name)
+    stages.append(link)
+  }
   const keys = new Set()
   const abort = new AbortController()
   const listen = (target, type, fn) => target.addEventListener(type, fn, { signal: abort.signal })
@@ -212,19 +240,29 @@ export function missionUI({ en, start, replay, exit }) {
         ? tr('開始試飛', 'Start flight')
         : tr('再拍一次', 'Retry')
       $('#missionReplay').hidden = !done
+      if (done) {
+        const activeLink = stages.querySelector('[aria-current] small')
+        const points = Math.round(score)
+        try {
+          const best = Math.max(Number(localStorage.getItem(bestKey(place))) || 0, points)
+          localStorage.setItem(bestKey(place), String(best))
+          activeLink.textContent = activeLink.textContent.slice(0, 2) + ' · ★ ' + best
+        } catch {}
+      }
       $('.eyebrow').textContent = ready
-        ? tr('澎湖  /  西瀛虹橋  ·  8 秒', 'PENGHU  /  RAINBOW BRIDGE  ·  8 s')
-        : tr('光門 ', 'GATES ') + passed + ' / 3  ·  ' + t.toFixed(1) + ' s'
+        ? tr('一鏡穿城  /  8 秒', 'ONE TAKE  /  8 S')
+        : tr('進度 ', 'STAGES ') + passed + ' / 3  ·  ' + t.toFixed(1) + ' s'
       $('h2').textContent = ready
-        ? tr('一鏡穿城', 'One Take')
+        ? label
         : done
           ? tr('拍攝完成', 'Captured') + '  ' + Math.round(score) + ' / 100'
           : tr('拍攝中斷', 'Take interrupted')
       $('.note').textContent = ready
-        ? tr(
+        ? (intro ??
+          tr(
             '自動前進。起步向右，過第二門後向左，避開紅色煙火。用左搖桿或方向鍵穿過三道青色光門，上下拖曳調整鏡頭。',
             'Auto-forward. Steer right, then left after gate two. Use the stick or arrows to clear three cyan gates and dodge red flares. Drag to tilt.',
-          )
+          ))
         : reason || (done ? tr('回看你的八秒穿橋鏡頭。', 'Watch your eight-second flight.') : hint)
     }
     progress.style.transform = 'scaleX(' + clamp(t / 8) + ')'
@@ -237,6 +275,13 @@ export function missionUI({ en, start, replay, exit }) {
   }
   update({ phase: 'ready' })
   return {
+    mark(p) {
+      target.hidden = !p
+      if (p) {
+        target.style.left = 50 + 50 * p.x + '%'
+        target.style.top = 50 - 50 * p.y + '%'
+      }
+    },
     input,
     update,
     destroy() {

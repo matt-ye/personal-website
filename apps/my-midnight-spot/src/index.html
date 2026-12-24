@@ -587,7 +587,7 @@
     <section>
       <header>
         <h1>私房煙火</h1>
-        <small>XINYI / 22</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        <small>XINYI / 23</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
         ><button id="lang">EN</button>
       </header>
       <nav id="scenes" aria-label="場景 / Scene">
@@ -845,7 +845,7 @@
     const place = places.find(([key]) => query.get('scene') === key) ?? places[0]
     const [scene, active] = place
     if (scene !== 'taipei') {
-      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 22' : 'TAMSUI / 22'
+      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 23' : 'TAMSUI / 23'
     }
     if (scene === 'penghu') {
       $('#penghuSources').hidden = false
@@ -883,7 +883,7 @@
       still.alt = place[en ? 3 : 2] + (en ? ' fireworks' : '煙火')
       $('figure').replaceChildren(still)
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches && !(scene==='penghu' && query.has('mission'))) fallback()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && !query.has('mission')) fallback()
     else
       import('./main.js')
         .then((m) => m.start($, en, fallback, scene))

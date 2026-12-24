@@ -56,7 +56,9 @@ function guidance(scene) {
   }
 }
 
-export function mission({
+export async function mission({
+  place,
+  grid,
   scene,
   data,
   camera,
@@ -68,26 +70,48 @@ export function mission({
   mobile,
 }) {
   const tr = (a, b) => (en ? b : a)
-  const contact = createContact(scene, data)
-  const guides = guidance(scene)
+  const course =
+    place === 'taipei'
+      ? await import('./skywalk23.js')
+      : place === 'tamsui'
+        ? await import('./chase23.js')
+        : null
+  const contact = createContact(scene, data, grid)
+  const newRun = () => (course ? course.createRun(contact, data, grid) : createRun(contact))
+  const guides = course ? null : guidance(scene)
+  const point = new T.Vector3()
+  const label = {
+    penghu: tr('澎湖穿橋', 'Penghu · Bridge run'),
+    tamsui: tr('淡水追船', 'Tamsui · Ferry chase'),
+    taipei: tr('台北穿空橋', 'Taipei · Skywalk'),
+  }[place]
+  document.title = label + ' · ' + tr('一鏡穿城', 'One Take')
   camera.near = 0.045
   camera.fov = 76
   camera.updateProjectionMatrix()
-  canvas.setAttribute('aria-label', tr('一鏡穿城 · 西瀛虹橋', 'One Take · Rainbow Bridge'))
+  canvas.setAttribute('aria-label', document.title)
   const music = new Audio('./demo.mp3')
   music.volume = 0.38
-  const exit = () => location.assign('?scene=penghu' + (en ? '&en' : ''))
-  let run = createRun(contact),
+  const exit = () => location.assign('?scene=' + place + (en ? '&en' : ''))
+  let run = newRun(),
     phase = 'ready',
     frames = [],
     last = 0,
     elapsed = 0,
     raf = 0
-  const ui = missionUI({ en, start: () => begin(false), replay: () => begin(true), exit })
+  const ui = missionUI({
+    en,
+    place,
+    label,
+    intro: course?.intro[en ? 1 : 0],
+    start: () => begin(false),
+    replay: () => begin(true),
+    exit,
+  })
   function begin(playback) {
     if (document.hidden) return
     if (!playback) {
-      run = createRun(contact)
+      run = newRun()
       frames = []
     }
     phase = playback ? 'replay' : 'countdown'
@@ -104,7 +128,7 @@ export function mission({
   }
   const smooth = T.MathUtils.smoothstep
   function pose() {
-    return { t: run.t, x: run.x, y: run.y, z: run.z, pitch: run.pitch ?? 0.035 }
+    return { t: run.t, x: run.x, y: run.y, z: run.z, yaw: run.yaw ?? 0, pitch: run.pitch ?? 0.035 }
   }
   // Interpolate the recorded camera, never resimulate player input on replay.
   function sample(t) {
@@ -115,16 +139,28 @@ export function mission({
       u = T.MathUtils.clamp((t - a.t) / (b.t - a.t || 1), 0, 1)
     const p = { t }
     for (const key of ['x', 'y', 'z', 'pitch']) p[key] = T.MathUtils.lerp(a[key], b[key], u)
+    const angle = b.yaw - a.yaw
+    p.yaw = a.yaw + u * Math.atan2(Math.sin(angle), Math.cos(angle))
     return p
   }
   function draw(p, dt) {
     camera.position.set(p.x, p.y, p.z)
-    camera.lookAt(p.x - Math.cos(p.pitch), p.y + Math.sin(p.pitch), p.z)
-    const time = 21.6 + p.t
+    camera.lookAt(
+      p.x - Math.cos(p.yaw) * Math.cos(p.pitch),
+      p.y + Math.sin(p.pitch),
+      p.z - Math.sin(p.yaw) * Math.cos(p.pitch),
+    )
+    const time = (course?.startTime ?? 21.6) + p.t
     update(time, fireworksAt(time, dt), 32, time, true, time, true)
-    guides(p.t, run.passed, phase === 'replay' || phase === 'done')
-    update.water.reflect(renderer, camera, dt)
+    guides?.(p.t, run.passed, phase === 'replay' || phase === 'done')
+    update.focusDetail?.(camera)
+    update.water?.reflect(renderer, camera, dt)
     renderer.render(scene, camera)
+    if (course) {
+      const track = run.target && (phase === 'live' || phase === 'countdown')
+      if (track) point.fromArray(run.target).project(camera)
+      ui.mark(track && Math.abs(point.z) < 1 ? point : null)
+    }
   }
   function info(p) {
     const gate = gates[run.passed]
@@ -152,9 +188,9 @@ export function mission({
       t: p.t,
       passed: run.passed,
       score: run.score,
-      reason: message(),
+      reason: course ? run.message(en) : message(),
       count: Math.max(1, Math.ceil(2 - elapsed)),
-      hint,
+      hint: course ? run.hint(en) : hint,
     })
   }
   function tick(now) {
@@ -174,9 +210,12 @@ export function mission({
       const target = Math.min(8, elapsed - 2)
       while (run.t < target - 1e-7 && !run.failed) {
         const step = Math.min(1 / 60, target - run.t)
-        const pitch = 0.035 + smooth(run.t + step, 5.65, 7.15) * 1.25 + tilt * 0.49
-        run.step(step, horizontal, vertical, pitch)
-        frames.push({ t: run.t, x: run.x, y: run.y, z: run.z, pitch })
+        const pitch = Math.min(
+          Math.PI / 2 - 0.01,
+          0.035 + smooth(run.t + step, 5.65, 7.15) * 1.25 + tilt * 0.49,
+        )
+        run.step(step, horizontal, vertical, course ? tilt : pitch)
+        frames.push(course ? pose() : { t: run.t, x: run.x, y: run.y, z: run.z, pitch, yaw: 0 })
       }
       if (run.failed) stop('failed')
       else if (run.t >= 8 - 1e-7) stop('done')
@@ -202,7 +241,7 @@ export function mission({
       if (phase === 'replay') stop('done')
       else if (phase === 'countdown' || phase === 'live') {
         frames = []
-        run = createRun(contact)
+        run = newRun()
         stop('ready')
       }
       info(pose())
