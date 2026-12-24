@@ -477,6 +477,24 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 27 支 Node 檢查通過。[操控測試](../apps/my-midnight-spot/check-inertia24.mjs)以模擬碰撞測三關、三難度和五種幀率。Chrome 以 390 × 844 指標搖桿完成運動三關，1280 × 860 鍵盤完成挑戰三關，均可回看和返回觀景。手機實機幀率未確認。
 
+## V25｜把八秒航線剪成直式 MV
+
+[澎湖穿橋](https://e103b646.personal-website-1m7.pages.dev/?scene=penghu&mission=1) · [淡水追船](https://e103b646.personal-website-1m7.pages.dev/?scene=tamsui&mission=1) · [台北空橋](https://e103b646.personal-website-1m7.pages.dev/?scene=taipei&mission=1)
+
+這一版從兩個問題開始。推滿搖桿時，怎麼讓鏡頭平順起步？飛完之後，怎麼留下剛才那一趟的煙火？
+
+任務與觀景的自由飛行共用[漸進控制](../apps/my-midnight-spot/src/inertia24.js)。搖桿和鍵盤都會逐步加速，鬆手後減速，反向時先煞車。輔助模式收得最快。任務的前進節奏仍固定八秒，讓三種難度的玩家都能趕上同一波煙火。
+
+通關後「我的 MV」預設保留原航線。開啟精華剪輯後，每關有三段預設鏡頭，可以各自開關，至少保留一段。全選共五秒，半速可把精華拉到十秒或把完整航線拉到十六秒。台北版試剪時，切到塔冠的第一眼還是牆面，最後把這一刀改在原航線第 6.4 秒。不同飛法仍會影響構圖。
+
+![通關剪輯、錄製中與下載分享](midnight-gallery/v25-studio.png)
+
+[剪輯器](../apps/my-midnight-spot/src/studio25.js)在回看時重播飛行紀錄，只有匯出時才錄製直式畫布。[混音](../apps/my-midnight-spot/src/mix25.js)沿用專案內 Kevin MacLeod 的〈EDM Detection Mode〉節錄（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），配樂維持原速，煙火音效跟著剪接後的施放時機與距離播放。署名保留在影片底部。這版使用固定配樂。
+
+手機目標 540 × 960、24 fps，桌機 720 × 1280、30 fps。請讓分頁保持在前景直到錄完。依瀏覽器支援輸出 MP4 或 WebM。支援檔案分享時可叫出系統選單，其他裝置可下載後自行上傳。影片在瀏覽器內產生。
+
+28 支 Node 檢查通過，含[剪輯組合測試](../apps/my-midnight-spot/check-studio25.mjs)。Chrome 桌機測了澎湖全程、淡水自選兩段、取消重錄和下載備援。公開預覽以 390 × 844 視窗跑台北半速精華，輸出 H.264 約 9.96 秒、AAC 約 9.92 秒，實際約 22 fps。分享以模擬接收端驗證檔案，實體手機效能與各社群 App 相容性未確認。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -521,6 +539,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V22 | [e14150b](https://github.com/matt-ye/personal-website/tree/e14150bf7110c206bd57370a0f85e60370c3e241/apps/my-midnight-spot) | [澎湖拍攝任務](midnight-gallery/v22-mission.png) | e14150b | 一鏡穿城 |
 | V23 | [3e06e83](https://github.com/matt-ye/personal-website/tree/3e06e83abff91f457a42844981e9560cf0e6cf4e/apps/my-midnight-spot) | [三站拍攝](midnight-gallery/v23-stages.png) | 3e06e83 | 三關與個人最佳 |
 | V24 | [4955b65](https://github.com/matt-ye/personal-website/tree/4955b65c5e32673c295ae8deef228272c70623c7/apps/my-midnight-spot) | [飛行儀表](midnight-gallery/v24-flight.png) | 4955b65 | 慣性與難度 |
+| V25 | [7082a85](https://github.com/matt-ye/personal-website/tree/7082a857ac269e5db9bc17fbce192f67420718b5/apps/my-midnight-spot) | [MV 剪輯](midnight-gallery/v25-studio.png) | 7082a85 | 影音匯出與分享 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
