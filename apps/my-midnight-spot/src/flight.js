@@ -3,6 +3,7 @@ import { droneRig } from './rig15.js'
 import { createContact } from './contact15.js'
 import { miniMap } from './map15.js'
 import * as T from 'three'
+import { axis, levels } from './inertia24.js'
 import { flightBounds } from './flight-bounds.js'
 
 // World axes: east +X, south +Z, five metres per scene unit.
@@ -186,7 +187,16 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
   }
   stick('#move', move)
   stick('#lift', lift)
+  const lag = levels.assist.lag
+  const strafe = axis(lag, 0.001),
+    travel = axis(lag, 0.001),
+    climb = axis(lag, 0.001),
+    pan = axis(lag * 0.55, 0.001),
+    tiltView = axis(lag * 0.55, 0.001),
+    boost = axis(0.12, 0.001)
+  const axes = [strafe, travel, climb, pan, tiltView, boost]
   function stop() {
+    for (const control of axes) control.reset()
     keys.clear()
     move.stop()
     lift.stop()
@@ -284,11 +294,15 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
   }
   $('#lock').onclick = () => {
     if (!manual()) return
+    pan.reset()
+    tiltView.reset()
     lock(!locked)
     wake()
   }
   $('#aim').onclick = () => {
     if (!manual()) return
+    pan.reset()
+    tiltView.reset()
     aim()
     wake()
   }
@@ -332,7 +346,10 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
   here.onclick = () => {
     if (flying) descend(contact.roof(position), true)
   }
-  pov.onchange = wake
+  pov.onchange = () => {
+    stop()
+    wake()
+  }
   function autopilot(dt) {
     if (phase === 'landed') return
     before.copy(position)
@@ -381,28 +398,33 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       return !frozen && phase !== 'landed'
     }
     const key = (code) => Number(keys.has(code))
-    const dx = move.x + key('KeyD') - key('KeyA'),
-      forward = -move.y + key('KeyW') - key('KeyS')
-    const up = -lift.y + key('KeyE') - key('KeyQ')
-    const turn = key('ArrowLeft') - key('ArrowRight') - lift.x
-    const tilt = key('ArrowUp') - key('ArrowDown')
+    const x = move.x + key('KeyD') - key('KeyA'),
+      z = -move.y + key('KeyW') - key('KeyS')
+    const scale = Math.max(1, Math.hypot(x, z))
+    const dx = strafe(x / scale, dt),
+      forward = travel(z / scale, dt),
+      up = climb(limit(-lift.y + key('KeyE') - key('KeyQ'), -1, 1), dt)
+    const turn = pan(key('ArrowLeft') - key('ArrowRight') - lift.x, dt)
+    const tilt = tiltView(key('ArrowUp') - key('ArrowDown'), dt)
     if (turn || tilt) look(turn * dt * 1.3, tilt * dt * 0.95)
-    const gap = checkedAt.equals(position) ? nearest : contact.distance(position)
-    const speed =
-      Math.min(key('ShiftLeft') || key('ShiftRight') ? 99 : 38, Math.max(1.5, gap * 5)) * dt
-    before.copy(position)
-    const d = speed / Math.max(1, Math.hypot(dx, forward))
-    position.x += d * (Math.cos(yaw) * dx - Math.sin(yaw) * forward)
-    position.z -= d * (Math.sin(yaw) * dx + Math.cos(yaw) * forward)
-    position.y += speed * 0.6 * limit(up, -1, 1)
     if (dx || forward || up) {
+      const thrust = boost(key('ShiftLeft') || key('ShiftRight'), dt)
+      const gap = checkedAt.equals(position) ? nearest : contact.distance(position)
+      const speed = Math.min(38 + 61 * thrust, Math.max(1.5, gap * 5)) * dt
+      before.copy(position)
+      const cos = Math.cos(yaw),
+        sin = Math.sin(yaw)
+      position.x += speed * (cos * dx - sin * forward)
+      position.z -= speed * (sin * dx + cos * forward)
+      position.y += speed * 0.6 * up
       notice = ''
       contact.move(before, position)
-    }
+    } else boost.reset()
     if (locked) aim()
     compose()
     readout()
-    return Boolean(dx || forward || up || turn || tilt)
+    const pending = !dt && (keys.size || move.id != null || lift.id != null)
+    return Boolean(dx || forward || up || turn || tilt || pending)
   }
   return {
     toggle,

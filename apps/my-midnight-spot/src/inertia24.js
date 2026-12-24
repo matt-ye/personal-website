@@ -11,18 +11,25 @@ const damp = (from, to, dt, tau) => (tau ? to + (from - to) * Math.exp(-dt / tau
 // Exact critically damped response to a held input. The velocity command and
 // its rate stay continuous on press, release and reversal. lag is the mean
 // delay (two equal time constants); no allocations in the simulation loop.
-function axis(lag) {
+export function axis(lag, rest = 0) {
   const omega = 2 / lag
   let value = 0,
     rate = 0
-  return (target, dt) => {
+  const step = (target, dt) => {
+    if (value === target && !rate) return value
     const offset = value - target
     const drift = rate + omega * offset
     const decay = Math.exp(-omega * dt)
     rate = (rate - omega * drift * dt) * decay
     value = target + (offset + drift * dt) * decay
+    // Free flight can sleep only once both velocity and acceleration settle.
+    if (rest && !target && Math.abs(value) < rest && Math.abs(rate) < omega * rest) step.reset()
     return value
   }
+  step.reset = () => {
+    value = rate = 0
+  }
+  return step
 }
 
 export function pilot(run, place, level, contact, reduced = false) {

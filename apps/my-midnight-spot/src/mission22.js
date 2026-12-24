@@ -136,9 +136,9 @@ export async function mission({
     draw(end, 0)
     info(end)
     if (result && complete) {
-      const take = frames
+      const take = frames,revision=editor.revision
       result.then((file) => {
-        if (frames === take && phase === 'done') editor.done(file)
+        if (frames === take && revision===editor.revision) editor.done(file)
       })
     }
   }
@@ -152,12 +152,19 @@ export async function mission({
     info(sample(0))
     editor.progress(0, plan.duration, exporting, finishFilmCancel)
     try {
-      job.mix = makeMix(mobile, fireworksAt.cues)
-      await job.mix.ready
+      try {
+        job.mix = makeMix(mobile, fireworksAt.cues)
+        await job.mix.ready
+      } catch(error) {
+        if(exporting)throw error
+        if(session!==job)return
+        job.mix=null
+        editor.error()
+      }
       if (session !== job) return
       if (exporting) job.capture = record(canvas, job.mix.stream, mobile, place)
       last = performance.now()
-      job.mix.start(plan.duration)
+      job.mix?.start(plan.duration)
       tick(last)
     } catch (e) {
       if (session !== job) return
@@ -274,9 +281,9 @@ export async function mission({
       const p = sample(cut.t)
       draw(p, dt)
       const offset = course?.startTime ?? 21.6
-      mix.step(offset + (prev?.t ?? cut.t), offset + cut.t, dt, camera.position, prev?.i !== cut.i)
+      mix?.step(offset + (prev?.t ?? cut.t), offset + cut.t, dt, camera.position, prev?.i !== cut.i)
       session.prev = cut
-      capture?.frame(elapsed)
+      try{capture?.frame(elapsed)}catch{finishFilm();editor.done(null);return}
       editor.progress(Math.min(elapsed, plan.duration), plan.duration, exporting, finishFilmCancel)
       if (elapsed >= plan.duration) finishFilm(true)
       else raf = requestAnimationFrame(tick)

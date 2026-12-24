@@ -13,9 +13,9 @@ export function editList(place, short, half, include = [true, true, true]) {
           [5.9, 8],
         ],
         taipei: [
-          [0.6, 1.8],
-          [3.6, 5.4],
-          [6, 8],
+          [0.4, 2.1],
+          [2.7, 4.4],
+          [6.4, 8],
         ],
       }[place].filter((_, i) => include[i])
     : [[0, 8]]
@@ -34,7 +34,7 @@ export function editList(place, short, half, include = [true, true, true]) {
   }
 }
 function format() {
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return ''
+  if (!window.MediaRecorder?.isTypeSupported || !HTMLCanvasElement.prototype.captureStream || !window.AudioContext) return ''
   return (
     [
       'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
@@ -46,7 +46,7 @@ function format() {
 }
 export function record(canvas, audio, mobile, place) {
   const mimeType = format()
-  if (!mimeType || !audio.getAudioTracks().length) throw Error('No AV format')
+  if (!mimeType || !audio.getAudioTracks().some(track=>track.readyState==='live')) throw Error('No AV format')
   const surface = document.createElement('canvas')
   surface.width = mobile ? 540 : 720
   surface.height = mobile ? 960 : 1280
@@ -65,7 +65,7 @@ export function record(canvas, audio, mobile, place) {
     recorder.ondataavailable = (e) => {
       if (e.data.size) chunks.push(e.data)
     }
-    recorder.start()
+    recorder.start(1000)
   } catch (e) {
     release()
     throw e
@@ -89,11 +89,12 @@ export function record(canvas, audio, mobile, place) {
         : null,
     )
   }
-  let last = -1
+  let nextFrame = 0
+  const fps=mobile?24:30
   return {
     frame(t) {
-      if (t - last < 1 / (mobile ? 25 : 31)) return
-      last = t
+      if (t + .001 < nextFrame) return
+      nextFrame = (Math.floor((t + .001)*fps)+1)/fps
       const w = surface.width,
         h = surface.height
       ctx.drawImage(canvas, 0, 0, w, h)
@@ -164,7 +165,10 @@ export function studio({ en, place, onPlay }) {
   function plan() {
     return editList(place, pressed($('#highlights')), pressed($('#slow')), parts.map(pressed))
   }
+  let revision=0
   function reset() {
+    revision++
+    share.onclick=null
     if (save.href) URL.revokeObjectURL(save.href)
     save.removeAttribute('href')
     save.hidden = share.hidden = true
@@ -187,7 +191,7 @@ export function studio({ en, place, onPlay }) {
   encode.onclick = () => onPlay(true)
   function done(file) {
     status.hidden = true
-    if (!file) {
+    if (!file?.size) {
       msg.textContent = tr(
         '未完成匯出，請重新嘗試或使用其他瀏覽器。',
         'Export failed. Retry or switch browsers.',
@@ -201,7 +205,8 @@ export function studio({ en, place, onPlay }) {
     save.hidden = false
     encode.hidden = true
     const data = { files: [file] }
-    const can = !!navigator.share && !!navigator.canShare?.(data)
+    let can=false
+    try {can=!!navigator.share && !!navigator.canShare?.(data)}catch{}
     share.hidden = !can
     msg.textContent =
       (file.size / 1e6).toFixed(1) +
@@ -221,6 +226,7 @@ export function studio({ en, place, onPlay }) {
   reset()
   return {
     reset,
+    get revision(){return revision},
     plan,
     done,
     close() {
