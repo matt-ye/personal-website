@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ADHD Hyperfocus 誘發原則研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f0; --surface:#ffffff; --surface2:#e3eae8; --ink:#16211f; --muted:#52625e;
+  --line:#c9d4d0; --teal:#0d6e63; --teal-soft:#d8ebe6; --amber:#9a6206; --amber-soft:#f6e8c8;
+  --red:#a83a32; --red-soft:#f6dcd8; --gray-soft:#e4e8e7; --navy:#173f4d;
+  --shadow:0 10px 30px rgba(22,33,31,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101716; --surface:#182120; --surface2:#1f2c2a; --ink:#e8efed; --muted:#a7b8b3;
+    --line:#33423e; --teal:#4fc4b2; --teal-soft:#173b35; --amber:#e5b45c; --amber-soft:#3d3013;
+    --red:#ef9a91; --red-soft:#43231f; --gray-soft:#263230; --navy:#9fd0de;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:0}
+p{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;min-height:40px}
+
+/* Hero */
+.hero{background:var(--navy);color:#eef5f3;padding:44px 0 36px}
+@media (prefers-color-scheme:dark){.hero{background:#0d2a34}}
+.hero .kicker{font-size:.85rem;letter-spacing:.14em;opacity:.85;margin-bottom:10px}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.1rem);font-weight:900;max-width:20em}
+.hero .lede{margin-top:16px;max-width:46em;font-size:1.05rem;opacity:.95}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.hero-meta a{color:#bfe6dc;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;text-decoration:none;font-size:.92rem}
+.hero-meta span{font-size:.9rem;opacity:.85}
+.verdict-banner{margin-top:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);
+  border-radius:14px;padding:18px 20px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.verdict-banner .big{font-family:"Noto Serif TC",serif;font-size:1.7rem;font-weight:900;color:#ffd98a;white-space:nowrap}
+.verdict-banner p{flex:1 1 320px;font-size:.98rem}
+.hero strong{color:#ffffff}
+
+/* Nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+nav.toc a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;
+  padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px}
+nav.toc a:hover{background:var(--surface2);color:var(--ink)}
+
+section{padding:44px 0 8px}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:900}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:52em}
+.note{font-size:.9rem;color:var(--muted)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;
+  padding:3px 11px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.b-ok{background:var(--teal-soft);color:var(--teal)}
+.b-part{background:var(--amber-soft);color:var(--amber)}
+.b-none{background:var(--gray-soft);color:var(--muted)}
+.b-no{background:var(--red-soft);color:var(--red)}
+
+/* Key points */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.key{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.key .num{font-family:"Noto Serif TC",serif;font-size:1.9rem;font-weight:900;color:var(--teal)}
+.key h3{font-size:1.05rem;margin:6px 0 8px}
+.key p{font-size:.94rem;color:var(--muted)}
+
+/* INCUP */
+.incup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.incup{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.incup .letter{font-family:"Noto Serif TC",serif;font-size:2.6rem;font-weight:900;color:var(--teal);line-height:1}
+.incup h3{font-size:1.05rem;margin:8px 0 2px}
+.incup .en{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.incup p{font-size:.92rem;color:var(--muted);margin-top:10px}
+.incup .src{font-size:.8rem;margin-top:10px;color:var(--muted)}
+.origin{background:var(--surface2);border-radius:16px;padding:20px 22px;margin-top:16px}
+.origin h3{font-size:1.05rem;margin-bottom:8px}
+.origin p{font-size:.96rem}
+.origin p+p{margin-top:8px}
+
+/* Claim filter + list */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem}
+.filters button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.filters button[aria-pressed="true"]{color:#0b1a17}}
+.claims{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.claim{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 20px;border-top:1px solid var(--line);align-items:center}
+.claim:first-child{border-top:none}
+.claim .t{font-weight:500}
+.claim .s{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+.claim[hidden]{display:none}
+.filter-count{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+/* Evidence cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:1.08rem;margin-bottom:10px}
+.card p{font-size:.95rem;color:var(--muted)}
+.card p+p{margin-top:8px}
+.card .cite{font-size:.82rem;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted)}
+.card .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card .head h3{margin-bottom:0}
+.card .head{margin-bottom:10px}
+strong{color:var(--ink)}
+
+/* Compare table -> stacked on mobile */
+.compare{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.compare table{width:100%;border-collapse:collapse;font-size:.95rem}
+.compare th,.compare td{padding:13px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.compare thead th{border-top:none;background:var(--surface2);font-family:"Noto Serif TC",serif}
+.compare td:first-child{font-weight:700;white-space:nowrap;color:var(--muted);width:7.5em}
+@media (max-width:640px){
+  .compare table,.compare tbody,.compare tr,.compare td{display:block;width:100%}
+  .compare thead{display:none}
+  .compare tr{border-top:1px solid var(--line);padding:10px 0}
+  .compare tr:first-child{border-top:none}
+  .compare td{border-top:none;padding:4px 18px}
+  .compare td:first-child{width:auto}
+  .compare td::before{content:attr(data-h) "：";font-weight:700;color:var(--teal)}
+  .compare td:first-child::before{content:""}
+}
+
+/* Chart */
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.chart-box h3{font-size:1.08rem;margin-bottom:4px}
+.chart-box .sub{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.chart-box svg{width:100%;height:auto;display:block}
+.bar-label{font-size:13px;fill:var(--ink);font-family:"Noto Sans TC",sans-serif}
+.bar-val{font-size:13px;font-weight:700;fill:var(--ink);font-family:"Noto Sans TC",sans-serif}
+.axis{stroke:var(--line);stroke-width:1}
+
+/* Two columns verdict */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border-radius:16px;padding:22px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.panel h3{font-size:1.12rem;margin-bottom:12px}
+.panel ul{margin:0;padding-left:1.25em}
+.panel li{margin-bottom:10px;font-size:.95rem;color:var(--muted)}
+.panel li strong{color:var(--ink)}
+.panel.good h3{color:var(--teal)}
+.panel.weak h3{color:var(--amber)}
+.advice{margin-top:16px;background:var(--teal-soft);border-radius:16px;padding:20px 22px}
+.advice h3{font-size:1.05rem;margin-bottom:6px}
+.advice p{font-size:.96rem}
+
+/* Sources */
+.sources{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 22px;box-shadow:var(--shadow)}
+.sources li{font-size:.88rem;color:var(--muted);margin:12px 0;overflow-wrap:anywhere}
+.sources ol{padding-left:1.4em;margin:8px 0}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.88rem}
+footer p+p{margin-top:6px}
+
+@media (max-width:820px){
+  .keys{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  section{padding-top:34px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">ADHD × HYPERFOCUS × 實證查證</p>
+    <h1>Hyperfocus 誘發原則：作者的 INCUP 整理，論文怎麼說？</h1>
+    <p class="lede">Threads 作者 @forty.new30 整理了一套說法：任務具備興趣、新鮮感、急迫感或挑戰性時，ADHD 大腦會「啟動」進入 hyperfocus（超聚焦），並可用計時、儀式、鬧鐘等方法誘發與管理。本頁把這套主張逐項對照同儕審查論文、系統性回顧與統合分析，給出支持／部分支持／缺乏證據／與證據不符的判定。</p>
+    <div class="hero-meta">
+      <a href="https://www.threads.com/@forty.new30/post/DhDeqoDkUqs" target="_blank" rel="noopener">原貼文：@forty.new30（Threads）↗</a>
+      <span>查證日期：2026-12-19</span>
+    </div>
+    <div class="verdict-banner">
+      <div class="big">整體判定：部分支持</div>
+      <p>這套說法抓到了真實現象——ADHD 注意力常是「調節困難」而非單純不足，興趣、新鮮感與迫近期限確實較能啟動投入，hyperfocus 也常伴隨時間感消失、忽略身體需求與難以停止。但 <strong>INCUP 不是經同儕審查驗證的臨床模型</strong>，而是源自臨床觀察、後經社群與教練圈整理出的記憶口訣；「多巴胺系統被啟動」「前額葉能量耗盡」等機制說法屬過度簡化。多數誘發與管理技巧沒有直接針對 ADHD hyperfocus 的隨機對照試驗，證據多來自一般族群研究，屬合理外推而非已證療效。</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="本頁目錄">
+  <div class="wrap">
+    <a href="#keys">先看結論</a>
+    <a href="#incup">INCUP 五要素</a>
+    <a href="#claims">逐項判定</a>
+    <a href="#phenomenon">現象與 flow</a>
+    <a href="#techniques">誘發技巧</a>
+    <a href="#manage">中斷與降落</a>
+    <a href="#risks">風險與超能力框架</a>
+    <a href="#summary">總評</a>
+    <a href="#sources">來源</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="keys">
+  <div class="sec-head">
+    <h2>先看結論</h2>
+    <p>三件最重要的事，其餘細節與數字在後面各節。</p>
+  </div>
+  <div class="keys">
+    <div class="key">
+      <div class="num">01</div>
+      <h3>INCUP 是口訣，不是臨床模型</h3>
+      <p>源頭是精神科醫師 William Dodson 2006 年的臨床觀察文章（非實證研究），原文只有四要素、沒有 INCUP 縮寫；Passion 與縮寫都是後來在社群與教練圈加上去的。此概念不在 DSM-5-TR 診斷準則中，也未找到以 INCUP 為模型進行同儕審查檢驗的研究。</p>
+    </div>
+    <div class="key">
+      <div class="num">02</div>
+      <h3>Hyperfocus 真實存在，但非 ADHD 特有</h3>
+      <p>現象可測量（AHQ-D 量表），特徵含時間感消失、忽略需求、難以停止，且與 flow 不同、常為非自願。但一項 n=1,124 的研究發現，78 名 ADHD 患者與配對對照在 hyperfocus 的發生、頻率、持續時間上無差異；也沒有可靠的盛行率數字。</p>
+    </div>
+    <div class="key">
+      <div class="num">03</div>
+      <h3>技巧多屬經驗法則，宜當個人實驗</h3>
+      <p>25 分鐘倒數、儀式耳機、兩段鬧鐘、起身打斷等具體處方，都沒有 ADHD 族群的直接試驗。文獻更支持把 hyperfocus 當「需要管理的調節特性」，技巧以 N-of-1 心態試用，並監測睡眠、飲食與情緒代價，而非視為已證療法。</p>
+    </div>
+  </div>
+</section>
+
+<section id="incup">
+  <div class="sec-head">
+    <h2>作者整理：INCUP 五要素，逐一對照證據</h2>
+    <p>作者的主張：任務具備下列要素時，ADHD 大腦的多巴胺系統啟動，進入無時間感、無飢餓感、聽不到外界的 hyperfocus。以下依研究查證逐項判定。判定用語：支持／部分支持／缺乏證據／與證據不符。</p>
+  </div>
+  <div class="incup-grid">
+    <div class="incup">
+      <div class="letter">I</div>
+      <h3>興趣</h3>
+      <div class="en">Interest</div>
+      <span class="badge b-part">部分支持</span>
+      <p>43 人焦點團體的質性研究中，ADHD 年輕成人自述興趣、新鮮感、期限與少干擾會調節專注能力。成人優勢範疇回顧（125 項研究）中 42% 提及 interest-based attention（含 hyperfocus），但僅 9% 專門研究它——常被提及、少被嚴格測量。</p>
+      <p class="src">Ginapp et al., 2023, <em>PLoS ONE</em>；Rafael et al., 2026, <em>Journal of Attention Disorders</em></p>
+    </div>
+    <div class="incup">
+      <div class="letter">N</div>
+      <h3>新鮮感</h3>
+      <div class="en">Novelty</div>
+      <span class="badge b-part">部分支持</span>
+      <p>強化學習＋fMRI 研究（30 名 ADHD 成人、30 名對照）發現：未服藥時 ADHD 組更常選新奇選項，且持續選新奇預測較差表現，伴隨 substantia nigra／VTA 新鮮感訊號升高。新鮮感確實「抓得住」注意力，但也可能把人帶離最適選項，不等於能誘發有益的 hyperfocus。</p>
+      <p class="src">Sethi et al., 2018, <em>Brain</em></p>
+    </div>
+    <div class="incup">
+      <div class="letter">C</div>
+      <h3>挑戰／競爭</h3>
+      <div class="en">Challenge</div>
+      <span class="badge b-part">部分支持偏弱</span>
+      <p>五要素中直接證據最弱。兒童／青少年遊戲化數位介入統合分析（2026，24 項 RCT）顯示症狀改善，但 self-competition（與自己競賽）反而削弱部分執行功能效果；作者結論效益更來自核心認知需求，而非表面遊戲化機制。把任務變成競賽對某些人有效，屬經驗法則。</p>
+      <p class="src">遊戲化數位介入統合分析，2026（24 RCT）</p>
+    </div>
+    <div class="incup">
+      <div class="letter">U</div>
+      <h3>急迫感</h3>
+      <div class="en">Urgency</div>
+      <span class="badge b-part">部分支持</span>
+      <p>統合分析顯示 ADHD 者對延遲獎勵的折現較陡（25 項比較、N=3,913、d=0.43），與「遠期後果拉力弱、迫近期限拉力驟增」的經驗一致。但這是金錢選擇的實驗室證據，未直接證明人為製造急迫感能安全提升表現；長期靠危機驅動的代價（壓力、睡眠）未被此文獻背書。</p>
+      <p class="src">Jackson &amp; MacKillop, 2016, <em>Biological Psychiatry: Cognitive Neuroscience and Neuroimaging</em></p>
+    </div>
+    <div class="incup">
+      <div class="letter">P</div>
+      <h3>熱情</h3>
+      <div class="en">Passion</div>
+      <span class="badge b-none">缺乏證據（後加要素）</span>
+      <p>Passion 不在 Dodson 2006 年原文的四要素中，是後來才被加入 INCUP／PINCH 等縮寫的。未找到以 INCUP 為模型進行同儕審查檢驗的研究，縮寫的確切首創者與年份亦未能查證。</p>
+      <p class="src">Dodson, 2006, <em>Psychiatric Times</em>（臨床實務文章）</p>
+    </div>
+  </div>
+
+  <div class="origin">
+    <h3>來源查證：interest-based nervous system 從哪來？</h3>
+    <p>Dodson（2006，<em>Psychiatric Times</em>，臨床實務文章，非實證研究）提出 ADHD 者為「interest-based nervous system」：表現取決於當下的 interest、challenge or competitiveness、novelty 與 urgency（deadline 或 impending disaster），與非 ADHD 者的 importance-based 系統對照。原文只有四要素、無 INCUP 縮寫；Passion 為後來加入，INCUP／PINCH 等縮寫主要在社群與教練圈流通。此概念不在 DSM-5-TR 診斷準則中。來源：<a href="https://www.psychiatrictimes.com/view/real-world-office-management-adhd-adults" target="_blank" rel="noopener">Psychiatric Times 原文 ↗</a></p>
+    <p><strong>「多巴胺系統啟動」怎麼說？</strong><span class="badge b-part">部分支持（機制過度簡化）</span> PET 研究發現 ADHD 成人獎勵路徑多巴胺 D2/D3 受體與轉運體可用性較低，且與成就動機相關，支持「獎勵／動機迴路差異」；但這是橫斷相關，不是「興趣一來多巴胺開關打開」的因果證據，ADHD 亦涉及 norepinephrine 等系統。「低多巴胺／多巴胺被啟動」是過度簡化。（Volkow et al., 2011, <em>Molecular Psychiatry</em>，<a href="https://pubmed.ncbi.nlm.nih.gov/20856250/" target="_blank" rel="noopener">PubMed ↗</a>）</p>
+  </div>
+</section>
+
+<section id="claims">
+  <div class="sec-head">
+    <h2>逐項判定總表</h2>
+    <p>作者整套主張拆成 17 項，逐項給判定與證據強度。可用下方按鈕依判定篩選。</p>
+  </div>
+  <div class="filters" role="group" aria-label="依判定篩選">
+    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" data-filter="ok" aria-pressed="false">支持</button>
+    <button type="button" data-filter="part" aria-pressed="false">部分支持</button>
+    <button type="button" data-filter="none" aria-pressed="false">缺乏證據</button>
+    <button type="button" data-filter="no" aria-pressed="false">與證據不符</button>
+  </div>
+  <div class="claims" id="claimList">
+    <div class="claim" data-v="none"><span class="t">INCUP 為臨床／科學原則</span><span class="badge b-none">缺乏證據</span><span class="s">來源為臨床觀察＋社群口訣；證據強度：中（原始出處可考）</span></div>
+    <div class="claim" data-v="part"><span class="t">Interest／novelty／urgency 促進 ADHD 投入</span><span class="badge b-part">部分支持</span><span class="s">質性研究＋獎勵／新鮮感實驗間接支持；證據強度：中</span></div>
+    <div class="claim" data-v="part"><span class="t">Challenge／競爭促進投入</span><span class="badge b-part">部分支持偏弱</span><span class="s">遊戲化研究結果混雜；證據強度：低至中</span></div>
+    <div class="claim" data-v="ok"><span class="t">Hyperfocus 存在且與 ADHD 症狀相關</span><span class="badge b-ok">支持</span><span class="s">以自陳量表、橫斷研究為主；證據強度：中</span></div>
+    <div class="claim" data-v="no"><span class="t">Hyperfocus 為 ADHD 特有、有可靠盛行率</span><span class="badge b-no">與證據不符／缺乏證據</span><span class="s">研究互相矛盾；證據強度：中</span></div>
+    <div class="claim" data-v="part"><span class="t">Hyperfocus ≠ flow；「調光旋鈕 vs 全開全關」比喻</span><span class="badge b-part">部分支持</span><span class="s">比喻過度二分；證據強度：中</span></div>
+    <div class="claim" data-v="none"><span class="t">25 分鐘番茄鐘誘發 ADHD 任務啟動</span><span class="badge b-none">缺乏證據</span><span class="s">無 ADHD 直接試驗；證據強度：低</span></div>
+    <div class="claim" data-v="part"><span class="t">白／粉紅噪音助專注</span><span class="badge b-part">部分支持</span><span class="s">青少年實驗室任務小效果；證據強度：中</span></div>
+    <div class="claim" data-v="part"><span class="t">音樂助專注</span><span class="badge b-part">部分支持</span><span class="s">效果異質、依曲風／任務而異；證據強度：低至中</span></div>
+    <div class="claim" data-v="none"><span class="t">固定儀式訊號條件化啟動</span><span class="badge b-none">缺乏直接證據</span><span class="s">習慣文獻間接支持；證據強度：低</span></div>
+    <div class="claim" data-v="part"><span class="t">工具預備、硬中斷、兩段提醒</span><span class="badge b-part">部分支持</span><span class="s">中斷／前瞻記憶文獻間接支持；證據強度：低至中</span></div>
+    <div class="claim" data-v="part"><span class="t">停機錨點助恢復任務</span><span class="badge b-part">部分支持</span><span class="s">一般族群中斷研究；證據強度：中</span></div>
+    <div class="claim" data-v="part"><span class="t">Hyperfocus 後空虛煩躁、需要緩衝休息</span><span class="badge b-part">部分支持</span><span class="s">質性報告；休息助疲勞恢復；證據強度：低至中</span></div>
+    <div class="claim" data-v="no"><span class="t">「前額葉能量消耗」機制</span><span class="badge b-no">與證據不符</span><span class="s">資源耗竭模型未獲複製支持；證據強度：中至高</span></div>
+    <div class="claim" data-v="none"><span class="t">物理移動中斷滑手機／追劇陷阱</span><span class="badge b-none">缺乏直接證據</span><span class="s">運動與通知研究間接支持；證據強度：低</span></div>
+    <div class="claim" data-v="part"><span class="t">Hyperfocus 風險（睡眠、飲食、關係、成癮、time blindness）</span><span class="badge b-part">部分支持至支持</span><span class="s">證據強度：中</span></div>
+    <div class="claim" data-v="part"><span class="t">「超能力」框架</span><span class="badge b-part">部分支持但具爭議</span><span class="s">易誤導；證據強度：中</span></div>
+  </div>
+  <p class="filter-count" id="filterCount" aria-live="polite"></p>
+</section>
+
+<section id="phenomenon">
+  <div class="sec-head">
+    <h2>現象本身：定義、測量、盛行率，與 flow 的異同</h2>
+    <p>判定：現象與 ADHD 症狀的關聯獲支持；定義未統一、盛行率無可靠數字、非 ADHD 特有。</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="head"><h3>定義：描述吻合，共識未定</h3><span class="badge b-ok">支持（現象描述）</span></div>
+      <p>回顧指出 hyperfocus 長期定義不一、常未被定義，工作定義為「完全沉浸於任務到忽略其他一切」，且見於神經典型與多種臨床族群。Hupfeld 等人的操作定義含六面向：timelessness、未注意周遭、忽略個人需求、難以停止／切換、完全投入、卡在細節——與作者「無時間感、無飢餓感、聽不到外界」的描述高度吻合。</p>
+      <p class="cite">Ashinoff &amp; Abu-Akel, 2021, <em>Psychological Research</em>, DOI: 10.1007/s00426-019-01245-8；Hupfeld et al., 2019</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>測量：AHQ 與 AHQ-D 量表</h3><span class="badge b-part">部分支持</span></div>
+      <p>Adult Hyperfocus Questionnaire（AHQ，n=251＋372）與 12 題簡版 AHQ-D（n=347，α=0.93）為目前主要自陳量表；AHQ-D 與 CAARS ADHD 症狀相關 r=0.53。限制：自陳、橫斷、2024 年樣本僅 28 人自述 ADHD 診斷、無診斷切截點。另有 Hyperfocusing Scale 發現成人 ADHD 組分數較高，但題目混入執行功能後果。</p>
+      <p class="cite">Hupfeld, Abagis &amp; Shah, 2019, DOI: 10.1007/s12402-018-0272-y；Hupfeld et al., 2024, <em>Scientific Reports</em>, DOI: 10.1038/s41598-024-70028-y；Ozel-Kizil et al., 2016</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>盛行率與特異性：沒有可靠數字</h3><span class="badge b-no">「ADHD 特有」與證據不符</span></div>
+      <p>小型研究曾報告 68%（n=50，2025 會議摘要層級，證據力低，不宜引用為盛行率）。關鍵反證：一般成人研究（n=1,124）發現 hyperfocus 頻率與 ADHD 特質相關，但 78 名 ADHD 患者與配對對照在發生、頻率、持續時間、普遍性上<strong>無差異</strong>，結論 hyperfocus 非 ADHD 特有。兒童 hyperfocus 的專門實證尤其稀少，未找到可引用的兒童盛行率研究。</p>
+      <p class="cite">Groen et al., 2020, <em>Research in Developmental Disabilities</em>, DOI: 10.1016/j.ridd.2020.103789</p>
+    </div>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="chart-box">
+    <h3>AHQ-D 與其他構念的相關（Hupfeld et al., 2024，n=347）</h3>
+    <p class="sub">Hyperfocus 分數與 ADHD 症狀中度相關，與 flow 僅弱相關，與 mind wandering（心智遊移）相關反而較高——這是「hyperfocus ≠ flow」的量化證據之一。</p>
+    <svg viewBox="0 0 720 168" role="img" aria-label="長條圖：AHQ-D 與 CAARS ADHD 症狀相關 r 等於 0.53，與 mind wandering 相關 r 等於 0.39，與 flow 相關 r 等於 0.12">
+      <line class="axis" x1="210" y1="8" x2="210" y2="152"></line>
+      <text class="bar-label" x="200" y="38" text-anchor="end">CAARS ADHD 症狀</text>
+      <rect x="210" y="18" width="424" height="28" rx="6" fill="var(--teal)"></rect>
+      <text class="bar-val" x="644" y="38">r = 0.53</text>
+      <text class="bar-label" x="200" y="90" text-anchor="end">Mind wandering</text>
+      <rect x="210" y="70" width="312" height="28" rx="6" fill="var(--amber)"></rect>
+      <text class="bar-val" x="532" y="90">r = 0.39</text>
+      <text class="bar-label" x="200" y="142" text-anchor="end">Flow（心流）</text>
+      <rect x="210" y="122" width="96" height="28" rx="6" fill="var(--muted)"></rect>
+      <text class="bar-val" x="316" y="142">r = 0.12</text>
+    </svg>
+    <p class="note">來源：Hupfeld et al., 2024, <em>Scientific Reports</em>, DOI: 10.1038/s41598-024-70028-y。自陳、橫斷設計，相關不代表因果。</p>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="compare">
+    <table>
+      <thead><tr><th></th><th>Hyperfocus</th><th>Flow（心流）</th></tr></thead>
+      <tbody>
+        <tr><td>沉浸程度</td><td data-h="Hyperfocus">強烈沉浸，忽略周遭與個人需求</td><td data-h="Flow">同樣強烈沉浸</td></tr>
+        <tr><td>自主性</td><td data-h="Hyperfocus">常為非自願，難以自主啟停</td><td data-h="Flow">較能自主進入與離開</td></tr>
+        <tr><td>目標</td><td data-h="Hyperfocus">常缺乏明確目標，可能卡在細節</td><td data-h="Flow">目標清晰、回饋即時</td></tr>
+        <tr><td>情緒</td><td data-h="Hyperfocus">伴隨情緒調節困難，被打斷時煩躁</td><td data-h="Flow">多為正向、愉悅的投入感</td></tr>
+        <tr><td>量表相關</td><td data-h="Hyperfocus" colspan="2">AHQ-D 與 flow 僅弱相關（r=0.12），兩者是不同構念</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px">43 篇文獻範疇回顧（Pace-Tonna et al., 2026, <em>Perspectives on Psychological Science</em>，<a href="https://pubmed.ncbi.nlm.nih.gov/42821578/" target="_blank" rel="noopener">PubMed ↗</a>）結論如上表；質性研究亦稱 ADHD 注意力是「dysregulated not deficit」（調節不良，而非不足）。作者「調光旋鈕 vs 全開全關」的比喻抓到了調節困難與難以自主啟停的體感，但二分過頭：ADHD 者也有中間狀態，非 ADHD 者也會 hyperfocus。<span class="badge b-part">部分支持</span></p>
+</section>
+
+<section id="techniques">
+  <div class="sec-head">
+    <h2>誘發技巧：哪些有證據，哪些是經驗法則？</h2>
+    <p>作者提出的三類誘發方法——人為急迫感、從最有趣處切入、固定環境訊號——逐項查證如下。</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="head"><h3>人為急迫感／25 分鐘倒數（番茄鐘）</h3><span class="badge b-none">缺乏證據（就 ADHD 而言）</span></div>
+      <p>未找到以 ADHD 族群檢驗 Pomodoro 的可靠研究。一般大學生隨機試驗結果混雜：固定休息（24/6 或 12/3）主觀疲勞與分心較低，但任務完成量無差異（n=87）；25/5 組疲勞上升較快、動機下降較快，整體產出無差異（n=94）。</p>
+      <p><strong>25 分鐘這個數字無特殊證據地位</strong>；計時器把時間外顯化，對 time perception 弱者合理，但屬外推。可作個人實驗，非已證技巧。</p>
+      <p class="cite">Biwer et al., 2023, <em>British Journal of Educational Psychology</em>, DOI: 10.1111/bjep.12593；Smits, Wenzel &amp; de Bruin, 2025, <em>Behavioral Sciences</em>, DOI: 10.3390/bs15070861</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>從最有趣處切入</h3><span class="badge b-part">部分支持（概念）</span></div>
+      <p>興趣調節專注有質性與優勢文獻支持（見 INCUP 一節），但「先做最有趣部分即可啟動 hyperfocus」無對照試驗；且興趣切入也可能讓人卡在有趣但非優先的部分。概念成立，技巧療效未證。</p>
+      <p class="cite">Dodson, 2006（臨床觀察）；Ginapp et al., 2023, <em>PLoS ONE</em>, DOI: 10.1371/journal.pone.0292721</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>白／粉紅噪音</h3><span class="badge b-part">部分支持</span></div>
+      <p>統合分析 13 項研究、335 名兒童至大學年齡 ADHD／高症狀者，實驗室注意力任務有小效果（g=0.249）；非 ADHD 組反而變差（g=−0.212）；<strong>無 brown noise 研究</strong>符合納入標準。成人、真實工作場景、長期效果未知，音量安全性未定。</p>
+      <p class="cite">Nigg et al., 2024, <em>Journal of the American Academy of Child &amp; Adolescent Psychiatry</em>, DOI: 10.1016/j.jaac.2023.12.014（<a href="https://pubmed.ncbi.nlm.nih.gov/38428577/" target="_blank" rel="noopener">PubMed ↗</a>）</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>音樂</h3><span class="badge b-part">部分支持</span></div>
+      <p>系統回顧 17 項研究，被動聆聽對注意力與學業技巧多為正向，但效果依曲風、節拍、任務難度而異，無法統合分析，證據等級偏低。</p>
+      <p class="cite">Martin-Moratinos et al., 2023, <em>Journal of Medical Internet Research</em>, DOI: 10.2196/37742</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>降噪耳機／固定儀式作為條件化線索</h3><span class="badge b-none">缺乏直接證據，機制合理</span></div>
+      <p>一般習慣文獻支持「穩定情境中重複 → 情境線索自動觸發行為」（Wood &amp; Neal 的 habit 框架），但無研究檢驗「戴上耳機＝啟動 hyperfocus」的條件化儀式於 ADHD；耳機亦可能只是減少干擾。</p>
+      <p class="cite">Wood &amp; Neal 習慣框架（一般文獻外推）</p>
+    </div>
+  </div>
+</section>
+
+<section id="manage">
+  <div class="sec-head">
+    <h2>事前準備、中斷管理與降落修復</h2>
+    <p>判定：部分支持；多為一般認知文獻外推，ADHD 專門試驗稀少。</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="head"><h3>工具預先備齊、減少中斷</h3><span class="badge b-part">部分支持（間接）</span></div>
+      <p>中斷與通知會損害任務表現，是一般文獻的穩健發現；ADHD 者前瞻記憶（記得在未來時點行動）尤其弱，把意圖外顯化（清單、預置工具、提醒）與 intention offloading 文獻一致。但「預備工具減少 hyperfocus 中斷」本身未被試驗。</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>硬中斷鬧鐘、必須起身關閉、兩段式提醒</h3><span class="badge b-none">缺乏直接證據</span></div>
+      <p>提醒／外顯線索能提升準時行動（一般族群證據），但「必須起身」「兩段式」這類具體設計無對照研究；且 hyperfocus 中被打斷常引發煩躁，硬中斷的情緒代價需權衡。屬合理經驗法則。</p>
+      <p class="cite">Ginapp et al., 2023（被打斷煩躁的質性報告）</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>停機錨點：寫下下一步第一件事</h3><span class="badge b-part">部分支持</span></div>
+      <p>中斷前預先編碼「恢復時要做的目標」（prospective goal encoding）能加快恢復任務；implementation intentions（if-then 計畫）統合分析 94 項檢驗、d=0.65，兒童統合分析亦見小至中效果，且 ADHD 兒童可能受益較多。惟注意：短暫實驗室中斷中，強迫寫實體筆記曾反而拉長恢復時間，錨點效益可能取決於中斷長度與筆記品質。</p>
+      <p class="cite">Trafton et al., 2003, DOI: 10.1016/S1071-5819(03)00023-5；Gollwitzer &amp; Sheeran, 2006, DOI: 10.1016/S0065-2601(06)38002-1</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>Hyperfocus 後的空虛、煩躁、腦霧</h3><span class="badge b-part">部分支持（主觀經驗層次）</span></div>
+      <p>質性研究一致報告 hyperfocus 後忽略基本需求、被打斷時煩躁；n=7 深度訪談指出長時間 hyperfocus 帶來身體、心理與社交後果且需要 recovery。但無研究以生理指標量化「hyperfocus 崩落（crash）」，空虛／腦霧的盛行與機制未被測量。</p>
+      <p class="cite">Ginapp et al., 2023；Bowen &amp; Horlin, 2026, DOI: 10.1177/27546330261469762</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>「前額葉能量消耗」</h3><span class="badge b-no">與證據不符（作為機制宣稱）</span></div>
+      <p>這是 ego depletion／資源耗竭模型的通俗版。23 間實驗室預註冊複製（N=2,141）效果 d=0.04、信賴區間涵蓋零；葡萄糖燃料說亦未獲支持。長時間專注後疲勞是真的，但機制更可能是動機／注意力調節、睡眠債、久坐未進食等，而非前額葉「電量耗盡」。</p>
+      <p class="cite">Hagger et al., 2016, <em>Perspectives on Psychological Science</em>, PMID: 27474142</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>緩衝期休息</h3><span class="badge b-part">部分支持</span></div>
+      <p>Micro-breaks 統合分析（22 樣本、N=2,335）顯示 ≤10 分鐘休息小幅提升活力（d=0.36）、降低疲勞（d=0.35），對整體表現效果不顯著，高認知負荷任務可能需更長休息。支持「安排緩衝」，但非 ADHD／hyperfocus 專門證據。</p>
+      <p class="cite">Albulescu et al., 2022, <em>PLoS ONE</em>, DOI: 10.1371/journal.pone.0272460</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>物理移動打斷滑手機／追劇陷阱</h3><span class="badge b-none">缺乏直接證據，間接合理</span></div>
+      <p>運動對 ADHD 兒童執行功能有統合分析支持，成人急性運動證據較薄且不一致；通知中斷注意力有一般證據，增加使用摩擦（如延遲開啟 app）能減少開啟次數。但「起身移動即可打斷多巴胺陷阱」無直接試驗，「多巴胺陷阱」本身亦非科學術語。</p>
+    </div>
+  </div>
+</section>
+
+<section id="risks">
+  <div class="sec-head">
+    <h2>風險與「超能力」框架</h2>
+    <p>判定：風險部分支持至支持；超能力框架具爭議。</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="head"><h3>睡眠、飲食、關係</h3><span class="badge b-part">部分支持</span></div>
+      <p>質性與量表研究反覆報告 hyperfocus 時忘記進食、睡眠被推遲、被打斷煩躁、忽略責任。成人 ADHD 睡眠問題本身有統合分析支持（主觀睡眠參數多項顯著較差），但「hyperfocus 導致睡眠／飲食問題」的因果鏈未被縱貫研究證實。</p>
+      <p class="cite">Ginapp et al., 2023；Bowen &amp; Horlin, 2026；Díaz-Román, Mitchell &amp; Cortese, 2018（<a href="https://pubmed.ncbi.nlm.nih.gov/29477617/" target="_blank" rel="noopener">PubMed ↗</a>）</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>成癮性行為</h3><span class="badge b-part">部分支持（相關，非因果）</span></div>
+      <p>ADHD 與 internet addiction 有中等關聯；hyperfocus 分數亦與情緒調節困難、憂鬱焦慮症狀相關（大學生樣本橫斷研究）。方向性不明：可能是 hyperfocus 傾向使人黏在螢幕，也可能是症狀嚴重度共同驅動。</p>
+      <p class="cite">ADHD 與網路成癮系統回顧／統合分析，2017, <em>BMC Psychiatry</em>（<a href="https://pubmed.ncbi.nlm.nih.gov/28724403/" target="_blank" rel="noopener">PubMed ↗</a>）</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>Time blindness（時間盲）</h3><span class="badge b-ok">支持（現象）</span></div>
+      <p>詞彙本身非診斷術語，但底層現象有實證：兒童／青少年時間知覺統合分析（27 項研究）顯示準確度與精確度較差；全齡統合分析平均 g=0.688。限制：實驗室多為毫秒至數秒的判斷，成人研究較少且結果混雜，與日常「遲到／忘記時間」的對應不完全。</p>
+      <p class="cite">Zheng et al., 2022, DOI: 10.1177/1087054720978557；Metcalfe, McFeaters &amp; Voyer, 2024, DOI: 10.1080/87565641.2023.2293712</p>
+    </div>
+    <div class="card">
+      <div class="head"><h3>「超能力」框架</h3><span class="badge b-part">部分支持但易誤導</span></div>
+      <p>成人優勢範疇回顧明確指出，superpower 論述可能遮蔽挑戰、增加當事人壓力、提高求助門檻，主張優勢框架須同時整合困難面。另一項研究（200 名 ADHD vs 200 名對照）發現 ADHD 成人更認同 hyperfocus 等 10 項優勢，且「認識並使用優勢」與較佳幸福感相關——但此關聯在非 ADHD 組同樣成立，且測量的是自我認同而非客觀表現。優勢視角有價值，「超能力」宣稱則易誤導。</p>
+      <p class="cite">Rafael et al., 2026, DOI: 10.1177/10870547261425737；Hargitai et al., 2025, <em>Psychological Medicine</em>, DOI: 10.1017/S0033291725101232</p>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="sec-head">
+    <h2>總評：哪些站得住，哪些是經驗法則</h2>
+  </div>
+  <div class="two">
+    <div class="panel good">
+      <h3>站得住的部分</h3>
+      <ul>
+        <li><strong>調節問題而非單純不足</strong>：興趣／新鮮感／迫近期限較能啟動投入。</li>
+        <li><strong>現象真實、可測量</strong>（AHQ-D）：時間感消失、忽略需求、難以停止。</li>
+        <li><strong>與 flow 不同</strong>：常非自願，且伴隨情緒代價。</li>
+        <li><strong>白／粉紅噪音</strong>對年輕 ADHD 族群實驗室任務有小效果（g=0.249）。</li>
+        <li><strong>停機錨點／if-then 計畫、短休息降疲勞</strong>有一般文獻支持。</li>
+        <li><strong>Time perception 差異、睡眠與網路成癮風險</strong>有統合分析層級證據。</li>
+      </ul>
+    </div>
+    <div class="panel weak">
+      <h3>經驗法則或過度簡化</h3>
+      <ul>
+        <li><strong>INCUP 不是科學原則</strong>，是臨床觀察經社群包裝的口訣，Passion 與縮寫皆後加。</li>
+        <li><strong>「多巴胺開關」「全開全關」「前額葉能量耗盡」「多巴胺陷阱」</strong>都是比喻或已被削弱的模型，不應當機制講。</li>
+        <li><strong>25 分鐘、兩段鬧鐘、儀式耳機、起身打斷</strong>等具體處方無 ADHD 直接試驗，效果因人而異；番茄鐘在一般學生甚至可能增加疲勞感。</li>
+        <li><strong>Hyperfocus 非 ADHD 特有、無可靠盛行率</strong>，兒童證據尤其缺乏。</li>
+        <li><strong>「可誘發的超能力」</strong>忽略其非自願性與代價。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="advice">
+    <h3>怎麼用這套方法比較合理？</h3>
+    <p>文獻更支持把 hyperfocus 當「需要管理的調節特性」：誘發技巧宜以個人實驗（N-of-1）心態試用——一次試一個、記錄啟動與停止是否順利——並監測睡眠、飲食與情緒代價，而非視為已證療法。若注意力問題已影響日常功能，仍應尋求專業評估，本頁不構成醫療建議。</p>
+  </div>
+
+  <div class="origin" style="margin-top:16px">
+    <h3>未能查證的項目</h3>
+    <ul style="margin:0;padding-left:1.25em">
+      <li>INCUP 縮寫的確切首創者與年份：僅能確認 Dodson 2006 原文無此縮寫、Passion 為後加，未找到可信的一手出處。</li>
+      <li>ADHD 兒童 hyperfocus 盛行率與測量：未找到專門實證研究。</li>
+      <li>Pomodoro、硬中斷鬧鐘、儀式訊號、物理移動打斷螢幕陷阱在 ADHD 族群的直接療效：未找到對照試驗，判定為缺乏證據而非無效。</li>
+      <li>Hyperfocus 後「崩落」的生理機制與發生率：僅有質性報告。</li>
+      <li>本查證未逐字核對 Threads 原貼文全文，係依貼文主張整理逐項查證；原貼文見頁首連結。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="sec-head">
+    <h2>來源</h2>
+    <p>查證日期 2026-12-19，以同儕審查論文、系統性回顧／統合分析為主。以下 DOI 與連結皆出自查證報告。</p>
+  </div>
+  <div class="sources">
+    <ol>
+      <li>Dodson, W. (2006). Real-World Office Management of ADHD in Adults. <em>Psychiatric Times</em>. <a href="https://www.psychiatrictimes.com/view/real-world-office-management-adhd-adults" target="_blank" rel="noopener">psychiatrictimes.com ↗</a></li>
+      <li>Ashinoff, B. K., &amp; Abu-Akel, A. (2021). Hyperfocus: the forgotten frontier of attention. <em>Psychological Research</em>, 85(1), 1–19. DOI: 10.1007/s00426-019-01245-8; PMID: 31541305</li>
+      <li>Hupfeld, K. E., Abagis, T. R., &amp; Shah, P. (2019). Living “in the zone”: hyperfocus in adult ADHD. <em>ADHD Attention Deficit and Hyperactivity Disorders</em>, 11(2), 191–208. DOI: 10.1007/s12402-018-0272-y</li>
+      <li>Hupfeld, K. E., et al. (2024). Validation of the dispositional adult hyperfocus questionnaire (AHQ-D). <em>Scientific Reports</em>, 14, 19460. DOI: 10.1038/s41598-024-70028-y; PMID: 39169147</li>
+      <li>Ozel-Kizil, E. T., et al. (2016). Hyperfocusing as a dimension of adult ADHD. <em>Research in Developmental Disabilities</em>, 59, 351–358.</li>
+      <li>Groen, Y., et al. (2020). Testing the relation between ADHD and hyperfocus experiences. <em>Research in Developmental Disabilities</em>, 107, 103789. DOI: 10.1016/j.ridd.2020.103789</li>
+      <li>Ginapp, C. M., et al. (2023). “Dysregulated not deficit”: A qualitative study on symptomatology of ADHD in young adults. <em>PLoS ONE</em>, 18(10), e0292721. DOI: 10.1371/journal.pone.0292721</li>
+      <li>Pace-Tonna, C., et al. (2026). Flow and Similar Attentional States in Autism and ADHD: A Scoping Review. <em>Perspectives on Psychological Science</em>. DOI: 10.1177/17456916261470783; <a href="https://pubmed.ncbi.nlm.nih.gov/42821578/" target="_blank" rel="noopener">PubMed ↗</a></li>
+      <li>Bowen, A., &amp; Horlin, C. (2026). Absorbed, Trapped, or Lost? A Qualitative Investigation of Hyperfocus Experiences in ADHD Adults. DOI: 10.1177/27546330261469762</li>
+      <li>Volkow, N. D., et al. (2011). Motivation deficit in ADHD is associated with dysfunction of the dopamine reward pathway. <em>Molecular Psychiatry</em>, 16(11), 1147–1154. DOI: 10.1038/mp.2010.97; <a href="https://pubmed.ncbi.nlm.nih.gov/20856250/" target="_blank" rel="noopener">PubMed ↗</a></li>
+      <li>Jackson, J. N. S., &amp; MacKillop, J. (2016). ADHD and Monetary Delay Discounting: A Meta-Analysis. <em>Biological Psychiatry: Cognitive Neuroscience and Neuroimaging</em>, 1(4), 316–325. DOI: 10.1016/j.bpsc.2016.01.007</li>
+      <li>Sethi, A., et al. (2018). A neurocomputational account of reward and novelty processing in ADHD. <em>Brain</em>, 141(5), 1545–1557. DOI: 10.1093/brain/awy048</li>
+      <li>Nigg, J. T., et al. (2024). Systematic Review and Meta-Analysis: White Noise or Pink Noise in Youth With ADHD. <em>J Am Acad Child Adolesc Psychiatry</em>, 63(8), 778–788. DOI: 10.1016/j.jaac.2023.12.014; <a href="https://pubmed.ncbi.nlm.nih.gov/38428577/" target="_blank" rel="noopener">PubMed ↗</a></li>
+      <li>Martin-Moratinos, M., Bella-Fernández, M., &amp; Blasco-Fontecilla, H. (2023). Effects of Music on ADHD: Systematic Review. <em>Journal of Medical Internet Research</em>, 25, e37742. DOI: 10.2196/37742; PMID: 37171837</li>
+      <li>Biwer, F., et al. (2023). Understanding effort regulation: Comparing ‘Pomodoro’ breaks and self-regulated breaks. <em>British Journal of Educational Psychology</em>, 93(S2), 353–367. DOI: 10.1111/bjep.12593</li>
+      <li>Smits, E. J. C., Wenzel, N., &amp; de Bruin, A. B. H. (2025). Self-regulated, Pomodoro, and Flowtime break-taking techniques among students. <em>Behavioral Sciences</em>, 15(7), 861. DOI: 10.3390/bs15070861</li>
+      <li>Gollwitzer, P. M., &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis. <em>Advances in Experimental Social Psychology</em>, 38, 69–119. DOI: 10.1016/S0065-2601(06)38002-1</li>
+      <li>Trafton, J. G., et al. (2003). Preparing to resume an interrupted task. <em>International Journal of Human-Computer Studies</em>, 58, 583–603. DOI: 10.1016/S1071-5819(03)00023-5</li>
+      <li>Albulescu, P., et al. (2022). “Give me a break!” Micro-breaks meta-analysis. <em>PLoS ONE</em>, 17(8), e0272460. DOI: 10.1371/journal.pone.0272460</li>
+      <li>Hagger, M. S., et al. (2016). A Multilab Preregistered Replication of the Ego-Depletion Effect. <em>Perspectives on Psychological Science</em>, 11(4), 546–573. PMID: 27474142</li>
+      <li>Zheng, Q., et al. (2022). Time perception deficits in children and adolescents with ADHD: A meta-analysis. <em>Journal of Attention Disorders</em>, 26(2), 267–281. DOI: 10.1177/1087054720978557</li>
+      <li>Metcalfe, K. B., McFeaters, C. D., &amp; Voyer, D. (2024). Time-perception deficits in ADHD: Systematic review and meta-analysis. <em>Developmental Neuropsychology</em>, 49(1), 1–24. DOI: 10.1080/87565641.2023.2293712</li>
+      <li>Díaz-Román, A., Mitchell, R., &amp; Cortese, S. (2018). Sleep in adults with ADHD: Systematic review and meta-analysis. <em>Neuroscience &amp; Biobehavioral Reviews</em>, 89, 61–71. <a href="https://pubmed.ncbi.nlm.nih.gov/29477617/" target="_blank" rel="noopener">PubMed ↗</a></li>
+      <li>The association between ADHD and internet addiction: systematic review and meta-analysis. (2017). <em>BMC Psychiatry</em>, 17, 260. <a href="https://pubmed.ncbi.nlm.nih.gov/28724403/" target="_blank" rel="noopener">PubMed ↗</a></li>
+      <li>Rafael, R. B., et al. (2026). ADHD-Related Strengths in Adults: A Scoping Review. <em>Journal of Attention Disorders</em>, 30(10), 1207–1232. DOI: 10.1177/10870547261425737; PMID: 41889015</li>
+      <li>Hargitai, L. D., et al. (2025). The role of psychological strengths in positive life outcomes in adults with ADHD. <em>Psychological Medicine</em>, 55. DOI: 10.1017/S0033291725101232</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>原貼文：<a href="https://www.threads.com/@forty.new30/post/DhDeqoDkUqs" target="_blank" rel="noopener">@forty.new30 於 Threads ↗</a>。本頁為文獻查證整理，判定用語為支持／部分支持／缺乏證據／與證據不符；「缺乏證據」表示未找到直接試驗，不等於無效。</p>
+    <p>本頁內容不構成醫療建議或診斷。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filters button');
+  var claims = document.querySelectorAll('#claimList .claim');
+  var count = document.getElementById('filterCount');
+  function apply(filter){
+    var shown = 0;
+    claims.forEach(function(c){
+      var match = filter === 'all' || c.getAttribute('data-v') === filter;
+      c.hidden = !match;
+      if (match) shown++;
+    });
+    count.textContent = '顯示 ' + shown + ' / ' + claims.length + ' 項主張';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      apply(btn.getAttribute('data-filter'));
+    });
+  });
+  apply('all');
+})();
+</script>
+</body>
+</html>
