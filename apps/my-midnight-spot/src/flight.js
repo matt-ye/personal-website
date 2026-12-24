@@ -97,7 +97,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       belowRoof = contact.roof(position)
       checkedAt.copy(position)
     }
-    const clearance = nearest * 5
+    const clearance = nearest * (data.tour ? 2 : 5)
     const below = phase === 'manual' ? belowRoof : null
     here.disabled = !below || frozen
 
@@ -118,8 +118,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
         hud.dataset.close = String(clearance < 1.5)
     }
     const sector = en
-      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + (data.river ? ' of bridge' : ' of 101')
-      : (data.river ? '橋' : '塔') + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
+      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + (data.tour ? ' of landmark' : data.river ? ' of bridge' : ' of 101')
+      : (data.tour ? '地標' : data.river ? '橋' : '塔') + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
     const text =
       phase === 'manual'
         ? sector +
@@ -137,14 +137,15 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
               ? 'Approach'
               : '降落中'
     if (status.textContent !== text) status.textContent = text
-    const height = Math.round(y * 5),
-      range = Math.round(Math.hypot(x, z) * 5)
+    const unit = data.tour ? 2 : 5,
+      height = Math.round(y * unit),
+      range = Math.round(Math.hypot(x, z) * unit)
     const bearing = ((Math.round((-yaw * 180) / Math.PI) % 360) + 360) % 360
     const telemetry =
       (en ? 'ALT ' : '高 ') +
       height +
       ' m  ·  ' +
-      (data.river ? (en ? 'BR ' : '距橋 ') : en ? '101 ' : '距塔 ') +
+      (data.tour ? (en ? 'Center ' : '距中心 ') : data.river ? (en ? 'BR ' : '距橋 ') : en ? '101 ' : '距塔 ') +
       range +
       ' m  ·  ' +
       String(bearing).padStart(3, '0') +

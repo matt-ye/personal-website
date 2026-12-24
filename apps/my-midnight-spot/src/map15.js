@@ -44,6 +44,18 @@ function baseMap(data) {
     g.lineWidth = 3.4
     g.stroke()
   }
+  // Project the static model once, when the pilot opens the map.
+  const v=data.outline
+  if(v) for(let i=0;i<v.length;i+=9){
+    const y=v[i+1]
+    if(y<0 || y!==v[i+4] || y!==v[i+7]) continue
+    g.fillStyle=y>6?'#537e87':y>1?'#375366':'#202e40'
+    g.beginPath()
+    g.moveTo(v[i],v[i+2])
+    g.lineTo(v[i+3],v[i+5])
+    g.lineTo(v[i+6],v[i+8])
+    g.fill()
+  }
   return image
 }
 
@@ -80,7 +92,7 @@ export function miniMap({ $, en, data, sites, select }) {
     return site.name || '屋頂 ' + (i + 1)
   }
   const pins = sites.map((site, i) => {
-    picker.add(new Option(i + 1 + ' · ' + name(site, i) + ' · ' + Math.round(site.y * 5) + ' m', i))
+    picker.add(new Option(i + 1 + ' · ' + name(site, i) + ' · ' + Math.round(site.y * (data.tour ? 2 : 5)) + ' m', i))
     return { site, x: 0, y: 0 }
   })
   let expanded = false,
@@ -173,7 +185,7 @@ export function miniMap({ $, en, data, sites, select }) {
     label(expanded ? '−' : '+', w - 16, 24, '#f6f8ff')
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)
-    label(data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
+    label(data.tour ? '◆' : data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
     pins.forEach((pin, i) => {
       const active = selected === pin.site
       if (!expanded && !active) return

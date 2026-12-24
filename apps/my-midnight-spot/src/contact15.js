@@ -26,6 +26,8 @@ export function createContact(scene, data, grid) {
     }
     for (let k = 0; k < mesh.v.length; k += 9) {
       read(mesh, k)
+      // The tour floor is already enforced by the river altitude limit.
+      if (data.tour && Math.max(a.y,b.y,c.y) <= 0) continue
       const left = cell(Math.min(a.x, b.x, c.x)),
         right = cell(Math.max(a.x, b.x, c.x))
       const top = cell(Math.min(a.z, b.z, c.z)),
@@ -171,6 +173,18 @@ export function createContact(scene, data, grid) {
     p.x = p.x / (5 * ring.length) - ox
     p.z = p.z / (5 * ring.length) - oz
     if (Math.hypot(p.x, p.z) < (data.river ? 310 : 110)) candidates.push(p)
+  }
+  // Sample flat, upward-facing spans in the static miniature. The same
+  // footprint and overhead clearance tests as surveyed rooftops still apply.
+  if (data.tour && data.outline) {
+    const v = data.outline
+    for (let k = 0; k < v.length; k += 9) {
+      if (v[k+1] < 6 || v[k+1] !== v[k+4] || v[k+1] !== v[k+7]) continue
+      const area = Math.abs((v[k+3]-v[k])*(v[k+8]-v[k+2])-(v[k+6]-v[k])*(v[k+5]-v[k+2]))
+      if (area < 16) continue
+      const x = (v[k]+v[k+3]+v[k+6])/3, z = (v[k+2]+v[k+5]+v[k+8])/3
+      if (Math.hypot(x,z) < 145) candidates.push(new Vector3(x,240,z))
+    }
   }
   candidates.sort((a, b) => a.lengthSq() - b.lengthSq())
   for (const p of candidates) {

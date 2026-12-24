@@ -534,18 +534,19 @@
     }
     #missionLink:hover {background:#16444d}
     #scenes {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0;
       background: #12192a;
     }
     #scenes a {
       flex: 1;
-      min-height: 39px;
+      min-height: 36px;
+      font-size: clamp(11px, 3.2vw, 14px);
       text-decoration: none;
       padding: 8px 0;
       text-align: center;
       font-weight: 600;
-      font-size: 14px;
       color: var(--dim);
       border-bottom: 2px solid transparent;
     }
@@ -587,12 +588,18 @@
     <section>
       <header>
         <h1>私房煙火</h1>
-        <small>XINYI / 25</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        <small>XINYI / 26</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
         ><button id="lang">EN</button>
       </header>
       <nav id="scenes" aria-label="場景 / Scene">
         <a id="taipei" href="./">台北 101</a><a id="river" href="?scene=tamsui">淡水河口</a
         ><a id="penghu" href="?scene=penghu">澎湖馬公</a>
+        <a id="dadaocheng" href="?scene=dadaocheng">大稻埕碼頭</a>
+        <a id="sunmoon" href="?scene=sunmoon">日月潭水社</a>
+        <a id="dream" href="?scene=dream">高雄夢時代</a>
+        <a id="love" href="?scene=love">真愛碼頭</a>
+        <a id="eda" href="?scene=eda">義大世界</a>
+        <a id="npm" href="?scene=npm">故宮南院</a>
       </nav>
 
       <a hidden id="missionLink" href="?scene=penghu&mission=1"><strong>一鏡穿城 · 澎湖</strong><span>8 秒穿橋任務 ↗</span></a>
@@ -724,7 +731,7 @@
           >
           — Kevin MacLeod (incompetech.com) ·
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · excerpt / mix<br />
-          <a href="https://www.openstreetmap.org/copyright">OSM</a> · Geofabrik Taiwan 2026-12-16
+          <span id="osmLabel"><a href="https://www.openstreetmap.org/copyright">OSM</a> · Geofabrik Taiwan 2026-12-16</span>
           <span id="penghuSources" hidden
             ><a download href="magong20.json">馬公 / Magong</a> ·
             <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br /><span
@@ -841,11 +848,17 @@
       ['taipei', 'taipei', '台北 101', 'Taipei 101'],
       ['tamsui', 'river', '淡水河口', 'Tamsui'],
       ['penghu', 'penghu', '澎湖馬公', 'Penghu'],
+      ['dadaocheng', 'dadaocheng', '大稻埕碼頭', 'Dadaocheng'],
+      ['sunmoon', 'sunmoon', '日月潭水社', 'Sun Moon Lake'],
+      ['dream', 'dream', '高雄夢時代', 'Dream Mall'],
+      ['love', 'love', '真愛碼頭', 'Love Pier'],
+      ['eda', 'eda', '義大世界', 'E-DA World'],
+      ['npm', 'npm', '故宮南院', 'Southern NPM'],
     ]
     const place = places.find(([key]) => query.get('scene') === key) ?? places[0]
     const [scene, active] = place
     if (scene !== 'taipei') {
-      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 25' : 'TAMSUI / 25'
+      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 26' : 'TAMSUI / 26'
     }
     if (scene === 'penghu') {
       $('#penghuSources').hidden = false
@@ -854,6 +867,13 @@
       if (en)
         $('#estimate').textContent =
           'Some buildings, heights, trees and lights are estimated. Original fireworks choreography.'
+    }
+    if (places.indexOf(place) >= 3) {
+      $('section small').textContent = place[3].toUpperCase() + ' / 26'
+      $('#otherSources').hidden = true
+      $('#osmLabel').hidden = true
+      $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
+      $('#otherSources').after(en ? 'Approximate scenery and original show.' : '地形、建築及距離為示意，煙火為原創編排。')
     }
     for (const [, link, zh, english] of places) {
       const a = $('#' + link)

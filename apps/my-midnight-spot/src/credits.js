@@ -23,7 +23,7 @@ export function creditPNG(blob, place = 'taipei') {
           'Geofabrik Taiwan 2026-12-16 · modified databases tamsui.json, terrain18.json, trees19.json, lamps19.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' +
           '\n新北市政府 路燈資料 https://data.gov.tw/dataset/123962 · 行道樹資料 https://data.gov.tw/dataset/125339' +
           attribution.slice(attribution.indexOf('\n地形改作'))
-        : attribution
+        : place === 'taipei' ? attribution : attribution.split('© OpenStreetMap')[0] + 'Midnight Spot · ' + place + ' · illustrative model'
   const data = new TextEncoder().encode('iTXtCopyright\0\0\0\0\0' + source)
   let crc = 0xffffffff
   for (const byte of data) {

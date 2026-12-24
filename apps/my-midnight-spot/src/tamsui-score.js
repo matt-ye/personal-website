@@ -17,11 +17,14 @@ export const row = [-49, -24, -6, 21, 37, 55].map((u, i) => ({
   at: span(u, 1, i % 2 ? 13 : -13),
   yaw: i % 2 ? 0.37 : Math.PI + 0.37,
 }))
-export function tamsuiScore({ burst, split, fan, chase, lift, curtain, rings, salvo }) {
-  const gold = 0xffb447,
+export function tamsuiScore(fx) {
+  return waterfront(fx, row, span)
+}
+export function waterfront({ burst, split, fan, chase, lift, curtain, rings, salvo }, row, span, palette = [], finale) {
+  const gold = palette[0] ?? 0xffb447,
     white = 0xfff4da,
-    ice = 0x57ceff,
-    red = 0xff3251,
+    ice = palette[1] ?? 0x57ceff,
+    red = palette[2] ?? 0xff3251,
     violet = 0xad78ff,
     green = 0x29ffad
   function shell(t, i, y, c, opts = {}) {
@@ -67,6 +70,7 @@ export function tamsuiScore({ burst, split, fan, chase, lift, curtain, rings, sa
   salvo(22.3, row, white)
   for (let i = 0; i < 6; i++) shell(24 + 0.065 * i, i, i % 2 ? 45 : 32, i % 2 ? gold : red)
   chase(25.3, row, [ice, white], 0.13, 'inward')
+  if (finale) return finale()
   chase(27.03, row, [gold, red], 0.12, 'inward')
   for (let i = 0; i < 6; i++)
     shell(27.38 + i * 0.1, i, 33 + Math.min(i, 5 - i) * 9, i % 2 ? red : gold, {

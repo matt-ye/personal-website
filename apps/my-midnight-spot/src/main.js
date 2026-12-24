@@ -28,15 +28,16 @@ export async function start($, en, fallback, place = 'taipei') {
   orbit.target.set(0, 55, 0)
   const params = new URLSearchParams(location.search)
   const penghu = place === 'penghu'
-  const river = penghu || place === 'tamsui'
-  const coast = penghu
+  const tour = !['taipei','tamsui','penghu'].includes(place)
+  const river = tour || penghu || place === 'tamsui'
+  const coast = tour ? await (await import('./tour26.js')).destination(place) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
       : null
   const chapters = coast?.chapters ?? cityChapters
   const shot = coast?.shot ?? cityShot
-  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = river
+  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = tour ? [coast.data] : river
     ? [await fetch(penghu ? './magong20.json' : './tamsui.json').then((r) => r.json())]
     : await Promise.all(
         ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
@@ -93,6 +94,14 @@ export async function start($, en, fallback, place = 'taipei') {
       ? 'Drag to orbit. Pinch or scroll to zoom.'
       : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
   }
+  if (tour) {
+    canvas.setAttribute('aria-label',document.title)
+    $('#aim').textContent = en ? 'Face landmark' : '看向地標'
+    $('#lock').textContent = en ? 'Lock landmark' : '鎖定地標'
+    $('#corridor').textContent = en ? 'Fly past' : '掠景試飛'
+    $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
+    $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
+  }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
   const fireworksAt = fireworks(scene, mobile, coast?.score ?? taipeiScore, river ? 0 : -Infinity)
@@ -113,7 +122,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const update = river
     ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
-  if (!legacy && !data.v13 && params.has('mission')) {
+  if (!tour && !legacy && !data.v13 && params.has('mission')) {
     orbit.dispose()
     const { mission } = await import('./mission22.js')
     return mission({
@@ -131,7 +140,7 @@ export async function start($, en, fallback, place = 'taipei') {
     })
   }
   const taskLink = $('#missionLink')
-  taskLink.hidden = legacy || data.v13
+  taskLink.hidden = tour || legacy || data.v13
   taskLink.href = '?scene=' + place + '&mission=1' + (en ? '&en' : '')
   taskLink.querySelector('strong').textContent = en ? 'One Take · 8 s' : '一鏡穿城 · 8 秒'
   taskLink.querySelector('span').textContent = {
@@ -431,7 +440,7 @@ export async function start($, en, fallback, place = 'taipei') {
       orbit.target.set(...target)
       camera.position.set(...pos)
       orbit.minPolarAngle = 0.14
-      orbit.maxPolarAngle = Math.PI / 2 - 0.01
+      orbit.maxPolarAngle = tour ? Math.PI / 2 + 0.13 : Math.PI / 2 - 0.01
       orbit.minDistance = 12
       orbit.maxDistance = 350
       orbit.update()
@@ -515,7 +524,7 @@ export async function start($, en, fallback, place = 'taipei') {
       saved.copy(camera)
       camera.copy(start)
       orbit.enabled = false
-      auto = director(camera, flight.constrain, river, penghu)
+      auto = tour ? coast.cruise(camera) : director(camera, flight.constrain, river, penghu)
       $('#views').hidden = true
       $('#hint').textContent = en
         ? 'Camera follows the fireworks. Choose an orbit speed.'
@@ -639,7 +648,13 @@ export async function start($, en, fallback, place = 'taipei') {
   }
   for (const id in presets) $('#' + id).onclick = () => view(id)
   $('#reset').onclick = () => view(preset)
-  orbit.addEventListener('change', draw)
+  orbit.addEventListener('change', () => {
+    if (tour && camera.position.y < 1.2) {
+      camera.position.y = 1.2
+      camera.lookAt(orbit.target)
+    }
+    draw()
+  })
   const dialog = $('dialog')
   $('#back').onclick = () => dialog.close()
   let priorPause = false
@@ -720,7 +735,7 @@ export async function start($, en, fallback, place = 'taipei') {
     lights.onchange()
   }
   if (river) {
-    jump(29.05)
+    jump(tour ? coast.poster : 29.05)
     $('#play').textContent = en ? 'Restart' : '重播'
   } else if (params.has('glass')) jump(7.35)
   else if (params.has('mirror')) jump(14.02)
