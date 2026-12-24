@@ -1,8 +1,9 @@
-const edge = 440
+const extent = data => data.extended ? 920 : 440
 const side = 1024
 
 // Cache the city once on entering flight. Scene unit = 5 m, north = -Z.
 function baseMap(data) {
+  const edge=extent(data)
   const image = document.createElement('canvas')
   image.width = image.height = side
   const g = image.getContext('2d')
@@ -143,6 +144,7 @@ export function miniMap({ $, en, data, sites, select }) {
   }
 
   function draw() {
+    const edge=extent(data)
     const w = canvas.width,
       h = canvas.height
     // Keep 101, the aircraft and the destination in frame, even near the city edge.
@@ -157,6 +159,10 @@ export function miniMap({ $, en, data, sites, select }) {
         maxX = Math.max(maxX, site.x)
         maxZ = Math.max(maxZ, site.z)
       }
+    if(data.extended && expanded){
+      minX=Math.min(minX,-265)
+      maxZ=Math.max(maxZ,700)
+    }
     const scale = Math.min(
       (w - 68) / Math.max(95, maxX - minX),
       (h - 68) / Math.max(95, maxZ - minZ),
@@ -186,6 +192,9 @@ export function miniMap({ $, en, data, sites, select }) {
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)
     label(data.tour ? '◆' : data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
+    if(data.extended) for(const [name,a,b] of [['85',-58,678],[en?'Port':'旅',-239,398]]){
+      label(name,ox+a*scale,oz+b*scale,'#ffd881')
+    }
     pins.forEach((pin, i) => {
       const active = selected === pin.site
       if (!expanded && !active) return

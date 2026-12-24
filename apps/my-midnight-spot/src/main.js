@@ -30,7 +30,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26')) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -83,7 +83,10 @@ export async function start($, en, fallback, place = 'taipei') {
     )
     for (const id of ['north', 'south', 'ferry', 'marina', 'mangrove', 'boulevard'])
       $('#' + id).hidden = !Object.hasOwn(coast.views, id)
-    for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
+    for (const [id, view] of Object.entries(coast.views)) {
+      $('#' + id).textContent = view[en ? 1 : 0]
+      if (['skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
+    }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
     $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
@@ -100,7 +103,14 @@ export async function start($, en, fallback, place = 'taipei') {
     $('#lock').textContent = en ? 'Lock landmark' : '鎖定地標'
     $('#corridor').textContent = en ? 'Fly past' : '掠景試飛'
     $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
-    if (data.harbor) $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
+    if(data.extended){ camera.far=3400; camera.updateProjectionMatrix() }
+    if(data.harbor){
+      for(const id of ['pier28','gate85','terminal','tower85','skyline','harborView']){
+        const el=$('#'+id)
+        if(!el.hidden) $('#views').prepend(el)
+      }
+    }
+    if (data.harbor || place==='dream') $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
     $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
   }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
@@ -437,19 +447,24 @@ export async function start($, en, fallback, place = 'taipei') {
     const compare=$('#compare27')
     if(compare){
       const url=new URL(compare.href)
-      url.searchParams.set('view',id)
+      url.searchParams.set('view', ['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
+      for(const flag of ['cinema','auto','play','drone','walk','mv','flyby','mix'])url.searchParams.delete(flag)
       compare.href=url.href
     }
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
     if (river) {
       const [, , pos, target] = coast.views[id]
+      if(data.extended) {
+        data.aimTarget=target
+        data.view=id
+      }
       orbit.target.set(...target)
       camera.position.set(...pos)
       orbit.minPolarAngle = 0.14
       orbit.maxPolarAngle = tour ? Math.PI / 2 + 0.13 : Math.PI / 2 - 0.01
       orbit.minDistance = 12
-      orbit.maxDistance = 350
+      orbit.maxDistance = data.extended ? 410 : 350
       orbit.update()
       draw()
       return
@@ -691,7 +706,7 @@ export async function start($, en, fallback, place = 'taipei') {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.harbor ? 'love27' : place))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.extended ? 'love28' : data.harbor ? 'love27' : place))
         dialog.showModal()
       }, 'image/png')
     } catch {
@@ -724,7 +739,7 @@ export async function start($, en, fallback, place = 'taipei') {
       ? Object.hasOwn(coast.views, params.get('view')) &&
         !(legacy && params.get('view') === 'formation')
         ? params.get('view')
-        : 'hill'
+        : data.extended ? 'skyline' : 'hill'
       : params.has('glass')
         ? 'closeup'
         : params.has('junction')

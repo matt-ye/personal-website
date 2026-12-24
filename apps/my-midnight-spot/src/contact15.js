@@ -7,6 +7,8 @@ const cell = (x) => Math.floor(x / 3)
 const key = (x, z) => x + z * 1024
 export function createContact(scene, data, grid) {
   const [ox, oz] = data.origin ?? [6.3, 6.4]
+  const radius = data.extended ? 850 : 360
+  const bound = Math.ceil(radius / 3) + 2
   const bins = new Map(),
     tri = new Triangle()
   const { a, b, c } = tri
@@ -32,7 +34,7 @@ export function createContact(scene, data, grid) {
         right = cell(Math.max(a.x, b.x, c.x))
       const top = cell(Math.min(a.z, b.z, c.z)),
         bottom = cell(Math.max(a.z, b.z, c.z))
-      if (left > 122 || right < -122 || top > 122 || bottom < -122) continue
+      if (left > bound || right < -bound || top > bound || bottom < -bound) continue
       for (let x = left; x <= right; x++)
         for (let z = top; z <= bottom; z++) {
           const id = key(x, z)
@@ -88,9 +90,9 @@ export function createContact(scene, data, grid) {
   function move(from, to, r = 0.16) {
     r = Math.max(0.01, r)
     const len = Math.hypot(to.x, to.z)
-    if (len > 360) {
-      to.x *= 360 / len
-      to.z *= 360 / len
+    if (len > radius) {
+      to.x *= radius / len
+      to.z *= radius / len
     }
     to.y = Math.min(230, data.river ? Math.max(r + 0.08, to.y) : to.y)
     const n = Math.ceil(from.distanceTo(to) / (r * 0.48))
@@ -125,6 +127,10 @@ export function createContact(scene, data, grid) {
     ray.origin.set(p.x, 250, p.z)
     for (let i = 0; i < list.length; i += 2) {
       if (list[i].kind === 'bridge') continue
+      if (list[i].kind === 'arch85' && p.y>27 && p.y<70) {
+        const [cx,cz,angle]=data.area.tower
+        if(Math.abs((p.x-cx)*Math.cos(angle)-(p.z-cz)*Math.sin(angle))<9.6) continue
+      }
       read(list[i], list[i + 1])
       if (ray.intersectTriangle(a, b, c, false, hit)) p.y = Math.max(p.y, hit.y + 0.18)
     }

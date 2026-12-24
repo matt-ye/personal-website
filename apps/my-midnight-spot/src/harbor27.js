@@ -108,7 +108,14 @@ function city({ batch, scene, mobile, beam }, g) {
         for (let s = 3; s < d; s += mobile ? 18 : 11) {
           const x = a[0] + ((c[0] - a[0]) * s) / d + ((c[1] - a[1]) * width * 0.51) / d
           const z = a[1] + ((c[1] - a[1]) * s) / d - ((c[0] - a[0]) * width * 0.51) / d
-          if (Math.hypot(x, z) > (mobile ? 230 : 360)) continue
+          if (Math.hypot(x, z) > (mobile ? 230 : 360)) {
+            if (g.replaced!=null && z>235 && z<855 && x>-275 && x<180) {
+              details.box(x,1,z,.16,3.5,.16,0x46556b)
+              details.box(x,4.5,z,.66,.3,.66,s%2 ? 0xffc580 : ice)
+              details.box(x,1.12,z,2.45,.04,2.45,0x795e4d)
+            }
+            continue
+          }
           if (Math.hypot(x, z) < 195) details.box(x, 1, z, 0.13, 3.5, 0.13, 0x516075)
           details.box(x, 4.5, z, 0.5, 0.24, 0.5, 0xffc77d)
         }
@@ -147,6 +154,7 @@ function city({ batch, scene, mobile, beam }, g) {
       false,
     )
   for (const [i, [height, p]] of g.buildings.entries()) {
+    if(g.replaced === i) continue
     const [x, z] = p[0],
       range = Math.hypot(x, z)
     const whale = z > 199 && z < 229 && x > -100 && x < 40

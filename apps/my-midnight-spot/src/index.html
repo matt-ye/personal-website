@@ -665,7 +665,7 @@
           ><button hidden id="formation"></button><button hidden id="north"></button
           ><button hidden id="south"></button><button hidden id="ferry"></button
           ><button hidden id="marina"></button><button hidden id="mangrove"></button
-          ><button hidden id="boulevard"></button><button id="reset">重設</button
+          ><button hidden id="boulevard"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
@@ -876,8 +876,30 @@
       $('#otherSources').after(en ? 'Approximate scenery and original show.' : '地形、建築及距離為示意，煙火為原創編排。')
     }
     const bay = scene==='love' && !query.has('v26')
+    const extended=bay && !query.has('v27')
+    if(extended || scene==='dream'){
+      const extra=document.createElement('a')
+      extra.href=extended?'skyline28.json':'dream28.json'
+      extra.download=''
+      extra.textContent='© OpenStreetMap · '+(extended?'Kaohsiung':'Dream Mall')+' / ODbL 1.0'
+      $('#otherSources').after(extra,document.createElement('br'))
+      if(extended){
+        const far=document.createElement('a')
+        far.href='distant28.json'
+        far.download=''
+        far.textContent='Distant skyline / ODbL 1.0'
+        extra.after(' · ',far)
+      }
+      if(!extended) {
+        const license=document.createElement('a')
+        license.href='https://www.openstreetmap.org/copyright'
+        license.textContent='OpenStreetMap contributors · ODbL'
+        extra.after(' · ',license)
+        $('section small').textContent='DREAM MALL / 28'
+      }
+    }
     if (bay) {
-      $('section small').textContent='LOVE BAY / 27'
+      $('section small').textContent=extended?'LOVE BAY / 28':'LOVE BAY / 27'
       const info=document.createElement('div')
       info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a download href="kaohsiung27.json">Kaohsiung / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>'
       $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
@@ -886,11 +908,12 @@
     if (scene==='love') {
       const swap=document.createElement('a')
       const previous = new URLSearchParams(query)
-      if(bay) previous.set('v26','1')
-      else previous.delete('v26')
+      previous.delete('v26')
+      if(extended) previous.set('v27','1')
+      else previous.delete('v27')
       swap.id='compare27'
       swap.href='?'+previous
-      swap.textContent=bay ? (en?'Compare V26 ↗':'對照 V26 ↗') : (en?'See V27 ↗':'觀看 V27 ↗')
+      swap.textContent=extended ? (en?'Compare V27 ↗':'對照 V27 ↗') : (en?'See V28 ↗':'觀看 V28 ↗')
       $('#exhibit').replaceWith(swap)
     }
     for (const [, link, zh, english] of places) {
@@ -914,7 +937,7 @@
       $('#controls').hidden = true
       $('#hint').hidden = true
       $('#fallback').hidden = false
-      const poster = bay ? 'love27.png' : scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
+      const poster = extended ? 'love28.png' : scene==='dream' ? 'dream28.png' : bay ? 'love27.png' : scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
       $('#save').href = poster
       const still = new Image()
       still.src = poster

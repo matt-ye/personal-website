@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // A mirrored camera records only the low-resolution river image. Reproject
 // world positions into that camera so roll, drone views and stills stay aligned.
-export function riverSurface(scene, mobile, bay = false) {
+export function riverSurface(scene, mobile, bay = false, sizeWorld=1750) {
   const size = mobile ? 192 : 320
   const buffer = new T.WebGLRenderTarget(size, Math.round((size * 16) / 9), { depthBuffer: true })
   const mirror = new T.PerspectiveCamera()
@@ -11,7 +11,7 @@ export function riverSurface(scene, mobile, bay = false) {
     up = new T.Vector3()
   const seconds = { value: 0 }
   const surface = new T.Mesh(
-    new T.PlaneGeometry(1750, 1750),
+    new T.PlaneGeometry(sizeWorld, sizeWorld),
     new T.ShaderMaterial({
       uniforms: { env: { value: buffer.texture }, viewMirror: { value: view }, seconds },
       vertexShader: `varying vec3 world;

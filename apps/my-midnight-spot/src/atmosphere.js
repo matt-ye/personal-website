@@ -41,7 +41,7 @@ export function cloudMap() {
   return map
 }
 
-export function nightSky(scene, map) {
+export function nightSky(scene, map, radius=1100) {
   const uniforms = {
     clouds: { value: map },
     wind: { value: 0 },
@@ -50,7 +50,7 @@ export function nightSky(scene, map) {
   }
   const { points, bright, total } = starField(uniforms)
   const sky = new T.Mesh(
-    new T.SphereGeometry(1100, 48, 32),
+    new T.SphereGeometry(radius, 48, 32),
     new T.ShaderMaterial({
       uniforms,
       side: T.BackSide,

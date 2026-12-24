@@ -71,7 +71,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     yaw = euler.y
   }
   function aim() {
-    craft.lookAt(0, data.penghu ? 4 : data.river ? 21 : 55, 0)
+    if(data.aimTarget) craft.lookAt(...data.aimTarget)
+    else craft.lookAt(0, data.penghu ? 4 : data.river ? 21 : 55, 0)
     // Object3D looks along +Z whereas the camera points along -Z.
     pitch = -craft.rotation.x
     yaw = craft.rotation.y + Math.PI
@@ -275,7 +276,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       })
       contact.spawn(position.copy(camera.position))
       notice = ''
-      aim()
+      if(data.extended) angles()
+      else aim()
       hint.textContent = matchMedia('(pointer: coarse), (max-width:720px)').matches
         ? en
           ? 'Left pad moves, right lifts and turns. Drag to aim.'

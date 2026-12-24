@@ -34,10 +34,10 @@ function beam(b, a, end, width, color) {
   for (let i = 0; i < 4; i++) b.face(l[i], l[(i + 1) % 4], r[(i + 1) % 4], r[i], color)
 }
 
-function horizon(scene, batch, id) {
+function horizon(scene, batch, id, extended) {
   const hills = batch()
   for (let layer = 0; layer < 3; layer++) {
-    const radius = 690 - layer * 120
+    const radius = extended ? 1790 - layer * 100 : 690 - layer * 120
     function point(i) {
       const a = (i * Math.PI) / 110
       const y =
@@ -58,7 +58,7 @@ function horizon(scene, batch, id) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false) {
+export async function destination(id, legacy = false, v27 = false) {
   const love = id === 'love' && !legacy
   const harbor = love ? await import('./harbor27.js') : null
   const wheel = id === 'dream' || id === 'eda'
@@ -113,7 +113,13 @@ export async function destination(id, legacy = false) {
     banks: [],
   }
   if (harbor) {
+    data.extended = !v27
     data.harbor = await harbor.load(data, views)
+    data.region = await import('./region28.js')
+    await data.region.prepare(data, views)
+  } else if (id === 'dream') {
+    data.region = await import('./region28.js')
+    await data.region.prepare(data, views)
   }
   const spread = id === 'sunmoon' ? 0.68 : id === 'love' ? 0.92 : 0.78
   const span = (x, y, z = 0) => [x * spread, y + (wheel ? 26 : 0), z + (wheel ? -35 : 25)]
@@ -155,12 +161,13 @@ export async function destination(id, legacy = false) {
     })
   }
   function create(scene, data, mobile, map, batch) {
-    const sky = nightSky(scene, map)
-    horizon(scene, batch, id)
+    const sky = nightSky(scene, map, data.extended ? 2100 : 1100)
+    horizon(scene, batch, id, data.extended)
     const model = new T.Group()
     scene.add(model)
-    const kit = { scene: model, batch, mobile, beam }
+    const kit = { scene: model, batch, mobile, beam, mapped: !!data.region }
     const animate = harbor ? harbor.build(kit, data.harbor) : build(id, kit)
+    const extra = data.region?.buildRegion(kit, data)
     const staticMesh = model.children.find((child) => child.userData.contact)
     data.outline = harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()
@@ -168,16 +175,18 @@ export async function destination(id, legacy = false) {
       if (obj.material?.color) materials.add(obj.material)
     })
     const tones = [...materials].map((m) => [m, m.color.clone()])
-    const sea = wheel ? null : riverSurface(scene, mobile, true)
+    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750)
     function update(time, light, duration, clock, on, t, lit) {
       sky(clock, on, data.sky)
-      scene.fog.density *= 0.78
+      scene.fog.density *= data.extended ? 0.59 : 0.78
       if (!harbor) animate?.(clock)
       for (const [m, tint] of tones)
         m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + light * 0.55)
       if (harbor) animate(clock, light, lit)
+      extra?.(clock, light, lit)
       sea?.update(clock)
     }
+    update.focusDetail = extra?.focus
     update.water = sea
     return update
   }
@@ -204,9 +213,33 @@ export async function destination(id, legacy = false) {
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
+    const detail = ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+      data.view,
+    )
+    const start = camera.position.clone()
+    const target = detail ? new T.Vector3(...data.aimTarget) : null
+    const offset = detail ? start.clone().sub(target) : null
+    const up = new T.Vector3(0, 1, 0)
     return (i, u, dt, pace) => {
       const step = Math.min(0.1, dt)
       phase += step * pace * 0.22
+      if (detail) {
+        const arc = {
+          harborView: 0.074,
+          skyline: 0.138,
+          terminal: 0.42,
+          tower85: 0.48,
+          gate85: 0.18,
+          pier28: 0.27,
+        }[data.view]
+        p.copy(offset)
+          .applyAxisAngle(up, arc * Math.sin(phase))
+          .add(target)
+        p.y += Math.min(14, offset.length() * 0.055) * Math.sin(phase * 1.3)
+        camera.position.copy(p)
+        camera.lookAt(target)
+        return
+      }
       const angle = 0.85 * Math.sin(phase)
       const radius = 171 + 26 * Math.cos(phase * 2) + i * 3
       p.set(

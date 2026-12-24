@@ -189,7 +189,7 @@ export function build(id, kit) {
       box(x + 4, 2.7, z, 3.3, 2 + 3 * rand(), 3.3, 0x21504b, eda ? 0.06 : 0.62)
     }
   }
-  for (let i = 0; i < (mobile ? 160 : 330); i++) {
+  for (let i = 0; (eda || !kit.mapped) && i < (mobile ? 160 : 330); i++) {
     const x = rand() * 520 - 260
     const z = rand() * 400 - 230
     if ((Math.abs(x) < 72 && z > -95) || Math.abs(z - 32) < 26) continue
@@ -211,6 +211,7 @@ export function build(id, kit) {
       }
     }
   }
+  if (eda || !kit.mapped) {
   // Tree-lined boulevard and plaza on the camera side of the wheel.
   for (const side of [-1, 1]) {
     const x = side * 20
@@ -239,7 +240,7 @@ export function build(id, kit) {
       box(s * 4, 0.14, z, 0.35, 0.48, 6, 0xffc980)
     }
   }
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; (eda || !kit.mapped) && i < 36; i++) {
     const x = (i % 2 ? 1 : -1) * (40 + rand() * 95),
       z = 54 + rand() * 85
     if (eda) {
@@ -248,6 +249,16 @@ export function build(id, kit) {
       const h = 4 + rand() * 13
       box(x, 0, z, 10, h, 12, 0x283954)
       for (let j = 2; j < h; j += 3) box(x, j, z, 10.2, 0.5, 12.2, i % 2 ? 0xeab47c : 0x6c9cb7)
+    }
+  }
+  } else {
+    for(let i=-16;i<=16;i++){
+      const x=i*4
+      box(x,0,40,3.94,.09,3.5,0x49536a)
+      if(i%2===0){
+        box(x,.09,40,.32,2.4,.32,0x86593c)
+        box(x,2.48,40,2.65,1.9,2.65,0x387267,.36)
+      }
     }
   }
   const land = b.mesh()
