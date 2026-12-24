@@ -30,7 +30,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -100,6 +100,7 @@ export async function start($, en, fallback, place = 'taipei') {
     $('#lock').textContent = en ? 'Lock landmark' : '鎖定地標'
     $('#corridor').textContent = en ? 'Fly past' : '掠景試飛'
     $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
+    if (data.harbor) $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
     $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
   }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
@@ -433,6 +434,12 @@ export async function start($, en, fallback, place = 'taipei') {
     const index = selector.selectedIndex
     const spot = junctions[index]
     preset = id
+    const compare=$('#compare27')
+    if(compare){
+      const url=new URL(compare.href)
+      url.searchParams.set('view',id)
+      compare.href=url.href
+    }
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
     if (river) {
@@ -684,7 +691,7 @@ export async function start($, en, fallback, place = 'taipei') {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, place))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.harbor ? 'love27' : place))
         dialog.showModal()
       }, 'image/png')
     } catch {

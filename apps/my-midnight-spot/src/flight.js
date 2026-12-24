@@ -117,9 +117,11 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       if (hud.dataset && hud.dataset.close !== String(clearance < 1.5))
         hud.dataset.close = String(clearance < 1.5)
     }
+    const east = data.harbor ? x + 2*z : x
+    const south = data.harbor ? z - 2*x : z
     const sector = en
-      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + (data.tour ? ' of landmark' : data.river ? ' of bridge' : ' of 101')
-      : (data.tour ? '地標' : data.river ? '橋' : '塔') + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
+      ? (south > 0 ? 'S' : 'N') + (east > 0 ? 'E' : 'W') + (data.tour ? ' of landmark' : data.river ? ' of bridge' : ' of 101')
+      : (data.tour ? '地標' : data.river ? '橋' : '塔') + (east > 0 ? '東' : '西') + (south > 0 ? '南' : '北') + '側'
     const text =
       phase === 'manual'
         ? sector +
@@ -140,7 +142,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     const unit = data.tour ? 2 : 5,
       height = Math.round(y * unit),
       range = Math.round(Math.hypot(x, z) * unit)
-    const bearing = ((Math.round((-yaw * 180) / Math.PI) % 360) + 360) % 360
+    const bearing = ((Math.round((((data.northOffset ?? 0) - yaw) * 180) / Math.PI) % 360) + 360) % 360
     const telemetry =
       (en ? 'ALT ' : '高 ') +
       height +

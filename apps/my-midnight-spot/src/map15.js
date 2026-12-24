@@ -181,7 +181,7 @@ export function miniMap({ $, en, data, sites, select }) {
       ctx.fillStyle = color
       ctx.fillText(text, a, b)
     }
-    label('N', 16, 24, '#f6f8ff')
+    label(data.harbor ? 'N↗' : 'N', data.harbor ? 26 : 16, 24, '#f6f8ff')
     label(expanded ? '−' : '+', w - 16, 24, '#f6f8ff')
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)

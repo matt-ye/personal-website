@@ -15,7 +15,7 @@ https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 
 export function creditPNG(blob, place = 'taipei') {
   const source =
-    place === 'penghu'
+    place === 'love27' ? attribution.split('Geofabrik')[0]+'Overpass API, modified database kaohsiung27.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' : place === 'penghu'
       ? attribution.split('Geofabrik')[0] +
         'Geofabrik Taiwan 2026-12-16 · modified database magong20.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'
       : place === 'tamsui'

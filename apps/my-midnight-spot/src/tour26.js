@@ -58,7 +58,9 @@ function horizon(scene, batch, id) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id) {
+export async function destination(id, legacy = false) {
+  const love = id === 'love' && !legacy
+  const harbor = love ? await import('./harbor27.js') : null
   const wheel = id === 'dream' || id === 'eda'
   const { build } = wheel
     ? await import('./wheels26.js')
@@ -110,6 +112,9 @@ export async function destination(id) {
     parks: [],
     banks: [],
   }
+  if (harbor) {
+    data.harbor = await harbor.load(data, views)
+  }
   const spread = id === 'sunmoon' ? 0.68 : id === 'love' ? 0.92 : 0.78
   const span = (x, y, z = 0) => [x * spread, y + (wheel ? 26 : 0), z + (wheel ? -35 : 25)]
   function score(fx) {
@@ -154,9 +159,10 @@ export async function destination(id) {
     horizon(scene, batch, id)
     const model = new T.Group()
     scene.add(model)
-    const animate = build(id, { scene: model, batch, mobile, beam })
+    const kit = { scene: model, batch, mobile, beam }
+    const animate = harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const staticMesh = model.children.find((child) => child.userData.contact)
-    data.outline = staticMesh?.geometry.attributes.position.array
+    data.outline = harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()
     model.traverse((obj) => {
       if (obj.material?.color) materials.add(obj.material)
@@ -166,9 +172,10 @@ export async function destination(id) {
     function update(time, light, duration, clock, on, t, lit) {
       sky(clock, on, data.sky)
       scene.fog.density *= 0.78
-      animate?.(clock)
+      if (!harbor) animate?.(clock)
       for (const [m, tint] of tones)
         m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + light * 0.55)
+      if (harbor) animate(clock, light, lit)
       sea?.update(clock)
     }
     update.water = sea
@@ -222,19 +229,21 @@ export async function destination(id) {
   return {
     poster,
     views,
-    score,
+    score: harbor?.score ?? score,
     create,
     shot,
     cruise,
     data,
-    chapters: chapters.map(([time, a, b], i) => [
-      time,
-      ...({
-        0: [zh, en],
-        1: ['逐光', 'Chase'],
-        4: ['雙星環', 'Twin halos'],
-        8: [zh + '終章', en + ' finale'],
-      }[i] ?? [a, b]),
-    ]),
+    chapters:
+      harbor?.chapters ??
+      chapters.map(([time, a, b], i) => [
+        time,
+        ...({
+          0: [zh, en],
+          1: ['逐光', 'Chase'],
+          4: ['雙星環', 'Twin halos'],
+          8: [zh + '終章', en + ' finale'],
+        }[i] ?? [a, b]),
+      ]),
   }
 }

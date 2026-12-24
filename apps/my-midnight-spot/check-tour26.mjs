@@ -7,7 +7,7 @@ import { fireworks } from './src/show.js'
 
 for (const id of ['dadaocheng', 'love', 'sunmoon', 'npm', 'dream', 'eda']) {
   for (const mobile of [true, false]) {
-    const d = await destination(id)
+    const d = await destination(id,true)
     const scene = new T.Scene()
     const camera = new T.PerspectiveCamera()
     const render = fireworks(scene, mobile, d.score, 0)

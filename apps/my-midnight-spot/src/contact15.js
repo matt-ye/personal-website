@@ -192,8 +192,8 @@ export function createContact(scene, data, grid) {
     const target = roof(p)
     if (!target) continue
     target.name =
-      (p.x > 0 ? '東' : '西') +
-      (p.z > 0 ? '南' : '北') +
+      ((data.harbor ? p.x+2*p.z : p.x) > 0 ? '東' : '西') +
+      ((data.harbor ? p.z-2*p.x : p.z) > 0 ? '南' : '北') +
       ' ' +
       String.fromCharCode((data.river ? 65 : 64) + sites.length)
     sites.push(target)
