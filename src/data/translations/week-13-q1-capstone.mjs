@@ -29,16 +29,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  單元導航: 'Section navigation',
-  切換深淺主題: 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q1 共同地基 · Week 13':
     'Family Investing Course · Q1 Common Ground · Week 13',
@@ -301,9 +291,6 @@ export const MAP = {
     ' — 🎓 Q1 graduation; next week starts Q2, the investor\'s quarter. The first lesson pulls the camera back from "one company" to "where all the money sits": the Brinson study says allocation explains about ninety per cent of a portfolio\'s swings, and you will set your own target allocation — the single most important decision of the year.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：景氣循環與資產輪動': 'Previous week: business cycles and asset rotation',
-  專欄文章: 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

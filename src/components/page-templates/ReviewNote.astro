@@ -1,0 +1,12 @@
+---
+/* 審閱用說明條：只出現在 /templates/ 的樣板頁，正式頁面不要放。 */
+interface Props { fit: string; notFit: string; appliesTo: string }
+const { fit, notFit, appliesTo } = Astro.props;
+---
+<aside class="pt-review" aria-label="版型說明（審閱用）">
+  <dl>
+    <div><dt>適合</dt><dd>{fit}</dd></div>
+    <div><dt>不適合</dt><dd>{notFit}</dd></div>
+    <div><dt>會套用到</dt><dd>{appliesTo}</dd></div>
+  </dl>
+</aside>

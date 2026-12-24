@@ -67,6 +67,7 @@ export const MAP = {
   '投資不只看單次報酬，要看能否長久複製、能否在同等報酬下降低風險。':
     'Investing is not about one-off returns — it is about whether a result can be repeated over time, and whether the same return can be earned at lower risk.',
   '點擊展開 →': 'Click to expand →',
+  '依分類篩選': 'Filter by category',
   '新手地雷：台指、選擇權、期貨的真實難度':
     'Beginner traps: the real difficulty of index futures and options',
   '衍生性商品本質是避險工具，被當成投機使用難度極高，新手應避免。':
@@ -376,10 +377,8 @@ export const MAP = {
     "CCC = DIO + DSO − DPO. A negative CCC (like Amazon's) means collecting cash before paying suppliers — a formidable model. Rising DIO is a leading indicator of a cooling cycle.",
 
   /* ── footer 與 UI ───────────────────────────────────── */
-  'Static, no build step. / 純靜態，無建置流程。': 'Static, no build step.',
   '⚠️ 本頁內容僅供學習參考，不構成任何投資建議。投資有風險，請自行判斷。':
     '⚠️ This page is for learning only and is not investment advice. Investing carries risk — judge for yourself.',
-  '← One More Step 全部筆記': '← All One More Step notes',
   '給家人的投資課（52 週）': 'Family Investing Course (52 weeks)',
   投資專欄: 'Investing column',
   '✕ 關閉': '✕ Close',

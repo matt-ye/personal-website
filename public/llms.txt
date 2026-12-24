@@ -17,6 +17,7 @@ ORCID: 0009-0001-6085-8303
 - Coaching: https://mattye.dev/coaching/
 - Writing: https://mattye.dev/writing/
 - Projects: https://mattye.dev/projects/
+- Privacy Policy: https://mattye.dev/privacy/
 
 ## Writing Columns
 

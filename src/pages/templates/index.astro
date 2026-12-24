@@ -1,0 +1,54 @@
+---
+// 審閱用總覽頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 這頁本身套的是「系列入口」版型。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import SeriesBody from '../../components/page-templates/SeriesBody.astro';
+
+const templates = [
+  { title: '1. 文章', href: '/templates/article/', desc: '單欄閱讀，680px。寫作與觀點文、隨筆、發刊詞、紀念文。', meta: '示範：為什麼建立這個網站' },
+  { title: '2. 教材', href: '/templates/course/', desc: '側邊目錄、課程進度、上一課／下一課。有順序的系列教材。', meta: '示範：投資課 W2 通膨與實質報酬' },
+  { title: '3. 活動／專案紀錄', href: '/templates/event/', desc: '分類與日期、大標、引言、標籤、活動資訊卡、照片、收穫。以 futures-thinking-yc 的頁首為藍本。', meta: '示範：AI 時代的前瞻設計思考' },
+  { title: '4. 資料／證據', href: '/templates/evidence/', desc: '結論先行，頁籤切換各組資料，方法與來源可展開。研究整理與 YMYL 內容。', meta: '示範：ETF 與定期定額（0050 扣款日等三組資料）' },
+  { title: '5. 系列入口', href: '/templates/series/', desc: '系列介紹、從哪裡開始、全部單元。各系列首頁。', meta: '示範：給家人的投資課' },
+  { title: '6. 專案總覽', href: '/templates/projects/', desc: '類型篩選＋兩種檢視：圖卡（預設，截圖＋一句話）與清單（固定欄位：名稱與一句話、類型、規模、最近更新）。整張卡／整列可點。', meta: '示範：現在 /projects/ 的 12 個項目' },
+];
+---
+<TemplateShell
+  title="頁面版型：六種固定版面"
+  description="mattye.dev 的六種固定版型樣板，審閱用。"
+  kicker="審閱用 · #342"
+  lede="新內容先選一種版型，再填內容。六種版型共用同一個骨架，差別只在內文區的結構。"
+  breadcrumbs={[{ label: '首頁', href: '/' }, { label: '頁面版型' }]}
+  width="wide"
+  noindex
+>
+  <SeriesBody units={templates}>
+    <h2>共用骨架</h2>
+    <p>每一頁由上而下都是同樣六格，位置固定：<strong>站台頁首 → 麵包屑 → 標題區 → 內文 → 延伸閱讀 → 站台頁尾</strong>。標題區固定是「分類 · 日期」、大標、一句引言、標籤。讀者換到哪一種版型，都在同一個地方找到同樣的東西。</p>
+    <ul>
+      <li>整站同一風格：強調色只用站台藍，不另設系列色；跟隨站台的深色模式。</li>
+      <li>字級：內文 16px，中文行高 1.8、英文 1.65；H1 28–38px、H2 24px、H3 20px，粗細上限 700。</li>
+      <li>廣告：元件預設關閉，關閉時不留空白。樣板頁用虛線框標出建議位置，每種版型最多兩處，不放在內文開頭。</li>
+      <li>專案縮圖（給專案總覽的圖卡）：16:10、寬 800px（800×500）、webp、約 60KB 以內，放 <code>public/images/projects/&lt;slug&gt;.webp</code>。用真實畫面——專案既有的主題圖或 OG 圖，否則截一張最能說明專案的畫面（固定淺色模式）；不用生成圖或示意插圖，避開人臉特寫。alt 寫畫面內容，不重複專案名稱。</li>
+      <li>樣式在 <code>src/styles/page-templates.css</code>（<code>pt-</code> 前綴），元件在 <code>src/components/page-templates/</code>，骨架是 <code>src/layouts/TemplateShell.astro</code>。</li>
+    </ul>
+
+    <h2>現有 74 頁怎麼分</h2>
+    <p>以 #342 盤點的 74 個中文頁為準（英文版跟著中文版走）。</p>
+    <table>
+      <thead><tr><th>版型</th><th>頁數</th><th>現有頁面</th></tr></thead>
+      <tbody>
+        <tr><td class="pt-nowrap">文章</td><td class="pt-num">7</td><td>hello-world、seo-rules-with-sources、硬核簡報 00、3R 01、symbolic-reminder、ip-governance-ai、Miguel 紀念頁</td></tr>
+        <tr><td class="pt-nowrap">教材</td><td class="pt-num">36</td><td>投資課週次 27、marketing 5、ga4-guide、boppps、lemon-squeezy、agent-skills 工作坊講義（workshop.html）</td></tr>
+        <tr><td class="pt-nowrap">活動／專案紀錄</td><td class="pt-num">6</td><td>冬夜來信（winter-visit）、futures-thinking-yc、atcc-judges、aw32、daniels-talk、agent-talking-to-doing（課後回顧，投影片移到 slides/ 子頁）</td></tr>
+        <tr><td class="pt-nowrap">資料／證據</td><td class="pt-num">10</td><td>quantum-photonics、investment-notes、「寫給家人的投資入門」專欄 8 篇（待決定）</td></tr>
+        <tr><td class="pt-nowrap">系列入口</td><td class="pt-num">4</td><td>投資課樞紐、marketing 樞紐、One More Step 樞紐、agent-skills</td></tr>
+        <tr><td class="pt-nowrap">專案總覽</td><td class="pt-num">1</td><td>/projects/（原本歸在系列入口，現在獨立）</td></tr>
+        <tr><td class="pt-nowrap">不套版型</td><td class="pt-num">10</td><td>首頁、about、coaching、speeches、sponsor、privacy、diet-calculator、dashboard、404（站台功能頁，各有自己的版面，只共用頁首頁尾）；寫作列表 /writing/（見下）</td></tr>
+      </tbody>
+    </table>
+
+    <h2>寫作列表要不要共用「專案總覽」？</h2>
+    <p>建議不要整頁共用。/writing/ 是按時間排的文章流，讀者要的是「最近寫了什麼」，日期是主角；專案總覽是少量項目並排比較，類型與規模是主角，兩者的欄位不同。/writing/ 現在的平鋪列表是站上最成熟的版面，維持原樣；它已有的系列篩選（<code>?series=</code>）之後可以換成專案總覽這套篩選列的寫法（按下狀態、結果數播報、返回鍵還原），兩頁的篩選操作就會一致。</p>
+  </SeriesBody>
+</TemplateShell>

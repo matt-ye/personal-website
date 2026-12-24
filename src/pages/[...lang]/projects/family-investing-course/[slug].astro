@@ -1,11 +1,11 @@
 ---
 /*
- * 26 個課程週次頁的動態路由。
+ * 課程週次頁的動態路由（目前 27 週）。
  *
  * 遷移前：public/projects/family-investing-course/week-NN/index.html
  *         26 個手刻檔，每個自帶完整的 head 與 11.5 KB 的 <style>。
  * 遷移後：meta 在 src/data/courseWeekMeta.ts、內容在 src/data/course-weeks/，
- *         head 由 CourseWeekLayout 統一產生。
+ *         head、頁首、目錄、進度與上下課連結由 CourseWeekLayout 統一產生。
  *
  * 內容用 set:html 原樣輸出，一個字都不改——那些 <script> 是各週的互動
  * 計算機（複利、雪球、效率前緣、DCF 組裝台…），每支都不一樣。
@@ -24,7 +24,8 @@
 import CourseWeekLayout from '../../../../layouts/CourseWeekLayout.astro';
 import { courseWeekMeta } from '../../../../data/courseWeekMeta';
 import { translateFragment } from '../../../../lib/translateFragment.mjs';
-import { injectLangButton } from '../../../../lib/langButton.mjs';
+import { localeHref } from '../../../../lib/i18n';
+import { getCollection } from 'astro:content';
 
 /* eager: true 讓內容在建置時就併進來——這些是靜態教材，
    沒有動態載入的必要，也避免 26 個額外的 chunk。 */
@@ -68,18 +69,60 @@ if (isEn && tablePath) {
   body = translateFragment(body, tables[tablePath], meta.slug);
 }
 
-/* 語言鈕插進頁面自己的頂欄（#themeToggle 旁邊）。這批頁很長，
-   放頁尾等於沒有——紀念頁踩過這個坑。 */
-const zhPath = `/projects/family-investing-course/${meta.slug}/`;
-if (meta.titleEn && meta.descriptionEn && tablePath) {
-  body = injectLangButton(body, {
-    href: isEn ? zhPath : `/en${zhPath}`,
-    hreflang: isEn ? 'zh-TW' : 'en',
-    isEn,
-  });
+/* 英文頁的站內連結改指英文版；沒有英文版的路徑會原樣通過（同 StaticPageContent） */
+if (isEn) {
+  body = body.replace(/href="(\/[^"#?]*)"/g, (_m, p: string) => `href="${localeHref(p, 'en')}"`);
 }
+
+/* 片段用 <!--pt:名稱--> 切成標題區與內文兩段 */
+const part = (name: string) => {
+  const m = body.match(new RegExp(`<!--pt:${name}-->([\\s\\S]*?)<!--/pt:${name}-->`));
+  if (!m) throw new Error(`${meta.slug}：片段裡找不到 <!--pt:${name}--> 區段`);
+  return m[1];
+};
+
+/* 側邊目錄：五個區塊固定，區塊裡有兩個以上 h2 時把 h2 列成第二層。
+   h2 在片段裡沒有 id，這裡依序補上 lecture-1、lecture-2…（區塊本身的錨點不變）。 */
+const BLOCKS = [
+  ['lecture', '① 講義', '① Notes'],
+  ['reading', '② 導讀', '② Reading'],
+  ['practice', '③ 練習', '③ Exercise'],
+  ['family', '④ 分享', '④ Teach it'],
+  ['checklist', '⑤ 檢核', '⑤ Checklist'],
+] as const;
+const toc: { id: string; label: string; sub?: boolean }[] = [];
+const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+let main = part('main');
+for (const [id, zh, en] of BLOCKS) {
+  const re = new RegExp(`<section id="${id}">[\\s\\S]*?</section>`);
+  const m = main.match(re);
+  if (!m) throw new Error(`${meta.slug}：找不到 <section id="${id}">，目錄會少一項`);
+  toc.push({ id, label: isEn ? en : zh });
+  const h2s = [...m[0].matchAll(/<h2>([\s\S]*?)<\/h2>/g)];
+  if (h2s.length < 2) continue;
+  let n = 0;
+  main = main.replace(m[0], m[0].replace(/<h2>([\s\S]*?)<\/h2>/g, (_h, inner: string) => {
+    const hid = `${id}-${++n}`;
+    toc.push({ id: hid, label: text(inner), sub: true });
+    return `<h2 id="${hid}">${inner}</h2>`;
+  }).replace(/\$/g, '$$$$'));
+}
+
+/* 延伸閱讀：導讀裡點名要讀的站內專欄（同一個主題寫給家人看的版本）。沒有點名的週次就不放。 */
+const posts = await getCollection('blog');
+const related = [...new Set([...main.matchAll(/href="(?:\/en)?\/writing\/(family-investing-[a-z0-9-]+)\/"/g)].map((m) => m[1]))]
+  .map((slug) => {
+    const post = posts.find((p) => p.id === (isEn ? `en/${slug}` : slug)) ?? posts.find((p) => p.id === slug);
+    if (!post) throw new Error(`${meta.slug}：連到不存在的專欄 ${slug}`);
+    return {
+      title: post.data.title,
+      href: localeHref(`/writing/${slug}/`, isEn ? 'en' : undefined),
+      note: isEn ? 'The column version: the same topic, told to family' : '專欄版：講給家人聽的同一個主題',
+    };
+  });
 ---
 
-<CourseWeekLayout meta={meta}>
-  <Fragment set:html={body} />
+<CourseWeekLayout meta={meta} toc={toc} related={related}>
+  <Fragment slot="head" set:html={part('head')} />
+  <Fragment set:html={main} />
 </CourseWeekLayout>

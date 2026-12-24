@@ -1,0 +1,39 @@
+# 自動部署 links worker（links.mattye.dev，issue #357）到 Cloudflare。
+# 需要的 repo secrets（與 deploy-worker.yml 共用）：CF_DEPLOY_TOKEN、CF_ACCOUNT_ID
+# 自訂網域（custom_domain = true）若因 token 權限不足而失敗，
+# 在 Cloudflare 後台把 worker 綁到 links.mattye.dev，或替 token 補權限後重跑。
+name: deploy-links-worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/links/**'
+      - '.github/workflows/deploy-links-worker.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-links-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: node workers/links/test.mjs
+      # 鎖 wrangler 4（同 deploy-worker.yml：action 預設的 3.x 有舊端點問題）。
+      - name: Deploy worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_DEPLOY_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: workers/links
+          wranglerVersion: '4.120.1'

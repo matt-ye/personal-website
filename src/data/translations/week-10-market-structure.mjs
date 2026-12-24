@@ -32,16 +32,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  '單元導航': 'Section navigation',
-  '切換深淺主題': 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q1 共同地基 · Week 10':
     'Family Investing Course · Q1 Common Ground · Week 10',
@@ -381,9 +371,6 @@ export const MAP = {
     ' — with company analysis and trading behind you, we pull the camera back: GDP, CPI, interest rates, PMI — the numbers the news repeats every day. How should you read them, and which ones actually matter for investing? You will build your own monthly macro dashboard.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：比率體系與杜邦五因子': 'Previous week: the ratio system and five-factor DuPont',
-  '專欄文章': 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

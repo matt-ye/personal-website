@@ -1,0 +1,112 @@
+---
+/*
+ * 版型 2｜教材：側邊目錄＋進度＋上一課／下一課。給 marketing、ga4-guide、投資課週次。
+ *
+ * 960px 以上：左側 220px 目錄（黏在畫面上），右側內文最寬 680px。
+ * 960px 以下：目錄收成內文上方一個可展開的區塊，預設收起，點連結後自動收起。
+ * 沒有 JavaScript 時目錄一律展開（<details open>），內容不會被藏住。
+ *
+ * 目錄的 id 必須對應內文裡 h2 的 id。
+ */
+import AdSlot from './AdSlot.astro';
+import { ptLabels, type PtLang } from './labels';
+
+export interface TocItem {
+  id: string;
+  label: string;
+  /** 第二層（縮排顯示），跟在所屬的第一層後面 */
+  sub?: boolean;
+}
+export interface PagerLink { title: string; href: string }
+
+interface Props {
+  toc: TocItem[];
+  /** 本課在系列中的位置，例如 { n: 2, total: 52 } */
+  unit?: { n: number; total: number };
+  prev?: PagerLink;
+  next?: PagerLink;
+  lang?: PtLang;
+  ads?: 'off' | 'preview' | 'on';
+}
+const { toc, unit, prev, next, lang = 'zh', ads = 'off' } = Astro.props;
+const L = ptLabels(lang);
+const pct = unit ? Math.round((unit.n / unit.total) * 100) : 0;
+---
+<div class="pt-course">
+  <aside class="pt-course-side">
+    {unit && (
+      <div class="pt-progress">
+        <p class="pt-progress-text">{L.progress(unit.n, unit.total)}</p>
+        <div class="pt-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax={unit.total} aria-valuenow={unit.n} aria-label={L.progress(unit.n, unit.total)}>
+          <div class="pt-progress-fill" style={`width:${pct}%`}></div>
+        </div>
+      </div>
+    )}
+    <details class="pt-toc" open data-pt-toc>
+      <summary>{L.toc}</summary>
+      <nav aria-label={L.toc}>
+        <ol>
+          {toc.map((t) => <li class={t.sub ? 'pt-toc-sub' : undefined}><a href={`#${t.id}`}>{t.label}</a></li>)}
+        </ol>
+      </nav>
+    </details>
+    <div class="pt-course-side-ad">
+      <AdSlot mode={ads} lang={lang} where={lang === 'en' ? 'sidebar, desktop only' : '側欄目錄下方，只在桌機出現'} />
+    </div>
+  </aside>
+
+  <div class="pt-course-main">
+    <div class="pt-prose">
+      <slot />
+    </div>
+
+    {(prev || next) && (
+      <nav class="pt-pager" aria-label={L.unit}>
+        {prev ? (
+          <a class="pt-pager-link pt-pager-prev" href={prev.href} rel="prev">
+            <span class="pt-pager-dir">← {L.prev}</span>
+            <span class="pt-pager-title">{prev.title}</span>
+          </a>
+        ) : <span />}
+        {next && (
+          <a class="pt-pager-link pt-pager-next" href={next.href} rel="next">
+            <span class="pt-pager-dir">{L.next} →</span>
+            <span class="pt-pager-title">{next.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </div>
+</div>
+
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('[data-pt-toc]');
+  if (toc) {
+    const wide = matchMedia('(min-width: 960px)');
+    const sync = () => { toc.open = wide.matches; };
+    sync();
+    wide.addEventListener('change', sync);
+    // 手機上點了章節就收起，讓讀者直接看到內容
+    toc.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a') && !wide.matches) toc.open = false;
+    });
+    // 桌機上 summary 只是標題，不給收合
+    toc.querySelector('summary')?.addEventListener('click', (e) => {
+      if (wide.matches) e.preventDefault();
+    });
+
+    // 標出目前讀到的章節
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const mark = (id: string) => links.forEach((a) => {
+      if (byId.get(id) === a) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    const io = new IntersectionObserver((entries) => {
+      const hit = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (hit) mark(hit.target.id);
+    }, { rootMargin: '-80px 0px -65% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>

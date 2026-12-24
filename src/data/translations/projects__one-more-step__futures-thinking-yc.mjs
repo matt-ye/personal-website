@@ -8,7 +8,6 @@
  */
 export const MAP = {
   /* ── Top nav & Hero ── */
-  '前瞻設計思考 × YC 創業選題': 'Futures Thinking × YC Ideas',
   'AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題':
     'Futures Thinking in the AI Era: From the Futures Cone and Futures Wheel to YC Startup Ideas',
   '當 UI 與軟體開發的門檻快速歸零，真正難的是想清楚「未來缺什麼、今天該做什麼」。整理我在推測設計工作坊學到的整套結構化工具，做成可套用的通用模板，並接回 Y Combinator 的選題思考。':
@@ -494,11 +493,8 @@ export const MAP = {
   'LinkedIn 社團': 'LinkedIn Group',
   '作者為職能治療師、高齡化與認知退化AI篩檢研究者、臨床研究軟體開發者，整理自 2026 年 12 月 6 日參與 Speculative Futures Taipei × IxDF Taipei「AI &amp; 工作未來參與式工作坊」現場演練與個人思考延伸。':
     'Author is an occupational therapist, researcher in aging and AI-based cognitive screening, and clinical research software developer. Compiled from hands-on participation and personal reflections at the Speculative Futures Taipei × IxDF Taipei "AI &amp; Future of Work" participatory workshop on December 6, 2026.',
-  'One More Step · 葉淨維 Matt Ye — 把複雜的東西搞懂，然後寫下來。':
-    'One More Step · Ching-Wei (Matt) Ye — Figure out complex things, then write them down.',
 
   /* ── Accessibility Attributes ── */
-  '頁面導覽': 'Page navigation',
   '文章目錄': 'Table of contents',
   '設計思考與未來思考的發散收斂對照模板圖':
     'Comparison diagram of Design Thinking divergence-convergence versus Futures Thinking divergence',

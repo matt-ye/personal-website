@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../components/T.astro';
 import AmountPicker from '../../components/AmountPicker.astro';
 import { localeHref } from '../../lib/i18n';
+import { EMAIL } from '../../data/contact';
 
 /* 獨立的贊助頁。footer 的 modal 仍然保留（順手贊助用），這頁的存在是為了
    有一個可以直接分享、外部連結得到的網址——例如 GitHub profile README。
@@ -70,8 +71,8 @@ const loc = Astro.currentLocale;
 
       <dt><T zh="可以退款嗎？" en="Refunds?" /></dt>
       <dd><T
-        zh="贊助恕不退款。如果是誤觸或金額有誤，寄信到 chingweiye@mattye.dev 我會處理。"
-        en="Donations are non-refundable. If something went wrong, email chingweiye@mattye.dev and I will sort it out."
+        zh={`贊助恕不退款。如果是誤觸或金額有誤，寄信到 ${EMAIL} 我會處理。`}
+        en={`Donations are non-refundable. If something went wrong, email ${EMAIL} and I will sort it out.`}
       /></dd>
     </dl>
   </section>
@@ -111,13 +112,13 @@ const loc = Astro.currentLocale;
       <a href="https://www.instagram.com/brown.yeh" target="_blank" rel="noopener">Instagram</a>
       <a href="https://github.com/matt-ye" target="_blank" rel="noopener">GitHub</a>
       <a href="https://orcid.org/0009-0001-6085-8303" target="_blank" rel="noopener">ORCID</a>
-      <a href="mailto:chingweiye@mattye.dev">Email</a>
+      <a href={`mailto:${EMAIL}`}>Email</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .sp-title { font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .sp-title { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
   .sp-lead { color: var(--color-text-muted); max-width: 42ch; margin-bottom: var(--spacing-lg); }
 
   .sp-card {

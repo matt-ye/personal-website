@@ -1,0 +1,53 @@
+# 自動部署 booking-api worker（/booking 頁的預約 API）到 Cloudflare。
+# 需要的 repo secrets：
+#   CF_DEPLOY_TOKEN、CF_ACCOUNT_ID（與 deploy-worker.yml 共用；token 要涵蓋
+#     mattye.dev/api/booking/* 路由的 Workers Routes:Edit 權限）
+#   TURNSTILE_SECRET（Cloudflare Turnstile widget 的 secret key）
+#   BOOKING_SHARED_SECRET（Apps Script 指令碼屬性裡 setup() 產生的值）
+#   BOOKING_GAS_URL（Apps Script 網頁應用程式的 /exec 網址）
+# 部署順序與 wrangler 版本的理由見 deploy-worker.yml。
+name: deploy-booking-worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/booking-api/**'
+      - '.github/workflows/deploy-booking-worker.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-booking-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Deploy worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_DEPLOY_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: workers/booking-api
+          wranglerVersion: '4.120.1'
+      - name: Upload worker secrets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_DEPLOY_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: workers/booking-api
+          wranglerVersion: '4.120.1'
+          command: whoami # secrets 由 action 先行上傳；whoami 僅作 token 驗證
+          secrets: |
+            TURNSTILE_SECRET
+            BOOKING_SHARED_SECRET
+            BOOKING_GAS_URL
+        env:
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+          BOOKING_SHARED_SECRET: ${{ secrets.BOOKING_SHARED_SECRET }}
+          BOOKING_GAS_URL: ${{ secrets.BOOKING_GAS_URL }}

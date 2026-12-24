@@ -19,6 +19,10 @@ import experienceRolesRaw from '../data/sheets/experience-roles.json';
 import personalAwardsRaw from '../data/sheets/personal-awards.json';
 import menteesAwardsRaw from '../data/sheets/mentees-awards.json';
 import testimonialsRaw from '../data/sheets/testimonials.json';
+import publicationsRaw from '../data/sheets/publications.json';
+import educationRaw from '../data/sheets/education.json';
+import certificationsRaw from '../data/sheets/certifications.json';
+import serviceRaw from '../data/sheets/service.json';
 
 type Row = Record<string, string>;
 
@@ -337,6 +341,219 @@ export function getTestimonials(): Testimonial[] {
       team: r['Mentee/Team Name'] ?? '',
       quote: bi(r.quote, r.quote_eng),
       context: bi(r.context, r.context_eng),
+    }))
+    .sort((a, b) => a.order - b.order);
+}
+
+/* ── CV 四張表：著作、學歷、證照、服務 ─────────────────────────────
+ *
+ * 這四張的欄名都是英文、`*_eng` 後綴一致，show 欄要明確寫 TRUE 才顯示
+ * （範例列預設 FALSE，空白也不該意外上線）。
+ *
+ * ⚠ 表頭檢查是第二道防線：gviz 分頁名打錯會回 200 加第一個分頁（演講表）。
+ *   fetch-sheets.mjs 已經會擋，但快照若被手動改壞，這裡讓 build 直接失敗，
+ *   而不是在關於頁默默顯示一堆空白的「著作」。
+ */
+
+const shown = (r: Row) => (r.show ?? '').trim().toUpperCase() === 'TRUE';
+
+function requireColumns(name: string, rows: Row[], cols: string[]): Row[] {
+  const missing = rows.length ? cols.filter((c) => !(c in rows[0])) : cols;
+  if (missing.length) {
+    throw new Error(`[sheets] ${name}.json 表頭不符，缺少：${missing.join(', ')}（分頁名打錯？重跑 scripts/fetch-sheets.mjs）`);
+  }
+  return rows;
+}
+
+function oneOf<T extends string>(name: string, value: string, allowed: readonly T[]): T {
+  if (!(allowed as readonly string[]).includes(value)) {
+    throw new Error(`[sheets] ${name} 的值「${value}」不在 ${allowed.join('/')} 之內`);
+  }
+  return value as T;
+}
+
+/** 2019-09 → 2019.09；2023-05-20 → 2023.05.20（與 experience_roles 的 period 寫法一致） */
+const fmtDate = (v: string) => v.trim().replace(/-/g, '.');
+
+/** 起訖。end 空白＝至今；但 start 精確到日、end 空白的是單日活動（司儀、工作坊），只顯示那一天。 */
+export function period(start: string, end: string): Bilingual {
+  const s = start.trim(), e = end.trim();
+  if (!s) return bi(fmtDate(e), fmtDate(e));
+  if (e) return bi(`${fmtDate(s)} – ${fmtDate(e)}`, `${fmtDate(s)} – ${fmtDate(e)}`);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return bi(fmtDate(s), fmtDate(s));
+  return bi(`${fmtDate(s)} – 至今`, `${fmtDate(s)} – present`);
+}
+
+const yearOf = (v: string) => (v.match(/\d{4}/) ?? [''])[0];
+
+/* 著作 */
+export const PUB_TYPES = ['journal', 'conference'] as const;
+export const PUB_STATUSES = ['published', 'accepted', 'in press', 'under review'] as const;
+
+export interface Publication {
+  id: string;
+  type: (typeof PUB_TYPES)[number];
+  year: number;
+  month: number;            // 0 = 未填
+  authors: string;
+  title: string;
+  venue: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  location: string;
+  presentation: string;     // oral | poster | ''
+  status: (typeof PUB_STATUSES)[number];
+  doi: string;
+  url: string;
+  award: PersonalAward | null;
+  lang: 'zh' | 'en';
+  firstAuthor: boolean;
+}
+
+const SELF = /Ye CW|葉淨維/;
+
+export function getPublications(): Publication[] {
+  const rows = requireColumns('publications', publicationsRaw as Row[], [
+    'id', 'type', 'year', 'month', 'authors', 'title', 'venue', 'volume', 'issue', 'pages',
+    'location', 'presentation', 'status', 'doi', 'url', 'award_id', 'lang', 'show',
+  ]);
+  const awards = new Map(getPersonalAwards().map((a) => [a.id, a]));
+  return rows
+    .filter(shown)
+    .map((r) => {
+      const awardId = (r.award_id ?? '').trim();
+      const award = awardId ? awards.get(awardId) ?? null : null;
+      if (awardId && !award) console.warn(`[sheets] publications ${r.id} 的 award_id=${awardId} 在 personal_awards 找不到（或該筆 show=FALSE）`);
+      const authors = (r.authors ?? '').trim();
+      return {
+        id: r.id ?? '',
+        type: oneOf(`publications ${r.id} type`, (r.type ?? '').trim(), PUB_TYPES),
+        year: num(r.year),
+        month: num(r.month),
+        authors,
+        title: (r.title ?? '').trim(),
+        venue: (r.venue ?? '').trim(),
+        volume: (r.volume ?? '').trim(),
+        issue: (r.issue ?? '').trim(),
+        pages: (r.pages ?? '').trim(),
+        location: (r.location ?? '').trim(),
+        presentation: (r.presentation ?? '').trim().toLowerCase(),
+        status: oneOf(`publications ${r.id} status`, (r.status ?? '').trim().toLowerCase() || 'published', PUB_STATUSES),
+        doi: (r.doi ?? '').trim(),
+        url: firstUrl(r.url),
+        award,
+        lang: (r.lang ?? '').trim() === 'zh' ? 'zh' : 'en',
+        firstAuthor: authors.search(SELF) === 0,
+      } as Publication;
+    })
+    .sort((a, b) => b.year - a.year || b.month - a.month);
+}
+
+export const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** 作者字串原樣輸出，只把本人名字加粗。先轉義再加 <strong>，給 set:html 用。 */
+export const authorsHtml = (authors: string) =>
+  escapeHtml(authors).replace(new RegExp(SELF.source, 'g'), '<strong>$&</strong>');
+
+/* 學歷 */
+export interface Education {
+  order: number;
+  degree: Bilingual;
+  school: Bilingual;
+  dept: Bilingual;
+  start: string;
+  period: Bilingual;
+  advisor: Bilingual;
+  thesis: Bilingual;
+  note: Bilingual;
+}
+
+export function getEducation(): Education[] {
+  const rows = requireColumns('education', educationRaw as Row[], [
+    'order', 'degree', 'degree_eng', 'school', 'school_eng', 'dept', 'dept_eng', 'start', 'end',
+    'advisor', 'advisor_eng', 'thesis', 'thesis_eng', 'note', 'note_eng', 'show',
+  ]);
+  return rows
+    .filter(shown)
+    .map((r) => ({
+      order: num(r.order),
+      degree: bi(r.degree, r.degree_eng),
+      school: bi(r.school, r.school_eng),
+      dept: bi(r.dept, r.dept_eng),
+      start: yearOf(r.start ?? ''),
+      period: period(r.start ?? '', r.end ?? ''),
+      advisor: bi(r.advisor, r.advisor_eng),
+      thesis: bi(r.thesis, r.thesis_eng),
+      note: bi(r.note, r.note_eng),
+    }))
+    .sort((a, b) => a.order - b.order);
+}
+
+/* 證照與認證 */
+export const CERT_CATEGORIES = ['license', 'teaching', 'ai', 'programming', 'other'] as const;
+
+export interface Certification {
+  order: number;
+  category: (typeof CERT_CATEGORIES)[number];
+  name: Bilingual;
+  issuer: Bilingual;
+  date: string;             // 已格式化（2023.05.20）
+  year: string;
+  expires: string;
+  url: string;
+  note: Bilingual;
+}
+
+export function getCertifications(): Certification[] {
+  const rows = requireColumns('certifications', certificationsRaw as Row[], [
+    'order', 'category', 'name', 'name_eng', 'issuer', 'issuer_eng', 'date', 'expires', 'url',
+    'note', 'note_eng', 'show',
+  ]);
+  return rows
+    .filter(shown)
+    .map((r) => ({
+      order: num(r.order),
+      category: oneOf(`certifications ${r.order} category`, (r.category ?? '').trim(), CERT_CATEGORIES),
+      name: bi(r.name, r.name_eng),
+      issuer: bi(r.issuer, r.issuer_eng),
+      date: fmtDate(r.date ?? ''),
+      year: yearOf(r.date ?? ''),
+      expires: fmtDate(r.expires ?? ''),
+      url: firstUrl(r.url),
+      note: bi(r.note, r.note_eng),
+    }))
+    .sort((a, b) => a.order - b.order);
+}
+
+/* 學術與專業服務 */
+export const SERVICE_CATEGORIES = ['campus', 'professional', 'mc'] as const;
+
+export interface Service {
+  order: number;
+  category: (typeof SERVICE_CATEGORIES)[number];
+  org: Bilingual;
+  title: Bilingual;
+  start: string;
+  period: Bilingual;
+  note: Bilingual;
+}
+
+export function getService(): Service[] {
+  const rows = requireColumns('service', serviceRaw as Row[], [
+    'order', 'category', 'org', 'org_eng', 'title', 'title_eng', 'start', 'end', 'note', 'note_eng', 'show',
+  ]);
+  return rows
+    .filter(shown)
+    .map((r) => ({
+      order: num(r.order),
+      category: oneOf(`service ${r.order} category`, (r.category ?? '').trim(), SERVICE_CATEGORIES),
+      org: bi(r.org, r.org_eng),
+      title: bi(r.title, r.title_eng),
+      start: yearOf(r.start ?? ''),
+      period: period(r.start ?? '', r.end ?? ''),
+      note: bi(r.note, r.note_eng),
     }))
     .sort((a, b) => a.order - b.order);
 }

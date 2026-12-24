@@ -10,12 +10,7 @@
  *   前測 pre-assessment｜後測 post-assessment｜形成性評量 formative assessment
  */
 export const MAP = {
-  /* ── 導覽 ── */
-  '模型': 'The model',
-  '時間': 'Timing',
-  '線上工具': 'Online tools',
-  '課程範例': 'Worked example',
-  '文獻': 'References',
+  /* ── 標題區 ── */
   '教學設計手冊': 'An instructional design handbook',
 
   /* 片段：<h1>用 <span>BOPPPS</span> 設計<br>有效的工作坊與課程</h1>
@@ -409,5 +404,5 @@ export const MAP = {
     'A currently reachable authoritative summary: the 24-hour ISW, the 40-hour FDW facilitator certification (internationally recognised on completion), and how the online ISW differs.',
   '整理自 ISW 文獻與學術 Meta-analysis · 基於 BOPPPS 教學設計框架':
     'Compiled from ISW literature and academic meta-analyses · built on the BOPPPS framework',
-  '最後更新：2026-06-11 ·': 'Last updated 2026-06-11 ·',
+  '最後更新：2026-06-11': 'Last updated 2026-06-11',
 };

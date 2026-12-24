@@ -55,11 +55,24 @@ export interface StaticPageMeta {
    *   另一種語言的名字，那不是漏譯。
    */
   jsonLdEn?: Record<string, string>;
+  /**
+   * 套用站台版型（#342）。有填的頁改走 TemplateShell：站台頁首頁尾、麵包屑、延伸閱讀，
+   * 片段自己的頂欄與頁尾拿掉、樣式收進容器。沒填的頁照舊走 StaticPageLayout。
+   */
+  template?: 'event' | 'evidence' | 'course';
+  /** template: 'course' 的頁：側邊目錄，id 對應片段裡的錨點 */
+  toc?: { id: string; label: string; labelEn: string }[];
+  /** template: 'evidence' 的頁：頁籤（id 同片段裡的 <!--pt:id--> 區段）與有哪些固定區段 */
+  evidence?: {
+    tabs: { id: string; label: string; labelEn: string }[];
+    parts: ('conclusion' | 'method' | 'sources')[];
+  };
 }
 
 export const staticPageMeta: StaticPageMeta[] = [
   {
     "key": "projects__one-more-step__futures-thinking-yc",
+    "template": "event",
     "route": "/projects/one-more-step/futures-thinking-yc/",
     "title": "AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題 · One More Step",
     "description": "2026-12-06 Speculative Futures × IxDF 工作坊實作心得與通用模板：未來錐、三維互動情境矩陣、未來輪慢想、長照專稅原型與 YC 選題橋接。",
@@ -84,6 +97,20 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__faceless-pipeline",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-types","label":"五種 Faceless 類型","labelEn":"5 Faceless Types"},
+      {"id":"topic-tts","label":"AI 語音（中文選型）","labelEn":"AI Voice (Chinese)"},
+      {"id":"topic-visuals","label":"畫面來源","labelEn":"Visual Sources"},
+      {"id":"topic-automation","label":"n8n 自動化管線","labelEn":"n8n Automation"},
+      {"id":"topic-policy","label":"平台 AI 政策紅線","labelEn":"AI Policy Red Lines"},
+      {"id":"topic-process","label":"手作 Process Video","labelEn":"Process Video"},
+      {"id":"topic-cases","label":"成功案例","labelEn":"Success Cases"},
+      {"id":"topic-budget","label":"免費/低成本方案","labelEn":"Budget Stack"},
+      {"id":"topic-blueprint","label":"自動化工程藍圖","labelEn":"Automation Blueprint"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/faceless-pipeline/",
     "title": "不露臉短影音 Pipeline — Faceless Video | Marketing Column · Matt Ye",
     "description": "Faceless 頻道類型、中文 TTS 選型、n8n 自動化管線、YouTube/TikTok 的 AI 內容政策紅線，與手作 process video 實戰。",
@@ -108,6 +135,16 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__marketing-foundations",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-funnels","label":"漏斗演進三部曲","labelEn":"Funnel Evolution"},
+      {"id":"topic-content-ads","label":"內容 vs 廣告","labelEn":"Content vs Ads"},
+      {"id":"topic-trends","label":"2025-26 趨勢","labelEn":"2025-26 Trends"},
+      {"id":"topic-frameworks","label":"三個必學框架","labelEn":"3 Key Frameworks"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"},
+      {"id":"resources","label":"參考資源","labelEn":"Resources"}
+    ],
     "route": "/projects/marketing/marketing-foundations/",
     "title": "行銷基礎與 2026 趨勢 — Marketing Foundations | Marketing Column · Matt Ye",
     "description": "行銷漏斗演進（AIDA→AARRR→Flywheel）、AEO/GEO、zero-click content、JTBD/StoryBrand/Hook Model。中英雙語行銷學習單元 W1-2。",
@@ -132,6 +169,18 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__short-video",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-structure","label":"四段式框架","labelEn":"4-Part Framework"},
+      {"id":"topic-hooks","label":"Hook 公式庫","labelEn":"Hook Formulas"},
+      {"id":"topic-specs","label":"規格與 Safe Zone","labelEn":"Specs & Safe Zones"},
+      {"id":"topic-tools","label":"剪輯工具選型","labelEn":"Tool Selection"},
+      {"id":"topic-captions","label":"字幕與封面","labelEn":"Captions & Covers"},
+      {"id":"topic-repurpose","label":"一源多用","labelEn":"Repurposing"},
+      {"id":"topic-publish","label":"發布策略","labelEn":"Publishing"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/short-video/",
     "title": "短影音製作方法 — Short-Form Video | Marketing Column · Matt Ye",
     "description": "Hook 公式、三平台規格與 safe zone、剪輯工具選型、一源多用 repurposing 系統，以及 social SEO 發布策略。",
@@ -156,6 +205,19 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__social-platforms-2026",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-tiktok","label":"TikTok","labelEn":"TikTok"},
+      {"id":"topic-instagram","label":"Instagram","labelEn":"Instagram"},
+      {"id":"topic-youtube","label":"YouTube","labelEn":"YouTube"},
+      {"id":"topic-threads-x","label":"Threads / X","labelEn":"Threads / X"},
+      {"id":"topic-linkedin","label":"LinkedIn","labelEn":"LinkedIn"},
+      {"id":"topic-red","label":"小紅書","labelEn":"RED"},
+      {"id":"topic-pinterest","label":"Pinterest","labelEn":"Pinterest"},
+      {"id":"topic-facebook","label":"Facebook","labelEn":"Facebook"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/social-platforms-2026/",
     "title": "社交平台 2026 生態 — Social Platforms | Marketing Column · Matt Ye",
     "description": "TikTok/Reels/Shorts 演算法、Threads/X/LinkedIn、小紅書/Pinterest/Facebook 完整生態解析。中英雙語行銷學習單元 W3-5。",
@@ -180,6 +242,19 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__marketing__tech-publishing",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"單元總覽","labelEn":"Overview"},
+      {"id":"topic-chain","label":"Launch 鏈路總圖","labelEn":"Launch Chain"},
+      {"id":"topic-hn","label":"Hacker News","labelEn":"Hacker News"},
+      {"id":"topic-ph","label":"Product Hunt","labelEn":"Product Hunt"},
+      {"id":"topic-reddit","label":"Reddit","labelEn":"Reddit"},
+      {"id":"topic-devto","label":"dev.to / Medium","labelEn":"dev.to / Medium"},
+      {"id":"topic-substack","label":"Substack","labelEn":"Substack"},
+      {"id":"topic-bip","label":"Build in Public","labelEn":"Build in Public"},
+      {"id":"topic-github","label":"GitHub","labelEn":"GitHub"},
+      {"id":"practice","label":"實作練習","labelEn":"Practice"}
+    ],
     "route": "/projects/marketing/tech-publishing/",
     "title": "技術人發文平台 — Tech Publishing | Marketing Column · Matt Ye",
     "description": "Hacker News、Product Hunt、Reddit、dev.to、Substack、build in public、GitHub 行銷的文化與禁忌。中英雙語行銷學習單元 W6-7。",
@@ -204,6 +279,7 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__atcc-judges",
+    "template": "event",
     "route": "/projects/one-more-step/atcc-judges/",
     "title": "四位評審教我的事——職能治療師在商業競賽決賽現場的筆記 · One More Step",
     "description": "23rd ATCC 全國決賽現場觀察：四位評審的提問如何映照提案的缺口，整理成「評審提問四原型」「五道生死題」「五型專屬死穴」三個可直接使用的工具。",
@@ -223,11 +299,11 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__aw32",
+    "template": "event",
       "headLinks": [
         { "rel": "preconnect", "href": "https://fonts.googleapis.com" },
         { "rel": "preconnect", "href": "https://fonts.gstatic.com", "crossorigin": true },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..700&family=Noto+Sans+TC:wght@400;500;700&display=swap" },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
+          { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
       ],
     "route": "/projects/one-more-step/aw32/",
     "title": "AppWorks 第 32 屆 Demo Day（AW#32）：19 家新創 | One More Step",
@@ -253,6 +329,15 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__boppps",
+    "template": "course",
+    "toc": [
+      {"id":"boppps","label":"模型","labelEn":"The model"},
+      {"id":"timing","label":"時間","labelEn":"Timing"},
+      {"id":"isw","label":"ISW","labelEn":"ISW"},
+      {"id":"online","label":"線上工具","labelEn":"Online tools"},
+      {"id":"example","label":"課程範例","labelEn":"Worked example"},
+      {"id":"references","label":"文獻","labelEn":"References"}
+    ],
     "route": "/projects/one-more-step/boppps/",
     "title": "BOPPPS × ISW — 教學設計手冊 · One More Step",
     "description": "BOPPPS 六大模組（暖身、目標、前測、參與式學習、後測、總結）與其 ISW 起源，44 項研究驗證的建構主義教學框架。",
@@ -273,11 +358,11 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__daniels-talk",
+    "template": "event",
       "headLinks": [
         { "rel": "preconnect", "href": "https://fonts.googleapis.com" },
         { "rel": "preconnect", "href": "https://fonts.gstatic.com", "crossorigin": true },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..700&family=Noto+Sans+TC:wght@400;500;700&display=swap" },
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
+          { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" }
       ],
     "route": "/projects/one-more-step/daniels-talk/",
     "title": "職涯四公式：才幹、人脈、領導與傳承 — One More Step",
@@ -303,6 +388,18 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__ga4-guide",
+    "template": "course",
+    "toc": [
+      {"id":"overview","label":"概覽","labelEn":"Overview"},
+      {"id":"topic-1","label":"GA4 基礎","labelEn":"Fundamentals"},
+      {"id":"topic-2","label":"漏斗分析","labelEn":"Funnels"},
+      {"id":"topic-3","label":"使用者行為","labelEn":"User Behavior"},
+      {"id":"topic-4","label":"行銷應用","labelEn":"Marketing"},
+      {"id":"topic-5","label":"爬蟲偵測","labelEn":"Bot Detection"},
+      {"id":"topic-6","label":"進階功能","labelEn":"Advanced"},
+      {"id":"resources","label":"資源清單","labelEn":"Resources"},
+      {"id":"notices","label":"跨主題注意","labelEn":"Key Notes"}
+    ],
     "route": "/projects/one-more-step/ga4-guide/",
     "title": "GA4 全攻略",
     "description": "GA4 完整教學：漏斗分析、使用者行為、行銷應用、爬蟲偵測、進階功能。中英雙語。",
@@ -327,9 +424,8 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__investment-notes",
-      "headLinks": [
-        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" }
-      ],
+    "template": "evidence",
+    "evidence": { "tabs": [], "parts": ["method"] },
     "route": "/projects/one-more-step/investment-notes/",
     "title": "台股 × 美股投資知識庫",
     "description": "台股筆記與美股估值、財報、指標全方位知識庫。融資、籌碼、法人、選擇權、可轉債等投資概念詳解。",
@@ -350,6 +446,14 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__lemon-squeezy",
+    "template": "course",
+    "toc": [
+      {"id":"ch1","label":"創作者經濟","labelEn":"Creator Economy"},
+      {"id":"ch2","label":"數位產品大全","labelEn":"Digital Products"},
+      {"id":"ch3","label":"開設商店","labelEn":"Open a Store"},
+      {"id":"ch4","label":"開始賺錢","labelEn":"Start Earning"},
+      {"id":"checklist","label":"行動清單","labelEn":"Action List"}
+    ],
     "route": "/projects/one-more-step/lemon-squeezy/",
     "title": "Lemon Squeezy 數位創業學習指南",
     "description": "從創作者經濟到開第一間網路商店：數位產品類型、平台功能全覽、結帳設定，以及互動測驗與行動清單。",
@@ -370,6 +474,18 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__quantum-photonics-investing",
+    "template": "evidence",
+    "evidence": {
+      "tabs": [
+        { "id": "concepts", "label": "概念地圖", "labelEn": "Concept map" },
+        { "id": "glossary", "label": "術語字卡", "labelEn": "Term cards" },
+        { "id": "siph", "label": "矽光子", "labelEn": "Silicon photonics" },
+        { "id": "quantum", "label": "量子電腦", "labelEn": "Quantum computing" },
+        { "id": "pqc", "label": "PQC", "labelEn": "PQC" },
+        { "id": "etf", "label": "ETF", "labelEn": "ETF" }
+      ],
+      "parts": ["conclusion", "method", "sources"]
+    },
     "route": "/projects/one-more-step/quantum-photonics-investing/",
     "title": "矽光子 × 量子電腦 × PQC — 趨勢與投資地圖 · One More Step",
     "description": "矽光子、量子電腦五大硬體路線、光子 EDA 與光互連物理層的技術地圖，以及 Nvidia 逾 65 億美元光子投資版圖與對應台股標的。",
@@ -416,17 +532,17 @@ export const staticPageMeta: StaticPageMeta[] = [
   },
   {
     "key": "projects__one-more-step__agent-talking-to-doing",
-    "route": "/projects/one-more-step/agent-talking-to-doing/",
-    "title": "讓你的 Agent 從會說到會做 · One More Step",
+    "route": "/projects/one-more-step/agent-talking-to-doing/slides/",
+    "title": "讓你的 Agent 從會說到會做｜投影片 · One More Step",
     "description": "臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。",
-    "ogTitle": "讓你的 Agent 從會說到會做",
+    "ogTitle": "讓你的 Agent 從會說到會做｜投影片",
     "ogDescription": "臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。",
     "ogType": "article",
     "ogImage": "https://mattye.dev/og-logo.png",
-    "canonical": "https://mattye.dev/projects/one-more-step/agent-talking-to-doing/",
+    "canonical": "https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/",
     "articlePublishedTime": "2026-11-30T00:00:00+08:00",
     "jsonLd": [
-      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"讓你的 Agent 從會說到會做\",\n  \"description\": \"臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。\",\n  \"url\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/\",\n  \"datePublished\": \"2026-11-30\"\n}"
+      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"讓你的 Agent 從會說到會做\",\n  \"description\": \"臺大職能治療學系 AI 系列講座的投影片：把文獻檢索與資料萃取交給 Agent 定期去做，再把過程中學到的留下來，變成知識庫。\",\n  \"url\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/one-more-step/agent-talking-to-doing/slides/\",\n  \"datePublished\": \"2026-11-30\"\n}"
     ]
   }
 ];

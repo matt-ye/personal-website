@@ -1,179 +1,66 @@
-<!-- 由 scripts/extract-course-weeks.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
-<style is:global>
-:root, :root[data-theme="light"]{
-    --paper:#F7F6F2; --card:#FFFFFF; --ink:#1A2620; --ink-2:#4A5A52; --ink-3:#7A867F;
-    --pine:#17573F; --pine-soft:#E3EDE7; --coin:#8F6A1B; --coin-soft:#F4ECDA;
-    --line:#DCE2DC; --line-soft:#E9EDE8;
-    --biz:#1F8A5F; --lev:#B4552D; --tax:#3E6E8E; --on-pine:#FFFFFF; --warn:#B4552D;
-    --ok:#1F7A4D; --shadow:0 1px 2px rgba(23,38,31,.05),0 8px 28px -12px rgba(23,38,31,.14);
-  }
-  :root[data-theme="dark"]{
-    --paper:#101713; --card:#17211B; --ink:#E7ECE7; --ink-2:#A9B6AD; --ink-3:#76837B;
-    --pine:#7FC0A4; --pine-soft:#1B2C24; --coin:#D0A544; --coin-soft:#2A2415;
-    --line:#28332B; --line-soft:#1F2922;
-    --biz:#35A878; --lev:#E08054; --tax:#6FA8CC; --on-pine:#0D1410; --warn:#E08054;
-    --ok:#4CAF7D; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -12px rgba(0,0,0,.5);
-  }
-  *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
-  body{background:var(--paper); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased}
-  .num, .fx{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums }
+<!-- 由 scripts/extract-course-weeks.mjs 從 public/ 的手刻頁轉出；#342 起改用教材版型，頁首與導覽由 CourseWeekLayout 產生。 -->
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker">給家人的投資課 · Q1 共同地基 · Week 09</p>
+  <h1 class="pt-title">財務比率體系與杜邦五因子</h1>
+  <p class="pt-lede">Q1 分析工具的最後一塊：把 ROE 拆開，看出「同樣賺 20%」背後完全不同的體質。</p>
+  <ul class="pt-tags">
+    <li class="pt-tag">⏱ 預估 3–5 小時</li>
+    <li class="pt-tag">前置：<a href="/projects/family-investing-course/week-05-income-statement/">第 5</a>–<a href="/projects/family-investing-course/week-08-quality-red-flags/">8 週</a></li>
+    <li class="pt-tag">52 週 · 第 9 週</li>
+  </ul>
+</header>
+<!--/pt:head-->
 
-  #topnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-  #progress{height:2px;background:var(--pine);width:0%;transition:width .1s linear}
-  .navrow{max-width:52rem;margin:0 auto;padding:.55rem 1.2rem;display:flex;gap:.35rem;align-items:center;overflow-x:auto}
-  .navrow .back{font-size:.8rem;color:var(--ink-3);text-decoration:none;white-space:nowrap;margin-right:.3rem}
-  .navrow .back:hover{color:var(--pine)}
-  .navrow .brand{font-weight:900;font-size:.8rem;color:var(--pine);letter-spacing:.08em;white-space:nowrap;margin-right:.4rem}
-  .navrow a.sec{font-size:.8rem;color:var(--ink-2);text-decoration:none;padding:.28rem .7rem;border-radius:99px;white-space:nowrap}
-  .navrow a.sec:hover{background:var(--pine-soft);color:var(--pine)}
-  .navrow a:focus-visible,#themeToggle:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
-  #themeToggle{margin-left:auto;flex:none;font:inherit;font-size:.85rem;line-height:1;cursor:pointer;background:none;border:1px solid var(--line);border-radius:99px;padding:.32rem .6rem;color:var(--ink-2)}
-  #themeToggle:hover{border-color:var(--pine);color:var(--pine)}
-
-  main{max-width:52rem;margin:0 auto;padding:0 1.2rem 5rem}
-  .prose{max-width:40rem}
-  section{padding-top:1rem}
-  h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;line-height:1.3;letter-spacing:.01em;text-wrap:balance}
-  h2{font-size:1.35rem;font-weight:900;margin:3.2rem 0 1rem;letter-spacing:.02em}
-  h3{font-size:1.05rem;font-weight:700;margin:2.2rem 0 .7rem}
-  p{margin:.8rem 0;color:var(--ink)}
-  strong{font-weight:700}
-  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--coin);text-transform:uppercase}
-  .blocknum{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--pine)}
-  .blocknum::before{content:"";width:1.6rem;height:1px;background:var(--pine)}
-  .lead{color:var(--ink-2)}
-  .muted{color:var(--ink-3);font-size:.85rem}
-
-  header.unit{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line)}
-  .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
-  .chip{font-size:.75rem;padding:.22rem .7rem;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);background:var(--card)}
-  .chip a{color:var(--pine);text-decoration:none}.chip a:hover{text-decoration:underline}
-  .position{margin-top:1.3rem;padding:.9rem 1.1rem;background:var(--pine-soft);border-radius:10px;font-size:.92rem;color:var(--ink-2);border-left:3px solid var(--pine)}
-  .position b{color:var(--pine)}
-  .recall{margin-top:.8rem;padding:.7rem 1.1rem;background:var(--coin-soft);border-radius:10px;font-size:.88rem;color:var(--ink-2)}
-  .recall b{color:var(--coin)}
-
-  .hero{margin:2.2rem 0 0;padding:1.6rem 1.5rem 1.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .hero .q{font-size:1.12rem;font-weight:700;line-height:1.7;text-wrap:balance}
-  .guessrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .3rem}
-  .guessrow button{font:inherit;font-size:.9rem;padding:.5rem 1rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-  .guessrow button:hover{border-color:var(--pine);color:var(--pine)}
-  .guessrow button.picked{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  #reveal{display:none;margin-top:1.2rem;border-top:1px dashed var(--line);padding-top:1.1rem}
-  #reveal.show{display:block}
-  #verdict{font-size:.95rem;color:var(--ink-2)}
-
+<!--pt:main-->
+<div class="crs">
+<style>
+  .crs .fx{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
   /* ROE 果汁機 */
-  .juicer{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .juicer h3{margin-top:0}
-  .presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}
-  .presets button{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2)}
-  .presets button:hover{border-color:var(--pine);color:var(--pine)}
-  .presets button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  .chain{display:flex;gap:.4rem;align-items:stretch;flex-wrap:wrap;margin:1rem 0 .4rem}
-  .ftile{flex:1;min-width:96px;padding:.6rem .5rem;border-radius:10px;text-align:center;border:1.5px solid var(--line);background:var(--paper)}
-  .ftile .fn{font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--ink-3)}
-  .ftile .fv{font-size:1.15rem;font-weight:800;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;margin:.1rem 0}
-  .ftile.tax .fv{color:var(--tax)} .ftile.biz .fv{color:var(--biz)} .ftile.lev .fv{color:var(--lev)}
-  .ftile .fh{font-size:.68rem;color:var(--ink-3)}
-  .xsign{align-self:center;font-weight:800;color:var(--ink-3);font-size:1.1rem}
-  .roeout{display:flex;align-items:baseline;gap:.8rem;justify-content:center;margin:.8rem 0 .2rem;flex-wrap:wrap}
-  .roeout .eq{font-size:1.2rem;font-weight:800;color:var(--ink-3)}
-  .roeout .val{font-size:clamp(2rem,6vw,2.7rem);font-weight:800;color:var(--pine);font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-  .roeout .lbl{font-size:.85rem;color:var(--ink-2);font-weight:700}
-  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem 1.4rem;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line)}
-  .sl label{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-2);font-weight:700}
-  .sl label output{color:var(--pine);font-weight:800;font-family:ui-monospace,Menlo,monospace}
-  .sl input[type=range]{width:100%;accent-color:var(--pine);margin-top:.25rem}
-  .jalert{margin-top:.9rem;padding:.7rem 1rem;border-radius:9px;font-size:.9rem;background:color-mix(in srgb,var(--lev) 12%,transparent);display:none}
-  .jalert.show{display:block}
-  .jalert b{color:var(--lev)}
-  .jnote{margin-top:.7rem;font-size:.85rem;color:var(--ink-3);text-align:center}
-  .jnote b{color:var(--coin)}
-
-  .formula{margin:1.1rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:.98rem;text-align:center}
-  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.3;font-size:.9em}
-  .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
-  .frac>span:last-child{padding:0 .25em}
-  .fdesc{font-size:.72rem;color:var(--ink-3);display:block;margin-top:.15rem}
-
-  .tablewrap{overflow-x:auto;margin:1.1rem 0}
-  table.data{border-collapse:collapse;width:100%;font-size:.9rem}
-  table.data th{font-size:.78rem;font-weight:700;letter-spacing:.05em;color:var(--ink-3);text-align:left;padding:.45rem .7rem;border-bottom:1.5px solid var(--line)}
-  table.data td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
-  table.data td.f{font-weight:700}
-  table.data tr:last-child td{border-bottom:none}
-
-  .example{margin:1.3rem 0;padding:1.1rem 1.3rem;background:var(--coin-soft);border-radius:12px}
-  .example .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--coin)}
-  .example p{margin:.5rem 0 0}
-  .myth{margin:1rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .myth .say{font-weight:700}.myth .say::before{content:"✕ ";color:var(--warn);font-weight:900}
-  .myth p{margin:.4rem 0 0;font-size:.95rem;color:var(--ink-2)}
-  .readitem{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-  .readitem:last-child{border-bottom:none}
-  .readitem .t{font-size:.72rem;font-weight:800;color:var(--coin);white-space:nowrap;letter-spacing:.06em}
-  .readitem .body b{font-weight:700}.readitem .body p{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-2)}
-  a.srclink{color:var(--pine);text-decoration:none}a.srclink:hover{text-decoration:underline}
-  .script{margin:1.1rem 0;padding:1.1rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .script .who{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--pine)}
-  .script p{margin:.45rem 0 0;font-size:.97rem}.script p.aside{font-size:.85rem;color:var(--ink-3)}
-  .qa{margin:.8rem 0 0;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem}.qa b{color:var(--coin)}
-
-  ol.tasks{padding-left:1.3rem}ol.tasks li{margin:.55rem 0}
-  .verify{background:var(--pine-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0;font-size:.95rem}.verify b{color:var(--pine)}
-  .checks{list-style:none;padding:0;margin:1rem 0}
-  .checks li{margin:.3rem 0}
-  .checks label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .8rem;border-radius:10px;cursor:pointer;font-size:.95rem}
-  .checks label:hover{background:var(--pine-soft)}
-  .checks input{margin-top:.35rem;accent-color:var(--pine);width:1.05rem;height:1.05rem;flex:none}
-  .checks input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
-  #checkdone{font-size:.85rem;color:var(--ok);font-weight:700;min-height:1.4em}
-  details.bonus{margin:1.2rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  details.bonus summary{cursor:pointer;font-weight:700}
-  details.bonus .ans{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.93rem}
-  details.bonus .ans p{margin:.5rem 0}
-  .qalabel{margin:1.3rem 0 .5rem;font-size:.92rem;font-weight:700;color:var(--ink-2)}
-  .qagroup details.bonus{margin:.5rem 0}
-  .qagroup summary b{color:var(--coin);margin-right:.25rem}
-
-  footer.unit{margin-top:4rem;padding:1.4rem 1.5rem;background:var(--pine-soft);border-radius:14px;font-size:.95rem;color:var(--ink-2)}
-  footer.unit b{color:var(--pine)}
-  footer.site{max-width:52rem;margin:0 auto;padding:0 1.2rem 3rem;font-size:.82rem;color:var(--ink-3)}
-  footer.site a{color:var(--pine);text-decoration:none}footer.site a:hover{text-decoration:underline}
+  .crs .juicer{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .juicer h3{margin-top:0}
+  .crs .presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}
+  .crs .presets button{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+  .crs .presets button:hover{border-color:var(--pine);color:var(--pine)}
+  .crs .presets button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+  .crs .chain{display:flex;gap:.4rem;align-items:stretch;flex-wrap:wrap;margin:1rem 0 .4rem}
+  .crs .ftile{flex:1;min-width:96px;padding:.6rem .5rem;border-radius:var(--radius);text-align:center;border:1px solid var(--line);background:var(--paper)}
+  .crs .ftile .fn{font-size:.8125rem;font-weight:700;color:var(--ink-3)}
+  .crs .ftile .fv{font-size:1.15rem;font-weight:700;font-family:var(--font-mono);font-variant-numeric:tabular-nums;margin:.1rem 0}
+  .crs .ftile.tax .fv{color:var(--tax)}
+  .crs .ftile.biz .fv{color:var(--biz)}
+  .crs .ftile.lev .fv{color:var(--lev)}
+  .crs .ftile .fh{font-size:.8125rem;color:var(--ink-3)}
+  .crs .xsign{align-self:center;font-weight:700;color:var(--ink-3);font-size:1.1rem}
+  .crs .roeout{display:flex;align-items:baseline;gap:.8rem;justify-content:center;margin:.8rem 0 .2rem;flex-wrap:wrap}
+  .crs .roeout .eq{font-size:1.2rem;font-weight:700;color:var(--ink-3)}
+  .crs .roeout .val{font-size:clamp(2rem,6vw,2.7rem);font-weight:700;color:var(--pine);font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+  .crs .roeout .lbl{font-size:.85rem;color:var(--ink-2);font-weight:700}
+  .crs .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem 1.4rem;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line)}
+  .crs .sl label{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--ink-2);font-weight:700}
+  .crs .sl label output{color:var(--pine);font-weight:700;font-family:var(--font-mono)}
+  .crs .sl input[type=range]{width:100%;accent-color:var(--pine);margin-top:.25rem}
+  .crs .jalert{margin-top:.9rem;padding:.7rem 1rem;border-radius:var(--radius);font-size:.9rem;background:color-mix(in srgb,var(--lev) 12%,transparent);display:none}
+  .crs .jalert.show{display:block}
+  .crs .jalert b{color:var(--lev)}
+  .crs .jnote{margin-top:.7rem;font-size:.85rem;color:var(--ink-3);text-align:center}
+  .crs .jnote b{color:var(--ink)}
+  .crs .formula{text-align:center}
+  .crs .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.3;font-size:.9em}
+  .crs .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em}
+  .crs .frac>span:last-child{padding:0 .25em}
+  .crs .fdesc{font-size:.8125rem;color:var(--ink-3);display:block;margin-top:.15rem}
 </style>
-
-<nav id="topnav" aria-label="單元導航">
-  <div id="progress"></div>
-  <div class="navrow">
-    <a class="back" href="/projects/family-investing-course/">← 課程首頁</a>
-    <span class="brand">WEEK 09</span>
-    <a class="sec" href="#lecture">① 講義</a><a class="sec" href="#reading">② 導讀</a><a class="sec" href="#practice">③ 練習</a><a class="sec" href="#family">④ 分享</a><a class="sec" href="#checklist">⑤ 檢核</a>
-    <button id="themeToggle" aria-label="切換深淺主題">◐</button>
-  </div>
-</nav>
-
-<div>
-<header class="unit">
-  <p class="eyebrow">給家人的投資課 · Q1 共同地基 · Week 09</p>
-  <h1>財務比率體系與杜邦五因子</h1>
-  <p class="lead" style="margin-top:.5rem">Q1 分析工具的最後一塊：把 ROE 拆開，看出「同樣賺 20%」背後完全不同的體質。</p>
-  <div class="meta">
-    <span class="chip">⏱ 預估 3–5 小時</span><span class="chip">前置：<a href="/projects/family-investing-course/week-05-income-statement/">第 5</a>–<a href="/projects/family-investing-course/week-08-quality-red-flags/">8 週</a></span><span class="chip">52 週 · 第 9 週</span>
-  </div>
-  <div class="position">
+<div class="pt-callout">
     <b>本週在三個角色中的定位：</b>投資人用比率跨公司比較（Q2 comps 的前身）、操盤手用它篩選與監控（Q3）、財務長用它對董事會解釋績效（Q4）。學完本週，第 13 週 capstone 的工具就齊了。
   </div>
-  <div class="recall">
+<div class="pt-callout">
     <b>開始前 10 分鐘：</b>回顧上週分享「三句護身咒」時對方卡住的點——還背得出來嗎（現金跟上、應收別超速、有錢還借錢的離遠點）。先用自己的話再講一次。
   </div>
-</header>
 
 <!-- Hero 猜謎 -->
 <div class="hero" id="hero">
-  <p class="eyebrow" style="color:var(--pine)">開始之前，先猜一題</p>
+  <p class="eyebrow">開始之前，先猜一題</p>
   <p class="q">巷口兩家店，去年都讓老闆的錢賺了 <strong>17.3%</strong>。一家是精品店：東西貴、客人少、零借款；一家是自助餐：便宜、翻桌快、跟銀行借了不少錢。你比較想當哪家的股東？</p>
   <div class="guessrow" id="guesses" role="group" aria-label="猜一個答案">
     <button data-g="a">精品店</button>
@@ -187,9 +74,9 @@
 
 <!-- ① 講義 -->
 <section id="lecture">
-  <p class="blocknum" style="margin-top:2.6rem">區塊 ① ／ 講義 · 約 2 小時</p>
+  <p class="blocknum">區塊 ① ／ 講義 · 約 2 小時</p>
 
-  <div class="prose">
+  <div>
   <h2>1. 比率的體系感：四個抽屜</h2>
   <p>散落的比率背不完，裝進四個抽屜就永遠不會亂：</p>
   </div>
@@ -204,7 +91,7 @@
       </tbody>
     </table>
   </div>
-  <div class="prose">
+  <div>
   <p>前三個抽屜你在第 5–8 週已各學了一半。<strong>使用鐵律（烙在腦裡）：比率永遠要「跟自己比（5 年趨勢）＋跟同業比（相對位置）」，單一時點的單一比率沒有資訊量。</strong></p>
 
   <h2>2. 先用飲料店驗證三因子</h2>
@@ -272,7 +159,7 @@
     <p class="jnote">看 ROE 的變化，先問一句：<b>「哪個因子動了？」</b>——來自⑤的上升，品質遠低於來自③。</p>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>4. 三條路的風險畫像</h2>
   </div>
   <div class="tablewrap">
@@ -286,7 +173,7 @@
     </table>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>5. 周轉天數：效率抽屜的顯微鏡</h2>
   <div class="formula">
     <span class="fx">應收天數 ＝ <span class="frac"><span>應收帳款</span><span>營收</span></span> × 365
@@ -304,8 +191,8 @@
 
 <!-- ② 導讀 -->
 <section id="reading">
-  <p class="blocknum" style="margin-top:3rem">區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插</p>
+  <div>
   <h2>讀什麼、抓什麼</h2>
   <div class="readitem">
     <span class="t num">10 分</span>
@@ -327,8 +214,8 @@
 
 <!-- ③ 練習 -->
 <section id="practice">
-  <p class="blocknum" style="margin-top:3rem">區塊 ③ ／ 練習 · 約 1 小時</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ③ ／ 練習 · 約 1 小時</p>
+  <div>
   <h2>台積電 vs 聯電：五因子對決</h2>
   <p>同產業、同市場、規模不同的兩家公司，是杜邦拆解最好的教材。</p>
   <ol class="tasks">
@@ -367,10 +254,10 @@
 
 <!-- ④ 分享 -->
 <section id="family">
-  <p class="blocknum" style="margin-top:3rem">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
+  <div>
   <h2>把果汁倒回去看原料</h2>
-  <p class="muted" style="margin-top:-.3rem">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
+  <p class="muted">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
   <div class="script">
     <p class="who">開場（兩家店的謎題）</p>
     <p>「巷口有兩家店，去年都讓老闆的錢賺了 17.3%。一家是精品店：東西貴、客人少；一家是自助餐：便宜、翻桌快、而且跟銀行借了不少錢。<strong>同樣 17.3%，你比較想當哪家的股東？</strong>」（可以打開上面的果汁機，按兩個預設鍵給對方看配方差多少。）</p>
@@ -394,8 +281,8 @@
 
 <!-- ⑤ 檢核 -->
 <section id="checklist">
-  <p class="blocknum" style="margin-top:3rem">區塊 ⑤ ／ 完成檢核</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ⑤ ／ 完成檢核</p>
+  <div>
   <h2>本週完成的定義</h2>
   <ul class="checks" data-key="w9-final">
     <li><label><input type="checkbox"><span>能默寫五因子公式並解釋每個因子的含義</span></label></li>
@@ -406,32 +293,16 @@
   </ul>
   <p id="checkdone" aria-live="polite"></p>
   </div>
-  <footer class="unit">
+  <div class="pt-callout crs-next">
     <b>里程碑 · 下週預告 · Week 10：台股交易制度與成本</b>——第 5–9 週的五樣工具（利潤率趨勢、體質比率、三線表、紅旗清單、杜邦拆解）已經到齊，第 13 週 capstone 會把它們組裝成「20 分鐘財報健檢」限時演出。下週先換個場景：錢進市場之前，先搞懂交易怎麼運作、過路費有多貴。
-  </footer>
+  </div>
+</section>
+<p class="pt-disclaimer">本頁為個人學習教材，非投資建議。© Matt Ye</p>
 </div>
-
-<footer class="site">
-  <a href="/projects/family-investing-course/">← 給家人的投資課</a> ·
-  <a href="/projects/family-investing-course/week-08-quality-red-flags/">上一週：三表勾稽與財報紅旗</a> ·
-  <a href="/writing/">專欄文章</a> ·
-  本頁為個人學習教材，非投資建議。© Matt Ye
-</footer>
 
 <script>
 (function(){
   "use strict";
-  document.getElementById("themeToggle").addEventListener("click", function(){
-    var html = document.documentElement;
-    var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch(e){}
-  });
-  var prog = document.getElementById("progress");
-  addEventListener("scroll", function(){
-    var h = document.documentElement;
-    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  }, {passive:true});
 
   /* ---------- Hero ---------- */
   var reveal = document.getElementById("reveal"), verdict = document.getElementById("verdict");
@@ -513,3 +384,4 @@
   });
 })();
 </script>
+<!--/pt:main-->

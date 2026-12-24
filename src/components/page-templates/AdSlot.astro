@@ -1,0 +1,30 @@
+---
+/*
+ * 廣告預留位。三種狀態：
+ *   mode="off"（預設）  不輸出任何東西——沒有空殼、不留空白
+ *   mode="preview"     虛線框標出建議位置，只給 /templates/ 審閱頁用
+ *   mode="on"          輸出一個帶標示的容器，廣告程式碼放進 slot
+ * 目前沒有接任何廣告服務；要開啟時把頁面的 ads 設成 "on" 並在 slot 放程式碼。
+ */
+import { ptLabels, type PtLang } from './labels';
+
+interface Props {
+  mode?: 'off' | 'preview' | 'on';
+  /** 位置名稱，只在 preview 顯示，讓審閱者知道這是哪一處 */
+  where?: string;
+  lang?: PtLang;
+}
+const { mode = 'off', where = '', lang = 'zh' } = Astro.props;
+const L = ptLabels(lang);
+---
+{mode === 'preview' && (
+  <div class="pt-ad pt-ad--preview" aria-hidden="true">
+    <span>{L.adPreview}{where && `${lang === 'en' ? ': ' : '：'}${where}`}</span>
+  </div>
+)}
+{mode === 'on' && (
+  <aside class="pt-ad" aria-label={L.ad}>
+    <span class="pt-ad-label">{L.ad}</span>
+    <slot />
+  </aside>
+)}

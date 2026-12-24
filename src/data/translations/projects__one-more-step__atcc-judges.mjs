@@ -117,8 +117,12 @@ export const MAP = {
   '把四位評審的提問系統化之後，我整理成三個可以直接使用的工具。':
     'Systematising what the four of them asked, I ended up with three tools you can use directly.',
   '工具一：評審提問四原型。': 'Tool one: the four judge archetypes.',
-  '大多數商業簡報比賽、投資 Demo Day、企業提案的評審，都能歸入四型或其組合。賽前研究評審背景、歸類原型，就能反推問題會從哪裡來，預先埋好答案。未來帶隊時，或許我能從這些觀察延伸進行 Mock QA，隨機扮演其中一型，用該型的問題連續往下追問三層。':
-    'Judges at most pitch competitions, demo days and corporate proposals fall into one of four types, or a mix. Research their backgrounds beforehand, sort them into types, and you can work backwards to where the questions will come from and bury the answers in advance. When I next coach a team, I might extend this into mock Q&amp;A: pick a type at random and push three levels deep with that type\'s questions.',
+  "大多數商業簡報比賽、":
+    "Judges at most pitch competitions, ",
+  "投資 Demo Day":
+    "demo days",
+  "、企業提案的評審，都能歸入四型或其組合。賽前研究評審背景、歸類原型，就能反推問題會從哪裡來，預先埋好答案。未來帶隊時，或許我能從這些觀察延伸進行 Mock QA，隨機扮演其中一型，用該型的問題連續往下追問三層。":
+    " and corporate proposals fall into one of four types, or a mix. Research their backgrounds beforehand, sort them into types, and you can work backwards to where the questions will come from and bury the answers in advance. When I next coach a team, I might extend this into mock Q&amp;A: pick a type at random and push three levels deep with that type's questions.",
   '品牌說服型': 'The brand persuader',
   '你要說服誰改變行為？定位是什麼？消費者為什麼掏錢、還重複購買？':
     'Whose behaviour are you changing? What is the positioning? Why would a consumer pay, and then pay again?',
@@ -278,6 +282,4 @@ export const MAP = {
     'I do not have an answer yet. I hope to have more to say about it.',
   '作者為職能治療師、簡報與教學表達教練，2026 年以專家顧問身分協助 ATCC 冠軍隊伍 SenseEase。':
     'The author is an occupational therapist and a coach in presentation and instructional communication. In 2026 he advised SenseEase, the winning ATCC team, as an expert consultant.',
-  'One More Step · 葉淨維 Matt Ye — 把複雜的東西搞懂，然後寫下來。':
-    'One More Step · Matt Ye — work out the complicated thing, then write it down.',
 };

@@ -1,0 +1,33 @@
+---
+// 審閱用樣板頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 資料與正式 /projects/ 同一份：src/data/projects.ts，經 lib/projectRows.ts 組裝。
+// 這頁只多了審閱說明框與廣告預留框。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import ProjectsBody from '../../components/page-templates/ProjectsBody.astro';
+import ReviewNote from '../../components/page-templates/ReviewNote.astro';
+import { getProjectRows } from '../../lib/projectRows';
+
+const { kinds, rows } = await getProjectRows('zh');
+---
+<TemplateShell
+  title="專案"
+  description="專案總覽版型的審閱頁：類型篩選、圖卡與清單兩種檢視，資料與正式 /projects/ 共用。"
+  kicker="專案總覽"
+  lede="正在做的東西。實驗性質，持續演進。"
+  breadcrumbs={[{ label: '首頁', href: '/' }, { label: '專案' }]}
+  related={[
+    { title: '寫作', href: '/writing/', note: '所有文章與專欄' },
+    { title: '關於我', href: '/about/' },
+  ]}
+  width="wide"
+  ads="preview"
+  noindex
+>
+  <ReviewNote slot="notice"
+    fit="站上所有專案的總覽：讀者要一眼掃完、依類型找到想看的那一個。預設圖卡，靠截圖一眼看出專案在做什麼；切到清單則每列資訊位置固定，方便比較。檢視與篩選都寫進網址，並記住讀者上次選的檢視。新專案要準備一張縮圖：16:10、寬 800px（800×500）、webp、約 60KB 以內，放 public/images/projects/，路徑寫在 projects.ts 的 image，用真實畫面不用示意插圖。"
+    notFit="單一系列的單元清單（用「系列入口」）；按時間排列的文章流（/writing/ 維持現在的平鋪列表）。"
+    appliesTo="/projects/（已套用）。新增專案：在 src/data/projects.ts 加一筆，填 kind（四類之一）與 image（src、中英 alt），有日期才填 updated。仍需要 owner 補：捕夢網、體態計算機、Exposome、OpenGSA、Agent Skills 的更新日期，以及行銷專欄的實際更新日（現有日期是倒推的週次）；沒填之前顯示「—」。"
+  />
+
+  <ProjectsBody kinds={kinds} items={rows} />
+</TemplateShell>

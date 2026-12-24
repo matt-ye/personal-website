@@ -40,16 +40,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  '單元導航': 'Section navigation',
-  '切換深淺主題': 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q2 投資人季 · Week 18':
     "Family Investing Course · Q2 The Investor's Quarter · Week 18",
@@ -343,9 +333,6 @@ export const MAP = {
     ' — the Q2 allocation stretch ends here; W14–18 make up one complete framework. From next week the camera pulls back to a single company and into valuation: you will learn to answer "what is this company worth".',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：入場策略': 'Previous week: entry strategy',
-  '專欄文章': 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

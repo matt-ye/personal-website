@@ -16,6 +16,11 @@ interface Props {
    * 尚未遷移的靜態頁不傳，行為一個字都不變。
    */
   localized?: { zhPath: string; enPath: string };
+  /**
+   * 只輸出片段裡 <!--pt:名稱--> … <!--/pt:名稱--> 之間的一段（套「資料與證據」版型的頁，
+   * 各段要放進 EvidenceBody 的不同 slot）。翻譯與語言處理照樣對整份片段做完才切。
+   */
+  part?: string;
 }
 
 import { localeHref } from '../lib/i18n';
@@ -23,7 +28,7 @@ import { readI18nDict, escapeHtml } from '../lib/objectLiteral.mjs';
 import { translateFragment } from '../lib/translateFragment.mjs';
 import { injectLangButton } from '../lib/langButton.mjs';
 
-const { pageKey, localized } = Astro.props;
+const { pageKey, localized, part } = Astro.props;
 const isEn = Astro.currentLocale === 'en';
 
 /* eager: true 讓內容在建置時併進來——這些是靜態頁，沒有動態載入的必要 */
@@ -157,7 +162,7 @@ if (isEn && !tablePath) {
  * 這些頁原本自帶一顆 toggleLang() 按鈕，靠 CSS 的
  *   [data-lang="zh"] .en-only { display:none }
  *   [data-lang="en"] .zh-only { display:none }
- * 決定顯示哪一半，並把選擇記在 localStorage 的 oms_lang。
+ * 決定顯示哪一半，並把選擇記在 localStorage（oms_lang 之類，各頁鍵名不同）。
  *
  * 一旦有了 /en/ 獨立網址，這套機制會產生兩個**畫面全空**的失效路徑：
  *   ① 英文頁的 .zh-only 已在建置期被剝掉，讀者按 🌐 切回中文 → 什麼都不剩
@@ -167,6 +172,9 @@ if (isEn && !tablePath) {
  * 所以兩件事一起做：停用 localStorage 對語言的記憶（主題不受影響），
  * 並把按鈕換成指向另一個語言網址的 <a>。
  *
+ * 2026-12（#342）起，語言記憶已從片段原始碼裡整個拿掉：9 頁全部有英文網址，
+ * 那些鍵只剩寫入、沒有讀取。這裡剩下的工作是換按鈕，以及機制 B 依網址設定初始語言。
+ *
  * 這與第九階段對 sponsor 頁的判斷一致：**語言由網址決定**。
  * 那次的教訓是「對的抽象層改對了，下游全部跟著對」——這裡是同一個抽象層。
  */
@@ -175,11 +183,9 @@ if (isEn && !tablePath) {
  * 這批手刻頁彼此沒有共用模板，雙語各做各的，目前有兩套：
  *
  *   A. zh-only / en-only 成對 span ＋ id="langBtn"（marketing、ga4-guide）
- *      語言記憶在 localStorage 的 oms_lang。
  *
  *   B. data-i18n 屬性 ＋ 頁內 `var I = { zh, en }` 字典 ＋ id="langToggle"
- *      （aw32、daniels-talk）。文字由 applyI18n() 依 state.lang 填，
- *      語言記憶的鍵各頁不同（aw32-lang、oms-lang）。
+ *      （aw32、daniels-talk）。文字由 applyI18n() 依 state.lang 填。
  *
  * 用「片段裡有沒有 var I 字典」分流，而不是維護一份頁面清單——
  * 判準取自內容本身，新增同類頁面不必記得來這裡登記。
@@ -231,11 +237,9 @@ if (localized) {
   if (dict) {
     /* ── 機制 B：data-i18n ＋ 頁內字典 ── */
 
-    /* ① 語言不再由 localStorage 決定。
-       各頁的鍵不同（aw32-lang／oms-lang），所以比對形狀而不是字面值。
-       不改的話，曾在中文頁按過切換的回訪者一進 /en/ 會看到中文——
-       網址說英文、畫面說中文，比空白頁更難察覺。 */
-    const LANG_STATE = /lang:\s*store\.get\("[^"]+"\)\s*\|\|\s*"zh"/;
+    /* ① 初始語言依網址設定。片段裡寫死 lang: "zh"（原本讀 localStorage，#342 已拿掉），
+       英文路由換成 "en"——不換的話 applyI18n() 會把英文頁重填成中文。 */
+    const LANG_STATE = /lang:\s*"zh"/;
     if (!LANG_STATE.test(fragment)) {
       throw new Error(`${pageKey}：找不到 state.lang 的初始化，語言記憶可能改了寫法——請確認後更新這裡`);
     }
@@ -330,47 +334,46 @@ if (localized) {
        改法：把監聽掛到一顆用完即丟的元素上。它永遠不會被點到，所以處理器
        永遠不觸發；而那一行仍然有東西可掛，不會丟 null 錯誤——
        元素直接拿掉的話，後面的主題切換與所有 render 都會跟著不執行。 */
-    const HANDLER = /(?:document\.getElementById|\$)\("langToggle"\)(\.addEventListener\("click")/;
-    if (!HANDLER.test(fragment)) {
-      throw new Error(`${pageKey}：找不到 #langToggle 的 click 監聽，語言鈕可能改了寫法——請確認後更新這裡`);
-    }
-    fragment = fragment.replace(
-      HANDLER,
-      'document.createElement("button")/* 語言改由 <a> 導航，見 StaticPageContent */$1',
-    );
+    /* 套用站台版型的頁（staticPageMeta 的 template）拿掉了自己的頂欄：沒有 #langToggle，
+       語言切換改用站台頁首的中／EN。片段裡沒有這顆按鈕時，下面的替換整段跳過。 */
+    if (/id="langToggle"/.test(fragment)) {
+      const HANDLER = /(?:document\.getElementById|\$)\("langToggle"\)(\.addEventListener\("click")/;
+      if (!HANDLER.test(fragment)) {
+        throw new Error(`${pageKey}：找不到 #langToggle 的 click 監聽，語言鈕可能改了寫法——請確認後更新這裡`);
+      }
+      fragment = fragment.replace(
+        HANDLER,
+        'document.createElement("button")/* 語言改由 <a> 導航，見 StaticPageContent */$1',
+      );
 
-    /* 按鈕換成 <a>。id 保留給 CSS 與 applyI18n() 的 langLabel 使用。 */
-    const TOGGLE = /<button\b([^>]*\bid="langToggle"[^>]*)>([\s\S]*?)<\/button>/;
-    const m = fragment.match(TOGGLE);
-    if (!m) {
-      throw new Error(`${pageKey}：找不到 id="langToggle" 的按鈕，語言鈕可能改了寫法——請確認後更新這裡`);
+      /* 按鈕換成 <a>。id 保留給 CSS 與 applyI18n() 的 langLabel 使用。 */
+      const TOGGLE = /<button\b([^>]*\bid="langToggle"[^>]*)>([\s\S]*?)<\/button>/;
+      const m = fragment.match(TOGGLE);
+      if (!m) {
+        throw new Error(`${pageKey}：找不到 id="langToggle" 的按鈕，語言鈕可能改了寫法——請確認後更新這裡`);
+      }
+      if (/<button[\s>]/i.test(m[2])) {
+        throw new Error(`${pageKey}：#langToggle 內含巢狀 <button>，替換會提早閉合`);
+      }
+      /* 內層的圖示與標籤原樣保留，只把標籤文字換成「切過去之後」的語言 */
+      const inner = m[2].replace(
+        /(<span[^>]*\bid="langLabel"[^>]*>)[\s\S]*?(<\/span>)/,
+        `$1${isEn ? '中文' : 'EN'}$2`,
+      );
+      fragment = fragment.replace(
+        TOGGLE,
+        `<a${m[1].replace(/\stype="button"/, '')} href="${target}" hreflang="${hreflang}">${inner}</a>`,
+      );
     }
-    if (/<button[\s>]/i.test(m[2])) {
-      throw new Error(`${pageKey}：#langToggle 內含巢狀 <button>，替換會提早閉合`);
-    }
-    /* 內層的圖示與標籤原樣保留，只把標籤文字換成「切過去之後」的語言 */
-    const inner = m[2].replace(
-      /(<span[^>]*\bid="langLabel"[^>]*>)[\s\S]*?(<\/span>)/,
-      `$1${isEn ? '中文' : 'EN'}$2`,
-    );
-    fragment = fragment.replace(
-      TOGGLE,
-      `<a${m[1].replace(/\stype="button"/, '')} href="${target}" hreflang="${hreflang}">${inner}</a>`,
-    );
   } else if (/id="langBtn"/.test(fragment)) {
     /* ── 機制 A：zh-only ＋ id="langBtn" ── */
 
-    /* 語言記憶的鍵名各頁不同（marketing 是 oms_lang、ga4-guide 是 ga4_lang），
-       所以比對形狀而不是字面值——原本寫死 'oms_lang'，ga4-guide 一遷進來
-       就被自己的守衛擋在建置期。機制 B 的 state.lang 也是同樣的處理。
-
-       鍵名必須含 lang：主題記憶（oms_theme／ga4_theme）不能被一起關掉。 */
-    const LANG_MEMORY = /localStorage\.getItem\('([A-Za-z0-9_-]*lang[A-Za-z0-9_-]*)'\)/;
-    if (!LANG_MEMORY.test(fragment)) {
-      throw new Error(`${pageKey}：找不到語言記憶的 localStorage 讀取，寫法可能改了——請確認後更新這裡`);
+    /* 語言記憶原本在這裡被換成 null；#342 已從片段原始碼拿掉，這裡只換按鈕。
+       若有人把 localStorage 的語言記憶加回來，就讓建置失敗——
+       它會讓回訪者在 /en/ 看到空白頁（見上方 ②）。 */
+    if (/localStorage\.getItem\('[A-Za-z0-9_-]*lang[A-Za-z0-9_-]*'\)/.test(fragment)) {
+      throw new Error(`${pageKey}：片段又讀取 localStorage 的語言記憶——語言由網址決定，請拿掉`);
     }
-    /* 換成 null，讓 `if (lang)` 永遠不成立。主題的 *_theme 不動。 */
-    fragment = fragment.replace(LANG_MEMORY, 'null /* 語言由網址決定，見 StaticPageContent */');
 
     const BTN = /<button[^>]*id="langBtn"[^>]*>[^<]*<\/button>/;
     if (!BTN.test(fragment)) {
@@ -380,7 +383,9 @@ if (localized) {
       BTN,
       `<a class="icon-btn" id="langBtn" href="${target}" hreflang="${hreflang}">${isEn ? '🌐 中' : '🌐 EN'}</a>`,
     );
-  } else if (!tablePath) {
+  } else if (!tablePath && !/class="[^"]*\ben-only\b/.test(fragment)) {
+    /* 機制 A 的頁套上站台版型（#342）後沒有自己的頂欄，也就沒有 #langBtn，
+       語言切換改用站台頁首的中／EN；只要片段裡還有成對的 en-only 就成立。 */
     /* 三種機制都不成立。這裡不能安靜通過——localized 有值代表這頁**應該**
        有兩個語言網址，卻找不到任何切換方式，讀者會卡在單一語言裡。 */
     throw new Error(
@@ -397,6 +402,13 @@ if (localized) {
   if (tablePath) {
     fragment = injectLangButton(fragment, { href: target, hreflang, isEn });
   }
+}
+
+if (part) {
+  const m = fragment.match(new RegExp(`<!--pt:${part}-->([\\s\\S]*?)<!--/pt:${part}-->`));
+  /* 找不到就讓建置失敗：少一段不會有人發現，例如頁籤整個空掉 */
+  if (!m) throw new Error(`${pageKey}：片段裡找不到 <!--pt:${part}--> 區段`);
+  fragment = m[1];
 }
 ---
 

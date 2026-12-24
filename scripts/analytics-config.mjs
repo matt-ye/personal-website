@@ -8,6 +8,7 @@ export const GA4_EVENTS = [
   'click_github',
   'click_project',
   'click_contact',
+  'click_linktree',
   'read_complete',
 ];
 

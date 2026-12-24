@@ -1,0 +1,28 @@
+---
+import player from '../../../../apps/my-midnight-spot/src/index.html?raw';
+import { projectShareImage, projects } from '../../../data/projects';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+
+const en = Astro.currentLocale === 'en';
+const project = projects.find(p => p.slug === 'my-midnight-spot')!;
+const image = projectShareImage(project.slug, en);
+const url = new URL(project.url, Astro.site).href;
+const english = new URL('/en' + project.url, Astro.site).href;
+const title = en ? project.titleEn : project.title;
+const description = en ? project.descriptionEn : project.description;
+const html = player.replace('lang="zh-Hant"', en ? 'lang="en"' : 'lang="zh-Hant"')
+  .replace(/<title>.*?<\/title>/, `<title>${title} · Matt Ye</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${en ? english : url}">
+  <link rel="alternate" hreflang="zh-TW" href="${url}">
+  <link rel="alternate" hreflang="en" href="${english}">
+  <link rel="alternate" hreflang="x-default" href="${url}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${new URL(image.src, Astro.site).href}">
+  <meta property="og:image:alt" content="${image.alt}">`);
+---
+<Fragment set:html={html} />

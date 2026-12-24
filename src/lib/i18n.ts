@@ -20,7 +20,13 @@ export const MIGRATED_PATHS = [
   '/',
   '/about/',
   '/sponsor/',
+  '/privacy/',
+  /* 預約會談（上線前 noindex、不進 sitemap） */
+  '/booking/',
+  /* 服務與報價（noindex、不進導覽列與 sitemap） */
+  '/services/',
   '/projects/',
+  '/projects/my-midnight-spot/',
   '/writing/winter-visit/',
   '/coaching/',
   '/speeches/',
@@ -38,12 +44,15 @@ export const MIGRATED_PATHS = [
   '/projects/marketing/tech-publishing/',
   '/projects/marketing/short-video/',
   '/writing/symbolic-reminder/',
+  /* 紀念頁：英文版由整頁對照表翻出（機制 C）。改走 TemplateShell 後 hreflang 由 BaseLayout 依這份清單輸出 */
+  '/writing/In-Memory-of-Miguel-Li/',
   /* content collection 的 Markdown 文章。中文在 src/content/blog/<slug>.md、
      英文在 src/content/blog/en/<slug>.md，路由是 [...lang]/writing/[slug].astro。
 
      這批和上面的手刻頁不同，網址是從檔案推導出來的——所以 [slug].astro 的
      getStaticPaths 有一道守衛：中文檔沒有英文對應檔就讓 build 失敗，
      避免這份清單宣稱有英文版、hreflang 卻指到 404。 */
+  '/writing/my-midnight-spot/',
   '/writing/hello-world/',
   '/writing/hardcore-presentation-00-roadmap/',
   '/writing/management-3r-01-manifesto/',
@@ -58,9 +67,46 @@ export const MIGRATED_PATHS = [
   '/writing/family-investing-08-capital-allocation-intro/',
   '/projects/one-more-step/aw32/',
   '/projects/one-more-step/daniels-talk/',
+  /* atcc-judges 原本由 StaticPageLayout 依 meta 輸出 hreflang；改走 TemplateShell 後由這裡判斷 */
+  '/projects/one-more-step/atcc-judges/',
+  /* 同上（#342 套用資料與證據版型） */
+  '/projects/one-more-step/quantum-photonics-investing/',
+  '/projects/one-more-step/investment-notes/',
   '/projects/one-more-step/ga4-guide/',
   '/projects/one-more-step/futures-thinking-yc/',
+  /* 課後回顧有英文版；投影片子頁 slides/ 只有中文，不登記 */
+  '/projects/one-more-step/agent-talking-to-doing/',
   '/projects/one-more-step/ip-governance-ai/',
+  /* 同上（#342 套用教材版型） */
+  '/projects/one-more-step/boppps/',
+  '/projects/one-more-step/lemon-squeezy/',
+  '/projects/family-investing-course/week-01-tvm/',
+  '/projects/family-investing-course/week-02-inflation/',
+  '/projects/family-investing-course/week-03-interest-rates/',
+  '/projects/family-investing-course/week-04-accounting/',
+  '/projects/family-investing-course/week-05-income-statement/',
+  '/projects/family-investing-course/week-06-balance-sheet/',
+  '/projects/family-investing-course/week-07-cash-flow/',
+  '/projects/family-investing-course/week-08-quality-red-flags/',
+  '/projects/family-investing-course/week-09-dupont-ratios/',
+  '/projects/family-investing-course/week-10-market-structure/',
+  '/projects/family-investing-course/week-11-macro-indicators/',
+  '/projects/family-investing-course/week-12-cycles-rotation/',
+  '/projects/family-investing-course/week-13-q1-capstone/',
+  '/projects/family-investing-course/week-14-asset-allocation/',
+  '/projects/family-investing-course/week-15-mpt/',
+  '/projects/family-investing-course/week-16-index-investing/',
+  '/projects/family-investing-course/week-17-entry-strategy/',
+  '/projects/family-investing-course/week-18-position-rebalancing/',
+  '/projects/family-investing-course/week-19-relative-valuation/',
+  '/projects/family-investing-course/week-20-dcf/',
+  '/projects/family-investing-course/week-21-margin-of-safety/',
+  '/projects/family-investing-course/week-22-moat-five-forces/',
+  '/projects/family-investing-course/week-23-behavioral-finance/',
+  '/projects/family-investing-course/week-24-buffett-letters/',
+  '/projects/family-investing-course/week-25-marks-cycles/',
+  '/projects/family-investing-course/week-26-q2-capstone-thesis/',
+  '/projects/family-investing-course/week-27-returns-portfolio/',
 ] as const;
 
 /**
