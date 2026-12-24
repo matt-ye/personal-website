@@ -1,3 +1,5 @@
+import { makeMix } from './mix25.js'
+import { studio, record } from './studio25.js'
 import { levels, pilot } from './inertia24.js'
 import * as T from 'three'
 import { missionUI } from './mission-ui22.js'
@@ -115,19 +117,66 @@ export async function mission({
     place,
     label,
     intro: course?.intro[en ? 1 : 0],
-    start: () => begin(false),
-    replay: () => begin(true),
+    start: () => begin(),
+    replay: () => playFilm(false),
     exit,
   })
-  function begin(playback) {
-    if (document.hidden) return
-    if (!playback) {
-      run = newRun()
-      frames = []
+  const editor = studio({ en, place, onPlay: playFilm })
+  let session
+  function finishFilm(complete = false) {
+    if (!session) return
+    cancelAnimationFrame(raf)
+    const { capture, mix } = session
+    session = null
+    const result = capture?.stop()
+    mix?.stop()
+    editor.close()
+    stop('done')
+    const end = frames.at(-1)
+    draw(end, 0)
+    info(end)
+    if (result && complete) {
+      const take = frames
+      result.then((file) => {
+        if (frames === take && phase === 'done') editor.done(file)
+      })
     }
-    phase = playback ? 'replay' : 'countdown'
+  }
+  async function playFilm(exporting) {
+    if (document.hidden || phase !== 'done' || session) return
+    const plan = editor.plan()
+    const job = { plan, exporting, prev: null }
+    session = job
+    phase = 'replay'
     elapsed = 0
-    music.currentTime = playback ? 2 : 0
+    info(sample(0))
+    editor.progress(0, plan.duration, exporting, finishFilmCancel)
+    try {
+      job.mix = makeMix(mobile, fireworksAt.cues)
+      await job.mix.ready
+      if (session !== job) return
+      if (exporting) job.capture = record(canvas, job.mix.stream, mobile, place)
+      last = performance.now()
+      job.mix.start(plan.duration)
+      tick(last)
+    } catch (e) {
+      if (session !== job) return
+      finishFilm()
+      if (exporting) editor.done(null)
+      else editor.error()
+    }
+  }
+  function finishFilmCancel() {
+    finishFilm()
+  }
+  function begin() {
+    if (document.hidden || session) return
+    editor.reset()
+    run = newRun()
+    frames = []
+    phase = 'countdown'
+    elapsed = 0
+    music.currentTime = 0
     music.play().catch(() => {})
     last = performance.now()
     cancelAnimationFrame(raf)
@@ -219,6 +268,20 @@ export async function mission({
     }
     last = now
     elapsed += dt
+    if (phase === 'replay') {
+      const { plan, mix, capture, prev, exporting } = session
+      const cut = plan.at(elapsed)
+      const p = sample(cut.t)
+      draw(p, dt)
+      const offset = course?.startTime ?? 21.6
+      mix.step(offset + (prev?.t ?? cut.t), offset + cut.t, dt, camera.position, prev?.i !== cut.i)
+      session.prev = cut
+      capture?.frame(elapsed)
+      editor.progress(Math.min(elapsed, plan.duration), plan.duration, exporting, finishFilmCancel)
+      if (elapsed >= plan.duration) finishFilm(true)
+      else raf = requestAnimationFrame(tick)
+      return
+    }
     if (phase === 'countdown' && elapsed >= 2) {
       phase = 'live'
       frames.push(pose())
@@ -234,8 +297,7 @@ export async function mission({
       if (run.failed) stop('failed')
       else if (run.t >= 8 - 1e-7) stop('done')
     }
-    const p = phase === 'replay' ? sample(Math.min(8, elapsed)) : (frames.at(-1) ?? pose())
-    if (phase === 'replay' && elapsed >= 8) stop('done')
+    const p = frames.at(-1) ?? pose()
     draw(p, dt)
     info(p)
     if (['live', 'countdown', 'replay'].includes(phase)) raf = requestAnimationFrame(tick)
@@ -246,13 +308,13 @@ export async function mission({
       Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio)),
     )
     renderer.setSize(w, Math.round((w * 16) / 9), false)
-    draw(phase === 'replay' ? sample(elapsed) : (frames.at(-1) ?? pose()), 0)
+    draw(phase === 'replay' ? sample(session.plan.at(elapsed).t) : (frames.at(-1) ?? pose()), 0)
   }
   addEventListener('resize', resize)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       cancelAnimationFrame(raf)
-      if (phase === 'replay') stop('done')
+      if (phase === 'replay') finishFilm()
       else if (phase === 'countdown' || phase === 'live') {
         frames = []
         run = newRun()

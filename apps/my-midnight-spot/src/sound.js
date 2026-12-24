@@ -91,7 +91,7 @@ export function acoustics(event, position) {
   }
 }
 
-export function mixer(ctx, mobile) {
+export function mixer(ctx, mobile, destination = ctx.destination) {
   const bank = {}
   for (const kind in lengths) {
     const pcm = sample(kind)
@@ -106,7 +106,7 @@ export function mixer(ctx, mobile) {
   limiter.knee.value = 8
   limiter.attack.value = 0.002
   limiter.release.value = 0.18
-  volume.connect(limiter).connect(ctx.destination)
+  volume.connect(limiter).connect(destination)
   const playing = new Set()
   function stop(now = ctx.currentTime) {
     for (const v of playing) {

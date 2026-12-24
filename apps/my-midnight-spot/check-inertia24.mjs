@@ -65,7 +65,8 @@ function pulse(mode, boost = false, reduced = false) {
 }
 
 const assist = pulse('assist')
-assert.equal(assist.held.z, assist.released.z)
+assert(assist.released.z < assist.held.z)
+assert(assist.held.z - assist.released.z < 0.26)
 assert.deepEqual(pulse('assist', true), assist)
 for (const mode of ['sport', 'expert']) {
   const plain = pulse(mode)
@@ -83,3 +84,38 @@ for (const mode of ['sport', 'expert']) {
   }
 }
 console.log('Inertia, boost, near miss and reduced motion passed')
+
+// Probe actual motion commands without introducing obstacles or guide rails.
+for (const mode of Object.keys(levels)) {
+  const run = {
+    x: 0, y: 1, z: 0, t: 0,
+    step(dt, h, v, tilt) {
+      this.t += dt
+      this.command = [h, v, tilt]
+    },
+  }
+  const controls = pilot(run, 'taipei', levels[mode], clear)
+  const move = (n, boost = false) => {
+    controls.step(1 / 60, { horizontal: n, vertical: 0, tilt: n, boost })
+    return run.command[0]
+  }
+  const first = move(1)
+  const second = move(1)
+  assert(first > 0 && first < 0.05 && second - first > first, mode + ' soft start')
+  for (let i = 0; i < 60; i++) move(1)
+  const enteringBoost = move(1, true)
+  assert(Math.abs(enteringBoost - 1) < 0.01, mode + ' boost onset')
+  for (let i = 0; i < 60; i++) move(1, true)
+  assert(Math.abs(run.command[0] - levels[mode].gain) < 0.01)
+  assert(move(-1) > 0.9, mode + ' no snap when reversing')
+  let previous = run.command[0]
+  for (let i = 0; i < 60; i++) {
+    const next = move(-1)
+    assert(next <= previous && next >= -1, mode + ' no overshoot')
+    previous = next
+  }
+  assert(previous < -0.99)
+  assert(move(0) < -0.9, mode + ' soft stop')
+  for (let i = 0; i < 60; i++) move(0)
+  assert(Math.abs(run.command[0]) < 0.005)
+}

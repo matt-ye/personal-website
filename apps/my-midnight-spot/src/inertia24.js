@@ -2,11 +2,29 @@ import { Vector3, MathUtils } from 'three'
 import { hazards } from './course22.js'
 
 export const levels = {
-  assist: { lag: 0, gain: 1, bank: 0, gate: 1, track: 1.55, turn: 0.5 },
-  sport: { lag: 0.14, gain: 1.18, bank: 0.21, gate: 0.94, track: 1.7, turn: 0.62 },
+  assist: { lag: 0.105, gain: 1, bank: 0, gate: 1, track: 1.55, turn: 0.5 },
+  sport: { lag: 0.175, gain: 1.18, bank: 0.21, gate: 0.94, track: 1.7, turn: 0.62 },
   expert: { lag: 0.25, gain: 1.28, bank: 0.32, gate: 0.8, track: 1.95, turn: 0.82 },
 }
 const damp = (from, to, dt, tau) => (tau ? to + (from - to) * Math.exp(-dt / tau) : to)
+
+// Exact critically damped response to a held input. The velocity command and
+// its rate stay continuous on press, release and reversal. lag is the mean
+// delay (two equal time constants); no allocations in the simulation loop.
+function axis(lag) {
+  const omega = 2 / lag
+  let value = 0,
+    rate = 0
+  return (target, dt) => {
+    const offset = value - target
+    const drift = rate + omega * offset
+    const decay = Math.exp(-omega * dt)
+    rate = (rate - omega * drift * dt) * decay
+    value = target + (offset + drift * dt) * decay
+    return value
+  }
+}
+
 export function pilot(run, place, level, contact, reduced = false) {
   const position = new Vector3()
   let h = 0,
@@ -18,7 +36,11 @@ export function pilot(run, place, level, contact, reduced = false) {
     gimbal = 0,
     pitch = run.pitch ?? 0.035,
     nextProbe = 0
-  const assisted = !level.lag
+  const assisted = level.gain === 1
+  const sway = axis(level.lag),
+    lift = axis(level.lag)
+  const cameraTilt = axis(level.lag * 0.55),
+    throttle = axis(0.12)
   function pose() {
     return {
       t: run.t,
@@ -35,17 +57,17 @@ export function pilot(run, place, level, contact, reduced = false) {
     }
   }
   function step(dt, input) {
-    if (run.failed || run.t >= 8) return
+    if (dt <= 0 || run.failed || run.t >= 8) return
     const { horizontal, vertical, tilt } = input
     const thrust = !assisted && input.boost && Math.hypot(horizontal, vertical) > 0.25
-    boost = damp(boost, thrust ? 1 : 0, dt, 0.09)
+    boost = throttle(thrust ? 1 : 0, dt)
     const scale =
       (1 + boost * (level.gain - 1)) /
       (assisted ? 1 : Math.max(1, Math.hypot(horizontal, vertical)))
     const previous = h
-    h = damp(h, horizontal * scale, dt, level.lag)
-    v = damp(v, vertical * scale, dt, level.lag)
-    gimbal = damp(gimbal, tilt, dt, level.lag * 0.55)
+    h = sway(horizontal * scale, dt)
+    v = lift(vertical * scale, dt)
+    gimbal = cameraTilt(tilt, dt)
     const x = run.x,
       y = run.y,
       z = run.z,
