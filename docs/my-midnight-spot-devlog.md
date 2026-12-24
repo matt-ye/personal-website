@@ -495,6 +495,27 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 28 支 Node 檢查通過，含[剪輯組合測試](../apps/my-midnight-spot/check-studio25.mjs)。Chrome 桌機測了澎湖全程、淡水自選兩段、取消重錄和下載備援。公開預覽以 390 × 844 視窗跑台北半速精華，輸出 H.264 約 9.96 秒、AAC 約 9.92 秒，實際約 22 fps。分享以模擬接收端驗證檔案，實體手機效能與各社群 App 相容性未確認。
 
+## V26｜從三個城市到九個取景點
+
+[觀景預覽](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=love&cinema) · [六景實拍](midnight-gallery/v26-tour.jpg) · [各地煙火紀錄](midnight-taiwan.md)
+
+遊戲停在 V25。沿用台灣候選清單第 3 至 8 站，先試六種地標與煙火的構圖。九宮格可隨時切換地點，切換時保留循環、隨機與自動運鏡設定。原本三關入口仍在台北、淡水及澎湖。
+
+| 地點 | 構圖與終章 | 造型參考 |
+|---|---|---|
+| [大稻埕](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=dadaocheng) | 貨櫃市集、渡輪和河面金色垂柳 | [台北旅遊網](https://www.travel.taipei/en/event-calendar/details/66808) |
+| [日月潭](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=sunmoon) | 水社遊艇與層疊山影，一大一小兩束花火 | [日月潭風管處](https://www.sunmoonlake.gov.tw/zh-TW/Attractions/Attractions?a=20&id=148) |
+| [夢時代](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=dream) | 弧形商場上方的摩天輪，五束煙火沿弧線展開 | [高雄旅遊網](https://khh.travel/zh-tw/attractions/detail/192/) |
+| [真愛碼頭](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=love) | 高流蜂巢立面、輕軌與港面，煙火順著天際線往下走 | [高雄旅遊網](https://khh.travel/en/attractions/detail/1180/) |
+| [義大世界](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=eda) | 山坡上的歐式商場，環形煙火呼應大輪 | [義大遊樂世界](https://www.edathemepark.com.tw/Intro/Info/31) |
+| [故宮南院](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=npm) | 兩道曲面、至美橋與湖面，雙環在館頂會合 | [故宮南院](https://south.npm.gov.tw/AboutUs/Info.htm) |
+
+[場景程式](../apps/my-midnight-spot/src/tour26.js)按需載入港口、湖畔或商場模組。每處有八個鏡位，四個水岸場景才開啟低解析倒影。前八段沿用淡水編排骨架，依景點調整發射位置和配色，最後一段各自編排。以原創幾何建模，未匯入實測街廓、高程或照片貼圖，建築、車站、山形、方位與距離皆為示意，煙火也沒有逐秒復刻歷史演出。
+
+飛行小地圖取自靜態模型，動態船隻、輪體和車廂未逐幀納入碰撞。故宮南院曲面未找到可預選的平坦屋頂。其餘五景可選擇平面。沒有加入新任務。
+
+[六景測試](../apps/my-midnight-spot/check-tour26.mjs)涵蓋手機和桌機兩種細節層級。29 支 Node 檢查通過。Chrome 以 390 × 844 視窗測試六景掠景試飛和 1080 × 1920 拍照，桌機檢查六張預設構圖。實機手機效能未確認。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -540,6 +561,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V23 | [3e06e83](https://github.com/matt-ye/personal-website/tree/3e06e83abff91f457a42844981e9560cf0e6cf4e/apps/my-midnight-spot) | [三站拍攝](midnight-gallery/v23-stages.png) | 3e06e83 | 三關與個人最佳 |
 | V24 | [4955b65](https://github.com/matt-ye/personal-website/tree/4955b65c5e32673c295ae8deef228272c70623c7/apps/my-midnight-spot) | [飛行儀表](midnight-gallery/v24-flight.png) | 4955b65 | 慣性與難度 |
 | V25 | [7082a85](https://github.com/matt-ye/personal-website/tree/7082a857ac269e5db9bc17fbce192f67420718b5/apps/my-midnight-spot) | [MV 剪輯](midnight-gallery/v25-studio.png) | 7082a85 | 影音匯出與分享 |
+| V26 | 323576a | [六景](midnight-gallery/v26-tour.jpg) | 323576a | 新增六處觀景 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
