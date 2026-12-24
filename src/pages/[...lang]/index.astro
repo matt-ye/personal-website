@@ -101,6 +101,9 @@ const strengths = getCoreStrengths();
           <a href={`${localeHref('/booking/', Astro.currentLocale)}?service=collab`} class="hero-cta">
             <T zh="合作洽詢 →" en="Get in Touch →" />
           </a>
+          <a href={localeHref('/services/', Astro.currentLocale)} class="hero-cta hero-cta-ghost">
+            <T zh="服務與報價" en="Services & pricing" />
+          </a>
           <button type="button" class="hero-cta hero-cta-sponsor" data-sponsor-open data-source="mattye_hero">
             ☕ <T zh="贊助我" en="Sponsor" />
           </button>

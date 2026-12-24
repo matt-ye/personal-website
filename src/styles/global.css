@@ -2666,6 +2666,14 @@ footer .container {
 }
 .hero-cta:hover { opacity: 0.88; transform: translateY(-1px); text-decoration: none; color: #fff; }
 
+/* 次要 hero CTA：外框版，不和主要按鈕搶視覺 */
+.hero-cta-ghost {
+  background: transparent;
+  color: var(--color-accent);
+  box-shadow: inset 0 0 0 1.5px var(--color-accent);
+}
+.hero-cta-ghost:hover { color: var(--color-accent); }
+
 /* 贊助版 hero CTA — 金黃漸層（與 telaaurealab.com 贊助按鈕同色系的跨站識別） */
 .hero-cta-sponsor {
   background: linear-gradient(135deg, #fbbf24, #d97706);
