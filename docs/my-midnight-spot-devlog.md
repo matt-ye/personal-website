@@ -441,6 +441,24 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 驗收時，桌面鍵盤在公開預覽完成 90 分並回看。390 × 844 的 Chrome 用指標操作左搖桿，先撞煙火，再重試完成 92 分並退出觀景。兩種地景細節各以 15、30、60 FPS 模擬相同路徑，分數都是 91，刻意壓低鏡頭則是 61。手機實機效能未確認。重跑可用 `node check-mission22.mjs`。
 
+## V23 · 三座城市，三種八秒鏡頭
+
+這次把「一鏡穿城」接回三座城市。從觀景頁進入當地任務，起飛前和結算時都能換關。按「觀景」回到當地。各關最高分只留在這個瀏覽器，切換後不保留上一次的拍攝軌跡。
+
+![澎湖穿橋、淡水跟拍渡輪、台北從空橋轉向 101](midnight-gallery/v23-stages.png)
+
+| 關卡 | 怎麼拍 | 評分 |
+| --- | --- | --- |
+| 澎湖穿橋 | 起步向右，通過第二道門再往左。閃過兩處紅色煙火，出橋後抬頭。 | 穿門 60、主花構圖 40 |
+| 淡水追船 | 以金色框追蹤渡輪，短推向右跟上，船偏左就放手。八秒分三段，每段至少穩定跟拍 1.55 秒。 | 跟拍 70、船與煙火同框 30 |
+| 台北穿空橋 | 橋內先穩住。提示出現時向左推約一秒，飛控輔助轉出欄杆，再微調仰角拍塔冠。 | 穩定 30、轉出 30、塔冠 40 |
+
+[淡水](../apps/my-midnight-spot/src/chase23.js)使用渡輪本身的動畫時鐘，從船艙在取景框中的偏移算跟拍分數。[台北](../apps/my-midnight-spot/src/skywalk23.js)沿空橋內部飛行，用既有碰撞網格驗證路徑。回看多記一個水平旋轉角，沿較短方向插值。台北和澎湖的仰角限制在垂直之前，避免鏡頭翻轉。
+
+共用等速前進與輔助運鏡。手機左搖桿控制機身，右側滑桿調俯仰。電腦用方向鍵或 WASD，Q、E 調雲台。只載入本關的城市圖資，單一畫布重新渲染八秒軌跡，沿用示範曲。尚無影片匯出。這是虛構關卡，沒有提供實際航線。
+
+26 支 Node 檢查通過。Chrome 的 390 × 844 指標搖桿及 1280 × 860 鍵盤都通過三關、回看並返回觀景。手機實機幀率未確認。可在本機 4178 預覽站用 Playwright CLI 執行 missions-smoke.cjs。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -483,6 +501,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V20 | [6e07e6a](https://github.com/matt-ye/personal-website/tree/6e07e6a84a2ad09a00338923d5d978c8e7957b7a/apps/my-midnight-spot) | [馬公三景](midnight-gallery/v20-penghu.png) | 6e07e6a | 三站切換與海上花火 |
 | V21 | [bf777a0](https://github.com/matt-ye/personal-website/tree/bf777a02ed502bbaebe49e36df51ca0833e57408/apps/my-midnight-spot) | [同鏡位](midnight-gallery/v21-penghu.png) · [街景](midnight-gallery/v21-bay.png) · [燈光秀](midnight-gallery/v21-sky.png) | bf777a0 | 澎湖海空共演 |
 | V22 | [e14150b](https://github.com/matt-ye/personal-website/tree/e14150bf7110c206bd57370a0f85e60370c3e241/apps/my-midnight-spot) | [澎湖拍攝任務](midnight-gallery/v22-mission.png) | e14150b | 一鏡穿城 |
+| V23 | [3e06e83](https://github.com/matt-ye/personal-website/tree/3e06e83abff91f457a42844981e9560cf0e6cf4e/apps/my-midnight-spot) | [三站拍攝](midnight-gallery/v23-stages.png) | 3e06e83 | 三關與個人最佳 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
