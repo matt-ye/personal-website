@@ -516,6 +516,34 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 [六景測試](../apps/my-midnight-spot/check-tour26.mjs)涵蓋手機和桌機兩種細節層級。29 支 Node 檢查通過。Chrome 以 390 × 844 視窗測試六景掠景試飛和 1080 × 1920 拍照，桌機檢查六張預設構圖。實機手機效能未確認。
 
+## V27｜沿著愛河灣，從真愛碼頭看高流
+
+[觀景預覽](https://2dc256a9.personal-website-1m7.pages.dev/?scene=love) · [V26 同鏡位](https://2dc256a9.personal-website-1m7.pages.dev/?scene=love&v26) · [輕軌過灣](https://2dc256a9.personal-website-1m7.pages.dev/?scene=love&view=north&play=1&loop=1)
+
+V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 00:35](https://www.youtube.com/watch?v=2q8GlZji6HM&t=35s)、[夜景](https://khh.travel/en/attractions/detail/1180/)與[日間空拍](https://newtalk.tw/news/view/2020-11-08/491229)，從海面看，高低塔和海音館有截然不同的輪廓。軌道沿館後轉彎，從同一機位不一定看得到車。這次保留八組舊鏡位，另設四組看輕軌、鯨魚堤岸、珊瑚礁群和海風廣場。頁首可切換版本，比較時請用兩版都有的預設鏡位。手動拖曳的姿態不會跨頁保留。
+
+![左 V26，右 V27。全景，兩版均為第 29.05 秒](midnight-gallery/v27-love.png)
+
+### 港灣與建築
+
+[轉檔程式](../apps/my-midnight-spot/tools/kaohsiung27.py)將 [OpenStreetMap](https://www.openstreetmap.org/copyright) 經 Overpass 取得的海岸與愛河水域拼成兩岸。資料時間 2026-12-24 16:30:21 UTC。[衍生資料](../apps/my-midnight-spot/src/kaohsiung27.json)依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。421 個一般建築輪廓中，49 個有高度或樓層標記，樓層按每層 3.2 公尺折算，另 372 個依區位推估。還有 7 處地標、1,017 段含步道的道路、2 條軌道與 4 站。路寬、路燈、植栽、橋高、列車班距和船行軌跡為示意。
+
+[高流主體](../apps/my-midnight-spot/src/kmc27.js)把六角結構、折面條紋、海音館拱頂與入口分開建模。參考[建築施工紀錄](https://www.twarchitect.org.tw/special/高雄流行音樂中心的施工難題/)、[高雄旅遊網](https://khh.travel/zh-tw/attractions/detail/1175/)及[文化局導覽圖](https://khcc.kcg.gov.tw/PhotoData/7YdbsU89tTNEo2U.pdf#page=7)處理中庭、珊瑚礁群與六座鯨魚館。外觀與樓高依照片推估。空拍影片有部分跳轉失敗，沒有做全片量測。
+
+![輕軌過灣、珊瑚礁群和鯨魚堤岸](midnight-gallery/v27-shore.jpg)
+
+### 把三公里的施放面放進直式畫面
+
+[2021 國慶官方紀錄](https://takao.kcg.gov.tw/article/667)的七艘平台船分布在五個布彈點，演出三十分鐘、面寬約三公里。V27 保留七船五組的關係，把位置縮到愛河灣內，確認七個點都落在圖資的水面上。這是 32 秒九段的原創濃縮編排，無法代表歷史船位或實際秒表。
+
+- [2021 試放 01:09](https://www.youtube.com/watch?v=F3TdWVP8fEU&t=69s) 的金柳與白星、01:17 的中央高花和對稱側花，成為第四和第五段。
+- [2021 台視直播 58:43](https://www.youtube.com/watch?v=GwldtPXYdLk&t=3523s) 可看見高流旁的殘星與煙。
+- [2024 亞灣跨年 01:47](https://www.youtube.com/watch?v=wDHplPNMxSM&t=107s) 的低扇、彩芯及高低呼應用於第八段。夢時代煙火只參考節奏，沒有搬用施放地點。
+
+### 效能與驗收
+
+兩列輕軌各五節，以實例繪製沿路徑取樣。手機減少遠處窗格、欄杆、路燈與粒子，港面沿用低解析反射。全景第 29.05 秒主畫面統計為桌機 93,187 個三角形、手機尺寸 59,103 個，均為 20 次繪製，另有水面反射成本。30 支 Node 檢查通過，包含[鏡位、軌道、平台船與飛行測試](../apps/my-midnight-spot/check-harbor27.mjs)。公開預覽以 Chrome 390 × 844 視窗測過跨版空拍鏡位、播放、自由飛行與 1080 × 1920 拍照。實體手機幀率未確認。遊戲維持 V25。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -562,6 +590,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V24 | [4955b65](https://github.com/matt-ye/personal-website/tree/4955b65c5e32673c295ae8deef228272c70623c7/apps/my-midnight-spot) | [飛行儀表](midnight-gallery/v24-flight.png) | 4955b65 | 慣性與難度 |
 | V25 | [7082a85](https://github.com/matt-ye/personal-website/tree/7082a857ac269e5db9bc17fbce192f67420718b5/apps/my-midnight-spot) | [MV 剪輯](midnight-gallery/v25-studio.png) | 7082a85 | 影音匯出與分享 |
 | V26 | 323576a | [六景](midnight-gallery/v26-tour.jpg) | 323576a | 新增六處觀景 |
+| V27 | 63f7933 | [真愛碼頭對照](midnight-gallery/v27-love.png) | 63f7933 | 高流與愛河灣 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
