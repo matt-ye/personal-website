@@ -544,6 +544,41 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 
 兩列輕軌各五節，以實例繪製沿路徑取樣。手機減少遠處窗格、欄杆、路燈與粒子，港面沿用低解析反射。全景第 29.05 秒主畫面統計為桌機 93,187 個三角形、手機尺寸 59,103 個，均為 20 次繪製，另有水面反射成本。30 支 Node 檢查通過，包含[鏡位、軌道、平台船與飛行測試](../apps/my-midnight-spot/check-harbor27.mjs)。公開預覽以 Chrome 390 × 844 視窗測過跨版空拍鏡位、播放、自由飛行與 1080 × 1920 拍照。實體手機幀率未確認。遊戲維持 V25。
 
+## V28｜從高流飛往 85 大樓與港埠旅運中心
+
+[港灣天際線](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=harborView) · [亞灣煙火](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=skyline) · [雙塔近景](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=gate85) · [旅運中心](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=terminal) · [夢時代](https://8f531e9d.personal-website-1m7.pages.dev/?scene=dream)
+
+原本的高流全景背向兩座新地標。保留既有鏡位，兩版另共用「港灣天際線」和「亞灣煙火」兩個預設角度。頁首對照鈕可切換版本。選用 V28 才有的特寫時，對照鈕回到港灣天際線。自由飛行姿態不會跨頁保留。
+
+![第 29.05 秒。左起 V27、V28 港灣天際線，V27、V28 亞灣煙火](midnight-gallery/v28-compare.png)
+
+### 從空拍核對輪廓
+
+[85 大樓空拍 00:17](https://www.youtube.com/watch?v=KiHyfWU1Kao&t=17s)看得到中空基座和上方塔身的比例。[高雄港空拍 02:05](https://www.youtube.com/watch?v=2q8GlZji6HM&t=125s)可同時辨認愛河灣、旅運中心和 85 大樓。取樣畫面用於比對輪廓，未拿去當模型貼圖。
+
+- [85 大樓](../apps/my-midnight-spot/src/tower85.js)取 [OSM 建築輪廓](https://www.openstreetmap.org/way/34170948)中心與方向，依[林同棪的工程介紹](https://www.tylin.com.tw/ProjectPage?ID=09BD4BEAE05D72883B7DBCF111949901)採屋頂 348 公尺、含天線約 378 公尺。保留 35 樓以上連接的雙塔、中空處底板、塔冠和航空燈。窗格、亮燈比例及各段退縮依照片推估。
+- [旅運中心](../apps/my-midnight-spot/src/terminal28.js)取 [OSM 輪廓](https://www.openstreetmap.org/way/668444820)的旋轉外框，取代 V27 簡單量體。參照[建築師作品照片](https://www.reiser-umemoto.com/reiser-umemoto-selected-projects/kaohsiung-port-terminal)和[高雄市府介紹](https://takao.kcg.gov.tw/article/971)調整三座登船廊、弧形塔樓與銀色肋條。採[台灣大樓資料中心](https://skyscrapers.tw/building/?id=1107)的屋頂高度 79.15 公尺，未將其當成最高樓層高度。燈光與局部尺寸為示意。
+
+![左起 85 大樓、雙塔開口、旅運中心、登船廊](midnight-gallery/v28-detail.jpg)
+
+### 補圖資與飛行範圍
+
+圖資來自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，經 Overpass API 取得，衍生資料採 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。資料及可重建的轉檔工具如下。
+
+| 範圍 | 資料與工具 | 使用方式 |
+|---|---|---|
+| 高雄港外圈 | [圖資](../apps/my-midnight-spot/src/skyline28.json) · [工具](../apps/my-midnight-spot/tools/skyline28.py) | 延伸至原點兩側各約 1.8 公里，新增 297 個一般建築輪廓，62 個有高度或樓層資料。另有 203 段道路與 18 座公園。 |
+| 更遠的天際線 | [圖資](../apps/my-midnight-spot/src/distant28.json) · [工具](../apps/my-midnight-spot/tools/distant28.py) | 41 棟有高度或樓層標記的遠樓，採建物外框中心和簡化平面。圖資範圍外的遠岸為示意。 |
+| 夢時代 | [圖資](../apps/my-midnight-spot/src/dream28.json) · [工具](../apps/my-midnight-spot/tools/dream28.py) | 以高雄之眼為原點，增補 167 個建築輪廓、353 段道路、7 處公園，5 棟有高度或樓層。保留手工商場及前庭。 |
+
+樓層換算每層 3.2 公尺，其餘缺值為固定種子的估算。這輪沿用其他七處觀景內容與 V25 遊戲。愛河灣自由飛行半徑從約 720 公尺擴大到 1.7 公里，同步擴充碰撞範圍和小地圖。「雙塔近景」起點在約 124 公尺高度，選自由飛行後，按 W 或往上推左搖桿就能穿越開口。模擬場景不提供現實飛行指引。
+
+### 效能與測試
+
+[區域模型](../apps/my-midnight-spot/src/region28.js)共用窗光材質和多層解析度貼圖，手機超過約 660 公尺隱藏兩地標的細部鋼構，保留主樓與窗光。港灣天際線預設鏡位第 29.05 秒，Chrome 主畫面統計為桌機 124,198 個三角形、390 × 844 視窗 80,910 個，另有倒影成本。較 V27 同鏡位增加，實體手機幀率未確認。
+
+31 支 Node 檢查通過。[V28 測試](../apps/my-midnight-spot/check-skyline28.mjs)涵蓋共用鏡位、兩種細節、巡航、雙塔開口和側牆碰撞。瀏覽器測試涵蓋版本切換、搖桿穿越、登船廊試飛及直式拍照。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -591,6 +626,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V25 | [7082a85](https://github.com/matt-ye/personal-website/tree/7082a857ac269e5db9bc17fbce192f67420718b5/apps/my-midnight-spot) | [MV 剪輯](midnight-gallery/v25-studio.png) | 7082a85 | 影音匯出與分享 |
 | V26 | 323576a | [六景](midnight-gallery/v26-tour.jpg) | 323576a | 新增六處觀景 |
 | V27 | 63f7933 | [真愛碼頭對照](midnight-gallery/v27-love.png) | 63f7933 | 高流與愛河灣 |
+| V28 | 71b5690 | [同鏡位比較](midnight-gallery/v28-compare.png) | 71b5690 | 高雄港天際線與夢時代圖資 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
