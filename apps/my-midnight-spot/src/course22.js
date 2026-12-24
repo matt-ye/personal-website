@@ -23,7 +23,7 @@ export function hits(a, b, h, from, to) {
   )
   return Math.hypot(a.x + u * x - h.x, a.y + u * y - h.y, a.z + u * z - h.z) <= h.r + 0.13
 }
-export function createRun(contact) {
+export function createRun(contact, level) {
   const a = new Vector3(),
     b = new Vector3()
   const run = {
@@ -50,10 +50,11 @@ export function createRun(contact) {
       if (!run.failed && g && a.x > g.x && b.x <= g.x) {
         const u = (a.x - g.x) / (a.x - b.x)
         const d = Math.hypot(a.y + u * (b.y - a.y) - g.y, a.z + u * (b.z - a.z) - g.z)
-        if (d > g.r - 0.13) run.failed = 'gate'
+        const radius = g.r * (level?.gate ?? 1)
+        if (d > radius - 0.13) run.failed = 'gate'
         else {
           run.passed++
-          run.line += 20 - (8 * d) / g.r
+          run.line += 20 - (8 * d) / radius
         }
       }
       if (!run.failed) {

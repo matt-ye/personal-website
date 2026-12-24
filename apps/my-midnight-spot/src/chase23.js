@@ -15,7 +15,7 @@ const length = 8 / 3
 const verticalFov = Math.tan(MathUtils.degToRad(38))
 const clamp = MathUtils.clamp
 
-export function createRun(contact) {
+export function createRun(contact, level) {
   const from = new Vector3(),
     to = new Vector3()
   let drift = 0,
@@ -92,7 +92,7 @@ export function createRun(contact) {
             finale += ((delta * 30) / length) * clamp(1 - miss * 1.5, 0, 1)
         }
         if (next >= boundary - 1e-9) {
-          if (tracked < 1.55) run.failed = 'lost'
+          if (tracked < (level?.track ?? 1.55)) run.failed = 'lost'
           else run.passed++
           tracked = 0
         }

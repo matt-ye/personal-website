@@ -8,7 +8,7 @@ export const intro = [
   'Fly straight. On the turn cue, hold left or A for a second to clear the railing. Drag up or down to frame the crown of Taipei 101.',
 ]
 const { smoothstep, clamp } = MathUtils
-export function createRun(contact) {
+export function createRun(contact, level) {
   const from = new Vector3()
   const next = new Vector3()
   const endX = 40.2
@@ -50,7 +50,7 @@ export function createRun(contact) {
         1.75 + height + 0.13 * smoothstep(t, 2.6, 4.1) + rise * 7,
         centerZ(x) + offset + exiting * 1.45 + rise * 1.45,
       )
-      if (t >= 4.25 && turn < 0.5) run.failed = 'turn'
+      if (t >= 4.25 && turn < (level?.turn ?? 0.5)) run.failed = 'turn'
       else if (contact.move(from, next.clone(), 0.14).distanceToSquared(next) > 1e-8)
         run.failed = 'bridge'
       if (!run.failed) {
@@ -72,7 +72,8 @@ export function createRun(contact) {
     },
     hint(en) {
       if (run.t < 2.55) return en ? 'Fly straight · prepare to turn left' : '穩住直飛 · 準備左轉'
-      if (run.t < 4.25 && turn < 0.5) return en ? '← Hold left now' : '← 現在按住左鍵或左推'
+      if (run.t < 4.25 && turn < (level?.turn ?? 0.5))
+        return en ? '← Hold left now' : '← 現在按住左鍵或左推'
       if (run.t < 5.25) return en ? 'Release · clear the railing' : '鬆手 · 越過欄杆'
       return en ? 'Tilt up a touch · frame 101' : '稍微上滑或按 E · 對準塔冠'
     },

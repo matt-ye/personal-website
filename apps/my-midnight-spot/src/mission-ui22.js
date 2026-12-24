@@ -20,6 +20,22 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
 #missionHUD .stages a{display:grid;align-content:center;gap:4px;min-height:49px;min-width:0;color:#b5c5da;background:#0c1d32;border-bottom:2px solid #40526a;text-decoration:none;padding:5px 7px;font-size:.86em;font-weight:600}
 #missionHUD .stages small{font:11px monospace;color:#b5c5da;line-height:1}
 #missionHUD .stages a[aria-current],#missionHUD .stages a:hover{color:#a4f4eb;border-color:currentColor;background:#15373e}
+#missionHUD .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 .45em}
+#missionHUD .levels a{display:flex;align-items:center;justify-content:center;min-height:42px;text-decoration:none;font-weight:600;font-size:.9em;color:#bfcce0;border:1px solid #394c68;background:#0a192d}
+#missionHUD .levels a[aria-current],#missionHUD .levels a:hover{color:#ffe0a0;background:#322b20;border-color:#e3ba64}
+#missionHUD .levelHelp{font-size:.84em;color:#d1dded;line-height:1.38;margin:0 0 1em}
+#missionHUD .telemetry{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:max-content;pointer-events:none;background:#071425bd;padding:6px 9px;line-height:1.1;text-align:center;font:600 .82em ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#missionHUD .telemetry strong{font-size:1.48em}
+#missionHUD .telemetry em{font-style:normal;color:#ffda86}
+#missionHUD .telemetry i{margin:4px auto 0;display:block;width:34px;border-top:2px solid #a4f4eb}
+#missionHUD .telemetry.hot{color:#ffda86}
+#missionHUD .telemetry.hot i{border-color:currentColor}
+#missionHUD .graze{position:absolute;top:20%;left:0;width:100%;text-align:center;pointer-events:none;font-weight:bold;font-size:.9em;color:#ffe1a6;text-shadow:0 1px 3px #000,0 1px 8px #000}
+#missionHUD .graze:before,#missionHUD .graze:after{position:absolute;top:0;width:1.2%;height:52cqw;background:linear-gradient(transparent,#ffbb60,transparent);content:''}
+#missionHUD .graze:before{left:0}
+#missionHUD .graze:after{right:0}
+#missionHUD .sheet .stages{margin-bottom:.45em}
+#missionHUD .sheet{max-height:89%;overflow-y:auto;touch-action:pan-y}
 #missionHUD .target{position:absolute;width:41px;height:27px;transform:translate(-50%,-50%);border:2px solid #ffda86;clip-path:polygon(0 0,31% 0,31% 33%,69% 33%,69% 0,100% 0,100% 100%,69% 100%,69% 67%,31% 67%,31% 100%,0 100%);pointer-events:none}
 #missionHUD .sheet{position:absolute;bottom:0;width:100%;padding:17% 6% 5%;background:linear-gradient(transparent,#061022ed 28%,#061022 86%)}
 #missionHUD .eyebrow{color:#8df3e8;font:600 .83em/1.4 ui-monospace,monospace;letter-spacing:.1em}
@@ -56,10 +72,16 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
  #missionHUD .courseTip{top:19%}
  #missionHUD .topline{left:3%;right:3%}
  #missionHUD .meters{max-width:180px}
+ #missionHUD .levels a{font-size:10px;min-height:35px}
+ #missionHUD .levelHelp{margin-bottom:.5em}
+ #missionHUD .graze{top:30%}
+ #missionHUD .telemetry{left:18%;bottom:48%}
+ #missionHUD .sheet{touch-action:pan-y}
+ #missionHUD .sheet .actions{position:sticky;bottom:0;background:#061022}
 }
 `
 
-export function missionUI({ en, place, label, intro, start, replay, exit }) {
+export function missionUI({ en, place, label, intro, start, replay, exit, difficulty = 'assist' }) {
   const tr = (zh, english) => (en ? english : zh)
   const css = document.createElement('style')
   css.textContent = styles
@@ -77,12 +99,17 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
     </div>
     <div class="target" hidden></div><div class="courseTip"></div>
     <div class="count"></div>
+    <div class="telemetry" hidden><em hidden>${tr('加速', 'BOOST')} </em><strong>0</strong> m/s<i></i></div>
+    <div class="graze" hidden>${tr('擦身而過', 'CLOSE PASS')}</div>
     <div class="pads">
       <div id="missionStick"><b></b><span>${tr('左右・升降', 'Steer / lift')}</span></div>
       <div id="missionTilt"><b></b><span>${tr('雲台', 'Tilt')}</span></div>
     </div>
     <div class="sheet">
-      <nav class="stages"></nav><div class="eyebrow"></div>
+      <nav class="stages"></nav>
+      <nav class="levels" aria-label="${tr('飛行難度', 'Difficulty')}"></nav>
+      <p class="levelHelp"></p>
+      <div class="eyebrow"></div>
       <h2 aria-live="polite"></h2>
       <p class="note"></p>
       <div class="actions">
@@ -96,14 +123,36 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
   const target = $('.target')
   const stages = $('.stages')
   stages.setAttribute('aria-label', tr('選擇關卡', 'Choose mission'))
-  const bestKey = (id) => 'midnight.v23.' + id
+  const bestKey = (id) =>
+    difficulty === 'assist' ? 'midnight.v23.' + id : 'midnight.v24.' + id + '.' + difficulty
+  const missionHref = (id, mode) =>
+    '?scene=' + id + '&mission=1&difficulty=' + mode + (en ? '&en' : '')
+  for (const [mode, name] of [
+    ['assist', tr('輔助', 'Assist')],
+    ['sport', tr('運動', 'Sport')],
+    ['expert', tr('挑戰', 'Expert')],
+  ]) {
+    const link = document.createElement('a')
+    link.href = missionHref(place, mode)
+    link.dataset.difficulty = mode
+    link.textContent = name
+    if (mode === difficulty) link.setAttribute('aria-current', 'page')
+    $('.levels').append(link)
+  }
+  const assisted = difficulty === 'assist'
+  $('.levelHelp').textContent = assisted
+    ? tr('輔助飛行，放開就回穩。', 'Assisted flight. Release to steady the drone.')
+    : (difficulty === 'expert'
+        ? tr('慣性強，判定更嚴。', 'More drift, tighter targets. ')
+        : tr('有慣性，記得提早收手。', 'Allow for drift. ')) +
+      tr('搖桿推到底或按住 Shift 加速。', 'Full stick or Shift to boost.')
   for (const [i, [id, name]] of [
     ['penghu', tr('澎湖', 'Penghu')],
     ['tamsui', tr('淡水', 'Tamsui')],
     ['taipei', tr('台北', 'Taipei')],
   ].entries()) {
     const link = document.createElement('a')
-    link.href = '?scene=' + id + '&mission=1' + (en ? '&en' : '')
+    link.href = missionHref(id, difficulty)
     link.dataset.stage = id
     if (id === place) link.setAttribute('aria-current', 'page')
     const badge = document.createElement('small')
@@ -192,6 +241,8 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
     'ArrowDown',
     'KeyQ',
     'KeyE',
+    'ShiftLeft',
+    'ShiftRight',
   ]
   listen(window, 'keydown', (e) => {
     if (!active() || !commands.includes(e.code) || e.altKey || e.ctrlKey || e.metaKey) return
@@ -206,6 +257,9 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
     horizontal: clamp(dx + held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft')),
     vertical: clamp(dy + held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown')),
     tilt,
+    boost:
+      !assisted &&
+      (keys.has('ShiftLeft') || keys.has('ShiftRight') || dx * dx + dy * dy >= 0.96 ** 2),
   })
   $('#missionStart').onclick = () => start()
   $('#missionReplay').onclick = () => replay()
@@ -215,6 +269,11 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
     tip = $('.courseTip'),
     counter = $('.count')
   const gates = [...hud.querySelectorAll('.gates i')]
+  const telemetry = $('.telemetry')
+  const meter = $('.telemetry strong')
+  const indicator = $('.telemetry i')
+  const boostLamp = $('.telemetry em')
+  const graze = $('.graze')
   function update({
     phase: next,
     t = 0,
@@ -223,6 +282,10 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
     reason = '',
     count = 3,
     hint = '',
+    speed = 0,
+    roll = 0,
+    near = 0,
+    boost = false,
   }) {
     if (phase !== next) {
       phase = next
@@ -236,6 +299,8 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
       $('.pads').hidden = !active()
       $('.meters').hidden = phase === 'replay' || ready
       counter.hidden = phase !== 'countdown'
+      telemetry.hidden = phase !== 'live'
+      graze.hidden = phase !== 'live'
       $('#missionStart').textContent = ready
         ? tr('開始試飛', 'Start flight')
         : tr('再拍一次', 'Retry')
@@ -264,6 +329,14 @@ export function missionUI({ en, place, label, intro, start, replay, exit }) {
             'Auto-forward. Steer right, then left after gate two. Use the stick or arrows to clear three cyan gates and dodge red flares. Drag to tilt.',
           ))
         : reason || (done ? tr('回看你的八秒穿橋鏡頭。', 'Watch your eight-second flight.') : hint)
+    }
+    if (phase === 'live') {
+      const reading = String(Math.round(speed))
+      if (meter.textContent !== reading) meter.textContent = reading
+      indicator.style.transform = 'rotate(' + roll + 'rad)'
+      boostLamp.hidden = !boost
+      telemetry.classList.toggle('hot', boost)
+      graze.style.opacity = String(Math.min(1, near * 1.6))
     }
     progress.style.transform = 'scaleX(' + clamp(t / 8) + ')'
     const stamp = t.toFixed(1) + ' / 8.0 s'

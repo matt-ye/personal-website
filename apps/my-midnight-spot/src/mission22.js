@@ -1,9 +1,10 @@
+import { levels, pilot } from './inertia24.js'
 import * as T from 'three'
 import { missionUI } from './mission-ui22.js'
 import { createContact } from './contact15.js'
 import { createRun, gates, hazards } from './course22.js'
 
-function guidance(scene) {
+function guidance(scene, level) {
   const marks = new T.Group()
   scene.add(marks)
   const ring = new T.RingGeometry(0.94, 1, 48)
@@ -18,7 +19,7 @@ function guidance(scene) {
     marks.add(mesh)
     return mesh
   }
-  const route = gates.map((p) => hoop(p, 0x42ffdc))
+  const route = gates.map((p) => hoop({ ...p, r: p.r * level.gate }, 0x42ffdc))
   const sparks = new T.BufferGeometry(),
     lines = []
   for (let i = 0; i < 38; i++) {
@@ -77,8 +78,17 @@ export async function mission({
         ? await import('./chase23.js')
         : null
   const contact = createContact(scene, data, grid)
-  const newRun = () => (course ? course.createRun(contact, data, grid) : createRun(contact))
-  const guides = course ? null : guidance(scene)
+  const requested = new URLSearchParams(location.search).get('difficulty')
+  const difficulty = Object.hasOwn(levels, requested) ? requested : 'assist'
+  const level = levels[difficulty]
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let controls
+  function newRun() {
+    const next = (course?.createRun ?? createRun)(contact, level)
+    controls = pilot(next, place, level, contact, reduced)
+    return next
+  }
+  const guides = course ? null : guidance(scene, level)
   const point = new T.Vector3()
   const label = {
     penghu: tr('澎湖穿橋', 'Penghu · Bridge run'),
@@ -100,6 +110,7 @@ export async function mission({
     elapsed = 0,
     raf = 0
   const ui = missionUI({
+    difficulty,
     en,
     place,
     label,
@@ -126,10 +137,7 @@ export async function mission({
     phase = next
     music.pause()
   }
-  const smooth = T.MathUtils.smoothstep
-  function pose() {
-    return { t: run.t, x: run.x, y: run.y, z: run.z, yaw: run.yaw ?? 0, pitch: run.pitch ?? 0.035 }
-  }
+  const pose = () => controls.pose()
   // Interpolate the recorded camera, never resimulate player input on replay.
   function sample(t) {
     let i = 1
@@ -138,7 +146,8 @@ export async function mission({
       b = frames[i],
       u = T.MathUtils.clamp((t - a.t) / (b.t - a.t || 1), 0, 1)
     const p = { t }
-    for (const key of ['x', 'y', 'z', 'pitch']) p[key] = T.MathUtils.lerp(a[key], b[key], u)
+    for (const key of ['x', 'y', 'z', 'pitch', 'roll', 'near', 'speed', 'fov'])
+      p[key] = T.MathUtils.lerp(a[key], b[key], u)
     const angle = b.yaw - a.yaw
     p.yaw = a.yaw + u * Math.atan2(Math.sin(angle), Math.cos(angle))
     return p
@@ -150,6 +159,11 @@ export async function mission({
       p.y + Math.sin(p.pitch),
       p.z - Math.sin(p.yaw) * Math.cos(p.pitch),
     )
+    camera.rotateZ(p.roll)
+    if (camera.fov !== p.fov) {
+      camera.fov = p.fov
+      camera.updateProjectionMatrix()
+    }
     const time = (course?.startTime ?? 21.6) + p.t
     update(time, fireworksAt(time, dt), 32, time, true, time, true)
     guides?.(p.t, run.passed, phase === 'replay' || phase === 'done')
@@ -184,6 +198,10 @@ export async function mission({
     )
     if (risk) hint = tr('避開紅色煙火 ', 'Dodge flare ') + (risk.z >= (gate?.z ?? p.z) ? '→' : '←')
     ui.update({
+      speed: p.speed,
+      near: p.near,
+      roll: p.roll,
+      boost: p.boost,
       phase,
       t: p.t,
       passed: run.passed,
@@ -206,16 +224,12 @@ export async function mission({
       frames.push(pose())
     }
     if (phase === 'live') {
-      const { horizontal, vertical, tilt } = ui.input()
+      const input = ui.input()
       const target = Math.min(8, elapsed - 2)
       while (run.t < target - 1e-7 && !run.failed) {
         const step = Math.min(1 / 60, target - run.t)
-        const pitch = Math.min(
-          Math.PI / 2 - 0.01,
-          0.035 + smooth(run.t + step, 5.65, 7.15) * 1.25 + tilt * 0.49,
-        )
-        run.step(step, horizontal, vertical, course ? tilt : pitch)
-        frames.push(course ? pose() : { t: run.t, x: run.x, y: run.y, z: run.z, pitch, yaw: 0 })
+        controls.step(step, input)
+        frames.push(pose())
       }
       if (run.failed) stop('failed')
       else if (run.t >= 8 - 1e-7) stop('done')
