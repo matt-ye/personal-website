@@ -5,7 +5,7 @@ import { localeHref } from '../../lib/i18n';
 
 /* 服務與報價。同時產出 /services/ 與 /en/services/。
    unlisted：noindex、不進導覽列、不進 sitemap（astro.config.mjs 的 filter）與 llms.txt。
-   入口：首頁 hero、預約頁開頭、培訓頁底。
+   入口：預約頁開頭（首頁「合作洽詢」會到那裡）、培訓頁底。首頁不直接放按鈕。
 
    ⚠ 文案只寫交付項目與固定金額：不寫成果承諾、名額、成效數字，開發類不寫時數。
    ⚠ `service` 是預約頁 /booking/?service=<id> 的服務 id，要是 booking.astro 裡有的。 */
