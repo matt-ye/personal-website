@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../components/T.astro';
+import { localeHref } from '../../lib/i18n';
+
+/* 服務與報價。同時產出 /services/ 與 /en/services/。
+   unlisted：noindex、不進導覽列、不進 sitemap（astro.config.mjs 的 filter）與 llms.txt。
+   入口：預約頁開頭（首頁「合作洽詢」會到那裡）、培訓頁底。首頁不直接放按鈕。
+
+   ⚠ 文案只寫交付項目與固定金額：不寫成果承諾、名額、成效數字，開發類不寫時數。
+   ⚠ `service` 是預約頁 /booking/?service=<id> 的服務 id，要是 booking.astro 裡有的。 */
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+
+const isEn = Astro.currentLocale === 'en';
+const booking = (service: string) => `${localeHref('/booking/', Astro.currentLocale)}?service=${service}`;
+
+const groups = [
+  {
+    id: 'consulting', service: 'collab',
+    zh: '諮詢', en: 'Consulting',
+    leadZh: '先談清楚你的狀況，再決定要不要往下做。',
+    leadEn: 'We get clear on your situation first, then decide whether to go further.',
+    ctaZh: '預約需求盤點 →', ctaEn: 'Book a needs review →',
+    items: [
+      {
+        zh: '需求盤點（15 分鐘）', en: 'Needs review (15 minutes)',
+        priceZh: '免費', priceEn: 'Free',
+        descZh: '了解你的狀況與需要，判斷適合哪一種服務。',
+        descEn: 'I learn about your situation and what you need, and we work out which service fits.',
+      },
+      {
+        zh: '單次諮詢', en: 'Single consultation',
+        priceZh: 'NT$4,000／小時', priceEn: 'NT$4,000 per hour',
+        descZh: '按實際時間計費，先付款後進行。',
+        descEn: 'Billed for the time used. Payment comes before the session.',
+      },
+      {
+        zh: '月陪跑：標準', en: 'Monthly advisory: Standard',
+        priceZh: 'NT$10,000／月', priceEn: 'NT$10,000 per month',
+        descZh: '以月為單位持續討論與追蹤。最短一個月，先付款後開始。',
+        descEn: 'Ongoing discussion and follow-up, month by month. One month minimum, paid before we start.',
+      },
+      {
+        zh: '月陪跑：深度', en: 'Monthly advisory: In-depth',
+        priceZh: 'NT$20,000／月', priceEn: 'NT$20,000 per month',
+        descZh: '每月可用的時間比標準方案多，其餘相同。',
+        descEn: 'More time each month than Standard. Otherwise the same.',
+      },
+    ],
+  },
+  {
+    id: 'courses', service: 'talk',
+    zh: '課程', en: 'Talks & workshops',
+    leadZh: '到你的單位授課。人數超過 30 人、外縣市場次或需要客製教材時，另行報價。',
+    leadEn: 'Delivered at your organisation. Groups over 30, sessions outside Taipei and custom materials are quoted separately.',
+    ctaZh: '討論課程需求 →', ctaEn: 'Discuss a session →',
+    items: [
+      {
+        zh: '專題講座（1 到 2 小時）', en: 'Talk (1 to 2 hours)',
+        priceZh: 'NT$30,000', priceEn: 'NT$30,000',
+        descZh: '單一主題的演講，含事前的需求訪談。',
+        descEn: 'A talk on one topic, with a briefing call beforehand.',
+      },
+      {
+        zh: '半日工作坊（30 人內）', en: 'Half-day workshop (up to 30 people)',
+        priceZh: 'NT$45,000', priceEn: 'NT$45,000',
+        descZh: '講解加上現場實作。',
+        descEn: 'Teaching combined with hands-on practice.',
+      },
+      {
+        zh: '全日工作坊（30 人內）', en: 'Full-day workshop (up to 30 people)',
+        priceZh: 'NT$60,000', priceEn: 'NT$60,000',
+        descZh: '一整天的講解與實作。',
+        descEn: 'A full day of teaching and practice.',
+      },
+      {
+        zh: '企業導入陪跑', en: 'Team adoption programme',
+        priceZh: '依範圍報價', priceEn: 'Quoted by scope',
+        descZh: '課程之後持續陪團隊把做法用起來。',
+        descEn: 'Continued work with your team after the training, so the methods get used.',
+      },
+    ],
+  },
+  {
+    id: 'projects', service: 'collab',
+    zh: '專案開發', en: 'Project development',
+    leadZh: '範圍、交付項目與修改次數都會寫進報價單，超出範圍的部分另行報價。',
+    leadEn: 'Scope, deliverables and the number of revision rounds are written into the quote. Work beyond that scope is quoted separately.',
+    ctaZh: '討論專案需求 →', ctaEn: 'Discuss a project →',
+    items: [
+      {
+        zh: '小型製作', en: 'Small build',
+        priceZh: 'NT$30,000 起', priceEn: 'From NT$30,000',
+        descZh: '單一工具、自動化流程或單頁網站。',
+        descEn: 'A single tool, an automated workflow or a one-page site.',
+      },
+      {
+        zh: '數位商品銷售站', en: 'Digital product store',
+        priceZh: 'NT$80,000 起', priceEn: 'From NT$80,000',
+        descZh: '會員登入、金流、受保護的下載與銷售頁。',
+        descEn: 'Member sign-in, payments, protected downloads and a sales page.',
+      },
+      {
+        zh: '品牌形象網站', en: 'Brand website',
+        priceZh: 'NT$120,000 起', priceEn: 'From NT$120,000',
+        descZh: '含內容撰寫與搜尋優化。',
+        descEn: 'Includes content writing and search optimisation.',
+      },
+      {
+        zh: '個人知識庫導入', en: 'Personal knowledge base setup',
+        priceZh: 'NT$40,000', priceEn: 'NT$40,000',
+        descZh: '筆記庫、文獻庫與 AI 代理的串接。含需求訪談、安裝設定、兩次教學、操作手冊與 30 天文字支援，可依需求只選部分項目。',
+        descEn: 'Notes, reference library and AI agents working together. Covers a needs interview, installation and setup, two training sessions, a manual and 30 days of written support. You can choose only some of these.',
+      },
+    ],
+  },
+];
+
+const steps = [
+  { zh: '需求盤點', en: 'Needs review', descZh: '15 分鐘，免費。', descEn: '15 minutes, free.' },
+  { zh: '書面報價', en: 'Written quote', descZh: '列出交付項目與固定金額。', descEn: 'Lists the deliverables and a fixed amount.' },
+  { zh: '確認後開始', en: 'Start once agreed', descZh: '你同意報價內容後才動工。', descEn: 'Work begins after you agree to the quote.' },
+];
+---
+<BaseLayout
+  title={isEn ? 'Services & pricing' : '服務與報價'}
+  description={isEn
+    ? 'Consulting, talks and workshops, and project development by Matt Ye, with prices in New Taiwan dollars.'
+    : '葉淨維 Matt Ye 提供的諮詢、課程與專案開發服務，以及各項目的新台幣價格。'}
+  lang={isEn ? 'en' : 'zh-TW'}
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <h1 class="sv-title"><T zh="服務與報價" en="Services & pricing" /></h1>
+  <p class="sv-lead">
+    <T
+      zh="我提供三類服務：諮詢、課程、專案開發。金額皆為新台幣。每個案子都從 15 分鐘的免費需求盤點開始。"
+      en="I offer three kinds of service: consulting, talks and workshops, and project development. All amounts are in New Taiwan dollars. Every engagement starts with a free 15-minute needs review."
+    />
+  </p>
+
+  {groups.map((g) => (
+    <section class="sv-group" aria-labelledby={`sv-${g.id}`}>
+      <h2 id={`sv-${g.id}`}><T zh={g.zh} en={g.en} /></h2>
+      <p class="sv-group-lead"><T zh={g.leadZh} en={g.leadEn} /></p>
+      <ul class="sv-list">
+        {g.items.map((it) => (
+          <li class="sv-item">
+            <span class="sv-name"><T zh={it.zh} en={it.en} /></span>
+            <span class="sv-price"><T zh={it.priceZh} en={it.priceEn} /></span>
+            <span class="sv-desc"><T zh={it.descZh} en={it.descEn} /></span>
+          </li>
+        ))}
+      </ul>
+      <a href={booking(g.service)} class="hero-cta"><T zh={g.ctaZh} en={g.ctaEn} /></a>
+    </section>
+  ))}
+
+  <section class="sv-group" aria-labelledby="sv-how">
+    <h2 id="sv-how"><T zh="合作流程" en="How it works" /></h2>
+    <ol class="sv-steps">
+      {steps.map((s) => (
+        <li><strong><T zh={s.zh} en={s.en} /></strong><T zh="：" en=": " /><T zh={s.descZh} en={s.descEn} /></li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .sv-title { margin-bottom: var(--spacing-xs); }
+  .sv-lead { color: var(--color-text-muted); margin-bottom: var(--spacing-lg); }
+  .sv-group { margin-bottom: var(--spacing-xl); }
+  .sv-group h2 { margin-bottom: var(--spacing-xs); }
+  .sv-group-lead { color: var(--color-text-muted); font-size: var(--fs-small); margin-bottom: var(--spacing-sm); }
+  .sv-list { list-style: none; padding: 0; margin: 0 0 var(--spacing-md); display: grid; gap: var(--spacing-xs); }
+  .sv-item {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.25rem var(--spacing-sm); align-items: baseline;
+    padding: var(--spacing-sm); border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card-bg);
+  }
+  .sv-name { font-weight: 600; }
+  .sv-price { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sv-desc { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--color-text-muted); }
+  .sv-steps { padding-left: 1.25rem; display: grid; gap: var(--spacing-xs); }
+  @media (max-width: 480px) {
+    .sv-item { grid-template-columns: 1fr; }
+  }
+</style>

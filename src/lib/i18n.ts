@@ -23,6 +23,8 @@ export const MIGRATED_PATHS = [
   '/privacy/',
   /* 預約會談（上線前 noindex、不進 sitemap） */
   '/booking/',
+  /* 服務與報價（noindex、不進導覽列與 sitemap） */
+  '/services/',
   '/projects/',
   '/projects/my-midnight-spot/',
   '/writing/winter-visit/',

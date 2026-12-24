@@ -73,6 +73,9 @@ const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
       en="Choose a type of conversation and a time, then leave your details. Once I confirm, you will receive a calendar invitation with a Google Meet link. Times are shown in Taipei time (UTC+8)."
     />
   </p>
+  <p class="bk-lead">
+    <a href={localeHref('/services/', loc)}><T zh="先看服務與報價 →" en="See services & pricing first →" /></a>
+  </p>
 
   {!siteKey ? (
     <p class="bk-closed">
