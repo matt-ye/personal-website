@@ -1,193 +1,83 @@
 <!-- 照新管線手寫：只含 body 內容＋本頁樣式與互動 script，head 由 CourseWeekLayout 產生。 -->
-<style is:global>
-:root, :root[data-theme="light"]{
-    --paper:#F7F6F2; --card:#FFFFFF; --ink:#1A2620; --ink-2:#4A5A52; --ink-3:#7A867F;
-    --pine:#17573F; --pine-soft:#E3EDE7; --coin:#8F6A1B; --coin-soft:#F4ECDA;
-    --line:#DCE2DC; --line-soft:#E9EDE8;
-    --up:#1F8A5F; --down:#B4552D; --cool:#3E6E8E; --on-pine:#FFFFFF; --warn:#B4552D;
-    --ok:#1F7A4D; --shadow:0 1px 2px rgba(23,38,31,.05),0 8px 28px -12px rgba(23,38,31,.14);
-  }
-  :root[data-theme="dark"]{
-    --paper:#101713; --card:#17211B; --ink:#E7ECE7; --ink-2:#A9B6AD; --ink-3:#76837B;
-    --pine:#7FC0A4; --pine-soft:#1B2C24; --coin:#D0A544; --coin-soft:#2A2415;
-    --line:#28332B; --line-soft:#1F2922;
-    --up:#35A878; --down:#E08054; --cool:#6FA8CC; --on-pine:#0D1410; --warn:#E08054;
-    --ok:#4CAF7D; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -12px rgba(0,0,0,.5);
-  }
-  *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
-  body{background:var(--paper); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased}
-  .num, .fx{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums }
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker">給家人的投資課 · Q4 財務長季 · Week 52 · 年度期末專題</p>
+  <h1 class="pt-title">年度期末專題——CFO＋投資人雙報告</h1>
+  <p class="pt-lede">52 週的總驗收。同一家公司、兩張桌子：<strong>報告 A</strong> 用財務長的眼睛做財務健檢與建議，<strong>報告 B</strong> 用投資人的眼睛評估值與買賣。兩份報告的張力——CFO 想守住的、投資人想看穿的——就是你這一年學會的完整判斷力。</p>
+  <ul class="pt-tags">
+    <li class="pt-tag">⏱ 預估 3–5 小時＋年度回顧</li>
+    <li class="pt-tag">前置：第 1–51 週全部</li>
+    <li class="pt-tag">52 週 · 第 52 週</li>
+  </ul>
+</header>
+<!--/pt:head-->
 
-  #topnav{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-  #progress{height:2px;background:var(--pine);width:0%;transition:width .1s linear}
-  .navrow{max-width:52rem;margin:0 auto;padding:.55rem 1.2rem;display:flex;gap:.35rem;align-items:center;overflow-x:auto}
-  .navrow .back{font-size:.8rem;color:var(--ink-3);text-decoration:none;white-space:nowrap;margin-right:.3rem}
-  .navrow .back:hover{color:var(--pine)}
-  .navrow .brand{font-weight:900;font-size:.8rem;color:var(--pine);letter-spacing:.08em;white-space:nowrap;margin-right:.4rem}
-  .navrow a.sec{font-size:.8rem;color:var(--ink-2);text-decoration:none;padding:.28rem .7rem;border-radius:99px;white-space:nowrap}
-  .navrow a.sec:hover{background:var(--pine-soft);color:var(--pine)}
-  .navrow a:focus-visible,#themeToggle:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
-  #themeToggle{margin-left:auto;flex:none;font:inherit;font-size:.85rem;line-height:1;cursor:pointer;background:none;border:1px solid var(--line);border-radius:99px;padding:.32rem .6rem;color:var(--ink-2)}
-  #themeToggle:hover{border-color:var(--pine);color:var(--pine)}
-
-  main{max-width:52rem;margin:0 auto;padding:0 1.2rem 5rem}
-  .prose{max-width:40rem}
-  section{padding-top:1rem}
-  h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;line-height:1.3;letter-spacing:.01em;text-wrap:balance}
-  h2{font-size:1.35rem;font-weight:900;margin:3.2rem 0 1rem;letter-spacing:.02em}
-  h3{font-size:1.05rem;font-weight:700;margin:2.2rem 0 .7rem}
-  p{margin:.8rem 0;color:var(--ink)}
-  strong{font-weight:700}
-  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--coin);text-transform:uppercase}
-  .blocknum{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--pine)}
-  .blocknum::before{content:"";width:1.6rem;height:1px;background:var(--pine)}
-  .lead{color:var(--ink-2)}
-  .muted{color:var(--ink-3);font-size:.85rem}
-
-  header.unit{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line)}
-  .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
-  .chip{font-size:.75rem;padding:.22rem .7rem;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);background:var(--card)}
-  .chip a{color:var(--pine);text-decoration:none}.chip a:hover{text-decoration:underline}
-  .position{margin-top:1.3rem;padding:.9rem 1.1rem;background:var(--pine-soft);border-radius:10px;font-size:.92rem;color:var(--ink-2);border-left:3px solid var(--pine)}
-  .position b{color:var(--pine)}
-  .recall{margin-top:.8rem;padding:.7rem 1.1rem;background:var(--coin-soft);border-radius:10px;font-size:.88rem;color:var(--ink-2)}
-  .recall b{color:var(--coin)}
-
-  .hero{margin:2.2rem 0 0;padding:1.6rem 1.5rem 1.8rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .hero .q{font-size:1.12rem;font-weight:700;line-height:1.7;text-wrap:balance}
-  .guessrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .3rem}
-  .guessrow button{font:inherit;font-size:.9rem;padding:.5rem 1rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-  .guessrow button:hover{border-color:var(--pine);color:var(--pine)}
-  .guessrow button.picked{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  #reveal{display:none;margin-top:1.2rem;border-top:1px dashed var(--line);padding-top:1.1rem}
-  #reveal.show{display:block}
-  #verdict{font-size:.95rem;color:var(--ink-2)}
-
-  /* 互動元件 kit（滑桿、統計卡、預設鈕、判讀框）——與 W27 同一套 class */
-  .lab{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .lab h3{margin-top:0}
-  .presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
-  .presets button{font:inherit;font-size:.82rem;padding:.35rem .9rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-  .presets button:hover{border-color:var(--pine);color:var(--pine)}
-  .ctl{margin-top:.9rem}
-  .ctl label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-2);font-weight:700}
-  .ctl label output{color:var(--pine);font-family:ui-monospace,Menlo,monospace}
-  .ctl input[type=range]{width:100%;margin-top:.3rem;accent-color:var(--pine)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-top:1.2rem}
-  .stat{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:10px}
-  .stat .sl{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--ink-3)}
-  .stat .sv{font-size:1.25rem;font-weight:900;font-family:ui-monospace,Menlo,monospace;margin-top:.15rem}
-  .stat .sv.pos{color:var(--up)}.stat .sv.neg{color:var(--down)}
-  .stat .sh{font-size:.75rem;color:var(--ink-3);margin-top:.1rem}
-  .ibox{margin-top:1rem;padding:.85rem 1.1rem;border-radius:10px;font-size:.93rem;background:var(--coin-soft);color:var(--ink-2)}
-  .ibox b{color:var(--coin)}
-  .ibox.good{background:var(--pine-soft)}.ibox.good b{color:var(--pine)}
-  /* 測驗卡（照妖鏡／判讀題）——沿用 W26 的樣式 */
-  .tcard{margin:.9rem 0;padding:1.1rem 1.2rem;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;text-align:center}
-  .tcard .tq{font-size:.78rem;color:var(--ink-3);font-weight:700;letter-spacing:.08em}
-  .tcard .tt{font-size:1.02rem;font-weight:800;margin:.45rem 0 .1rem;line-height:1.75;text-wrap:balance}
-  .tbtnrow{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
-  .tbtnrow button{font:inherit;font-size:.88rem;padding:.5rem 1rem;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-  .tbtnrow button:hover{border-color:var(--pine);color:var(--pine)}
-  .tbtnrow button:disabled{opacity:.5;cursor:default}
-  #tfeed{margin-top:.9rem;padding:.9rem 1.1rem;border-radius:10px;font-size:.92rem;background:var(--pine-soft);color:var(--ink-2);display:none}
-  #tfeed.show{display:block}
-  #tfeed b{color:var(--pine)}
-  #tfeed.bad{background:var(--coin-soft)}#tfeed.bad b{color:var(--coin)}
-  #tscore{margin-top:.8rem;font-size:.85rem;color:var(--ink-3)}
-  .tablewrap{overflow-x:auto;margin:1.1rem 0}
-  table.data{border-collapse:collapse;width:100%;font-size:.9rem}
-  table.data th{font-size:.78rem;font-weight:700;letter-spacing:.05em;color:var(--ink-3);text-align:left;padding:.45rem .7rem;border-bottom:1.5px solid var(--line)}
-  table.data td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
-  table.data td.f{font-weight:700}
-  table.data tr:last-child td{border-bottom:none}
-
-  .example{margin:1.3rem 0;padding:1.1rem 1.3rem;background:var(--coin-soft);border-radius:12px}
-  .example .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--coin)}
-  .example p{margin:.5rem 0 0}
-  .quote{margin:1.2rem 0;padding:1rem 1.3rem;border-left:3px solid var(--pine);background:var(--pine-soft);border-radius:0 10px 10px 0;font-size:1rem;font-weight:700;color:var(--ink)}
-  .myth{margin:1rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .myth .say{font-weight:700}.myth .say::before{content:"✕ ";color:var(--warn);font-weight:900}
-  .myth p{margin:.4rem 0 0;font-size:.95rem;color:var(--ink-2)}
-  .readitem{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-  .readitem:last-child{border-bottom:none}
-  .readitem .t{font-size:.72rem;font-weight:800;color:var(--coin);white-space:nowrap;letter-spacing:.06em}
-  .readitem .body b{font-weight:700}.readitem .body p{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-2)}
-  a.srclink{color:var(--pine);text-decoration:none}a.srclink:hover{text-decoration:underline}
-  .script{margin:1.1rem 0;padding:1.1rem 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  .script .who{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--pine)}
-  .script p{margin:.45rem 0 0;font-size:.97rem}.script p.aside{font-size:.85rem;color:var(--ink-3)}
-  .qa{margin:.8rem 0 0;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem}.qa b{color:var(--coin)}
-
-  ol.tasks{padding-left:1.3rem}ol.tasks li{margin:.55rem 0}
-  .verify{background:var(--pine-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0;font-size:.95rem}.verify b{color:var(--pine)}
-  .checks{list-style:none;padding:0;margin:1rem 0}
-  .checks li{margin:.3rem 0}
-  .checks label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .8rem;border-radius:10px;cursor:pointer;font-size:.95rem}
-  .checks label:hover{background:var(--pine-soft)}
-  .checks input{margin-top:.35rem;accent-color:var(--pine);width:1.05rem;height:1.05rem;flex:none}
-  .checks input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
-  #checkdone{font-size:.85rem;color:var(--ok);font-weight:700;min-height:1.4em}
-  details.bonus{margin:1.2rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-  details.bonus summary{cursor:pointer;font-weight:700}
-  details.bonus .ans{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.93rem}
-  details.bonus .ans p{margin:.5rem 0}
-  .qalabel{margin:1.3rem 0 .5rem;font-size:.92rem;font-weight:700;color:var(--ink-2)}
-  .qagroup details.bonus{margin:.5rem 0}
-  .qagroup summary b{color:var(--coin);margin-right:.25rem}
-
-  footer.unit{margin-top:4rem;padding:1.4rem 1.5rem;background:var(--pine-soft);border-radius:14px;font-size:.95rem;color:var(--ink-2)}
-  footer.unit b{color:var(--pine)}
-  footer.site{max-width:52rem;margin:0 auto;padding:0 1.2rem 3rem;font-size:.82rem;color:var(--ink-3)}
-  footer.site a{color:var(--pine);text-decoration:none}footer.site a:hover{text-decoration:underline}
-</style>
-
+<!--pt:main-->
+<div class="crs">
 <style>
-  .board{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:1rem}
-  .board a{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;background:var(--paper);border:1px solid var(--line);color:var(--ink-3)}
-  .board a.part{background:var(--coin-soft);border-color:var(--coin);color:var(--coin)}
-  .board a.done{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  .board a:hover{outline:2px solid var(--pine)}
-  .qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.8rem;font-size:.8rem;text-align:center;color:var(--ink-3)}
-  .qrow b{display:block;font-size:1.05rem;color:var(--ink);font-family:ui-monospace,Menlo,monospace}
-  .rb{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--line-soft);font-size:.9rem}
-  .rb .seg{display:flex;gap:.25rem}
-  .rb .seg button{font:inherit;font-size:.82rem;width:2.2rem;padding:.3rem 0;border-radius:8px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-  .rb .seg button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
-  .sw{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;font-size:.88rem;color:var(--ink-2)}
-  .sw input{accent-color:var(--pine)}
-  @media (max-width:520px){.board{grid-template-columns:repeat(7,1fr)}.qrow{grid-template-columns:repeat(2,1fr)}}
+  .crs .fx{font-family:var(--font-mono); font-variant-numeric:tabular-nums}
+  .crs button:focus-visible, .crs input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
+  .crs .lab{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);}
+  .crs .lab h3{margin-top:0}
+  .crs .presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+  .crs .presets button{font:inherit;font-size:.82rem;padding:.35rem .9rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  .crs .presets button:hover{border-color:var(--pine);color:var(--pine)}
+  .crs .ctl{margin-top:.9rem}
+  .crs .ctl label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-2);font-weight:700}
+  .crs .ctl label output{color:var(--pine);font-family:var(--font-mono)}
+  .crs .ctl input[type=range]{width:100%;margin-top:.3rem;accent-color:var(--pine)}
+  .crs .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-top:1.2rem}
+  .crs .stat{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .stat .sl{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
+  .crs .stat .sv{font-size:1.25rem;font-weight:700;font-family:var(--font-mono);margin-top:.15rem}
+  .crs .stat .sv.pos{color:var(--up)}
+  .crs .stat .sv.neg{color:var(--down)}
+  .crs .stat .sh{font-size:.75rem;color:var(--ink-3);margin-top:.1rem}
+  .crs .ibox{margin-top:1rem;padding:.85rem 1.1rem;border-radius:var(--radius);font-size:.93rem;background:var(--coin-soft);color:var(--ink-2)}
+  .crs .ibox b{color:var(--coin)}
+  .crs .ibox.good{background:var(--pine-soft)}
+  .crs .ibox.good b{color:var(--pine)}
+  .crs .tcard{margin:.9rem 0;padding:1.1rem 1.2rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);text-align:center}
+  .crs .tcard .tq{font-size:.78rem;color:var(--ink-3);font-weight:700;letter-spacing:.08em}
+  .crs .tcard .tt{font-size:1.02rem;font-weight:700;margin:.45rem 0 .1rem;line-height:1.75;text-wrap:balance}
+  .crs .tbtnrow{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .crs .tbtnrow button{font:inherit;font-size:.88rem;padding:.5rem 1rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .crs .tbtnrow button:hover{border-color:var(--pine);color:var(--pine)}
+  .crs .tbtnrow button:disabled{opacity:.5;cursor:default}
+  .crs #tfeed{margin-top:.9rem;padding:.9rem 1.1rem;border-radius:var(--radius);font-size:.92rem;background:var(--pine-soft);color:var(--ink-2);display:none}
+  .crs #tfeed.show{display:block}
+  .crs #tfeed b{color:var(--pine)}
+  .crs #tfeed.bad{background:var(--coin-soft)}
+  .crs #tfeed.bad b{color:var(--coin)}
+  .crs #tscore{margin-top:.8rem;font-size:.85rem;color:var(--ink-3)}
+  .crs .quote{margin:1.2rem 0;padding:1rem 1.3rem;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);font-size:1rem;font-weight:700;color:var(--ink)}
+  .crs .board{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:1rem}
+  .crs .board a{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;background:var(--paper);border:1px solid var(--line);color:var(--ink-3)}
+  .crs .board a.part{background:var(--coin-soft);border-color:var(--coin);color:var(--coin)}
+  .crs .board a.done{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+  .crs .board a:hover{outline:2px solid var(--pine)}
+  .crs .qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.8rem;font-size:.8rem;text-align:center;color:var(--ink-3)}
+  .crs .qrow b{display:block;font-size:1.05rem;color:var(--ink);font-family:var(--font-mono)}
+  .crs .rb{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--line-soft);font-size:.9rem}
+  .crs .rb .seg{display:flex;gap:.25rem}
+  .crs .rb .seg button{font:inherit;font-size:.82rem;width:2.2rem;padding:.3rem 0;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  .crs .rb .seg button.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+  .crs .sw{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;font-size:.88rem;color:var(--ink-2)}
+  .crs .sw input{accent-color:var(--pine)}
+  @media (max-width:520px){
+    .crs .board{grid-template-columns:repeat(7,1fr)}
+    .crs .qrow{grid-template-columns:repeat(2,1fr)}
+  }
 </style>
-<nav id="topnav" aria-label="單元導航">
-  <div id="progress"></div>
-  <div class="navrow">
-    <a class="back" href="/projects/family-investing-course/">← 課程首頁</a>
-    <span class="brand">WEEK 52</span>
-    <a class="sec" href="#lecture">① 手冊</a><a class="sec" href="#reading">② 導讀</a><a class="sec" href="#practice">③ 練習</a><a class="sec" href="#family">④ 分享</a><a class="sec" href="#checklist">⑤ 檢核</a>
-    <button id="themeToggle" aria-label="切換深淺主題">◐</button>
-  </div>
-</nav>
-
-<main>
-<header class="unit">
-  <p class="eyebrow">給家人的投資課 · Q4 財務長季 · Week 52 · 年度期末專題</p>
-  <h1>年度期末專題——CFO＋投資人雙報告</h1>
-  <p class="lead" style="margin-top:.5rem">52 週的總驗收。同一家公司、兩張桌子：<strong>報告 A</strong> 用財務長的眼睛做財務健檢與建議，<strong>報告 B</strong> 用投資人的眼睛評估值與買賣。兩份報告的張力——CFO 想守住的、投資人想看穿的——就是你這一年學會的完整判斷力。</p>
-  <div class="meta">
-    <span class="chip">⏱ 預估 3–5 小時＋年度回顧</span><span class="chip">前置：第 1–51 週全部</span><span class="chip">52 週 · 第 52 週</span>
-  </div>
-  <div class="position">
+<div class="pt-callout">
     <b>本週在三個角色中的定位：</b>投資人、操盤手、財務長的第一年目標，全部在這兩份報告裡達陣。
   </div>
-  <div class="recall">
+  <div class="pt-callout">
     <b>開始前 10 分鐘：</b>回顧上週的法說三招——家人聽出「審慎樂觀」的空洞了嗎？
   </div>
-</header>
 
 <div class="hero" id="hero">
-  <p class="eyebrow" style="color:var(--pine)">開始之前，先看一眼這一年</p>
+  <p class="eyebrow">開始之前，先看一眼這一年</p>
   <p class="q">下面是你在這台裝置上勾過的每週「完成檢核」。綠色是全部完成，黃色是做到一半。</p>
   <div class="board" id="board" aria-label="52 週完成情況"></div>
   <div class="qrow" id="qrow"></div>
@@ -195,8 +85,8 @@
 </div>
 
 <section id="lecture">
-  <p class="blocknum" style="margin-top:3rem">區塊 ① ／ 雙報告組裝手冊＋年度回顧指南 · 約 1 小時</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ① ／ 雙報告組裝手冊＋年度回顧指南 · 約 1 小時</p>
+  <div>
   <h2>雙報告的設計哲學</h2>
   <p>同一組事實，兩個問題：</p>
   <ul>
@@ -220,7 +110,7 @@
       </tbody>
     </table>
   </div>
-  <div class="prose">
+  <div>
   <p>⑥ 是報告 A 的靈魂——寫成「若我是 CFO，明年最優先改的三件事」，每條都要有 Q4 工具的量化支撐。例：「CCC 較同業長 25 天，可釋放約 X 億——建議應收帳期紀律化。」</p>
 
   <h2>報告 B｜投資人視角估值報告（素材全在 Q1–Q3）</h2>
@@ -238,14 +128,14 @@
       </tbody>
     </table>
   </div>
-  <div class="prose">
+  <div>
   <h2>張力測試：讓兩份報告互相餵養</h2>
   <p>成熟度的檢驗：報告 A 的三個建議若被採納，報告 B 的估值會怎麼變？能把兩份報告<strong>互相餵養</strong>，就是「換過兩張桌子」的證明。下面用一家示意公司把三個典型建議翻譯成每股價值：</p>
   </div>
 
   <div class="lab">
     <h3>張力測試台</h3>
-    <p class="muted" style="margin-top:-.2rem">示意公司：營收 1,000 億、自由現金流 50 億、WACC 8%、永續成長 3%、股數 25 億股 → 每股價值 40.00 元（永續成長模型）。勾選報告 A 的建議，看報告 B 的估值怎麼動。</p>
+    <p class="muted">示意公司：營收 1,000 億、自由現金流 50 億、WACC 8%、永續成長 3%、股數 25 億股 → 每股價值 40.00 元（永續成長模型）。勾選報告 A 的建議，看報告 B 的估值怎麼動。</p>
     <label class="sw"><input type="checkbox" id="lv-ccc">建議一：應收帳期紀律化，CCC 縮短 <output id="o-cd">10</output> 天（一次性釋放現金）</label>
     <div class="ctl"><input type="range" id="in-cd" min="0" max="40" step="1" value="10" aria-label="CCC 縮短天數"></div>
     <label class="sw"><input type="checkbox" id="lv-wacc">建議二：資本結構調整，WACC 下降 <output id="o-wd">0.3</output> 個百分點</label>
@@ -260,7 +150,7 @@
     <div class="ibox" id="lvnote"></div>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>自評 Rubric（10 分制）</h2>
   <p>每項 0／1／2 分，8 分以上＝完課。分數存在這個瀏覽器。</p>
   </div>
@@ -279,7 +169,7 @@
     <div class="ibox" id="rubnote">逐項給分。</div>
   </div>
 
-  <div class="prose">
+  <div>
   <h2>年度回顧：雙報告之後的最後一件事</h2>
   <ol>
     <li><strong>重讀 W1 的自己</strong>：打開第 1 週的複利試算表與筆記——量測這一年的距離</li>
@@ -291,8 +181,8 @@
 </section>
 
 <section id="reading">
-  <p class="blocknum" style="margin-top:3rem">區塊 ② ／ 必讀導讀 · 約 30 分鐘</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ② ／ 必讀導讀 · 約 30 分鐘</p>
+  <div>
   <h2>本週不讀新材料</h2>
   <div class="readitem"><div class="t">15 分鐘</div><div class="body"><b>重讀自己的 W26 投資論文與 W39 月報</b><p>雙報告的文體基準。</p></div></div>
   <div class="readitem"><div class="t">5 分鐘</div><div class="body"><b>重讀 W40 的三大決策地圖</b><p>報告 A 的目錄雛形。</p></div></div>
@@ -301,8 +191,8 @@
 </section>
 
 <section id="practice">
-  <p class="blocknum" style="margin-top:3rem">區塊 ③ ／ 練習 · 約 3 小時</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ③ ／ 練習 · 約 3 小時</p>
+  <div>
   <h2>完成雙報告</h2>
   <h3>任務 A｜報告 A（1.5 小時）</h3>
   <p>六節組裝——大部分是 W40–51 練習產出的整理更新；新寫的只有「三個建議」。</p>
@@ -320,10 +210,10 @@
 </section>
 
 <section id="family">
-  <p class="blocknum" style="margin-top:3rem">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
+  <div>
   <h2>年度聽證會</h2>
-  <p class="muted" style="margin-top:-.3rem">52 週的最後一場，形式升級——家人是評審。</p>
+  <p class="muted">52 週的最後一場，形式升級——家人是評審。</p>
   <div class="script"><p class="who">雙報告簡報（15 分鐘）</p><p>先用 CFO 身分報告「這家公司的錢管得如何、我有三個建議」；再換投資人身分報告「它值多少、我買不買」——中間明確說一句：「<strong>現在我換桌子了。</strong>」</p></div>
   <div class="script"><p class="who">家人質詢（10 分鐘）</p><p>邀請家人用這一年學過的所有武器提問：三張報表的比喻、護城河試金石、防身四題、殺信使測試……</p><p class="aside">他們問得出好問題，就是你教學成功的終極證明。</p></div>
   <div class="script"><p class="who">年度總結（5 分鐘）</p><p>「一年前的第一課，我讓你們猜『月存一萬、三十年變多少』。今天我交出了兩份專業報告。謝謝你們當了 52 週的學生——其實你們是我最好的老師：<strong>講不到你們懂的地方，就是我沒真懂的地方。</strong>」</p></div>
@@ -334,8 +224,8 @@
 </section>
 
 <section id="checklist">
-  <p class="blocknum" style="margin-top:3rem">區塊 ⑤ ／ 完成檢核</p>
-  <div class="prose">
+  <p class="blocknum">區塊 ⑤ ／ 完成檢核</p>
+  <div>
   <h2>本週完成的定義</h2>
   <ul class="checks" data-key="w52-final">
     <li><label><input type="checkbox"><span>雙報告＋張力測試完成，Rubric ≥ 8</span></label></li>
@@ -346,30 +236,16 @@
   </ul>
   <p id="checkdone" aria-live="polite"></p>
   </div>
-  <footer class="unit"><b>52 週完課 🎓</b>——投資人、操盤手、財務長的第一年基礎全部建成。這不是課程的結束，是你的操作系統 v1.0 的發布日。</footer>
-</main>
-
-<footer class="site">
-  <a href="/projects/family-investing-course/">← 給家人的投資課</a> ·
-  <a href="/projects/family-investing-course/week-51-investor-relations/">上一週：投資人關係</a> ·
-  <a href="/writing/">專欄文章</a> ·
-  本頁為個人學習教材，非投資建議。© Matt Ye
-</footer>
+  <div class="pt-callout crs-next">
+    <b>52 週完課 🎓</b>——投資人、操盤手、財務長的第一年基礎全部建成。這不是課程的結束，是你的操作系統 v1.0 的發布日。
+  </div>
+</section>
+<p class="pt-disclaimer">本頁為個人學習教材，非投資建議。 © Matt Ye</p>
+</div>
 
 <script>
 (function(){
   "use strict";
-  document.getElementById("themeToggle").addEventListener("click", function(){
-    var html = document.documentElement;
-    var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch(e){}
-  });
-  var prog = document.getElementById("progress");
-  addEventListener("scroll", function(){
-    var h = document.documentElement;
-    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  }, {passive:true});
 
   /* 年度看板 */
   var SLUGS = ["week-01-tvm","week-02-inflation","week-03-interest-rates","week-04-accounting","week-05-income-statement","week-06-balance-sheet","week-07-cash-flow","week-08-quality-red-flags","week-09-dupont-ratios","week-10-market-structure","week-11-macro-indicators","week-12-cycles-rotation","week-13-q1-capstone","week-14-asset-allocation","week-15-mpt","week-16-index-investing","week-17-entry-strategy","week-18-position-rebalancing","week-19-relative-valuation","week-20-dcf","week-21-margin-of-safety","week-22-moat-five-forces","week-23-behavioral-finance","week-24-buffett-letters","week-25-marks-cycles","week-26-q2-capstone-thesis","week-27-returns-portfolio","week-28-risk-measurement","week-29-sharpe-family","week-30-brinson-attribution","week-31-benchmarks-tracking","week-32-factor-investing","week-33-derivatives-hedging","week-34-execution","week-35-fund-industry","week-36-decision-process","week-37-stress-testing","week-38-journal-review","week-39-q3-capstone-report","week-40-cfo-overview","week-41-capital-budgeting","week-42-wacc-capm","week-43-capital-structure","week-44-dividend-policy","week-45-working-capital","week-46-financial-planning","week-47-mergers-acquisitions","week-48-treasury-hedging","week-49-governance-fraud","week-50-taxes-taiwan","week-51-investor-relations","week-52-annual-capstone"];
@@ -471,3 +347,4 @@
   });
 })();
 </script>
+<!--/pt:main-->

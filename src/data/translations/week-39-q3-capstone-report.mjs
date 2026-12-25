@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 手冊':
-    '① Handbook',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 39 · 期末專題':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 39 · Capstone project',
   'Q3 期末專題——模擬組合風險月報':
@@ -293,18 +281,8 @@ export const MAP = {
     'Q3 graduate · next week we enter Q4 The CFO\'s Quarter',
   '——換到桌子的另一邊：從「評價公司的人」，變成「替公司做財務決策的人」。':
     ' — move to the other side of the table: from the person who "evaluates companies" to the person who "makes financial decisions for a company".',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：日誌與複盤':
-    'Previous week: The journal and the review',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '選股貢獻為主，半導體持股優於大盤':

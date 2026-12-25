@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 32':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 32',
   '因子投資——Fama-French 與風格的科學':
@@ -365,18 +353,8 @@ export const MAP = {
     'Next week\'s preview · Week 33: Derivatives and hedging',
   '——期貨與選擇權的「保險」用法：不是為了賭，是為了給組合買保單。':
     ' — using futures and options as "insurance": not for gambling, but for buying a policy on your portfolio.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：基準與追蹤誤差':
-    'Previous week: Benchmarks and tracking error',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '基金年超額報酬':

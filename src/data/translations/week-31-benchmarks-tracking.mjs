@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 31':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 31',
   '基準與追蹤誤差——跟誰比，決定一切':
@@ -327,18 +315,8 @@ export const MAP = {
     'Next week\'s preview · Week 32: Factor investing',
   '——你的「選股 alpha」有沒有可能只是「買了便宜股／小型股」的系統性曝險？Fama-French 給你一副更鋒利的眼鏡。':
     ' — could your "stock-picking alpha" just be systematic exposure to having "bought cheap stocks / small caps"? Fama-French gives you a sharper pair of glasses.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：Brinson 歸因':
-    'Previous week: Brinson attribution',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '宣稱超額':

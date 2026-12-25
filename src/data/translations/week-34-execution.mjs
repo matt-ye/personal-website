@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 34':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 34',
   '交易執行——滑價與市場衝擊':
@@ -379,18 +367,8 @@ export const MAP = {
     'Next week · Week 35: how the fund industry works in practice',
   '——看懂基金產業的結構、費用與利益衝突：「理專的薪水誰付的」將有完整答案。':
     ' — understand the fund industry\'s structure, fees, and conflicts of interest: you\'ll get a full answer to "who pays the bank wealth adviser\'s salary?"',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：衍生性商品':
-    'Previous week: derivatives',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '日均量':

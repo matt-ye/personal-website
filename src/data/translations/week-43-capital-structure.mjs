@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 43':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 43',
   '資本結構——MM 理論與實務槓桿':
@@ -385,18 +373,8 @@ export const MAP = {
     'Next week · Week 44: Dividend policy',
   '——三大決策的最後一個：賺來的錢，發還是留？現金股利 vs 庫藏股，以及台灣特有的高配息文化。':
     ' — the last of the three big decisions: when you\'ve earned money, do you pay it out or keep it? Cash dividends vs share buybacks, and Taiwan\'s distinctive high-payout culture.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：資金成本':
-    'Previous week: the cost of capital',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '負債比例':

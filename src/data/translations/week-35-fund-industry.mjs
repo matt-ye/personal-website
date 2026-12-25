@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 35':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 35',
   '基金實務——結構、費用、法規與利益衝突':
@@ -393,18 +381,8 @@ export const MAP = {
     'Next week · Week 36: the decision process',
   '——把 W8 紅旗、W23 對策、W26 反方論證組裝成「買入前檢查清單」，並學會機構的事前驗屍（premortem）。':
     ' — assemble W8\'s red flags, W23\'s countermeasures, and W26\'s counter-argument into a "pre-purchase checklist," and learn the institutional premortem.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：交易執行':
-    'Previous week: trade execution',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '答對了——你付的申購手續費進通路，你每年付的經理費有一大塊以尾隨佣金持續回扣給通路。所以他有動機推高費的基金、勸你轉換：換一次，手續費再收一次。':

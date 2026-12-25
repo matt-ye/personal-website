@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 45':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 45',
   '營運資金管理——現金轉換循環':
@@ -393,18 +381,8 @@ export const MAP = {
     'Next week · Week 46: Financial planning',
   '——把三表接起來往前推：「明年的報表長什麼樣」，以及成長超過可持續成長率時，錢從哪來。':
     ' — connect the three statements and project them forward: "what will next year\'s statements look like," and where the money comes from when growth exceeds the sustainable growth rate.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：股利政策':
-    'Previous week: dividend policy',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '應付天數':

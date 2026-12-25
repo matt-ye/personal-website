@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 28':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 28',
   '風險衡量——波動率、回撤與 VaR':
@@ -399,18 +387,8 @@ export const MAP = {
     'Next week\'s preview · Week 29: Risk-adjusted performance — the Sharpe family',
   '——報酬儀表（W27）除以風險儀表（W28），得到 Sharpe／Sortino／IR：「同樣賺 8%，誰賺得比較高明」終於有了答案。':
     ' — the return gauge (W27) divided by the risk gauge (W28) gives Sharpe / Sortino / IR: "Both earned 8%, so who earned it more skillfully?" finally has an answer.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：報酬衡量 TWR/MWR':
-    'Previous week: Measuring returns, TWR/MWR',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '日波動':

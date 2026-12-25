@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 30':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 30',
   '績效歸因——Brinson 模型':
@@ -399,18 +387,8 @@ export const MAP = {
     'Next week\'s preview · Week 31: Benchmarks and tracking error',
   '——歸因的地基是「跟誰比」；選錯基準，整套歸因都是對空氣揮拳。':
     ' — the foundation of attribution is "who are you comparing against"; pick the wrong benchmark and the whole attribution is just punching at air.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：Sharpe 家族':
-    'Previous week: The Sharpe family',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '股票權重':

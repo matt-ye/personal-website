@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 47':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 47',
   '企業估值應用——併購':
@@ -427,18 +415,8 @@ export const MAP = {
     'Next week · Week 48: Treasury and hedging',
   '——出口商的美元、借款的利率：公司層級的風險管理，以及台灣 TRF 風暴的教訓。':
     ' — exporters\' US dollars and loan interest rates: corporate-level risk management, and the lessons of Taiwan\'s TRF storm.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：財務規劃':
-    'Previous week: financial planning',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '買方本益比':

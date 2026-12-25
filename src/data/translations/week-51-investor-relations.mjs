@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 51':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 51',
   '投資人關係與資本市場溝通':
@@ -397,18 +385,8 @@ export const MAP = {
     'Next week · Week 52: the year-end capstone project',
   '——雙報告：CFO 視角的財務健檢＋投資人視角的估值報告。同一家公司、兩張桌子——52 週的總驗收。':
     '— two reports: a CFO\'s-eye financial health check + an investor\'s-eye valuation report. The same company, two tables — the final test of all 52 weeks.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：稅務基礎':
-    'Previous week: tax basics',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '答對了——簡報早就寫在新聞稿裡，財測的價值在於跟上季的差異；資訊密度最高的是 Q&A：分析師集中追問什麼、管理層繞開什麼。':

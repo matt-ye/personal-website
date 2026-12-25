@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 49':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 49',
   '公司治理與財報舞弊案例':
@@ -383,18 +371,8 @@ export const MAP = {
     'Next week · Week 50: tax basics',
   '——投資人生的最後一塊拼圖：股利所得二擇一怎麼選、海外投資的稅、公司端的稅制地圖。':
     ' — the last piece of an investing life: how to choose between the two ways of taxing dividend income, taxes on overseas investments, and a map of the corporate tax system.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：資金調度與避險':
-    'Previous week: funding and hedging',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '答對了——攻擊提問的人，而不是拿出證據，是 Enron、Wirecard、博達三案共同的前兆。正常公司面對質疑會回應數據；心虛的公司才需要讓提問的人閉嘴。':

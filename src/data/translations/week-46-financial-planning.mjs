@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 46':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 46',
   '財務規劃與預算——三表連動預測':
@@ -347,18 +335,8 @@ export const MAP = {
     'Next week · Week 47: Mergers and acquisitions',
   '——為什麼多數併購毀滅買方價值？溢價、綜效與「贏家的詛咒」。':
     ' — why do most acquisitions destroy value for the buyer? Premiums, synergies and the "winner\'s curse."',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：營運資金':
-    'Previous week: working capital',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '答對了——可持續成長率 ＝ ROE ×（1 − 配發率）＝ 15% × 0.6 ＝ 9%。權益只能靠保留盈餘長大，想長得比這更快，就得借錢、增資，或少發股利。':

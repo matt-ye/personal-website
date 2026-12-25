@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 48':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 48',
   '資金調度與避險——匯率與利率風險':
@@ -401,18 +389,8 @@ export const MAP = {
     'Next week · Week 49: corporate governance and financial fraud',
   '——Enron、Wirecard 與台灣案例：紅旗清單升級 v2 的素材課。':
     ' — Enron, Wirecard and Taiwanese cases: the material for upgrading the red-flag checklist to v2.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：併購':
-    'Previous week: mergers and acquisitions',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '即期匯率':

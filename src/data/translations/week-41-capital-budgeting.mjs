@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 41':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 41',
   '資本預算——NPV 與 IRR':
@@ -385,18 +373,8 @@ export const MAP = {
     'Next week · Week 42: The cost of capital',
   '——NPV 裡那個 8% 從哪來？WACC 與 CAPM 的實務估算，你會替實習公司親手算一個。':
     ' — where does the 8% in NPV come from? Practical estimation of WACC and CAPM; you will calculate one yourself for your practice company.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：CFO 三大決策':
-    'Previous week: The CFO\'s three big decisions',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '分店投資額':

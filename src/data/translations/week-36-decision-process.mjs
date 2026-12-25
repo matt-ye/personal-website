@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 36':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 36',
   '投資決策流程——檢查清單與事前驗屍':
@@ -465,18 +453,8 @@ export const MAP = {
     'Next week · Week 37: stress testing',
   '——用 2008、2020、2022 三場歷史風暴轟炸你的模擬組合，看它（和你的 IPS）撐不撐得住。':
     ' — bombard your paper portfolio with three historical storms (2008, 2020, 2022) and see whether it (and your IPS) can hold up.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：基金實務':
-    'Previous week: the fund industry',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle dark/light theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
   '例：加碼 A 公司一倍':

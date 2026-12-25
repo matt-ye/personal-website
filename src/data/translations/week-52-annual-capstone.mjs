@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 手冊':
-    '① Handbook',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 52 · 年度期末專題':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 52 · Annual Capstone Project',
   '年度期末專題——CFO＋投資人雙報告':
@@ -321,18 +309,8 @@ export const MAP = {
     '52 weeks complete 🎓',
   '——投資人、操盤手、財務長的第一年基礎全部建成。這不是課程的結束，是你的操作系統 v1.0 的發布日。':
     '— the first-year foundations of investor, portfolio manager and CFO are all in place. This is not the end of the course; it is the release day of your operating system v1.0.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：投資人關係':
-    'Previous week: investor relations',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '52 週完成情況':
     'Completion status across the 52 weeks',
   'CCC 縮短天數':

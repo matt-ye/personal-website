@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q4 財務長季 · Week 40':
     'Family Investing Course · Q4 The CFO\'s Quarter · Week 40',
   'CFO 三大決策總覽——投資、融資、股利':
@@ -415,18 +403,8 @@ export const MAP = {
     'Next week · Week 41: Capital budgeting',
   '——三大決策的第一個：NPV 與 IRR，「這個案子該不該投」的數學。你會發現它就是 W20 的 DCF 換了主詞。':
     ' — the first of the three decisions: NPV and IRR, the math of "should we take this project?" You will find it is just W20\'s DCF with a different subject.',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：Q3 期末專題':
-    'Previous week: The Q3 capstone project',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
   '三大決策地圖':

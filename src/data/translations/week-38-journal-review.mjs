@@ -9,18 +9,6 @@ export const KEEP = [];
 export const ADDED = [];
 export const INCOMPLETE = false;
 export const MAP = {
-  '← 課程首頁':
-    '← Course home',
-  '① 講義':
-    '① Notes',
-  '② 導讀':
-    '② Reading',
-  '③ 練習':
-    '③ Exercise',
-  '④ 分享':
-    '④ Teach it',
-  '⑤ 檢核':
-    '⑤ Checklist',
   '給家人的投資課 · Q3 操盤手季 · Week 38':
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 38',
   '投資紀律——交易日誌與複盤':
@@ -375,18 +363,8 @@ export const MAP = {
     'Next week · Week 39: the Q3 capstone project',
   '——把十二週的模組組裝成一份專業格式的月度風險報告，並向家人做第一次「基金經理人報告」。':
     ' — assemble the twelve weeks of modules into a professionally formatted monthly risk report, and give your family the first "fund manager\'s report".',
-  '← 給家人的投資課':
-    '← Family Investing Course',
-  '上一週：壓力測試':
-    'Previous week: Stress testing',
-  '專欄文章':
-    'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·',
-  '單元導航':
-    'Section navigation',
-  '切換深淺主題':
-    'Toggle light / dark theme',
+  "本頁為個人學習教材，非投資建議。 © Matt Ye":
+    "",
   '猜一個答案':
     'Pick an answer',
   '四象限':
