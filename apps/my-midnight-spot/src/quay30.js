@@ -3,7 +3,7 @@ import { random } from './taipei.js'
 import { line } from './festival30.js'
 
 // Work in two-metre units, with the local X axis along the market frontage.
-export function pier({ batch, beam, scene, mobile }, g, lamps) {
+export function pier({ batch, beam, scene, mobile, refined }, g, lamps) {
   const b = batch(),
     rand = random(515)
   const light = 0xffd482,
@@ -147,12 +147,13 @@ export function pier({ batch, beam, scene, mobile }, g, lamps) {
     for (let j = 1; j < path.length; j++)
       beam(b, p(path[j - 1]), p(path[j]), 0.082, i === 4 ? 0xff7453 : 0xffedbb)
   })
-  for (let i = 0; i < (mobile ? 28 : 53); i++) {
-    const x = rand() * 28 - 14,
-      z = rand() < 0.5 ? 0.4 : -6.2
-    b.box(x, 1.25, z, 0.23, 0.58, 0.21, [0x374663, 0xd28b56, 0x3a777b, 0x843847][i % 4])
-    b.box(x, 1.83, z, 0.18, 0.2, 0.17, 0xe2b597)
-  }
+  if (!refined)
+    for (let i = 0; i < (mobile ? 28 : 53); i++) {
+      const x = rand() * 28 - 14,
+        z = rand() < 0.5 ? 0.4 : -6.2
+      b.box(x, 1.25, z, 0.23, 0.58, 0.21, [0x374663, 0xd28b56, 0x3a777b, 0x843847][i % 4])
+      b.box(x, 1.83, z, 0.18, 0.2, 0.17, 0xe2b597)
+    }
   for (let j = 0; j < 4; j++) {
     const x = -26 - j * 9
     b.box(x, -0.12, 31.1, 7, 0.66, 2.25, 0x8fa5ad)
@@ -163,6 +164,29 @@ export function pier({ batch, beam, scene, mobile }, g, lamps) {
     b.box(x, 0.54, 31.1, 5.7, 0.9, 2, 0x244052)
     b.box(x, 1.44, 31.1, 6.2, 0.16, 2.25, j % 2 ? 0xe5ba68 : 0x64b0be)
     for (let k = -2; k <= 2; k++) b.box(x + k, 0.7, 32.12, 0.86, 0.49, 0.05, light)
+  }
+  if (refined) {
+    const pools = batch()
+    for (let j = 0; j < 10; j++) {
+      const x = j < 6 ? -12.4 + j * 4.85 : -11 + (j - 6) * 6.1,
+        z = j < 6 ? -6.7 : -1.02
+      for (let k = 0; k < 12; k++) {
+        const p = (i) => [
+          x + 2.4 * Math.sin((i * Math.PI) / 6),
+          1.277,
+          z + 1.24 * Math.cos((i * Math.PI) / 6),
+        ]
+        pools.tri([x, 1.277, z], p(k), p(k + 1), new T.Color(0xff9e42))
+      }
+    }
+    const glow = pools.mesh(),
+      colors = glow.geometry.attributes.color
+    for (let i = 0; i < colors.count; i++) if (i % 3) colors.setXYZ(i, 0, 0, 0)
+    glow.material.transparent = true
+    glow.material.opacity = 0.42
+    glow.material.blending = T.AdditiveBlending
+    glow.material.depthWrite = false
+    scene.add(glow)
   }
   const m = b.mesh()
   m.userData.contact = 'bridge'

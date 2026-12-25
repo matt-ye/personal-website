@@ -665,7 +665,7 @@
           ><button hidden id="formation"></button><button hidden id="north"></button
           ><button hidden id="south"></button><button hidden id="ferry"></button
           ><button hidden id="marina"></button><button hidden id="mangrove"></button
-          ><button hidden id="boulevard"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
+          ><button hidden id="boulevard"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
@@ -911,8 +911,8 @@
       const prev=new URLSearchParams(query)
       prev.delete('v26')
       if(quay){
-        prev.set('v29','1')
-        $('section small').textContent='DADAOCHENG / 30'
+        if(query.has('v30'))prev.delete('v30');else prev.set('v30','1')
+        $('section small').textContent=query.has('v30')?'DADAOCHENG / 30':'DADAOCHENG / 31'
         const info=document.createElement('div')
         info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="dadao30.json">Dadaocheng / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br><a href="https://data.gov.tw/dataset/151936">臺北市建築管理工程處 臺北市建築執照套繪圖</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a><br>'
         info.append(en?'Estimated heights, stalls and fireworks positions.':'部分樓高、橋梁斷面、攤位和煙火位置為推估。')
@@ -920,7 +920,7 @@
       }else {prev.delete('v29');$('section small').textContent='DADAOCHENG / 29.2'}
       swap.id='compare27'
       swap.href='?'+prev
-      swap.textContent=quay?(en?'Compare V29.2 ↗':'對照 V29.2 ↗'):(en?'See V30 ↗':'觀看 V30 ↗')
+      swap.textContent=quay&&!query.has('v30')?(en?'Compare V30 ↗':'對照 V30 ↗'):(en?'See V31 ↗':'觀看 V31 ↗')
       $('#exhibit').replaceWith(swap)
     }
     const lake=scene==='sunmoon'&&!query.has('v26')&&!query.has('v28')

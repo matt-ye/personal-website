@@ -1,3 +1,4 @@
+import { traffic31 } from './life31.js'
 import * as T from 'three'
 
 // Simplified bridge alignments from OSM. Deck section and pier spacing are estimates.
@@ -21,7 +22,7 @@ export const crossings = [
     [63, 673],
   ],
 ]
-export function bridges({ batch, beam, scene, mobile }, lamps) {
+export function bridges({ batch, beam, scene, mobile, refined }, lamps) {
   const b = batch(),
     paths = []
   crossings.forEach((points, id) => {
@@ -66,6 +67,31 @@ export function bridges({ batch, beam, scene, mobile }, lamps) {
           )
         }
       }
+      if (refined && !id) {
+        for (const side of [-1, 1]) {
+          const edge = side * 8.88
+          b.face(start(edge, 0.4), end(edge, 0.4), end(edge, 0.59), start(edge, 0.59), 0x9aa2af)
+          for (const lane of [2.4, 6.7]) {
+            const a = side * lane
+            b.face(start(a, -0.88), end(a, -0.88), end(a, -1.47), start(a, -1.47), 0x404859)
+            b.face(
+              start(a - 0.24, -1.47),
+              end(a - 0.24, -1.47),
+              end(a + 0.24, -1.47),
+              start(a + 0.24, -1.47),
+              0x656f7f,
+            )
+          }
+          if (j % 2 === 1) {
+            const x = side * 5.6
+            beam(b, start(x, -4.8), start(x + side * 2.34, -1.72), 0.95, 0x8c8b86)
+            beam(b, start(x, -4.8), start(x - side * 2.34, -1.72), 0.95, 0x8c8b86)
+            const foot = start(x, -9.6)
+            b.box(foot[0], -0.22, foot[2], 3.6, 0.84, 3.8, 0x575e6a)
+          }
+        }
+        b.face(start(0, 0), end(0, 0), end(0, 0.44), start(0, 0.44), 0xc5b38b)
+      }
       if (j % 2 === 1) {
         for (const s of [-1, 1]) {
           const x = s * (id ? 2.35 : 5.6),
@@ -88,6 +114,7 @@ export function bridges({ batch, beam, scene, mobile }, lamps) {
   const bridge = b.mesh()
   bridge.userData.contact = 'bridge'
   scene.add(bridge)
+  if (refined) return traffic31({ scene, batch, mobile }, paths)
   const count = mobile ? 38 : 74,
     geo = new T.BufferGeometry(),
     pos = new T.BufferAttribute(new Float32Array(count * 3), 3)

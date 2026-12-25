@@ -1,3 +1,5 @@
+import { front, heritage, streetPoint } from './dihua31.js'
+import { visitors } from './life31.js'
 import * as T from 'three'
 import { random } from './taipei.js'
 import { facades, lanterns } from './night29.js'
@@ -35,6 +37,11 @@ export async function prepare(data, views) {
     roads: g.roads.map(([w, r]) => [w, path(r)]),
   })
   Object.assign(views, {
+    dihua: ['迪化街', 'Dihua St', streetPoint(8, 3.18, -0.95), streetPoint(20, 3.58, -0.28)],
+    traffic31: ['橋上車流', 'Bridge traffic', [-322, 17, 254], [-354, 10, 206]],
+    night31: ['市集夜遊', 'Night market', [6, 3.8, 7], [0, 2.22, -1.4]],
+  })
+  Object.assign(views, {
     marina: ['貨櫃市集', 'Pier 5', [13, 10, 36], [0, 2, -4]],
     north: ['台北橋', 'Taipei Bridge', [-266, 34, 108], [-355, 8, 209]],
     south: ['三重河岸', 'Sanchong', [124, 30, 225], [26, 14, 412]],
@@ -44,6 +51,8 @@ export async function prepare(data, views) {
   })
 }
 export function build(kit, data) {
+  kit.refined = !data.v30
+  const shop = kit.refined ? heritage(kit) : null
   const { scene, batch, beam, mobile } = kit,
     g = data.dadao
   const b = batch(),
@@ -69,7 +78,9 @@ export function build(kit, data) {
   // Thin out less prominent footprints on phones, keeping both waterfronts.
   for (const [i, [known, r]] of g.buildings.entries()) {
     if (i > (mobile ? 1650 : 2900) && known < 14) continue
-    const roof = 1.1 + (known || 3.5 + ((i * 17) % 9) * 0.94)
+    const face = shop && front(r)
+    const roof = 1.1 + (face && !known ? 4 + (i % 3) * 0.8 : known || 3.5 + ((i * 17) % 9) * 0.94)
+    if (face) shop.facade(r, face, roof, i)
     const tone = new T.Color([0xffe1bf, 0xc8d6e8, 0xb3c2da, 0xc59e87, 0xbfc7ca][i % 5])
     const dir = Math.sign(T.ShapeUtils.area(r.map((p) => new T.Vector2(...p))))
     cap(town, r, roof, 0x43485a)
@@ -95,6 +106,7 @@ export function build(kit, data) {
         beam(town, p(0, roof), p(1, roof), 0.14, i % 2 ? 0xffb178 : 0x96ebed)
     })
   }
+  const detail = shop?.finish()
   windows.finish()
   const block = town.mesh()
   block.userData.contact = 'building'
@@ -204,5 +216,11 @@ export function build(kit, data) {
   const tick = bridges(kit, lamps)
   lamps.finish()
   data.illumination = lakeLight(scene, mobile)
-  return tick
+  const crowd = kit.refined ? visitors(kit) : null
+  data.detail31 = detail
+  data.near31 = scene.children.filter((m) => m.isInstancedMesh)
+  return (t) => {
+    tick(t)
+    crowd?.(t)
+  }
 }

@@ -58,7 +58,7 @@ function horizon(scene, batch, id, extended) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false, v27 = false,v28=false,v29=false) {
+export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false) {
   const quay=id==='dadaocheng'&&!legacy&&!v29?await import('./dadao30.js'):null
   const lake=id==='sunmoon'&&!legacy&&!v28?await import('./lake29.js'):null
   const love = id === 'love' && !legacy
@@ -114,6 +114,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     parks: [],
     banks: [],
   }
+  if(quay)data.v30=v30
   const mapped=lake??quay
   if(mapped) await mapped.prepare(data,views)
   else if (harbor) {
@@ -195,6 +196,11 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
       sea?.update(clock)
     }
     update.focusDetail = mapped ? eye => {
+      if(data.detail31){
+        const {x,z}=eye.position
+        data.detail31.visible=Math.hypot(x+116,z+80)<110
+        for(const m of data.near31)m.visible=m.name==='Pier crowd'?Math.hypot(x,z)<145:true
+      }
       // Zoom and preset changes also redraw paused frames.
       scene.fog.density=(data.baseFog??.00118)*Math.min(quay?.72:.28, 150/Math.max(1,eye.position.y))
     } : extra?.focus
@@ -224,7 +230,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
-    const detail = !!(mapped&&['boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+    const detail = !!(mapped&&['dihua','traffic31','night31','boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
       data.view,
     )
     const start = camera.position.clone()
@@ -236,7 +242,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
       phase += step * pace * 0.22
       if (detail) {
         const arc = {
-          harborView: 0.074,
+          dihua:.04,traffic31:.15,night31:.18,harborView: 0.074,
           skyline: 0.138,
           terminal: 0.42,
           tower85: 0.48,

@@ -25,6 +25,14 @@ for (const mobile of [true, false]) {
   const render = fireworks(scene, mobile, site.score, 0)
   data.lakeTrace = render.trace
   const update = site.create(scene, data, mobile, new T.Texture(), batch)
+  const vehicles = scene.getObjectByName('Bridge cars')
+  assert.ok(vehicles.isInstancedMesh && scene.getObjectByName('Pier crowd').isInstancedMesh)
+  const pose = (t) => {
+    update(t, 0, 32, t, true, t, true)
+    return Array.from(vehicles.instanceMatrix.array.slice(16, 32))
+  }
+  assert.notDeepEqual(pose(0), pose(1))
+  assert.deepEqual(pose(0), pose(96))
   const contact = createContact(scene, data)
   assert.ok(contact.sites.length)
   for (const [key, [, , pos, target]] of Object.entries(views)) {

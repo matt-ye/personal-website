@@ -30,7 +30,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29')) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -85,7 +85,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + id).hidden = !Object.hasOwn(coast.views, id)
     for (const [id, view] of Object.entries(coast.views)) {
       $('#' + id).textContent = view[en ? 1 : 0]
-      if (['skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
+      if (['night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
     }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
@@ -450,7 +450,7 @@ export async function start($, en, fallback, place = 'taipei') {
     const compare=$('#compare27')
     if(compare){
       const url=new URL(compare.href)
-      url.searchParams.set('view', (data.lake||data.dadao)&&['boulevard','north','marina','south','mangrove','ferry'].includes(id)?'hill':['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
+      url.searchParams.set('view', (data.lake||data.dadao&&url.searchParams.has('v29'))&&['boulevard','north','marina','south','mangrove','ferry'].includes(id)?'hill':['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
       for(const flag of ['cinema','auto','play','drone','walk','mv','flyby','mix'])url.searchParams.delete(flag)
       compare.href=url.href
     }
@@ -466,7 +466,7 @@ export async function start($, en, fallback, place = 'taipei') {
       camera.position.set(...pos)
       orbit.minPolarAngle = 0.14
       orbit.maxPolarAngle = tour ? Math.PI / 2 + 0.13 : Math.PI / 2 - 0.01
-      orbit.minDistance = 12
+      orbit.minDistance = ['night31','dihua'].includes(id) ? 3 : 12
       orbit.maxDistance = data.dadao?720:data.lake&&id==='mangrove'?5500:data.extended ? 410 : 350
       orbit.update()
       draw()
