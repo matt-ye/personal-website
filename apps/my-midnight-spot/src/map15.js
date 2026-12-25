@@ -1,4 +1,4 @@
-const extent = data => data.lake?1900:data.extended ? 920 : 440
+const extent = data => data.dadao?910:data.lake?1900:data.extended ? 920 : 440
 const side = 1024
 
 // Cache the city once on entering flight. Scene unit = 5 m, north = -Z.
@@ -169,6 +169,7 @@ export function miniMap({ $, en, data, sites, select }) {
         maxX = Math.max(maxX, site.x)
         maxZ = Math.max(maxZ, site.z)
       }
+    if(data.dadao&&expanded){minX=Math.min(minX,-415);maxZ=Math.max(maxZ,430)}
     if(data.lake && expanded){
       minX=Math.min(minX,-610);maxX=Math.max(maxX,1600)
       minZ=Math.min(minZ,-500);maxZ=Math.max(maxZ,1770)
@@ -201,11 +202,12 @@ export function miniMap({ $, en, data, sites, select }) {
       ctx.fillStyle = color
       ctx.fillText(text, a, b)
     }
-    label(data.harbor ? 'N↗' : 'N', data.harbor ? 26 : 16, 24, '#f6f8ff')
+    label(data.dadao?'N↙':data.harbor ? 'N↗' : 'N', data.harbor||data.dadao ? 26 : 16, 24, '#f6f8ff')
     label(expanded ? '−' : '+', w - 16, 24, '#f6f8ff')
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)
     label(data.tour ? '◆' : data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
+    if(data.dadao&&expanded) label(en?'Taipei Br.':'台北橋',ox-350*scale,oz+192*scale,'#ffcc81')
     if(data.lake&&expanded){
       for(const [name,a,b] of data.lake.terminals){
         if(name==='朝霧碼頭')continue

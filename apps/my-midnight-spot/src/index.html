@@ -873,7 +873,7 @@
       $('#otherSources').hidden = true
       $('#osmLabel').hidden = true
       $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
-      if(scene!=='sunmoon'||query.has('v28')||query.has('v26')) $('#otherSources').after(en ? 'Approximate scenery and original show.' : '地形、建築及距離為示意，煙火為原創編排。')
+      if((scene!=='sunmoon'||query.has('v28')||query.has('v26'))&&(scene!=='dadaocheng'||query.has('v29')||query.has('v26'))) $('#otherSources').after(en ? 'Approximate scenery and original show.' : '地形、建築及距離為示意，煙火為原創編排。')
     }
     const bay = scene==='love' && !query.has('v26')
     const extended=bay && !query.has('v27')
@@ -904,6 +904,24 @@
       info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a download href="kaohsiung27.json">Kaohsiung / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>'
       $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
       $('#otherSources').after(info)
+    }
+    const quay=scene==='dadaocheng'&&!query.has('v29')&&!query.has('v26')
+    if(scene==='dadaocheng'){
+      const swap=document.createElement('a')
+      const prev=new URLSearchParams(query)
+      prev.delete('v26')
+      if(quay){
+        prev.set('v29','1')
+        $('section small').textContent='DADAOCHENG / 30'
+        const info=document.createElement('div')
+        info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="dadao30.json">Dadaocheng / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br><a href="https://data.gov.tw/dataset/151936">臺北市建築管理工程處 臺北市建築執照套繪圖</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a><br>'
+        info.append(en?'Estimated heights, stalls and fireworks positions.':'部分樓高、橋梁斷面、攤位和煙火位置為推估。')
+        $('#otherSources').after(info)
+      }else {prev.delete('v29');$('section small').textContent='DADAOCHENG / 29.2'}
+      swap.id='compare27'
+      swap.href='?'+prev
+      swap.textContent=quay?(en?'Compare V29.2 ↗':'對照 V29.2 ↗'):(en?'See V30 ↗':'觀看 V30 ↗')
+      $('#exhibit').replaceWith(swap)
     }
     const lake=scene==='sunmoon'&&!query.has('v26')&&!query.has('v28')
     if(scene==='sunmoon'){
@@ -955,7 +973,7 @@
       $('#controls').hidden = true
       $('#hint').hidden = true
       $('#fallback').hidden = false
-      const poster = lake?'sunmoon29.png':extended ? 'love28.png' : scene==='dream' ? 'dream28.png' : bay ? 'love27.png' : scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
+      const poster = quay?'dadao30.png':lake?'sunmoon29.png':extended ? 'love28.png' : scene==='dream' ? 'dream28.png' : bay ? 'love27.png' : scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
       $('#save').href = poster
       const still = new Image()
       still.src = poster

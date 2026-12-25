@@ -58,7 +58,8 @@ function horizon(scene, batch, id, extended) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false, v27 = false,v28=false) {
+export async function destination(id, legacy = false, v27 = false,v28=false,v29=false) {
+  const quay=id==='dadaocheng'&&!legacy&&!v29?await import('./dadao30.js'):null
   const lake=id==='sunmoon'&&!legacy&&!v28?await import('./lake29.js'):null
   const love = id === 'love' && !legacy
   const harbor = love ? await import('./harbor27.js') : null
@@ -113,7 +114,8 @@ export async function destination(id, legacy = false, v27 = false,v28=false) {
     parks: [],
     banks: [],
   }
-  if(lake) await lake.prepare(data,views)
+  const mapped=lake??quay
+  if(mapped) await mapped.prepare(data,views)
   else if (harbor) {
     data.extended = !v27
     data.harbor = await harbor.load(data, views)
@@ -163,38 +165,38 @@ export async function destination(id, legacy = false, v27 = false,v28=false) {
     })
   }
   function create(scene, data, mobile, map, batch) {
-    const sky = nightSky(scene, map, lake?7000:data.extended ? 2100 : 1100)
-    if(!lake) horizon(scene, batch, id, data.extended)
+    const sky = nightSky(scene, map, lake?7000:quay?2950:data.extended ? 2100 : 1100)
+    if(!lake) horizon(scene, batch, id, data.extended||quay)
     const model = new T.Group()
     scene.add(model)
     const kit = { scene: model, batch, mobile, beam, mapped: !!data.region }
-    const animate = lake?lake.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
+    const animate = mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
     const staticMesh = model.children.find((child) => child.userData.contact)
-    data.outline = lake?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
+    data.outline = mapped?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()
     model.traverse((obj) => {
       if (obj.material?.color) materials.add(obj.material)
     })
     const tones = [...materials].map((m) => [m, m.color.clone()])
-    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.lake)
+    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.surface??data.lake)
     function update(time, light, duration, clock, on, t, lit) {
       sky(clock, on, data.sky)
-      if(lake) {
+      if(mapped) {
         data.baseFog=scene.fog.density
         data.illumination.update(data.lakeTrace)
       }
       else scene.fog.density *= data.extended ? 0.59 : 0.78
       if (!harbor) animate?.(clock)
       for (const [m, tint] of tones)
-        m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + (lake ? 0 : light * 0.55))
+        m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + (mapped ? 0 : light * 0.55))
       if (harbor) animate(clock, light, lit)
       extra?.(clock, light, lit)
       sea?.update(clock)
     }
-    update.focusDetail = lake ? eye => {
+    update.focusDetail = mapped ? eye => {
       // Zoom and preset changes also redraw paused frames.
-      scene.fog.density=(data.baseFog??.00118)*Math.min(.28, 150/Math.max(1,eye.position.y))
+      scene.fog.density=(data.baseFog??.00118)*Math.min(quay?.72:.28, 150/Math.max(1,eye.position.y))
     } : extra?.focus
     update.water = sea
     return update
@@ -222,7 +224,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false) {
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
-    const detail = !!(lake&&['boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+    const detail = !!(mapped&&['boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
       data.view,
     )
     const start = camera.position.clone()
@@ -271,13 +273,13 @@ export async function destination(id, legacy = false, v27 = false,v28=false) {
   return {
     poster,
     views,
-    score: lake?.score??harbor?.score ?? score,
+    score: mapped?.score??harbor?.score ?? score,
     create,
     shot,
     cruise,
     data,
     chapters:
-      lake?.chapters??harbor?.chapters ??
+      mapped?.chapters??harbor?.chapters ??
       chapters.map(([time, a, b], i) => [
         time,
         ...({

@@ -118,8 +118,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       if (hud.dataset && hud.dataset.close !== String(clearance < 1.5))
         hud.dataset.close = String(clearance < 1.5)
     }
-    const east = data.harbor ? x + 2*z : x
-    const south = data.harbor ? z - 2*x : z
+    const east = data.dadao ? -.414*x-.91*z : data.harbor ? x + 2*z : x
+    const south = data.dadao ? .91*x-.414*z : data.harbor ? z - 2*x : z
     const sector = en
       ? (south > 0 ? 'S' : 'N') + (east > 0 ? 'E' : 'W') + (data.tour ? ' of landmark' : data.river ? ' of bridge' : ' of 101')
       : (data.tour ? '地標' : data.river ? '橋' : '塔') + (east > 0 ? '東' : '西') + (south > 0 ? '南' : '北') + '側'
@@ -276,7 +276,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       })
       contact.spawn(position.copy(camera.position))
       notice = ''
-      if(data.extended||data.lake) angles()
+      if(data.extended||data.lake||data.dadao) angles()
       else aim()
       hint.textContent = matchMedia('(pointer: coarse), (max-width:720px)').matches
         ? en
