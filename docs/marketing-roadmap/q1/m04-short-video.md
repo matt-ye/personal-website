@@ -1,5 +1,15 @@
 # M04：短影音製作方法（W8-10）
 
+## 2026-12-25 更新
+
+下面原文保留不動，與本清單衝突處以本清單和網頁為準。
+
+- CapCut：Pro $19.99/月或 $179.99/年；[官方比較頁](https://www.capcut.com/resource/capcut-standard-vs-pro)把自動字幕列為 Pro 功能。原文「Standard ~$9.99」「Auto Caption 免費」不再寫入網頁。
+- Descript：約 $16/月（年繳）、$24/月（月繳），見[定價頁](https://www.descript.com/pricing)。
+- Instagram hashtag 上限改為 5 個（2025-12 公告，[Social Media Today](https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/)）。
+- Pinterest 數字改為「96% 的熱門搜尋不含品牌名」（[官方](https://business.pinterest.com/audience/)）。
+- 「~71% 前 3 秒決定」標為未確認；「完播率門檻 ~70%」查無依據，網頁已刪。
+
 > 研究日期：2026-07。工具價格與平台規格變化快（CapCut 2025 已改制），產出前驗證。
 > 產出紀錄：2026-07-05 W8-10 → /projects/marketing/short-video/
 

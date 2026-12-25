@@ -3,6 +3,12 @@
 > ⚠️ 骨架檔。展開成完整模組前必須先做新鮮度研究（SEO/AI 搜尋領域變化極快）。
 > 展開後存入 `q2/` 資料夾，格式比照 `q1/` 模組檔。
 
+## 2026-12-25 決定
+
+- 依下列順序分六個單元撰寫，先做 W13-15。
+- W13-15 納入 [YAEO skill](https://github.com/matt-ye/yaeo)（`skills/seo-aeo-audit`）的檢核內容與其盤點來源，並補上新查到的官方資料，例如 [Google 生成式 AI 搜尋最佳化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)（指出 Google 搜尋不需要 llms.txt）。
+- 各單元實作練習用 telaaurealab、ActOnRay、Cottagent 三個產品（見 README）。
+
 ## W13-15：SEO → AEO/GEO
 
 **學習目標**：能為一個網站做完整的 on-page SEO 健檢，並針對 AI 搜尋（ChatGPT/Perplexity/Google AI Overviews）優化內容。

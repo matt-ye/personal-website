@@ -39,7 +39,7 @@ docs/marketing-roadmap/
    - 內容結構：學習目標 → 知識點卡片 → 實作練習 → 參考連結（區分官方/社群）
    - **不要放任何部署教學橫幅在頁面上**（Matt 明確要求過移除）
 5. **部署**：
-   - HTML 放 `public/projects/marketing/<slug>/index.html`（行銷專欄 hub）
+   - 內容片段放 `src/data/static-pages/projects__marketing__<slug>.html`（中英成對寫在同一檔），meta 加在 `src/data/staticPageMeta.ts`（原 `public/projects/marketing/` 路徑已停用）
    - 在 `src/data/marketing.ts` 的 `marketingUnits` 陣列加 entry（`url: '/projects/marketing/<slug>/'`），會自動出現在 /projects/marketing 專欄頁與 /writing hub 的「行銷專欄」分類
    - 開新 branch → PR → **回覆時必附 PR 連結**（Matt 明確要求過）
    - Matt merge 後 Cloudflare Pages 自動部署到 mattye.dev
@@ -62,7 +62,11 @@ outline 檔只有主題骨架。展開成完整模組前，**必須先做新鮮�
 
 - 職能治療師（OT）→ AI 創業，教育家×創業家×跨界者
 - 個人網站 mattye.dev（Astro，本 repo），One More Step 是他的學習文件集
-- 正在行銷 **telaaurealab.com**（捕夢網生成器：手作電商 + 數位工具雙屬性，賣 SVG/PNG 設計，有 Stripe 付款與 Gumroad bundle 計畫）→ 實作練習的最佳標的
+- **實作練習用三個產品**（2026-12-25 更新）：
+  - **telaaurealab.com**（捕夢網生成器：手作電商＋數位工具）
+  - **ActOnRay（行動透視）**：擺動身體、看肌肉跟著動的教學工具；開發中，尚未開始行銷
+  - **Cottagent**：顯示 AI agent 額度與工作階段的 Windows 桌面小工具；開發中，預計付費下載
+  - mattye.dev 是個人品牌，不算在三個產品內
 - 已完成 GA4 教學單元（`/projects/one-more-step/ga4-guide/`），有 GA4 基礎，數據類主題可銜接
 - 未來有 Somnorva（睡眠新創，暫停中）
 - 中文母語，英文可讀；教材繁中為主、術語保留英文

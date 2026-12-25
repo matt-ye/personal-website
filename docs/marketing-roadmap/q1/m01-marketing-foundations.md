@@ -3,6 +3,15 @@
 > 研究日期：2026-07。產出單元前依 README 驗證新鮮度。
 > 產出紀錄：2026-07-05 W1-2 → /projects/marketing/marketing-foundations/（PR #82/#85）
 
+**2026-12-25 更新**（以下原文保留未改，以本清單與網頁為準）
+
+- HubSpot：86.4% 是行銷團隊；省 10-14 小時只占約三分之一，另約三分之一超過 15 小時
+- llms.txt／schema／AI 專用寫法：Google 搜尋表示忽略或不需要（[官方指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）
+- Gen Z 40% 是 2022 年說法；[Adobe 2026](https://www.adobe.com/express/learn/blog/using-tiktok-as-a-search-engine) 僅 4% 較依賴 TikTok 而非 Google
+- 68% 零點擊限美國、2026 年 1-4 月、不含 Google 行動 App
+- Creator：$3K 是單案報酬中位數非年收；半數 <$15K、贊助占 70% 未確認
+- Princeton 數字屬 2023-24 實驗；內容複利期、AI 內容量超過人類、社群索引與 hashtag 權重未確認
+
 ## Week 1：行銷漏斗演進 — AIDA → AARRR → Flywheel
 
 **學習目標**：能說明三個框架的適用層次（單次轉換 / 指標體系 / 整體成長觀），並為一個給定產品選擇正確框架。
