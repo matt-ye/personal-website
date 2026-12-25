@@ -31,7 +31,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30'),params.has('v31'),params.has('v32')) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30'),params.has('v31'),params.has('v32'),params.has('v33')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -86,7 +86,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + id).hidden = !Object.hasOwn(coast.views, id)
     for (const [id, view] of Object.entries(coast.views)) {
       $('#' + id).textContent = view[en ? 1 : 0]
-      if (['lawn33','park33','troy33','mall33','whale32','cab32','night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
+      if (['arch34','dance34','ink34','lake34','lawn33','park33','troy33','mall33','whale32','cab32','night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
     }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
@@ -113,6 +113,7 @@ export async function start($, en, fallback, place = 'taipei') {
         if(!el.hidden) $('#views').prepend(el)
       }
     }
+    if(data.south) $('summary').textContent='© OpenStreetMap contributors · Southern NPM'
     if(data.eda) $('summary').textContent='© OpenStreetMap contributors · 內政部 DTM'
     if (data.harbor || place==='dream') $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
     $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
@@ -371,9 +372,11 @@ export async function start($, en, fallback, place = 'taipei') {
   slider.max = duration
   function show(t, dt = 0) {
     wind += dt
-    update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked, t, lights.checked)
-    plumes(t, clouds.checked, (penghu ? 0.34 : 1) * Math.min(1, (duration - t) / 1.2), dt)
     const section = sectionAt(t)
+    // Follow the original fountain cue when a shuffled chapter moves.
+    const cue = data.south && mixed && !mv ? chapters[order[section]][0] + t - starts[section] : t
+    update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked, cue, lights.checked)
+    plumes(t, clouds.checked, (penghu ? 0.34 : 1) * Math.min(1, (duration - t) / 1.2), dt)
     if (!hovering && auto && dt > 0) {
       const length = (starts[section + 1] ?? duration) - starts[section]
       auto(order[section], (t - starts[section]) / length, dt, pace)
@@ -467,7 +470,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + key).setAttribute('aria-pressed', String(key === id))
     if (river) {
       const [, , pos, target] = coast.views[id]
-      if(place==='eda'||data.extended||data.lake||data.dadao) {
+      if(place==='npm'||place==='eda'||data.extended||data.lake||data.dadao) {
         data.aimTarget=target
         data.view=id
       }
@@ -719,7 +722,7 @@ export async function start($, en, fallback, place = 'taipei') {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.eda?'eda33':data.dadao?'dadao30':data.lake?'lake29':data.extended ? 'love28' : data.harbor ? 'love27' : place))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.south?'npm34':data.eda?'eda33':data.dadao?'dadao30':data.lake?'lake29':data.extended ? 'love28' : data.harbor ? 'love27' : place))
         dialog.showModal()
       }, 'image/png')
     } catch {
@@ -754,7 +757,7 @@ export async function start($, en, fallback, place = 'taipei') {
       ? Object.hasOwn(coast.views, params.get('view')) &&
         !(legacy && params.get('view') === 'formation')
         ? params.get('view')
-        : data.extended ? 'skyline' : 'hill'
+        : data.south ? 'lake34' : data.extended ? 'skyline' : 'hill'
       : params.has('glass')
         ? 'closeup'
         : params.has('junction')
