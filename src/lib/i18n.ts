@@ -43,6 +43,7 @@ export const MIGRATED_PATHS = [
   '/projects/marketing/social-platforms-2026/',
   '/projects/marketing/tech-publishing/',
   '/projects/marketing/short-video/',
+  '/projects/marketing/seo-aeo-geo/',
   '/writing/symbolic-reminder/',
   /* 紀念頁：英文版由整頁對照表翻出（機制 C）。改走 TemplateShell 後 hreflang 由 BaseLayout 依這份清單輸出 */
   '/writing/In-Memory-of-Miguel-Li/',

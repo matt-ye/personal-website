@@ -1,0 +1,244 @@
+<!-- W13-15 單元；中英成對寫在同一檔。 -->
+
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker"><span class="zh-only">行銷學習地圖 W13-15</span><span class="en-only">Marketing Roadmap W13-15</span></p>
+  <h1 class="pt-title"><span class="zh-only">SEO 到 AEO/GEO：讓搜尋與 AI 找得到你</span><span class="en-only">From SEO to AEO/GEO: Get Found by Search and AI</span></h1>
+  <p class="pt-lede zh-only">先讓頁面被收錄、看得懂，再談被 AI 引用。這一單元只寫官方文件和研究撐得住的做法。</p>
+  <p class="pt-lede en-only">Get indexed and understood before chasing AI citations. This unit sticks to what official docs and research support.</p>
+</header>
+<!--/pt:head-->
+
+<!--pt:main-->
+<div class="guide-tools">
+<div id="searchWrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="searchBox" placeholder="搜尋… / Search…" oninput="handleSearch(this.value)">
+</div>
+<button class="icon-btn glossary-btn" onclick="openGlossary()">📖 <span class="zh-only">術語</span><span class="en-only">Glossary</span></button>
+</div>
+
+<section id="overview">
+<div class="hero-goals pt-callout">
+  <strong class="zh-only">🎯 學完你能做到</strong><strong class="en-only">🎯 Learning Goals</strong>
+  <span class="zh-only">① 為一個網站做收錄與頁面健檢 ② 依搜尋意圖改好一個重要頁面 ③ 分清楚 AI 的檢索與訓練爬蟲，建立可回看的量測基準</span><span class="en-only">① Audit indexing and on-page basics for a site ② Improve one key page around search intent ③ Tell AI search crawlers from training crawlers and set a measurable baseline</span>
+</div>
+<p class="note zh-only">⚠️ 搜尋與 AI 功能變動很快；控制項與報表以官方頁面為準。</p>
+<p class="note en-only">⚠️ Search and AI features change fast; check official pages for current controls and reports.</p>
+<p class="note zh-only">內容查證更新：2026-12-25</p>
+<p class="note en-only">Fact-checked: 2026-12-25</p>
+</section>
+
+    <section class="topic-section" id="topic-basics">
+      <div class="topic-card open" id="card-basics">
+        <div class="topic-header" onclick="toggleCard('card-basics')">
+          <div class="topic-icon">🔎</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">搜尋怎麼找到你：爬取、索引、摘要</span><span class="en-only">How Search Finds You: Crawl, Index, Snippet</span></h2>
+            <div class="topic-subtitle zh-only">先確認進得去，再談排名</div><div class="topic-subtitle en-only">Get in the door before worrying about rank</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 13</span><span class="tag tag-violet"><span class="zh-only">必讀 Core</span><span class="en-only">Core</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only"><strong>爬取 → 索引 → 顯示</strong>：Google 主要靠連結發現頁面。沒被索引的頁，不會出現在搜尋結果，也不會出現在 Google 的 AI 回答裡。</li><li class="en-only"><strong>Crawl → index → serve</strong>: Google mostly discovers pages through links. A page that is not indexed shows up neither in results nor in Google’s AI answers.</li><li class="zh-only"><strong>robots.txt 只管爬取</strong>，不是把頁面移出 Google 的方法；要排除用 <code>noindex</code> 或密碼保護。</li><li class="en-only"><strong>robots.txt manages crawling</strong>; it does not keep a page out of Google. Use <code>noindex</code> or password protection for that.</li><li class="zh-only"><strong>sitemap</strong> 有幫助但不保證收錄；<code>lastmod</code> 要如實填，<code>priority</code>、<code>changefreq</code> 會被忽略。</li><li class="en-only">A <strong>sitemap</strong> helps but guarantees nothing; keep <code>lastmod</code> honest. <code>priority</code> and <code>changefreq</code> are ignored.</li><li class="zh-only"><strong>canonical</strong>：同一內容有多個網址時，指出主要版本。301 轉址和 <code>rel=canonical</code> 是強訊號，sitemap 是弱訊號，彼此不要矛盾。</li><li class="en-only"><strong>Canonical</strong>: when one piece of content has several URLs, name the main one. 301s and <code>rel=canonical</code> are strong signals, sitemaps weak; keep them consistent.</li><li class="zh-only"><strong>Core Web Vitals</strong>：LCP ≤ 2.5 秒、INP ≤ 200 毫秒、CLS ≤ 0.1，看第 75 百分位，手機與桌機分開。</li><li class="en-only"><strong>Core Web Vitals</strong>: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1, judged at the 75th percentile, mobile and desktop separately.</li><li class="zh-only"><strong>內容要在 HTML 裡</strong>：靠瀏覽器端程式才載入的正文，不執行 JavaScript 的爬蟲看到的是空頁。</li><li class="en-only"><strong>Put content in the HTML</strong>: text that loads only client-side looks like an empty page to crawlers that don’t run JavaScript.</li></ul><div class="warning-box"><span class="zh-only">沒有保證收錄或排名的捷徑。改動可能幾小時、也可能幾個月才反映，通常先等幾週再評估，別改一天就推翻。</span><span class="en-only">There is no shortcut that guarantees indexing or ranking. Changes can take hours or months to show; give them at least a few weeks before judging.</span></div><div class="links-grid"><a class="link-item" href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title">Google SEO Starter Guide</span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">robots.txt 說明 — Google</span><span class="en-only">robots.txt intro — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">整併重複網址 — Google</span><span class="en-only">Consolidate duplicate URLs — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">建立與提交 sitemap — Google</span><span class="en-only">Build and submit a sitemap — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://web.dev/articles/vitals" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title">Web Vitals — web.dev</span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="topic-keywords">
+      <div class="topic-card" id="card-keywords">
+        <div class="topic-header" onclick="toggleCard('card-keywords')">
+          <div class="topic-icon">🧭</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">關鍵字與搜尋意圖</span><span class="en-only">Keywords and Search Intent</span></h2>
+            <div class="topic-subtitle zh-only">誰在問、想完成什麼、你哪一段能回答</div><div class="topic-subtitle en-only">Who is asking, what they want done, where you answer it</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 13</span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only">每組詞寫三欄：<strong>誰在問／想完成什麼／正文哪一段能回答</strong>。沒有內容撐得起的詞先跳過。</li><li class="en-only">For each query cluster write three columns: <strong>who is asking / what they want to do / which section answers it</strong>. Skip terms you have no content for.</li><li class="zh-only">優先選你有<strong>第一手經驗、資料或作品</strong>可以展示的詞。想找教學的人點進來只看到心得，會立刻離開。</li><li class="en-only">Favor queries where you have <strong>first-hand experience, data or work to show</strong>. Someone who wants a tutorial will leave a reflection piece immediately.</li><li class="zh-only">新站沒有資料時，從客服問題、社群提問、相近文章列候選詞，標「待驗證」；有曝光後再用 Search Console 修正。</li><li class="en-only">With a new site, draft candidates from support questions, community posts and neighbouring articles, mark them “to verify”, then correct with Search Console once you have impressions.</li></ul><div class="table-wrap"><table class="data-table"><thead><tr><th class="zh-only">工具</th><th class="en-only">Tool</th><th class="zh-only">免費能做什麼</th><th class="en-only">What the free tier gives</th><th class="zh-only">限制</th><th class="en-only">Limits</th></tr></thead><tbody><tr><td>Search Console</td><td class="zh-only">自家站實際被搜到的詞</td><td class="en-only">Real queries your site appears for</td><td class="zh-only">只看得到自己的站</td><td class="en-only">Your own site only</td></tr><tr><td>Keyword Planner</td><td class="zh-only">搜尋量參考</td><td class="en-only">Volume estimates</td><td class="zh-only">要完成 Google Ads 帳戶設定並填帳單資訊</td><td class="en-only">Needs a Google Ads account with billing details</td></tr><tr><td>Google Trends</td><td class="zh-only">比較熱度與季節性</td><td class="en-only">Relative interest and seasonality</td><td class="zh-only">是相對值，不是搜尋量</td><td class="en-only">Relative values, not volume</td></tr><tr><td>Ahrefs Webmaster Tools</td><td class="zh-only">網站健檢、反向連結</td><td class="en-only">Site audit and backlinks</td><td class="zh-only">限已驗證的自家網站</td><td class="en-only">Verified sites only</td></tr><tr><td>Semrush Free</td><td class="zh-only">少量競品查詢</td><td class="en-only">A few competitor lookups</td><td class="zh-only">每天 10 份報表</td><td class="en-only">10 reports per day</td></tr><tr><td>Screaming Frog</td><td class="zh-only">爬自己的站找錯誤</td><td class="en-only">Crawl your site for errors</td><td class="zh-only">免費版最多爬 500 個網址（以官網為準）</td><td class="en-only">Free version crawls up to 500 URLs (check the vendor)</td></tr></tbody></table></div><div class="links-grid"><a class="link-item" href="https://support.google.com/google-ads/answer/7337243" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Keyword Planner 使用條件 — Google Ads 說明</span><span class="en-only">Keyword Planner requirements — Google Ads Help</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://ahrefs.com/webmaster-tools" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title">Ahrefs Webmaster Tools</span><span class="link-arrow">↗</span></a><a class="link-item" href="https://www.semrush.com/prices/" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Semrush 方案</span><span class="en-only">Semrush pricing</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="topic-onpage">
+      <div class="topic-card" id="card-onpage">
+        <div class="topic-header" onclick="toggleCard('card-onpage')">
+          <div class="topic-icon">🧱</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">頁面本身：標題、摘要、結構</span><span class="en-only">On-Page: Titles, Snippets, Structure</span></h2>
+            <div class="topic-subtitle zh-only">最便宜、最先做的一層</div><div class="topic-subtitle en-only">The cheapest layer, so do it first</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 14</span><span class="tag tag-blue"><span class="zh-only">實作 Craft</span><span class="en-only">Craft</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only"><strong>&lt;title&gt;</strong>：每頁獨特、描述性、簡潔，和主標題、內文語言一致。官方沒有字數上限，依裝置寬度截斷。</li><li class="en-only"><strong>&lt;title&gt;</strong>: unique, descriptive and concise per page, matching the main heading and page language. There is no official character limit; it is truncated to fit the device.</li><li class="zh-only"><strong>meta description</strong>：每頁各寫一段。摘要多半取自內文，Google 有時才用你寫的這段。</li><li class="en-only"><strong>Meta description</strong>: write one per page. Snippets mostly come from page content; Google uses yours only sometimes.</li><li class="zh-only"><strong>標題用真正的 H1–H3</strong>，不要只把段落字放大。建議一頁一個 H1，方便讀者和輔助工具掌握架構（編輯建議，Google 沒有要求）。</li><li class="en-only"><strong>Use real H1–H3 headings</strong>, not enlarged paragraphs. One H1 per page helps readers and assistive tech follow the outline (our advice, not a Google requirement).</li><li class="zh-only"><strong>內部連結</strong>用有描述性的文字，圖片寫 <code>alt</code>。</li><li class="en-only"><strong>Internal links</strong> need descriptive anchor text; images need <code>alt</code>.</li><li class="zh-only"><strong>結構化資料</strong>（JSON-LD）只標頁面上看得到的內容。FAQ 複合式結果 2026-05 起停止顯示，HowTo 2023 年就停了，別再為它們加標記。</li><li class="en-only"><strong>Structured data</strong> (JSON-LD) should only describe visible content. FAQ rich results stopped showing in May 2026 and HowTo in 2023, so don’t add markup for them.</li><li class="zh-only"><strong>不用做</strong>：meta keywords、堆關鍵字（違反垃圾內容政策）、追求固定字數。</li><li class="en-only"><strong>Skip</strong>: meta keywords, keyword stuffing (a spam-policy violation), chasing a word count.</li></ul><div class="links-grid"><a class="link-item" href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">標題連結 — Google</span><span class="en-only">Title links — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">搜尋摘要 — Google</span><span class="en-only">Snippets — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/appearance/structured-data/search-gallery" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">目前支援的結構化資料類型</span><span class="en-only">Supported structured data features</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/updates" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Google 搜尋文件更新紀錄</span><span class="en-only">Google Search documentation updates</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="topic-aeo">
+      <div class="topic-card open" id="card-aeo">
+        <div class="topic-header" onclick="toggleCard('card-aeo')">
+          <div class="topic-icon">💬</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">AEO：讓答案被直接拿去用</span><span class="en-only">AEO: Make Your Answer Usable</span></h2>
+            <div class="topic-subtitle zh-only">先答，再展開</div><div class="topic-subtitle en-only">Answer first, then elaborate</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 14</span><span class="tag tag-orange"><span class="zh-only">2026 更新</span><span class="en-only">2026 update</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only"><strong>AEO（Answer Engine Optimization）</strong>是業界說法：讓搜尋摘要和 AI 回答能正確擷取你的內容。Google 的立場是，它的 AI 功能沿用一般 SEO 基礎。</li><li class="en-only"><strong>AEO (Answer Engine Optimization)</strong> is an industry term for being correctly extracted into snippets and AI answers. Google’s position is that its AI features rest on ordinary SEO fundamentals.</li><li class="zh-only"><strong>資格</strong>：要出現在 Google 的生成式功能，頁面必須已索引、可以顯示摘要，網站也沒有在 Search Console 選擇退出。<code>nosnippet</code> 會讓內容無法用於 AI Overviews 與 AI Mode。</li><li class="en-only"><strong>Eligibility</strong>: to appear in Google’s generative features a page must be indexed and eligible for a snippet, and the site must not be opted out in Search Console. <code>nosnippet</code> keeps your content out of AI Overviews and AI Mode.</li><li class="zh-only"><strong>寫法（編輯建議，不保證被引用）</strong>：小標用讀者真的會問的句子；下面先用一兩句給答案和適用條件，再給細節與出處。</li><li class="en-only"><strong>Writing habit (editorial advice, no guarantee)</strong>: phrase subheadings as real questions, answer in one or two sentences with conditions, then give detail and sources.</li><li class="zh-only"><strong>段落要能單獨看懂</strong>：主詞和指涉寫清楚，少用「它」「上述」。</li><li class="en-only"><strong>Each passage should stand alone</strong>: name your subject; avoid “it” and “the above”.</li><li class="zh-only"><strong>最值錢的是別人抄不走的內容</strong>：第一手經驗、自己的測試、原始資料。</li><li class="en-only"><strong>What matters most is what others can’t copy</strong>: first-hand experience, your own tests, original data.</li></ul><div class="table-wrap"><table class="data-table"><thead><tr><th class="zh-only">Google 明說不需要</th><th class="en-only">Google says you don’t need</th><th class="zh-only">補充</th><th class="en-only">Note</th></tr></thead><tbody><tr><td class="zh-only">llms.txt、AI 專用檔、Markdown 版</td><td class="en-only">llms.txt, AI text files, Markdown copies</td><td class="zh-only">Google 搜尋會忽略；其他服務是否使用另當別論</td><td class="en-only">Google Search ignores them; other services may differ</td></tr><tr><td class="zh-only">把內容切成小塊</td><td class="en-only">Chunking content into fragments</td><td class="zh-only">正常分段、下好小標就夠</td><td class="en-only">Normal paragraphs and headings are enough</td></tr><tr><td class="zh-only">為 AI 改寫一套</td><td class="en-only">Rewriting for AI systems</td><td class="zh-only">寫給人看</td><td class="en-only">Write for people</td></tr><tr><td class="zh-only">到處製造品牌提及</td><td class="en-only">Seeking inauthentic brand mentions</td><td class="zh-only">做值得被提的東西</td><td class="en-only">Make something worth mentioning</td></tr></tbody></table></div><div class="warning-box"><span class="zh-only">大量生產只為操弄排名的頁面屬於垃圾內容政策的範圍，也適用於生成式 AI 回答。用 AI 協助寫作可以，前提是每篇對讀者確實有用、符合垃圾內容政策。</span><span class="en-only">Mass-producing pages to game rankings falls under spam policies, which also apply to generative AI responses. AI-assisted writing is fine if each page is genuinely useful to readers and follows the spam policies.</span></div><div class="links-grid"><a class="link-item" href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">生成式 AI 搜尋最佳化指南 — Google</span><span class="en-only">Guide to optimizing for generative AI features — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">robots meta 標記 — Google</span><span class="en-only">Robots meta tags — Google</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">垃圾內容政策 — Google</span><span class="en-only">Spam policies — Google</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="topic-geo">
+      <div class="topic-card" id="card-geo">
+        <div class="topic-header" onclick="toggleCard('card-geo')">
+          <div class="topic-icon">🧪</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">GEO：研究怎麼說，以及它的極限</span><span class="en-only">GEO: What Research Says, and Its Limits</span></h2>
+            <div class="topic-subtitle zh-only">影響「被撈到之後會不會引用」，不保證被撈到</div><div class="topic-subtitle en-only">It affects citation after retrieval, not retrieval itself</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 15</span><span class="tag tag-violet"><span class="zh-only">研究證據</span><span class="en-only">Evidence</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only"><strong>GEO（Generative Engine Optimization）</strong>出自 KDD 2024 論文：在研究者自建的模擬引擎裡（每題固定 5 個來源），<strong>引述原話、加入統計數據、引用來源</strong>等改寫讓某一來源在回答中的可見度提高，最高約 40%（單一指標的相對值，不是流量或點擊多 40%）。</li><li class="en-only"><strong>GEO (Generative Engine Optimization)</strong> comes from a KDD 2024 paper: in a simulated engine with five fixed sources per query, edits such as <strong>adding quotations, statistics and citations</strong> raised a source’s visibility in the answer by up to about 40% (a relative gain on one metric, not 40% more traffic or clicks).</li><li class="zh-only"><strong>限制</strong>：後續一篇回顧 45 篇研究的綜述（預印本）指出，這些增益以「來源已經在候選內容裡」為前提，沒有證明能讓你更容易被找到，也沒證明帶來持久流量。</li><li class="en-only"><strong>Limits</strong>: a later preprint surveying 45 studies notes these gains assume the source is already in the retrieved context; they don’t show better discovery or lasting traffic.</li><li class="zh-only"><strong>檢索和引用是兩關</strong>：一篇 2026 年預印本在模擬環境裡發現，整理 title、meta description、H 標籤、JSON-LD 有助於被檢索到，但對後續重排沒有幫助，只改正文反而可能讓檢索變差。先把頁面基本功做好。</li><li class="en-only"><strong>Retrieval and citation are two gates</strong>: a 2026 preprint found, in a simulated pipeline, that improving title, meta description, headings and JSON-LD helps retrieval but not the later reranking step, and body-only rewrites can hurt retrieval. Get the on-page basics right first.</li><li class="zh-only"><strong>站外可能很重要</strong>：一篇預印本觀察到 AI 搜尋偏好第三方來源。這是觀察結果，不代表爭取到報導就一定被引用；我們的推測是，只把自己的站改好未必夠。</li><li class="en-only"><strong>Off-site may matter</strong>: one preprint observed AI search favoring third-party sources. It is an observation, not proof that coverage gets you cited; our inference is that polishing your own site may not be enough.</li><li class="zh-only"><strong>量測雜訊很大</strong>：同一問題問兩次，引用來源常常不同。不要用一次查詢判定改版有沒有效。</li><li class="en-only"><strong>Measurement is noisy</strong>: ask twice and the cited sources often differ. Never judge a change from one query.</li></ul><div class="warning-box"><span class="zh-only">看到「照做引用率提升 N%」的教學，先問：哪個研究、哪個引擎、在什麼條件下量的？答不出來就當廣告看。</span><span class="en-only">When a guide promises “N% more citations”, ask which study, which engine and under what conditions. No answer means treat it as marketing.</span></div><div class="links-grid"><a class="link-item" href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener"><span class="link-tag link-community">Research</span><span class="link-title"><span class="zh-only">GEO: Generative Engine Optimization（KDD 2024）</span><span class="en-only">GEO: Generative Engine Optimization (KDD 2024)</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://arxiv.org/abs/2607.14035" target="_blank" rel="noopener"><span class="link-tag link-community">Research</span><span class="link-title"><span class="zh-only">GEO 批判性綜述（45 篇研究）</span><span class="en-only">A critical survey of GEO (45 studies)</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://arxiv.org/abs/2602.12187" target="_blank" rel="noopener"><span class="link-tag link-community">Research</span><span class="link-title"><span class="zh-only">SAGEO Arena：檢索到引用的完整流程</span><span class="en-only">SAGEO Arena: retrieval-to-citation evaluation</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://arxiv.org/abs/2509.08919" target="_blank" rel="noopener"><span class="link-tag link-community">Research</span><span class="link-title"><span class="zh-only">How to Dominate AI Search（來源偏好研究）</span><span class="en-only">How to Dominate AI Search (source preferences)</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://arxiv.org/abs/2604.07585" target="_blank" rel="noopener"><span class="link-tag link-community">Research</span><span class="link-title"><span class="zh-only">Don’t Measure Once：可見度量測的變動</span><span class="en-only">Don’t Measure Once: visibility variance</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="topic-crawlers">
+      <div class="topic-card" id="card-crawlers">
+        <div class="topic-header" onclick="toggleCard('card-crawlers')">
+          <div class="topic-icon">🤖</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">AI 爬蟲與控制開關</span><span class="en-only">AI Crawlers and Controls</span></h2>
+            <div class="topic-subtitle zh-only">被搜尋引用和被拿去訓練，是兩個開關</div><div class="topic-subtitle en-only">Being cited and being trained on are separate switches</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 15</span><span class="tag tag-orange"><span class="zh-only">容易按錯</span><span class="en-only">Easy to get wrong</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <div class="table-wrap"><table class="data-table"><thead><tr><th class="zh-only">公司</th><th class="en-only">Company</th><th class="zh-only">檢索／引用（想被引用就別擋）</th><th class="en-only">Search (don’t block if you want citations)</th><th class="zh-only">訓練</th><th class="en-only">Training</th><th class="zh-only">使用者觸發</th><th class="en-only">User-initiated</th></tr></thead><tbody><tr><td>OpenAI</td><td><code>OAI-SearchBot</code></td><td><code>GPTBot</code></td><td><code>ChatGPT-User</code></td></tr><tr><td>Anthropic</td><td><code>Claude-SearchBot</code></td><td><code>ClaudeBot</code></td><td><code>Claude-User</code></td></tr><tr><td>Perplexity</td><td><code>PerplexityBot</code></td><td class="zh-only">—</td><td class="en-only">—</td><td><code>Perplexity-User</code></td></tr><tr><td>Google</td><td><code>Googlebot</code></td><td><code>Google-Extended</code></td><td class="zh-only">—</td><td class="en-only">—</td></tr></tbody></table></div><ul class="bullet-list"><li class="zh-only">使用者觸發的抓取，部分業者不一定受 robots.txt 限制（OpenAI、Perplexity 的文件有說明）。</li><li class="en-only">User-initiated fetches may not obey robots.txt for some vendors (see OpenAI and Perplexity docs).</li><li class="zh-only"><code>Google-Extended</code> 管部分 Google 生成式 AI 產品的訓練與內容引用依據（grounding），不影響 Search 收錄與排名。要退出 AI Overviews／AI Mode，用 Search Console 的生成式 AI 控制項。</li><li class="en-only"><code>Google-Extended</code> covers training and grounding for some Google generative AI products and does not affect Search inclusion or ranking. To leave AI Overviews and AI Mode, use the generative AI control in Search Console.</li><li class="zh-only"><strong>用 Cloudflare 的人自己進後台看設定</strong>：官方文件和部落格對預設值的描述不完全一致。選「Block」會連 Googlebot、Bingbot 這類混合用途爬蟲一起擋，搜尋也進不來；只想擋訓練，在 Training 選「Disallow AI Training」。注意這個選項目前還不會把拒絕訓練的偏好傳給 Bing（Cloudflare 稱預計 2027 年初）。</li><li class="en-only"><strong>Cloudflare users: check your dashboard</strong>. Docs and blog describe defaults differently. “Block” also stops mixed-use crawlers such as Googlebot and Bingbot, search included; to refuse training only, choose “Disallow AI Training” under Training. It does not yet pass that preference to Bing (Cloudflare targets early 2027).</li></ul><div class="links-grid"><a class="link-item" href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">OpenAI 爬蟲說明</span><span class="en-only">OpenAI crawlers</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://support.claude.com/en/articles/8896518" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Anthropic 爬蟲說明</span><span class="en-only">Anthropic crawlers</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://docs.perplexity.ai/guides/bots" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Perplexity 爬蟲說明</span><span class="en-only">Perplexity crawlers</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Google 生成式 AI 控制項</span><span class="en-only">Google generative AI controls</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Cloudflare AI 爬蟲設定</span><span class="en-only">Cloudflare AI crawler settings</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Cloudflare：混合用途爬蟲</span><span class="en-only">Cloudflare on mixed-use crawlers</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="topic-measure">
+      <div class="topic-card" id="card-measure">
+        <div class="topic-header" onclick="toggleCard('card-measure')">
+          <div class="topic-icon">📈</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">量測與健檢</span><span class="en-only">Measure and Audit</span></h2>
+            <div class="topic-subtitle zh-only">先看官方報表，再用工具找錯</div><div class="topic-subtitle en-only">Official reports first, then tools to find errors</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 15</span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only"><strong>Search Console「生成式 AI 成效」報表</strong>：有曝光、點擊、CTR，AI Overviews 與 AI Mode 合併計算。AI 曝光太少的站可能看不到資料。</li><li class="en-only"><strong>Search Console generative AI performance report</strong>: impressions, clicks and CTR, with AI Overviews and AI Mode combined. Sites with little AI exposure may see nothing.</li><li class="zh-only"><strong>Bing Webmaster Tools「AI Performance」</strong>（2026-02 以公開預覽推出）：被引用次數、被引用頁面、AI 檢索內容時使用的詞組（grounding queries，抽樣）。引用次數不代表排名。ChatGPT 搜尋有時會用第三方搜尋供應商，別只顧 Google。</li><li class="en-only"><strong>Bing Webmaster Tools AI Performance</strong> (launched as a public preview, Feb 2026): citations, cited pages and sampled grounding queries (phrases the AI used to retrieve content). Citation counts are not rankings. ChatGPT search sometimes uses third-party search providers, so don’t look at Google alone.</li><li class="zh-only">比較時用<strong>前後相同長度的期間</strong>（例如各 28 天），記下同時發生的事（節日、社群分享、改版）。</li><li class="en-only">Compare <strong>equal-length periods</strong> (say 28 days each) and note what else happened (holidays, shares, redesigns).</li><li class="zh-only"><strong>自動健檢</strong>：本站作者開源的 YAEO 檢核器分四層——技術基礎、內容結構、AI 可見度、E-E-A-T。前兩層和部分第三層可用腳本跑，第四層要人判讀。腳本全過不代表會被引用。</li><li class="en-only"><strong>Automated audit</strong>: the author’s open-source YAEO checker has four layers: technical, content structure, AI visibility and E-E-A-T. Scripts cover the first two and part of the third; the fourth needs a human. Passing does not mean you will be cited.</li><li class="zh-only">瀏覽器擴充功能報的「missing」不用照單全收，先問：這個訊號現在誰在讀？</li><li class="en-only">Don’t fix every “missing” a browser extension reports. Ask first: who reads this signal today?</li></ul><div class="links-grid"><a class="link-item" href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Search Console 生成式 AI 成效報表</span><span class="en-only">Search Console generative AI performance report</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Bing AI Performance 公告</span><span class="en-only">Bing AI Performance announcement</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://help.openai.com/en/articles/9237897" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">ChatGPT 搜尋 — OpenAI 說明</span><span class="en-only">ChatGPT search — OpenAI Help</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://github.com/matt-ye/yaeo" target="_blank" rel="noopener"><span class="link-tag link-community">Community</span><span class="link-title"><span class="zh-only">YAEO：SEO/AEO 檢核 skill</span><span class="en-only">YAEO: SEO/AEO audit skill</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="practice">
+      <div class="topic-card open" id="card-practice">
+        <div class="topic-header" onclick="toggleCard('card-practice')">
+          <div class="topic-icon">✏️</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">實作練習</span><span class="en-only">Practice Exercises</span></h2>
+            <div class="topic-subtitle zh-only">三週做完，你有一份健檢紀錄和一篇改好的頁面</div><div class="topic-subtitle en-only">After three weeks: an audit log and one improved page</div>
+            <div class="topic-tags"><span class="tag tag-green">W13–15</span><span class="tag tag-blue"><span class="zh-only">動手做 Hands-on</span><span class="en-only">Hands-on</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <div class="practice-box"><strong class="zh-only">練習 1（W13）：收錄健檢＋意圖表</strong><strong class="en-only">Exercise 1 (W13): Index Check and Intent Map</strong><span class="zh-only">拿 telaaurealab.com 或你自己的產品站：確認 Search Console 已驗證、sitemap 已提交、重要頁面已索引。列 10 組查詢詞，每組填「誰在問／想完成什麼／哪一頁回答」。</span><span class="en-only">Take telaaurealab.com or your own product site: verify it in Search Console, submit the sitemap, confirm key pages are indexed. List 10 query clusters with who is asking, what they want, and which page answers.</span></div><div class="practice-box"><strong class="zh-only">練習 2（W14）：改一個頁面</strong><strong class="en-only">Exercise 2 (W14): Improve One Page</strong><span class="zh-only">挑最重要的一頁，改 title、description、小標，加一段「問句小標＋兩句答案＋出處」。保留改前版本，記下日期。</span><span class="en-only">Pick your most important page. Rework title, description and subheadings, and add one question heading with a two-sentence answer and a source. Keep the old version and note the date.</span></div><div class="practice-box"><strong class="zh-only">練習 3（W15）：爬蟲設定與基準線</strong><strong class="en-only">Exercise 3 (W15): Crawler Settings and Baseline</strong><span class="zh-only">檢查 robots.txt 和主機的 AI 爬蟲設定，寫下每一項「允許或擋下、為什麼」。記錄 Search Console 與 Bing 目前數字當基準，四週後回看。</span><span class="en-only">Check robots.txt and your host’s AI crawler settings and write down what you allow or block and why. Record current Search Console and Bing numbers as a baseline; revisit in four weeks.</span></div><p class="zh-only" style="font-size:.82rem;color:var(--muted)">📎 產業備註：手作電商先顧商品頁與圖片 alt；SaaS／工具先顧功能頁與比較頁；教育類先把常見問題寫成獨立段落；B2B 用案例和原始資料爭取第三方引用。</p><p class="en-only" style="font-size:.82rem;color:var(--muted)">📎 Industry notes: handmade shops start with product pages and image alt text; SaaS with feature and comparison pages; education with self-contained answers to common questions; B2B with case studies and original data that others cite.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+<div id="glossaryOverlay" onclick="closeGlossary()"></div>
+<div id="glossaryPanel">
+  <div class="gp-header"><span>📖</span>
+    <h2><span class="zh-only">術語速查</span><span class="en-only">Glossary</span></h2>
+    <button class="gp-close" aria-label="關閉 / Close" onclick="closeGlossary()">✕</button>
+  </div>
+  <input type="text" id="gpSearch" placeholder="搜尋術語… / Search…" oninput="filterGlossary(this.value)">
+  <div id="gpList"></div>
+</div>
+
+<script>
+const GLOSSARY = [
+  { term:"SEO", zh:"讓網頁被搜尋引擎找到、理解、顯示給需要的人。", en:"Helping search engines find, understand and show your pages to people who need them." },
+  { term:"AEO", zh:"Answer Engine Optimization：讓摘要與 AI 回答能正確擷取你的答案。業界用語。", en:"Answer Engine Optimization: being correctly extracted into snippets and AI answers. An industry term." },
+  { term:"GEO", zh:"Generative Engine Optimization：研究內容如何影響生成式回答裡的來源可見度。", en:"Generative Engine Optimization: how content affects source visibility in generated answers." },
+  { term:"Crawl 爬取", zh:"搜尋引擎的程式抓取你的頁面。", en:"A search engine’s bot fetching your page." },
+  { term:"Index 索引", zh:"頁面被收進資料庫，才可能出現在結果裡。", en:"Being stored in the database; a prerequisite for appearing in results." },
+  { term:"SERP", zh:"搜尋結果頁。", en:"Search engine results page." },
+  { term:"Snippet 摘要", zh:"搜尋結果標題下的那段文字，多半取自內文。", en:"The text under a result title, usually taken from page content." },
+  { term:"Canonical", zh:"多個網址內容相同時，指定的主要版本。", en:"The preferred URL among duplicates." },
+  { term:"noindex", zh:"要求搜尋引擎不要索引這一頁。", en:"Asks search engines not to index a page." },
+  { term:"Core Web Vitals", zh:"三個使用體驗指標：LCP、INP、CLS。", en:"Three user-experience metrics: LCP, INP, CLS." },
+  { term:"JSON-LD", zh:"Google 建議的結構化資料寫法。", en:"Google’s recommended structured-data format." },
+  { term:"E-E-A-T", zh:"經驗、專業、權威、可信。評分者指南的概念，Google 說它不是單一排名因子。", en:"Experience, Expertise, Authoritativeness, Trust. A rater-guideline concept; Google says it is not a single ranking factor." },
+  { term:"Search intent 搜尋意圖", zh:"查這個詞的人真正想完成的事。", en:"What the searcher is actually trying to get done." },
+  { term:"Zero-click", zh:"使用者在結果頁就得到答案、沒有點進任何網站。", en:"The user gets an answer on the results page and clicks nowhere." },
+];
+function renderGlossary(filter) {
+  const list = document.getElementById('gpList');
+  const q = (filter || '').toLowerCase();
+  list.innerHTML = '';
+  GLOSSARY.forEach(item => {
+    if (q && !item.term.toLowerCase().includes(q) && !item.zh.toLowerCase().includes(q) && !item.en.toLowerCase().includes(q)) return;
+    const div = document.createElement('div');
+    div.className = 'gp-item';
+    div.innerHTML = '<div class="gp-term" onclick="this.parentElement.classList.toggle(\'open\')">' + escapeHtml(item.term) +
+      ' <span style="color:var(--muted);font-size:.8125rem">›</span></div><div class="gp-def"><div class="zh">' +
+      escapeHtml(item.zh) + '</div><div class="en">' + escapeHtml(item.en) + '</div></div>';
+    list.appendChild(div);
+  });
+  if (!list.children.length) list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:.875rem">找不到術語 / No match</div>';
+}
+function filterGlossary(v){ renderGlossary(v); }
+function openGlossary(){ document.getElementById('glossaryOverlay').classList.add('open'); document.getElementById('glossaryPanel').classList.add('open'); renderGlossary(''); }
+function closeGlossary(){ document.getElementById('glossaryOverlay').classList.remove('open'); document.getElementById('glossaryPanel').classList.remove('open'); }
+function toggleCard(id){ document.getElementById(id).classList.toggle('open'); }
+let searchTimer;
+function handleSearch(val){
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const q = val.trim().toLowerCase();
+    document.querySelectorAll('.topic-section').forEach(sec => {
+      sec.classList.toggle('hidden-by-search', q && !sec.textContent.toLowerCase().includes(q));
+    });
+  }, 200);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGlossary(); });
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+<!--/pt:main-->
