@@ -646,6 +646,7 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 | 第 28.88 秒全景 | V29.1 | V29.2 |
 | V29.2 | 75e2ae2 | [隔潭與半島](midnight-gallery/v29-ridges.png) · [映光對照](midnight-gallery/v29-light.png) | 75e2ae2 | 遠山空氣透視與煙火局部映光 |
 | V30 | d3a26fb | [同鏡位比較](midnight-gallery/v30-compare.png) · [橋與市集](midnight-gallery/v30-detail.png) | d3a26fb | 大稻埕碼頭、台北橋、兩岸與夏日節 |
+| V31 | 37c4277 | [同鏡位](midnight-gallery/v31-compare.png) · [市集](midnight-gallery/v31-market.png) | 37c4277 | 台北橋車流與迪化街 |
 | --- | ---: | ---: |
 | Chrome 390 × 844 主畫面三角形 | 60,143 | 63,627 |
 | Chrome 1280 × 880 主畫面三角形 | 68,355 | 72,775 |
@@ -689,6 +690,20 @@ V29.2 的大稻埕沿用 V26 示意舞台，河岸是一條直線。這版先保
 | 主畫面繪製次數 | 8 | 15 |
 
 表中不含反射通道。33 支 Node 檢查全數通過。[大稻埕檢查](../apps/my-midnight-spot/check-dadao30.mjs)測試共用鏡位、七個水上發射點、兩種細節、橋面碰撞、巡航和全段花火。每 0.05 秒取樣，手機同時運算的粒子頭數峰值為 411，桌面為 1,080。Chrome 手機尺寸另驗證版本對照、巡航、搖桿與直式截圖。實機幀率、耗電和 iOS Safari 未確認。
+
+## V31｜台北橋車流、迪化街與碼頭夜遊
+
+[橋上車流](https://1736b6e0.personal-website-1m7.pages.dev/?scene=dadaocheng&view=traffic31&play&loop) · [迪化街](https://1736b6e0.personal-website-1m7.pages.dev/?scene=dadaocheng&view=dihua) · [市集夜遊](https://1736b6e0.personal-website-1m7.pages.dev/?scene=dadaocheng&view=night31&play&loop)
+
+延續 V30 的[河岸空拍](https://www.youtube.com/watch?v=pQvR3ci7cSg&t=157s)，另從[台北橋機車瀑布](https://www.youtube.com/watch?v=zBz7xU1fA4Y&t=5s)觀察側道車群。橋下加縱梁、斜撐和承台，主橋加中央分隔與側欄。兩座橋的汽車和台北橋側道機車各用一批實例繪製，沿橋面坡度轉向，每 96 秒重複。手機用 38 輛汽車、24 輛機車，桌面用 72 輛汽車、48 輛機車。車距和橋墩細節是示意。
+
+![第 28.86 秒，橋上車流與迪化街，各組左 V30 右 V31](midnight-gallery/v31-compare.png)
+
+依[迪化街一段道路](https://www.openstreetmap.org/way/1274537831)和原有街屋輪廓，挑選面向街道的牆面，參考[臺北旅遊網街屋資料](https://www.travel.taipei/file/2422/#page=17)，補上磚牆、拱窗、山牆與店面暖燈。造型按街區風格推估，沒有逐戶復刻。
+
+![第 28.86 秒，貨櫃市集和夜遊近景，各組左 V30 右 V31](midnight-gallery/v31-market.png)
+
+參考[碼頭夜間市集照片](https://www.travel.taipei/file/34573/#page=59)，沿攤位配置暖光、候餐隊伍和河岸散步人群。手機 42 人，桌面 80 人。街屋裝飾及人群在遠景隱藏。新鏡位同步提供給 V30 對照模式，按頁首按鈕可原位切換。測試新增車輛位移及循環接點檢查。實機幀率未確認。
 
 ## 版本與影像索引
 
