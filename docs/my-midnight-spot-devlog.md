@@ -647,6 +647,8 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 | V29.2 | 75e2ae2 | [隔潭與半島](midnight-gallery/v29-ridges.png) · [映光對照](midnight-gallery/v29-light.png) | 75e2ae2 | 遠山空氣透視與煙火局部映光 |
 | V30 | d3a26fb | [同鏡位比較](midnight-gallery/v30-compare.png) · [橋與市集](midnight-gallery/v30-detail.png) | d3a26fb | 大稻埕碼頭、台北橋、兩岸與夏日節 |
 | V31 | 37c4277 | [同鏡位](midnight-gallery/v31-compare.png) · [市集](midnight-gallery/v31-market.png) | 37c4277 | 台北橋車流與迪化街 |
+| V31.2 | aae66a0 | [橫向操作](midnight-gallery/v31-layout.png) | aae66a0 | 全螢幕與取景 |
+| V32 | 9f13c74 | [同鏡位](midnight-gallery/v32-compare.png) | 9f13c74 | 夢時代與亞灣花火 |
 | --- | ---: | ---: |
 | Chrome 390 × 844 主畫面三角形 | 60,143 | 63,627 |
 | Chrome 1280 × 880 主畫面三角形 | 68,355 | 72,775 |
@@ -704,6 +706,26 @@ V29.2 的大稻埕沿用 V26 示意舞台，河岸是一條直線。這版先保
 ![第 28.86 秒，貨櫃市集和夜遊近景，各組左 V30 右 V31](midnight-gallery/v31-market.png)
 
 參考[碼頭夜間市集照片](https://www.travel.taipei/file/34573/#page=59)，沿攤位配置暖光、候餐隊伍和河岸散步人群。手機 42 人，桌面 80 人。街屋裝飾及人群在遠景隱藏。新鏡位同步提供給 V30 對照模式，按頁首按鈕可原位切換。測試新增車輛位移及循環接點檢查。實機幀率未確認。
+
+## V31.2｜讓手機轉過來就能飛
+
+[預覽](undefined?scene=dream) · [操作畫面](midnight-gallery/v31-layout.png)
+
+手機原本把畫面寬度限制在 26svh。現在觀景預設 16:9，也可切回 9:16（網址加 portrait）。桌面將控制項集中右欄，手機放在畫面下方。按全螢幕後依目前方向重算相機投影，雙桿避開安全區，尺寸改變時釋放輸入。瀏覽器不提供原生全螢幕時，改用可視高度滿版，網址列可能保留。沿用主站 global.css 的字體、藍色重點及間距，遊戲和 MV 錄影維持既有構圖。
+
+渲染上限採總像素計算，手機 518,400、桌面 921,600。Chrome 模擬 390×844 轉 844×390，確認兩桿可同時拖曳。桌面錄得的初次截圖因 CSS 四捨五入少一列，改用指定比例計算。實機效能未確認。
+
+## V32｜從時代大道看高雄之眼
+
+[播放夢時代](https://4604781d.personal-website-1m7.pages.dev/?scene=dream&view=closeup&play&loop) · [同鏡位，左 V31、右 V32](midnight-gallery/v32-compare.png)
+
+V31 已有緩慢轉動的輪體。這次依[高雄旅遊網](https://khh.travel/zh-tw/attractions/detail/192/)保留直徑 50 公尺、頂高 102.5 公尺、約 15 分鐘一圈的比例與速度。36 個座艙共用幾何，沿圓周平移，車廂保持直立。補上雙側斜撐、車廂窗框、屋頂月台、主館石材分層、曲面藍鯨館、空橋與入口招牌。可選「時代大道」和「座艙」近看。
+
+[亞灣空拍](https://www.youtube.com/watch?v=Sc9ijxr7U1s)用於道路與街廓尺度。原有 dream28.json 之外，tools/dream32.py 將 [OSM 夢時代輪廓](https://www.openstreetmap.org/way/205030322)、20 段道路及 6 段輕軌投影至摩天輪座標，產出 dream32.json（© OpenStreetMap contributors，[ODbL 1.0](https://www.openstreetmap.org/copyright)）。立面、橋位、樹燈間距與車道寬度為微縮推估，非逐棟測繪。
+
+參考 [2024 亞灣花火](https://www.cna.com.tw/news/aloc/202312250025.aspx)、[2025 觀賞點](https://www.cna.com.tw/news/aloc/202411220144.aspx)及[市府 2026 模擬影片](https://www.youtube.com/watch?v=mdmFrqulUoU)的銀閃、低空扇射與高空雙花束，編排 32 秒九段秀。輪輻、燈珠和外牆依段落變色。現場影片部分播放失敗，精確施放點和燈控時碼未確認，未使用影片影音素材。
+
+以同一 V31.2 介面切換 v31 參數，核對 29.25 秒全景、輪體、時代大道、座艙及空拍五組相機位置與四元數。桌面全景 31,601 → 61,152 三角形、14 → 15 次繪製。手機縮減遠方道路、窗格與帷幕切片。check-dream32.mjs 檢查輪徑、座艙姿態、32 秒後位移與 900 秒回原位。全部 34 個 check 腳本通過。 Chrome 模擬手機播放時由直式切到 844×390，輪體近景 14 次繪製，實機 FPS 與持續溫度未確認。
 
 ## 版本與影像索引
 

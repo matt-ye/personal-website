@@ -74,6 +74,10 @@ export function droneRig({ scene, camera, wake, pov }) {
     const angle = T.MathUtils.lerp(T.MathUtils.clamp(angles.x, -0.8, 0.65), -sign * 0.22, approach)
     const distance = Math.max(0.88, 0.49 / camera.aspect)
     const offset = sign * distance * Math.cos(angle)
+    if(external.aspect!==camera.aspect){
+      external.aspect=camera.aspect
+      external.updateProjectionMatrix()
+    }
     const eye = external.position
     focus.set(
       p.x + sin * offset,

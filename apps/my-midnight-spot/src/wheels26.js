@@ -8,7 +8,7 @@ const cream = 0xffefcc
 // Published diameters and nominal ride times. The local model uses 2 m per unit.
 // https://khh.travel/zh-tw/attractions/detail/192/
 // https://www.edathemepark.com.tw/Intro/Info/31
-function wheel({ scene, batch, beam }, base, eda) {
+function wheel({ scene, batch, beam, dream }, base, eda) {
   const r = eda ? 20 : 12.5
   const y = eda ? 43 : 38.75
   const count = eda ? 40 : 36
@@ -46,12 +46,29 @@ function wheel({ scene, batch, beam }, base, eda) {
       )
     }
   }
-  const rotating = rim.mesh()
-  rotating.position.y = y
+
   const cab = batch()
   cab.box(0, -1.45, 0, 1.13, 0.43, 1.32, eda ? 0xe65e60 : 0x36b4dc, 1.18)
   cab.box(0, -1.02, 0, 1.32, 0.71, 1.52, 0xffdea4)
   cab.box(0, -0.31, 0, 1.5, 0.32, 1.7, 0x476185, 0.71)
+  if (dream) {
+    for (const sign of sides) {
+      cab.box(0, -1.03, sign * 0.78, 1.2, 0.63, 0.08, 0x24537b)
+      cab.box(0, -0.98, sign * 0.83, 0.09, 0.62, 0.07, cream)
+      cab.box(0, -0.47, sign * 0.83, 1.4, 0.11, 0.1, 0xff7092)
+      cab.box(sign * 0.59, -1.04, 0, 0.12, 0.74, 1.6, 0x99dfff)
+      cab.box(sign * 0.42, -0.25, 0, 0.1, 0.4, 0.1, cream)
+    }
+    for (const sign of sides)
+      for (let i = 0; i < count; i++) {
+        beam(rim, at(i, r - 1.45, sign * 1.65), at(i + 1, r, -sign * 1.65), 0.075, 0x8eacc5)
+        beam(rim, at(i, 1.4, sign * 1.8), at(i + 2, r - 1.45, sign * 1.65), 0.065, 0xffdfc5)
+      }
+  }
+  const rotating = rim.mesh()
+  // Vary the spoke colour in one material, independent of the cabin transforms.
+  if (dream) rotating.userData.showTrim = true
+  rotating.position.y = y
   const car = cab.mesh()
   const cabins = new T.InstancedMesh(car.geometry, car.material, count)
   cabins.frustumCulled = false
@@ -70,7 +87,7 @@ function wheel({ scene, batch, beam }, base, eda) {
     bulbs,
     new T.PointsMaterial({
       vertexColors: true,
-      size: 0.92,
+      size: dream ? 1.24 : 0.92,
       transparent: true,
       depthWrite: false,
       blending: T.AdditiveBlending,
@@ -79,15 +96,29 @@ function wheel({ scene, batch, beam }, base, eda) {
   rotating.add(lamps)
   scene.add(rotating, cabins)
   const tint = new T.Color()
-  return (t) => {
+  return (t, cue = t) => {
     const angle = (t * tau) / (eda ? 1080 : 900)
     rotating.rotation.z = angle
+    if (dream)
+      rotating.material.color.setHSL(
+        cue >= 27 ? 0.94 : cue >= 20 ? 0.09 : 0.56 + 0.12 * Math.sin(cue),
+        0.9,
+        0.67,
+      )
     for (let i = 0; i < count; i++) {
       const a = angle + i * step
       cabins.setMatrixAt(i, m.makeTranslation(Math.cos(a) * r, y + Math.sin(a) * r, 0))
       for (let j = 0; j < 3; j++) {
         const phase = i / count + j / 8 - t * 0.13
         tint.setHSL(eda ? phase : 0.56 + Math.sin(phase * tau) * 0.1, 0.88, 0.5)
+        if (dream) {
+          const chase = cue / 4 + (i / count) * 2 + j * 0.06
+          tint.setHSL(
+            (cue >= 27 ? 0.94 : cue >= 20 ? 0.045 : cue >= 12 ? 0.72 : 0.53) + 0.09 * Math.sin(tau * chase),
+            0.87,
+            0.62,
+          )
+        }
         tint.multiplyScalar(0.8 + 0.72 * Math.sin(phase * tau * 3))
         const k = 3 * i + j
         rgb.setXYZ(k, tint.r, tint.g, tint.b)
@@ -173,14 +204,17 @@ export function build(id, kit) {
   const b = batch()
   const { box } = b
   const update = wheel(kit, b, eda)
+  const ribbons = kit.plaza?.(kit, b)
   if (eda) outlet(b)
-  else mall(kit, b)
+  else if (!ribbons) mall(kit, b)
   box(0, -1, 0, 1250, 1, 1250, eda ? 0x112423 : 0x131c30)
-  box(0, 0, 30, 820, 0.1, 21, 0x2d3242)
-  box(0, 0.1, 32, 820, 0.07, 10, 0x171929)
+  if (!ribbons) {
+    box(0, 0, 30, 820, 0.1, 21, 0x2d3242)
+    box(0, 0.1, 32, 820, 0.07, 10, 0x171929)
+  }
   let seed = 812
   const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
-  for (let x = -300; x < 300; x += 10) {
+  for (let x = -300; !ribbons && x < 300; x += 10) {
     box(x, 0.17, 32, 5, 0.04, 0.18, 0xffcc70)
     for (const z of [26, 38]) {
       box(x, 0, z, 0.16, 4, 0.16, 0x667186)
@@ -212,52 +246,52 @@ export function build(id, kit) {
     }
   }
   if (eda || !kit.mapped) {
-  // Tree-lined boulevard and plaza on the camera side of the wheel.
-  for (const side of [-1, 1]) {
-    const x = side * 20
-    box(x, 0, 90, 13, 0.18, 101, 0x282e42)
-    box(x, 0.18, 90, 9, 0.05, 101, 0x141b2b)
-    for (let i = 0; i < 19; i++) {
-      const z = 43 + i * 5
-      box(x, 0.23, z, 0.15, 0.02, 2, 0xffce79)
-      if (i % 2 === 0) {
-        for (const dir of [-1, 1]) {
-          const a = x + dir * 6
-          box(a, 0.18, z, 0.17, 4, 0.17, 0x546383)
-          box(a, 4.18, z, 0.6, 0.3, 0.6, cream)
-          box(a + dir * 3, 0, z, 0.6, 3, 0.6, 0x583e33)
-          box(a + dir * 3, 2.2, z, 4, 3 + rand() * 3, 4, 0x245047, 0.38)
+    // Tree-lined boulevard and plaza on the camera side of the wheel.
+    for (const side of [-1, 1]) {
+      const x = side * 20
+      box(x, 0, 90, 13, 0.18, 101, 0x282e42)
+      box(x, 0.18, 90, 9, 0.05, 101, 0x141b2b)
+      for (let i = 0; i < 19; i++) {
+        const z = 43 + i * 5
+        box(x, 0.23, z, 0.15, 0.02, 2, 0xffce79)
+        if (i % 2 === 0) {
+          for (const dir of [-1, 1]) {
+            const a = x + dir * 6
+            box(a, 0.18, z, 0.17, 4, 0.17, 0x546383)
+            box(a, 4.18, z, 0.6, 0.3, 0.6, cream)
+            box(a + dir * 3, 0, z, 0.6, 3, 0.6, 0x583e33)
+            box(a + dir * 3, 2.2, z, 4, 3 + rand() * 3, 4, 0x245047, 0.38)
+          }
         }
       }
     }
-  }
-  for (let i = 0; i < 12; i++) {
-    const z = 44 + i * 9
-    box(0, 0, z, 20, 0.14, 8.95, eda ? 0x233d3b : 0x343649)
-    box(0, 0.14, z, 6, 0.04, 8.95, 0x505060)
-    for (const s of [-1, 1]) {
-      box(s * 7, 0.14, z, 4, 0.7, 6, 0x29504d)
-      box(s * 4, 0.14, z, 0.35, 0.48, 6, 0xffc980)
+    for (let i = 0; i < 12; i++) {
+      const z = 44 + i * 9
+      box(0, 0, z, 20, 0.14, 8.95, eda ? 0x233d3b : 0x343649)
+      box(0, 0.14, z, 6, 0.04, 8.95, 0x505060)
+      for (const s of [-1, 1]) {
+        box(s * 7, 0.14, z, 4, 0.7, 6, 0x29504d)
+        box(s * 4, 0.14, z, 0.35, 0.48, 6, 0xffc980)
+      }
     }
-  }
-  for (let i = 0; (eda || !kit.mapped) && i < 36; i++) {
-    const x = (i % 2 ? 1 : -1) * (40 + rand() * 95),
-      z = 54 + rand() * 85
-    if (eda) {
-      box(x, 0, z, 13, 6 + rand() * 9, 15, 0x1c3b3e, 0.35)
-    } else {
-      const h = 4 + rand() * 13
-      box(x, 0, z, 10, h, 12, 0x283954)
-      for (let j = 2; j < h; j += 3) box(x, j, z, 10.2, 0.5, 12.2, i % 2 ? 0xeab47c : 0x6c9cb7)
+    for (let i = 0; (eda || !kit.mapped) && i < 36; i++) {
+      const x = (i % 2 ? 1 : -1) * (40 + rand() * 95),
+        z = 54 + rand() * 85
+      if (eda) {
+        box(x, 0, z, 13, 6 + rand() * 9, 15, 0x1c3b3e, 0.35)
+      } else {
+        const h = 4 + rand() * 13
+        box(x, 0, z, 10, h, 12, 0x283954)
+        for (let j = 2; j < h; j += 3) box(x, j, z, 10.2, 0.5, 12.2, i % 2 ? 0xeab47c : 0x6c9cb7)
+      }
     }
-  }
   } else {
-    for(let i=-16;i<=16;i++){
-      const x=i*4
-      box(x,0,40,3.94,.09,3.5,0x49536a)
-      if(i%2===0){
-        box(x,.09,40,.32,2.4,.32,0x86593c)
-        box(x,2.48,40,2.65,1.9,2.65,0x387267,.36)
+    for (let i = -16; i <= 16; i++) {
+      const x = i * 4
+      box(x, 0, 40, 3.94, 0.09, 3.5, 0x49536a)
+      if (i % 2 === 0) {
+        box(x, 0.09, 40, 0.32, 2.4, 0.32, 0x86593c)
+        box(x, 2.48, 40, 2.65, 1.9, 2.65, 0x387267, 0.36)
       }
     }
   }
@@ -265,5 +299,17 @@ export function build(id, kit) {
   land.userData.contact = 'building'
   scene.add(land)
   update(0)
+  if (ribbons) {
+    ribbons.userData.showTrim = true
+    return (t, cue, lit) => {
+      update(t, cue)
+      ribbons.visible = lit
+      ribbons.material.color.setHSL(
+        cue >= 27 ? 0.96 : cue >= 20 ? 0.09 : 0.56 + 0.095 * Math.sin(cue),
+        0.68,
+        0.68 + 0.14 * Math.sin(cue * Math.PI),
+      )
+    }
+  }
   return update
 }
