@@ -1,5 +1,143 @@
 # My Midnight Spot｜開發交接與示意圖
-2026-12-18 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+2026-12-21 · 台北、淡水與澎湖試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+
+## 第二十一版現場操作
+
+沿用下方建置步驟。開[海上花火循環](http://127.0.0.1:4178/?scene=penghu&play=1&loop=1)或[燈光秀特寫](http://127.0.0.1:4178/?scene=penghu&view=formation&play=1&loop=1)。取消「無人機燈光秀」可只看煙火，網址加 &solo 效果相同。開 [V20](http://127.0.0.1:4178/?scene=penghu&v20) 回看舊模型。兩版都可加 &view=street 或 &view=bridge，開場定格在 29.05 秒。
+
+除 V20 驗收外，另執行 node check-skyshow21.mjs。遊戲支線見[一鏡穿城](midnight-missions.md)，尚未實作。
+
+## 第二十版現場操作
+
+在 apps/my-midnight-spot 執行 npm run build 和 node preview.mjs。開 [澎湖](http://127.0.0.1:4178/?scene=penghu) 看終章，按重播從頭看。也可以直接看[自動循環](http://127.0.0.1:4178/?scene=penghu&cinema)或[追尾穿橋](http://127.0.0.1:4178/?scene=penghu&flyby&pov=chase)。用頁首三站切換，換站後需重選本機音樂。
+
+執行 node check-penghu.mjs 和 node check-penghu-score.mjs。以 Playwright CLI 在預覽站執行 run-code --filename=places-smoke.cjs，另回歸 tamsui-smoke.cjs 和 smoke.cjs。圖資重建見[馬公說明](../apps/my-midnight-spot/tools/magong20.md)。
+
+## 第十九版現場操作
+
+開 /?scene=tamsui&view=mangrove 看挖子尾，改成 boulevard 看路燈和行道樹，marina 看停泊船。按「繼續」看倒影移動。V18 的橋頭與渡輪鏡位仍在。完整比較見[開發誌](my-midnight-spot-devlog.md)。
+
+在 apps/my-midnight-spot 執行 npm run build、node check-riverlights.mjs、node check-estuary.mjs、node check-tamsui.mjs，再以 Playwright CLI 執行 tamsui-smoke.cjs。更新圖資需依 [lamps19](../apps/my-midnight-spot/tools/lamps19.md) 和 [trees19](../apps/my-midnight-spot/tools/trees19.md) 重建。下一站使用[馬公覆蓋率抽查及候選來源](midnight-lighting-vegetation.md)。
+
+## 第十八版現場操作
+
+開 /?scene=tamsui&view=north 看淡水橋頭，改成 south 看八里端，ferry 看第 29.05 秒的渡輪。按「循環播放」再「繼續」即可目視檢查渡輪與車流跨過第 32 秒。其餘操作沿用 V17。
+
+建置後跑 node check-estuary.mjs、node check-tamsui.mjs 和 tamsui-smoke.cjs。若更換 tamsui.json，必須同步重建 terrain18.json 並重核 span18.js 的四條道路索引與端點。詳見[開發誌](my-midnight-spot-devlog.md)。
+
+## 第十七版現場操作
+
+開 /?scene=tamsui 看第 29.05 秒，按「重播」從頭看。選「八里左岸」看引橋，「漁人碼頭」看情人橋。/?scene=tamsui&cinema 直接隨機循環。/?scene=tamsui&walk 進入手動橋下試飛，按 W 或推左搖桿向前。/?scene=tamsui&flyby&pov=chase 用示範曲自動跟拍。頁首切換城市時會重置播放和本機選曲。減少動態效果時改顯示各站靜態圖。
+
+在 apps/my-midnight-spot 執行 npm run build、node check-tamsui.mjs，另開 node preview.mjs。用 Playwright CLI 開啟 http://127.0.0.1:4178/ 後執行 run-code --filename=tamsui-smoke.cjs。詳見[開發誌](my-midnight-spot-devlog.md)與[參考紀錄](../apps/my-midnight-spot/tools/tamsui-film.md)。
+
+## 第十六版現場操作
+
+開 `/?glass&dark` 直接看關燈後的塔身第 7.35 秒，按「繼續」或拖曳時間軸到第 14.85、17.85 秒。開 `/?glass&skyline` 看鄰棟剪影。獨立展示可用 `/tower.html?view=2&show`。台北篇至此收尾。後續選址參見[台灣](midnight-taiwan.md)、[海外](midnight-world.md)、[共用圖資](midnight-geodata.md)。
+
+跑 node check-mirror16.mjs 驗證交點、移動視角、清場與兩種紋理尺寸，另跑 exhibit-smoke.cjs 驗證無街區展示頁。
+
+## 第十五版現場操作
+
+- 開 `/?walk` 手動穿越，W 前進、S 後退、Q 降、E 升，手機用雙桿。開 `/?flyby&pov=chase` 看 MV 跟拍，`/?cinema&pov=front` 看自動運鏡正面機位。
+- 開 `/?drone` 點地圖選屋頂，再按「飛往屋頂」。也能在空中找平坦處，按「原地降落」。地圖和測距只供模型互動，不提供真實飛行判斷。
+
+執行 node check-contact15.mjs、node check-rig15.mjs、node check-drone.mjs。Playwright CLI 跑 roof-smoke.cjs 驗收橋內頂棚、選點、返降與視角切換。新增建築碰撞面請沿用無索引、只平移的幾何批次。
+
+## 第十四版現場操作
+
+開 `/?drone&sky=stars` 看後方跟拍，按「降落」前往世貿一館。按「懸停」等煙火、按「續飛」接回，或按「暫停」連演出一起停。可切正面或機上視角。開 `/?junction` 與 `/?junction&v13` 對照第 6.4 秒，夜色有深夜、澄澈星空和暮色。
+
+在 app 目錄跑 node check-traffic13.mjs、node check-drone.mjs、node check-sky14.mjs，再用 Playwright CLI 跑 pilot-smoke.cjs。測試相機懸停、時間是否前進、全場暫停、降落起飛與四種視窗。發佈請從乾淨目錄建置，避免帶入本機 dist 暫存資料。
+
+## 第十三版 · 展示模式、車隊與空橋追塔
+
+- 開 `/tower.html?view=2` 看三脊，`?view=4` 看塔冠，加入 `&night`、`&show` 或 `&spin`。按版本鍵比對。城市用 `/?junction` 選路口，加 `&v12` 比較舊模型與車流。7.5 秒看排隊，8 至 11 秒看起步，18 至 20 秒看右轉。開 `/?flyby` 看前三段空橋鏡頭。
+- 跑 `node check-tower.mjs`、`node check-traffic13.mjs`、`node check-mv.mjs` 與 `exhibit-smoke.cjs`（Playwright CLI）。修改路線時注意保留完整車次和端點漸入，避免循環或手機車數限制引起跳車。
+
+## 第十二版 · 車道、立體車流與空橋內低飛
+
+- 開 `/?junction` 按繼續看信義路五段與松智路車流，`/?junction&v11` 同鏡位切回舊道路，`/?flyby` 先走橋內。
+- 重建時核對 [lanes.json 索引](../apps/my-midnight-spot/tools/lanes.md)。執行 `node check-roads.mjs` 驗證兩種車隊規模、示範路口紅燈與循環，`node check-mv.mjs` 驗證橋面、欄杆及橫樑淨空。
+
+## 第十一版 · 空橋和裙樓
+
+- 本機開 `/?flyby` 看快速穿越，瀏覽器阻擋自動播放時按「繼續」。選「空橋」切到固定構圖。用 `/?bridge&v10` 和 `/?bridge` 比較相同鏡位，附加 `&stats` 看繪製成本。
+- 更新地圖時依[步道](../apps/my-midnight-spot/tools/skywalk.md)與[裙樓](../apps/my-midnight-spot/tools/podiums.md)重新產生兩份 JSON，確認靠牆走道與門位。跑 `node check-bounds.mjs` 及 `node check-mv.mjs` 後再試飛兩段低空鏡頭，查看欄杆、雨遮及植栽有無穿模。一般飛行的保守高度限制仍保留。
+
+## 第十版 · 清冊街景、熄燈與倒影
+
+- 讀取 heights10、trees10、lamps10 三份 JSON。更動 xinyi.json 時必須重新配對索引與遮罩。資料來源與重建步驟見 [樓高](../apps/my-midnight-spot/tools/heights10.md)、[樹](../apps/my-midnight-spot/tools/trees10.md)、[路燈](../apps/my-midnight-spot/tools/lamps10.md)。正式打包請在乾淨的建置目錄進行，只發布應用與 vendor，不發布本機暫存及原始資料。
+- 新增 node check-streets.mjs 及 Playwright CLI run-code --filename=streets-smoke.cjs，並在 check-bounds.mjs 套用更新高度。切換建築燈光時檢查定格時間、來回畫面與播放延續。實機耗電未確認。
+- 25 秒示範依次為信義路、街廓、倒影、空拍、望象山，第六秒關燈。各鏡位擷取原演出第 0–4、4–9、9–16、20–24、27–32 秒，配上相同鏡位計算的煙火音效。
+
+## 第九版 · 音樂驅動 MV
+
+- src/mv.js 處理 Blob URL 釋放、音檔中繼資料、拍格與三種鏡位。採歌曲時間為準，64 拍對應原演出 32 秒，整首歌播完才檢查循環。退出時用原順序還原煙火 cue。單鏡頭沿用飛行限制。視覺固定拍格，音效沿用距離傳播。
+- src/beat-worker.js 呼叫 src/beat.js。用起音強度與低頻變化估算固定 4/4 拍。開頭 4 MiB 的解碼若失敗，能播放的曲目提供 120 BPM 手動起點。資料夾應以 HTTP 服務並允許同源 Worker、Blob 音訊與 MP3。配樂與影像署名見[素材清冊](../apps/my-midnight-spot/tools/demo.md)。
+- 建置後跑 node check-beat.mjs 及 node check-mv.mjs，驗證合成鼓點、鏡位、粒子上限。另以 Playwright CLI run-code --filename=mv-smoke.cjs 驗證示範曲、選檔、三種鏡頭、拍照、跨輪、無效檔、英文手機尺寸。手機實機未確認。街景圖資只做[研究](../apps/my-midnight-spot/tools/maps9.md)。
+
+## 第八版 · 煙火音效
+
+- src/patterns.js 標記聲音種類，src/sound.js 將同時同類齊射合併，跟隨 cue.time 的洗牌結果。按目前鏡位檢查聲波抵達時間。換鏡、洗牌與循環保留傳播中的聲音，手動跳段與重播則清除。單輪結尾允許傳完最後一波。
+- src/listener.js 在手勢後建立音訊環境，定格和切到背景時暫停。重複使用七組 24 kHz 單聲道樣本，手機限制十聲部，桌機十八聲部，密集扇面保留兩個位置給其他音效。預設靜音。使用者自行選曲與配樂快切見 [#375](https://github.com/matt-ye/personal-website/issues/375)，未納入 V8。
+- 執行 node check-sound.mjs 測試音色、距離、移動、跨輪與清除。Playwright CLI run-code --filename=sound-smoke.cjs 比對塔身與空拍首聲，檢查定格、繼續及靜音。手機實機、裝置輸出延遲與耗電未確認。詳見[八版開發誌](./my-midnight-spot-devlog.md)。
+
+## 第七版 · 天空、薄霧與餘煙
+
+- src/atmosphere.js 啟動時產生 256 × 256 單通道循環雜訊。兩層天空取樣與煙共用一張貼圖。暖霞集中在地平線，距離霧密度由 0.00155 降到 0.00135，保留山形。播放時雲層持續移動，暫停拖曳時按時間重建。
+- src/smoke.js 取用煙火重新排列後的發射時間、位置、速度與色彩。每團煙最多存留 5.6 秒，跳段保留最多 0.65 秒交疊。使用單批透明平面，手機上限 32 片、桌機 80 片，滿載時優先保留較新的煙。屬視覺近似，沒有流體模擬。增添煙火類型時需檢查依發射粒子數分組的抽樣規則。
+- 執行 node check-atmosphere.mjs 驗證上限、風向、再照明和消散。另用下方三組 Playwright 測試驗證操作與截圖。實機長時間耗電及幀率未確認。
+
+## 第六版 · 自動運鏡與連續播放
+
+- src/director.js 以原始段落 ID 選取九種路徑，控制繞塔半徑、海拔相對高度、注視高度與角速度。鏡頭靠阻尼平滑接近下一段目標，沿用飛行邊界。換序不會把鏡頭送回起點。新增段落時需補運鏡設定。
+- src/main.js 分開演出時間、運鏡和車流的進度。播放中拖曳時間軸不再定格。洗牌將原段落移到新位置，保留段內進度，當輪可能略過新位置之前的段落；後續完整輪次仍各播九段。一般入口預設手動；?cinema 進入自動連播，搭配 ?cinema&en 切英文。
+- src/show.js 跳段時在原有緩衝區保留上一段餘光，最多 0.36 秒。大量粒子交疊時分配新舊兩段的繪製額度，快速跳段僅保留一層。一般運行與連續跳段峰值須分開看。
+- 執行 node check-director.mjs 驗證九輪亂序的 81 段構圖與 900 幀跳段緩衝區。沿用下方建置與預覽流程，額外以 Playwright CLI run-code --filename=auto-smoke.cjs 驗證連播入口、跳段、變速、切換隨機、跨輪、定格拍照、手動接手和減少動態備案。Chrome 390×844 模擬已測，手機實機幀率與電量仍未確認。
+
+## 第五版 · 空拍與洗牌
+
+- src/flight.js 接管飛行輸入，與演出共用一個動畫迴圈。保持定格時可移動，沒有輸入時停止畫面更新。透過四向平移、升降與獨立俯仰取景，鏡頭不翻滾。切回環繞會還原先前的相機與窗格 LOD。桌機與手機操作見[產品規格](./my-midnight-spot-spec.md)。
+- src/flight-bounds.js 在第一次切入飛行時建立保守高度表。水平半徑 1,800 公尺，最高 1,150 公尺，均為模型比例。高度相對 101 基地基準面，距塔為水平距離，方位從北順時針起算。靠近障礙時自動抬升，離開後需自行下降。窄巷可能因相鄰樓房而限制下降。飛出裁切區或背向 101 時可能看到遠端資料邊界。
+- src/playlist.js 每九輪重新隨機映射九個段落，將同一條交錯路徑按與九互質的步長平移，形成拉丁方。每輪各段一次，每組九輪各段在各位置一次，跨輪含組界不連播同一段。組內 72 次段間轉場涵蓋 63 種有向配對，無法保證所有配對唯一。限制適用連續完整播放，手動跳段或重開頁面不計入。
+- src/show.js 按段落平移發射時刻，保留上一段火星尾跡；亂序最後 0.42 秒淡出。車流仍使用本輪 32 秒連續時間，沒有依選段重新抽速。隨機預設關閉。
+
+在 app 目錄執行 node check-bounds.mjs、node check-playlist.mjs、node check-show.mjs。驗 41,652 個建物頂點、18,360 輪、全部 72 種不同段落的銜接。每秒 60 次取樣峰值為桌機 994 顆、精簡版 372 顆。建置與啟動預覽後，按下方 Playwright CLI 步驟先跑 smoke.cjs，再跑 flight-smoke.cjs，最後關閉瀏覽器。後者限 Chromium，涵蓋鍵盤飛行、還原構圖、雙觸點、定格快門與隨機跨輪。iPhone 和 Android 真機、長時間操作與發熱仍未確認。
+
+## 第四版 · 32 秒循環與跨城市效果
+
+[兩年長片觀察](../apps/my-midnight-spot/tools/years.md) · [效果與編排](../apps/my-midnight-spot/tools/fireworks.md)。點選段落直接播放，手動拖曳定格。循環預設關閉，播放中切換可決定本輪結束後繼續或停下。塔冠與天線收細，八段塔身和底座沿用第三版。
+
+在 app 目錄跑 `node check-show.mjs`，再照下方本機流程建置與執行 smoke.cjs。第四版另驗首尾幀像素、選段播放、循環跨界及關閉後停播。單次 Chrome 390×844 模擬通過，尚未驗真機長時間耗電。下方第三版秒數與效能為歷史記錄。
+
+## 第三版 · 20 秒煙火與街景
+
+[塔身參考與模型取捨](../apps/my-midnight-spot/tools/tower.md) · [影片採樣、演出時間軸與下一輪待辦](../apps/my-midnight-spot/tools/fireworks.md) · [圖資與顯名](../apps/my-midnight-spot/tools/xinyi.md)
+
+- 主塔依八段平台配置煙火。南山廣場以[開發方的合掌概念及遮陽板](https://nsp.taipeinanshanplaza.com.tw/about/20)和[設計方的量體說明](https://www.mjd.co.jp/projects/27998/)拆分辦公塔、階梯商場，塔頂以 272 公尺呈現，原始 OSM 高度標記為 273 公尺。世貿一館參考[正面照片](https://cloudcdn.taiwantradeshows.com.tw/2023/timtos/download/sponsor-physical.pdf#page=59)加上暖色外牆、屋頂採光帶與雨遮。[君悅](https://top.energypark.org.tw/topfirm/award/102/Download/%E8%A1%A8%E6%8F%9A%E5%A4%A7%E6%9C%83%E5%B0%88%E8%BC%AF%281-4%29-1101.pdf#page=11)和鄰近國貿大樓加密窗列。細節、色彩、世貿樓高皆為美術近似。建物依現有 xinyi.json 起點辨識，換圖資時重新核對。
+- 植栽按坡地與道路生成，車流紅白光帶沿道路播放，非真實車速或樹籍。播放、拖曳與拍照共用時間值，暫停時車流亦停。建物接受同一亮度訊號，近處反光較強，沒有逐面光線追蹤、投影或新增雲霧。
+- 進入頁面時寬度不超過 720 CSS px 或主要指標為粗略觸控，就用精簡版。預覽寬上限 540 px、演出更新間隔至少 30 ms，輸出仍為 1080×1920。樹冠上限從 2,400 降至 1,050，細窗 LOD 距離從 260 降至 212。裝置轉向保留初始品質。
+- Chrome 1280×720 與 390×844 模擬分別重新載入 /?stats，逐一點鏡位並拉到下列時刻。數字為單幀三角形與繪圖呼叫，未測真機幀率或發熱。
+
+| 取景秒數 | 桌面 | 精簡 |
+|---|---:|---:|
+| 望象山 1.08 | 269,425 / 42 | 207,145 / 40 |
+| 塔身 4.70 | 306,036 / 46 | 237,386 / 43 |
+| 街廓 10.97 | 323,636 / 50 | 253,846 / 47 |
+| 空拍 17.88 | 269,851 / 39 | 203,149 / 35 |
+
+smoke.cjs 另測 4.70 → 10.97 → 4.70 秒的像素重現、演出結束與重播立刻定格。下一輪優先驗 iOS、Android 連拍與長時間播放，再決定是否增加天空散射及雲霧。
+
+## 信義區第二版
+
+[資料、授權與重建說明](../apps/my-midnight-spot/tools/xinyi.md) · [地形校驗](../apps/my-midnight-spot/tools/terrain.md)。新增 src/district.js 處理地理圖層、src/credits.js 寫入 PNG 來源。以下第一版的虛構街廓已被取代。第二版用相同測試順序記錄，1280×720 Chrome，尚未測手機真機。
+
+| 鏡頭 | 全細節三角形 → LOD | 繪圖呼叫 → LOD |
+|---|---:|---:|
+| 望象山 | 224,853 → 187,833 | 50 → 38 |
+| 街廓 | 297,602 → 244,750 | 56 → 46 |
+| 空拍 | 246,339 → 192,023 | 49 → 35 |
 
 ## 本機試片與重現步驟
 
@@ -22,12 +160,12 @@ npx @playwright/cli -s=astra run-code --filename=smoke.cjs
 npx @playwright/cli -s=astra close
 ```
 
-- Chrome 390×844 模擬通過街廓、播放、定格、相片解碼、下載 midnight.png、換空拍、重播與英文減少動態備案。另測強制 WebGL2 建立失敗，顯示預設照片。減少動態目前只提供靜態下載。樣張取自山邊約 1.57 秒，快門暫停演出，以原鏡頭重畫 1080×1920，關閉預覽後可轉動再拍或繼續。
+- Chrome 390×844 模擬通過街廓、播放、定格、相片解碼、下載 midnight.png、換空拍、重播與英文減少動態備案。另測強制 WebGL2 建立失敗，顯示預設照片。減少動態目前只提供靜態下載。第三版樣張取自望象山約 1.08 秒，快門暫停演出，以原鏡頭重畫 1080×1920，關閉預覽後可轉動再拍或繼續。
 - 尚缺 iPhone Safari 與 Android Chrome 實機。各記錄機型、系統、瀏覽器、橫直轉向、雙指縮放、連拍五次、背景返回、長按或下載後相簿能否讀取。檢查黑圖、UI 殘留及定格時的塔尖位置。失敗時保留樣張，先試 720×1280，再重測。
 
-### 遠近細節對照
+### 第一版遠近細節對照（歷史數據）
 
-在 1280×720 桌面 Chrome 各重新載入 [開啟 LOD](http://127.0.0.1:4178/?stats) 與 [保留全部已建立的細節](http://127.0.0.1:4178/?stats&full)，依序按山邊、街廓、空拍，不放煙火。記錄 renderer.info.render 的單幀計數。兩者都保留視錐裁切，最外圈都只有簡模。
+在 1280×720 桌面 Chrome 各重新載入 [開啟 LOD](http://127.0.0.1:4178/?stats) 與 [保留全部已建立的細節](http://127.0.0.1:4178/?stats&full)，依序按望象山、街廓、空拍，不放煙火。記錄 renderer.info.render 的單幀計數。兩者都保留視錐裁切，最外圈都只有簡模。
 
 | 鏡頭 | 全細節三角形 → LOD | 繪圖呼叫 → LOD |
 | --- | ---: | ---: |
