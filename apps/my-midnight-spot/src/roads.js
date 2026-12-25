@@ -1,3 +1,4 @@
+import { junctions, localSignal, signal } from './traffic13.js'
 import { fleet, arrival } from './cars.js'
 import * as T from 'three'
 
@@ -27,6 +28,7 @@ export function section(tags, rank, typical) {
 }
 
 export function roadNetwork(scene, data, level, batch, mobile) {
+  const modern = !data.v12
   const { roads, crossings, signals } = data.lanes
   const typical = new Map(),
     key = (t) => t.name + '|' + Math.abs(t.oneway || 0)
@@ -223,6 +225,7 @@ export function roadNetwork(scene, data, level, batch, mobile) {
   }
   for (const p of signals) {
     if (Math.hypot(p[0], p[1]) > (mobile ? 480 : 760)) continue
+    if (modern && localSignal(...p)) continue
     const central = Math.abs(p[0] - 93) < 1 && Math.abs(p[1] - 117) < 8
     const s = snap(central ? (p[1] < 117 ? [106, 110.9] : [80, 122.7]) : p)
     if (!s) continue
@@ -245,20 +248,63 @@ export function roadNetwork(scene, data, level, batch, mobile) {
     }
   }
   // Opposing north/south signal heads at the corners of Songzhi Road.
-  for (const [x, z, sign] of [
-    [104.7, 97, 1],
-    [81, 136, -1],
-  ]) {
-    const a = x / 5,
-      b = z / 5,
-      y = level(x, z) + 0.14
-    poles.box(a, y, b, 0.048, 1.1, 0.048, 0x96909a)
-    poles.box(a - sign * 0.48, y + 1.05, b, 1, 0.05, 0.05, 0xaaa6a3)
-    poles.box(a - sign * 0.9, y + 0.86, b, 0.45, 0.178, 0.105, 0x141725)
-    for (let j = -1; j <= 1; j++)
-      lamps[0].push([a - sign * (0.9 + j * 0.134), y + 0.95, b + sign * 0.063])
-  }
-  const move = fleet(scene, batch, level, routes, mobile)
+  if (!modern)
+    for (const [x, z, sign] of [
+      [104.7, 97, 1],
+      [81, 136, -1],
+    ]) {
+      const a = x / 5,
+        b = z / 5,
+        y = level(x, z) + 0.14
+      poles.box(a, y, b, 0.048, 1.1, 0.048, 0x96909a)
+      poles.box(a - sign * 0.48, y + 1.05, b, 1, 0.05, 0.05, 0xaaa6a3)
+      poles.box(a - sign * 0.9, y + 0.86, b, 0.45, 0.178, 0.105, 0x141725)
+      for (let j = -1; j <= 1; j++)
+        lamps[0].push([a - sign * (0.9 + j * 0.134), y + 0.95, b + sign * 0.063])
+    }
+  if (modern)
+    for (const j of junctions)
+      j.lanes.forEach((lanes, dir) => {
+        if (!lanes.length) return
+        const a = (dir * Math.PI) / 2 + j.angles[(dir + 2) % 4],
+          u = Math.cos(a),
+          v = Math.sin(a)
+        const stop = j.stop[dir] - 2.6
+        const verge = j === junctions[3] && dir % 2 ? 4.6 : Math.max(...lanes) + 2.1
+        const x = j.x - stop * u - verge * v,
+          z = j.z - stop * v + verge * u
+        const h = level(x, z) + 0.16
+        poles.box(x / 5, h, z / 5, 0.054, 1.12, 0.054, 0x96909a)
+        poles.box(
+          (x + 2 * v) / 5,
+          h + 1.06,
+          (z - 2 * u) / 5,
+          dir % 2 ? 0.87 : 0.05,
+          0.05,
+          dir % 2 ? 0.05 : 0.87,
+          0xaaa6a3,
+        )
+        const c = (x + 3.55 * v) / 5,
+          e = (z - 3.55 * u) / 5
+        poles.box(c, h + 0.84, e, dir % 2 ? 0.53 : 0.125, 0.21, dir % 2 ? 0.125 : 0.53, 0x141725)
+        for (let k = -1; k <= 1; k++)
+          lamps[1 - (dir % 2)].push([
+            c + 0.16 * k * v - 0.075 * u,
+            h + 0.945,
+            e - 0.16 * k * u - 0.075 * v,
+            j.offset,
+          ])
+        if (j !== junctions[0]) {
+          const corner = (d, r) => {
+            const b = x + v * r - u * d,
+              m = z - u * r - v * d
+            return [b / 5, level(b, m) + 0.22, m / 5]
+          }
+          const w = Math.min(verge, lanes.length === 1 ? 3.3 : 10.1)
+          paint.face(corner(0, 0.65), corner(0.45, 0.65), corner(0.45, w), corner(0, w), 0xfff2dd)
+        }
+      })
+  const move = fleet(scene, batch, level, routes, mobile, modern, data.v13)
   scene.add(paint.mesh(), poles.mesh())
   const bulbs = lamps.map((list) => {
     const m = new T.InstancedMesh(
@@ -266,7 +312,7 @@ export function roadNetwork(scene, data, level, batch, mobile) {
       new T.MeshBasicMaterial(),
       list.length,
     )
-    list.forEach((p, i) => m.setMatrixAt(i, new T.Matrix4().makeTranslation(...p)))
+    list.forEach(([x, y, z], i) => m.setMatrixAt(i, new T.Matrix4().makeTranslation(x, y, z)))
     scene.add(m)
     return m
   })
@@ -309,6 +355,7 @@ export function roadNetwork(scene, data, level, batch, mobile) {
         // Keep the centre of the Xinyi / Songzhi junction clear of paint.
         vec2 delta=abs(xy-vec2(93.,117.));
         if(delta.x<11.&&delta.y<13.)alpha=0.;
+        ${modern ? 'if((abs(xy.x-94.4)<12. && abs(xy.y+212.7)<14.) || (abs(xy.x+95.3)<16. && abs(xy.y+213.9)<15.) || (abs(xy.x+314.45)<12. && abs(xy.y-108.)<18.)) alpha=0.; if(abs(xy.x)<424.&&xy.y> -320.&&xy.y<218.){gl_FragColor=vec4(ink,alpha);return;}' : ''}
         float w=abs(offset);
         float trail=(1.-smoothstep(0.,26.,car))*step(0.,car)*(1.-smoothstep(.08,.81,w));
         vec3 glow=dir>0.?vec3(1.,.23,.12):vec3(.57,.84,1.);
@@ -332,11 +379,17 @@ export function roadNetwork(scene, data, level, batch, mobile) {
     move(clock.value)
     const phase = (clock.value * 2) % 1
     const state = phase < 0.43 ? 0 : phase < 0.5 ? 1 : phase < 0.93 ? 2 : 3
-    if (state === last) return
-    last = state
+    const tick = modern
+      ? Math.floor(clock.value * 32) * 2 + ((clock.value * 32) % 1 >= 0.88 ? 1 : 0)
+      : state
+    if (tick === last) return
+    last = tick
     bulbs.forEach((m, i) => {
       const on = (i === 1) === state < 2 ? (state % 2 ? 1 : 2) : 0
-      for (let j = 0; j < m.count; j++) m.setColorAt(j, colors[j % 3 === on ? on : 3])
+      for (let j = 0; j < m.count; j++) {
+        const light = modern ? signal(clock.value * 32, i, lamps[i][j][3] || 0) : on
+        m.setColorAt(j, colors[j % 3 === light ? light : 3])
+      }
       if (m.count) m.instanceColor.needsUpdate = true
     })
   }

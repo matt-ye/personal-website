@@ -13,7 +13,7 @@ for (const [id, h] of data('heights10')) city.buildings[id][0] = h
 addRetail(city, data('podiums'), data('skywalk'))
 const constrain = flightBounds(city, data('terrain'))
 const near = city.buildings.filter(([h, , ring]) =>
-  ring.some(([x, z]) => x > 140 && x < 350 && z < -190 && z > -660),
+  ring.some(([x, z]) => x > 140 && x < 350 && z < -100 && z > -660),
 )
 const span = city.skywalk.find(({ id }) => id === 1339401653)
 assert(span.covered)
@@ -49,7 +49,21 @@ function clearRail(p) {
     assert(y - deck > 1.35 && deck + 3.12 - y > 1.35)
     return
   }
-  assert(y > 18 && y < 34)
+  assert(y >= 15 && y < 34)
+  for (const bridge of city.skywalk) {
+    for (let i = 1; i < bridge.path.length; i++) {
+      const [a, b] = bridge.path[i - 1],
+        [c, d] = bridge.path[i]
+      const t = Math.max(
+        0,
+        Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2 || 1)),
+      )
+      if (Math.hypot(x - a - t * (c - a), z - b - t * (d - b)) > bridge.width / 2 + 2) continue
+      const top =
+        ground(a, b) * (1 - t) + ground(c, d) * t + bridge.height + (bridge.covered ? 3.7 : 1.25)
+      assert(y - top > 2)
+    }
+  }
   for (const [height, , ring] of near) {
     if (height + 2 < y) continue
     let inside = false
@@ -67,11 +81,22 @@ function clearRail(p) {
   }
 }
 
-const camera = new T.PerspectiveCamera()
-for (let i = 0; i < 32 * 60; i++) {
+const camera = new T.PerspectiveCamera(48, 9 / 16, 0.5, 1600)
+function inFrame(x, y, z) {
+  const p = new T.Vector3(x / 5 - 6.3, y / 5, z / 5 - 6.4).project(camera)
+  return Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && Math.abs(p.z) < 1
+}
+for (let i = 0; i < 64 * 60; i++) {
   shot(camera, constrain, i / 60, 'fly')
+  camera.updateMatrixWorld()
+  if (i === 8 * 60) assert(inFrame(252, 11.35, -206))
+  if (i === 16 * 60) assert(inFrame(234.6, 15.5, -400))
+  if (i >= 8 * 60 && i < 24 * 60) {
+    assert(inFrame(31.5, 190, 32))
+    if (i % (8 * 60) >= 6 * 60) assert(inFrame(31.5, 505, 32))
+  }
   if (i < 8 * 60) assert(camera.position.y * 5 < 12)
-  if (i < 24 * 60) clearRail(camera.position)
+  if (camera.position.y < 8) clearRail(camera.position)
 }
 const kinds = new Set()
 for (let i = 0; i < 64 * 30; i++) {

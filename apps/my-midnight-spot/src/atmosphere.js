@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { starField, coverGLSL } from './sky14.js'
 
 // Periodic value noise. Bake the octaves once, share the single channel with smoke.
 export function cloudMap() {
@@ -41,7 +42,13 @@ export function cloudMap() {
 }
 
 export function nightSky(scene, map) {
-  const uniforms = { clouds: { value: map }, wind: { value: 0 }, enabled: { value: true } }
+  const uniforms = {
+    clouds: { value: map },
+    wind: { value: 0 },
+    enabled: { value: true },
+    mode: { value: 1 },
+  }
+  const { points, bright, total } = starField(uniforms)
   const sky = new T.Mesh(
     new T.SphereGeometry(1100, 48, 32),
     new T.ShaderMaterial({
@@ -54,21 +61,30 @@ export function nightSky(scene, map) {
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
     }`,
       fragmentShader: `varying vec3 v;
-    uniform sampler2D clouds;
-    uniform float wind;
+    ${coverGLSL}
+    uniform int mode;
     uniform bool enabled;
     void main(){
       vec3 d=normalize(v-cameraPosition);
+      if(mode!=0){
+        float y=max(d.y,0.);
+        float glow=exp(-10.*y);
+        vec3 c=mix(vec3(.009,.019,.061),vec3(.046,.078,.15),exp(-4.*y));
+        c+=glow*(mode==1?vec3(.126,.119,.144):vec3(.075,.082,.108));
+        if(enabled){
+          vec3 cloud=mix(vec3(.19,.213,.285),vec3(.067,.099,.159),smoothstep(.0,.38,y));
+          c=mix(c,cloud,cloudCover(d)*(mode==1?.71:.33));
+        }
+        gl_FragColor=vec4(c,1.);
+        return;
+      }
       float y=enabled?d.y:normalize(v).y;
       vec3 c=mix(vec3(.55,.31,.37),vec3(.085,.108,.24),smoothstep(-.1,.14,y));
       c=mix(c,vec3(.016,.035,.115),smoothstep(.07,.47,y));
       if(enabled){
         float haze=exp(-abs(y+.02)*13.);
         c+=vec3(.12,.076,.044)*haze;
-        vec2 p=d.xz*.21/(max(y,0.)+.135);
-        vec2 drift=wind*vec2(.004,-.0015);
-        float n=texture2D(clouds,p-drift).r*.72+texture2D(clouds,3.1*p-2.6*drift).r*.28;
-        float cover=smoothstep(.38,.74,n)*smoothstep(.002,.08,y);
+        float cover=cloudCover(d);
         vec3 cloud=mix(vec3(.55,.30,.375),vec3(.124,.153,.29),smoothstep(.02,.34,y));
         c=mix(c,cloud,cover*.73);
       }
@@ -76,12 +92,17 @@ export function nightSky(scene, map) {
     }`,
     }),
   )
-  scene.add(sky)
+  sky.renderOrder = -20
+  scene.add(sky, points)
   scene.fog = new T.FogExp2(0x554773, 0.00155)
-  return (clock, on) => {
+  return (clock, on, style) => {
+    const mode = style === 'dusk' ? 0 : style === 'stars' ? 2 : 1
+    uniforms.mode.value = mode
+    points.visible = mode !== 0
+    points.geometry.setDrawRange(0, mode === 1 ? bright : total)
     uniforms.wind.value = clock
     uniforms.enabled.value = on
-    scene.fog.density = on ? 0.00135 : 0.00155
-    scene.fog.color.setHex(on ? 0x69567f : 0x554773)
+    scene.fog.density = mode ? (mode === 1 ? 0.00118 : 0.00097) : on ? 0.00135 : 0.00155
+    scene.fog.color.setHex(mode ? (mode === 1 ? 0x2c324b : 0x1f2941) : on ? 0x69567f : 0x554773)
   }
 }

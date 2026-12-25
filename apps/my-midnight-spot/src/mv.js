@@ -22,6 +22,7 @@ export function scoreMV(cues) {
     cue.time = beat * 0.5 + t - anchor
   }
 }
+const flyby = ['inside', 'songshou', 'a8', 'tower', 'a11', 'songgao', 'tower', 'a8']
 export function shot(camera, constrain, beat, style) {
   const b = Math.max(0, beat)
   const phrase = Math.floor(b / 8)
@@ -36,16 +37,16 @@ export function shot(camera, constrain, beat, style) {
     y = 101 + 47 * Math.sin(b * 0.22)
     focus = 62
   } else if (type === 'fly') {
-    // Inside covered way 1339401653, heading west towards 101. Stay between
-    // the two junctions, clear of the tree canopy near the eastern landing.
-    // Mixed mode has three flyby slots per cycle. Alternate the two mall gaps.
-    let pass = phrase % 4
+    // Alternate the two tracking shots with the original mall runs on later bars.
+    let pass = flyby[phrase % flyby.length]
     if (style === 'mix') {
-      if (phrase % 8 === 1) pass = 0
-      else if (phrase % 8 === 4) pass = phrase % 16 === 4 ? 2 : 1
-      else pass = 3
+      if (phrase % 8 === 1) pass = 'inside'
+      else if (phrase % 8 === 4) pass = phrase % 16 === 4 ? 'songshou' : 'a8'
+      else pass = 'tower'
     }
-    if (pass === 0) {
+    if (pass === 'inside') {
+      // Inside covered way 1339401653, heading west towards 101. Stay between
+      // the two junctions, clear of the tree canopy near the eastern landing.
       const u = (b % 8) / 8
       const x = 98 - 58 * u
       const t = (x - 33.2) / 87.2
@@ -62,11 +63,28 @@ export function shot(camera, constrain, beat, style) {
       camera.rotateZ(0.085 * sway)
       return type
     }
+    if (pass === 'songshou' || pass === 'a8') {
+      // Southbound above Songshou Rd (257896676) and A8 (1339394552).
+      // Fly slightly off-axis so the canopy enters below the tracked tower.
+      const north = pass === 'a8'
+      const u = (b % 8) / 8
+      const rise = u * u * (3 - 2 * u)
+      const x = north ? 251.5 - u : 261 - 8.5 * rise
+      const z = north ? -468 + 46 * u : -226 + 45 * u
+      const y = north ? 22 + 4 * rise : 15 + 5 * rise
+      camera.position.set(x / 5 - 6.3, y / 5, z / 5 - 6.4)
+      const distance = Math.hypot(camera.position.x, camera.position.z)
+      const tilt = ((north ? 10 + 17 * rise : 4 + 38 * rise) * Math.PI) / 180
+      camera.lookAt(0, camera.position.y + distance * Math.tan(tilt), 0)
+      camera.rotateY((north ? 0.055 : 0.11) * (1 - rise))
+      camera.rotateZ((north ? -0.035 : 0.06) * Math.sin(u * Math.PI))
+      return type
+    }
     // A fixed rail through the mall gap, validated separately against the
     // actual outlines. The free-flight safety field deliberately spans this gap.
-    if (pass !== 3) {
+    if (pass !== 'tower') {
       const u = (b % 8) / 8
-      const north = pass === 2
+      const north = pass === 'songgao'
       const x = north ? 262 - 1.8 * u : 245 - 1.6 * u
       const z = north ? -566 + 118 * u : -399 + 142 * u
       const y = 25 - 6 * Math.sin(Math.PI * u) + 7 * u ** 4
