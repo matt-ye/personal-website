@@ -14,7 +14,7 @@ import { batch, taipei } from './taipei.js'
 
 import { fireworks } from './show.js'
 import { duration, chapters as cityChapters, taipeiScore } from './taipei-score.js'
-export async function start($, en, fallback) {
+export async function start($, en, fallback, place = 'taipei') {
   const canvas = $('canvas'),
     scene = new T.Scene()
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
@@ -27,12 +27,17 @@ export async function start($, en, fallback) {
   orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
   const params = new URLSearchParams(location.search)
-  const river = params.get('scene') === 'tamsui'
-  const coast = river ? await import('./tamsui17.js') : null
+  const penghu = place === 'penghu'
+  const river = penghu || place === 'tamsui'
+  const coast = penghu
+    ? await import('./penghu20.js')
+    : river
+      ? await import('./tamsui17.js')
+      : null
   const chapters = coast?.chapters ?? cityChapters
   const shot = coast?.shot ?? cityShot
   const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = river
-    ? [await fetch('./tamsui.json').then((r) => r.json())]
+    ? [await fetch(penghu ? './magong20.json' : './tamsui.json').then((r) => r.json())]
     : await Promise.all(
         ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
           async (id) => {
@@ -71,27 +76,42 @@ export async function start($, en, fallback) {
     else if (!params.has('v10')) data.lanes = lanes
     if (en) $('#junction').textContent = 'Crossing'
   } else {
-    $('section small').textContent = 'TAMSUI / 17'
-    canvas.setAttribute('aria-label', '淡江大橋 · Danjiang Bridge')
+    canvas.setAttribute(
+      'aria-label',
+      penghu ? '西瀛虹橋 · Xiying Rainbow Bridge' : '淡江大橋 · Danjiang Bridge',
+    )
+    for (const id of ['north', 'south', 'ferry', 'marina', 'mangrove', 'boulevard'])
+      $('#' + id).hidden = !Object.hasOwn(coast.views, id)
     for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
-    $('#aim').textContent = en ? 'Face bridge' : '看向主塔'
-    $('#lock').textContent = en ? 'Lock bridge' : '鎖定主塔'
+    $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
+    $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
     $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
-    $('summary').textContent = '© OpenStreetMap contributors · 內政部 DTM'
+    $('summary').textContent = penghu
+      ? '© OpenStreetMap contributors · Magong'
+      : '© OpenStreetMap contributors · 內政部 · 新北市'
     $('#hint').textContent = en
       ? 'Drag to orbit. Pinch or scroll to zoom.'
       : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
   }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
-  const fireworksAt = fireworks(
-    scene,
-    mobile,
-    coast?.tamsuiScore ?? taipeiScore,
-    river ? 0 : -Infinity,
-  )
+  const fireworksAt = fireworks(scene, mobile, coast?.score ?? taipeiScore, river ? 0 : -Infinity)
+  const legacy = penghu && params.has('v20')
+  if (penghu) {
+    const toggle = $('#swarm')
+    $('#swarmSwitch').hidden = legacy
+    $('#formation').hidden = legacy
+    if (en) $('#swarmSwitch span').textContent = 'Drone lights'
+    if (legacy) $('section small').textContent = 'MAGONG / 20'
+    toggle.checked = data.swarm = !params.has('solo')
+    toggle.onchange = () => {
+      data.swarm = toggle.checked
+      show(time)
+      draw()
+    }
+  }
   const update = river
-    ? coast.create(scene, data, mobile, map, batch)
+    ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
@@ -301,7 +321,7 @@ export async function start($, en, fallback) {
   function show(t, dt = 0) {
     wind += dt
     update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked, t, lights.checked)
-    plumes(t, clouds.checked, Math.min(1, (duration - t) / 1.2), dt)
+    plumes(t, clouds.checked, (penghu ? 0.34 : 1) * Math.min(1, (duration - t) / 1.2), dt)
     const section = sectionAt(t)
     if (!hovering && auto && dt > 0) {
       const length = (starts[section + 1] ?? duration) - starts[section]
@@ -328,6 +348,7 @@ export async function start($, en, fallback) {
     frame,
     preset = 'hill'
   const presets = {
+    ...(river ? coast.views : {}),
     junction: [23, 14, 24],
     hill: [-106, 86, -154],
     street: [117, 46, 126],
@@ -341,6 +362,7 @@ export async function start($, en, fallback) {
     sound.display()
     if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
     const eye = flight.render(typeof dt === 'number' ? dt : 0, mv)
+    update.focusDetail?.(eye)
     update.water?.reflect(renderer, eye, typeof dt === 'number' ? dt : 0)
     renderer.render(scene, eye)
     const info = renderer.info.render
@@ -467,7 +489,7 @@ export async function start($, en, fallback) {
       saved.copy(camera)
       camera.copy(start)
       orbit.enabled = false
-      auto = director(camera, flight.constrain, river)
+      auto = director(camera, flight.constrain, river, penghu)
       $('#views').hidden = true
       $('#hint').textContent = en
         ? 'Camera follows the fireworks. Choose an orbit speed.'
@@ -621,7 +643,7 @@ export async function start($, en, fallback) {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, river))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, place))
         dialog.showModal()
       }, 'image/png')
     } catch {
@@ -651,7 +673,8 @@ export async function start($, en, fallback) {
   show(time)
   view(
     river
-      ? Object.hasOwn(coast.views, params.get('view'))
+      ? Object.hasOwn(coast.views, params.get('view')) &&
+        !(legacy && params.get('view') === 'formation')
         ? params.get('view')
         : 'hill'
       : params.has('glass')
@@ -676,7 +699,7 @@ export async function start($, en, fallback) {
   } else if (params.has('glass')) jump(7.35)
   else if (params.has('mirror')) jump(14.02)
   else if (params.has('junction')) jump(6.4)
-  else if (!location.search || location.search === '?en') {
+  else if (time < 0) {
     jump(14.02)
     $('#play').textContent = en ? 'Restart' : '重播'
   }
@@ -698,6 +721,26 @@ export async function start($, en, fallback) {
     $('#pov').value = params.get('pov')
     wake()
   }
+  // Native links also work in still mode and support history and new tabs.
+  // Carry playback preferences, never a local file, GPS position or stale preset.
+  for (const link of document.querySelectorAll('#scenes a')) {
+    link.addEventListener('click', (event) => {
+      if (link.ariaCurrent === 'page') {
+        event.preventDefault()
+        return
+      }
+      const url = new URL(link.getAttribute('href'), location.href)
+      const set = (key, on) => (on ? url.searchParams.set(key, '1') : url.searchParams.delete(key))
+      set('play', running && !mv)
+      set('auto', !!auto && !mv)
+      set('loop', repeat)
+      set('mix', mixed)
+      set('dark', !lights.checked)
+      if (sky.value !== 'midnight') url.searchParams.set('sky', sky.value)
+      else url.searchParams.delete('sky')
+      link.href = url.href
+    })
+  }
   if (params.has('walk')) corridor()
   if (params.has('drone')) {
     $('#pov').value = 'chase'
@@ -707,9 +750,14 @@ export async function start($, en, fallback) {
   }
   if (params.has('flyby')) $('#style').value = 'fly'
   if (params.has('mv') || params.has('flyby')) loadTrack()
-  else if (new URLSearchParams(location.search).has('cinema')) {
-    $('#shuffle').click()
-    $('#loop').click()
-    mode('auto')
+  else if (!params.has('drone') && !params.has('walk')) {
+    const cinema = params.has('cinema')
+    if (cinema || params.has('mix')) $('#shuffle').click()
+    if (cinema || params.has('loop')) $('#loop').click()
+    if (cinema || params.has('play')) $('#play').click()
+    if (cinema || params.has('auto')) {
+      mode('auto')
+      if (!cinema && !params.has('play')) pause()
+    }
   }
 }

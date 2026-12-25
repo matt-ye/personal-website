@@ -38,12 +38,10 @@ function baseMap(data) {
     g.strokeStyle = rank >= 3 ? '#5b748b' : '#34465b'
     g.stroke()
   }
-  if (data.river) {
-    g.beginPath()
-    g.moveTo(18.9, -75.6)
-    g.lineTo(-26, 104)
+  for (const line of data.bridgeWays ?? []) {
+    path(line)
     g.strokeStyle = '#ffda92'
-    g.lineWidth = 4
+    g.lineWidth = 3.4
     g.stroke()
   }
   return image

@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // A mirrored camera records only the low-resolution river image. Reproject
 // world positions into that camera so roll, drone views and stills stay aligned.
-export function riverSurface(scene, mobile) {
+export function riverSurface(scene, mobile, bay = false) {
   const size = mobile ? 192 : 320
   const buffer = new T.WebGLRenderTarget(size, Math.round((size * 16) / 9), { depthBuffer: true })
   const mirror = new T.PerspectiveCamera()
@@ -41,12 +41,19 @@ export function riverSurface(scene, mobile) {
   vec4 clip=viewMirror*vec4(world,1.);
   vec2 uv=.5+.5*clip.xy/clip.w;
   vec2 delta=vec2(.008*(fine-.5),swell*.046*(.25+.75*smoothstep(0.,60.,d)))*clamp(230./max(d,1.),.32,1.6);
+  // Quieter water inside the marina keeps narrow hulls and short lamp streaks legible.
+  float harbour=${bay ? '1.-smoothstep(6.,68.,length(p*vec2(1.,.59)))' : '1.-smoothstep(22.,48.,length((p-vec2(-118.,-169.))*vec2(.65,1.4)))'};
+  delta*=1.-.57*harbour;
   uv+=delta;
   vec3 c=texture2D(env,uv).rgb;
   vec3 bleed=texture2D(env,uv+vec2(0,.012)).rgb+texture2D(env,uv-vec2(0,.012)).rgb;
-  vec3 dark=vec3(.003,.012,.029)*(.78+.44*longWave);
+  vec3 dark=${bay ? 'vec3(.002,.008,.021)' : 'vec3(.003,.012,.029)'}*(.78+.44*longWave);
   float grazing=pow(1.-abs(eye.y),3.);
   vec3 light=(c*.77+.115*bleed)*vec3(.68,.83,.94)*(.55+.36*grazing)*(.62+1.1*ripple);
+  // Pull a little of each bright source into a vertical ripple without a bloom pass.
+  vec3 shimmer=max(bleed-vec3(.23),vec3(0.));
+  light+=shimmer*(.045+.14*harbour)*(.3+ripple);
+  ${bay ? 'light=light*vec3(.42,.5,.57)/(1.+light*1.25)+vec3(.0,.012,.014)*harbour*(.25+.8*ripple);' : ''}
   float edge=smoothstep(.0,.04,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
   gl_FragColor=vec4(mix(dark,dark+light,edge),1.);
   #include <colorspace_fragment>

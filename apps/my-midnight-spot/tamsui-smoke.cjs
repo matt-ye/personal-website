@@ -16,7 +16,22 @@ async (page) => {
     await page.waitForSelector('#controls')
     check(await page.isVisible('#river[aria-current=page]'), 'river')
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow')
-    for (const id of ['hill', 'bridge', 'street', 'avenue', 'junction', 'mirror', 'air', 'closeup'])
+    for (const id of [
+      'marina',
+      'mangrove',
+      'boulevard',
+      'north',
+      'south',
+      'ferry',
+      'hill',
+      'bridge',
+      'street',
+      'avenue',
+      'junction',
+      'mirror',
+      'air',
+      'closeup',
+    ])
       await page.click('#' + id)
     await page.click('#auto')
     await page.click('#hover')
