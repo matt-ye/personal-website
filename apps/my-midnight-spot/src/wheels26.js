@@ -8,7 +8,7 @@ const cream = 0xffefcc
 // Published diameters and nominal ride times. The local model uses 2 m per unit.
 // https://khh.travel/zh-tw/attractions/detail/192/
 // https://www.edathemepark.com.tw/Intro/Info/31
-function wheel({ scene, batch, beam, dream }, base, eda) {
+function wheel({ scene, batch, beam, dream, resort }, base, eda) {
   const r = eda ? 20 : 12.5
   const y = eda ? 43 : 38.75
   const count = eda ? 40 : 36
@@ -27,7 +27,7 @@ function wheel({ scene, batch, beam, dream }, base, eda) {
       beam(base, [x, height, side * 4.4], [0, y, z + side * 0.4], 0.18, cream)
     }
     for (let i = 0; i < count; i++) {
-      const c = lights[Math.floor((i * 6) / count)]
+      const c = resort ? 0xde7f80 : lights[Math.floor((i * 6) / count)]
       beam(rim, at(i, r, z), at(i + 1, r, z), 0.28, c)
       beam(rim, at(i, r - 1.45, z), at(i + 1, r - 1.45, z), 0.12, cream)
       beam(rim, at(i, r, z), at(i + 1, r - 1.45, z), 0.1, c)
@@ -51,7 +51,7 @@ function wheel({ scene, batch, beam, dream }, base, eda) {
   cab.box(0, -1.45, 0, 1.13, 0.43, 1.32, eda ? 0xe65e60 : 0x36b4dc, 1.18)
   cab.box(0, -1.02, 0, 1.32, 0.71, 1.52, 0xffdea4)
   cab.box(0, -0.31, 0, 1.5, 0.32, 1.7, 0x476185, 0.71)
-  if (dream) {
+  if (dream || resort) {
     for (const sign of sides) {
       cab.box(0, -1.03, sign * 0.78, 1.2, 0.63, 0.08, 0x24537b)
       cab.box(0, -0.98, sign * 0.83, 0.09, 0.62, 0.07, cream)
@@ -67,7 +67,7 @@ function wheel({ scene, batch, beam, dream }, base, eda) {
   }
   const rotating = rim.mesh()
   // Vary the spoke colour in one material, independent of the cabin transforms.
-  if (dream) rotating.userData.showTrim = true
+  if (dream || resort) rotating.userData.showTrim = true
   rotating.position.y = y
   const car = cab.mesh()
   const cabins = new T.InstancedMesh(car.geometry, car.material, count)
@@ -99,6 +99,8 @@ function wheel({ scene, batch, beam, dream }, base, eda) {
   return (t, cue = t) => {
     const angle = (t * tau) / (eda ? 1080 : 900)
     rotating.rotation.z = angle
+    if (resort)
+      rotating.material.color.setHSL(cue >= 24 && cue < 27 ? 0.34 : (cue / 16 + 0.79) % 1, 0.84, 0.65)
     if (dream)
       rotating.material.color.setHSL(
         cue >= 27 ? 0.94 : cue >= 20 ? 0.09 : 0.56 + 0.12 * Math.sin(cue),
@@ -111,6 +113,12 @@ function wheel({ scene, batch, beam, dream }, base, eda) {
       for (let j = 0; j < 3; j++) {
         const phase = i / count + j / 8 - t * 0.13
         tint.setHSL(eda ? phase : 0.56 + Math.sin(phase * tau) * 0.1, 0.88, 0.5)
+        if (resort)
+          tint.setHSL(
+            cue < 16 ? 0.58 + 0.19 * Math.sin(phase * tau) : cue < 24 ? 0.1 : cue < 27 ? 0.35 : 0.04,
+            0.97,
+            0.6,
+          )
         if (dream) {
           const chase = cue / 4 + (i / count) * 2 + j * 0.06
           tint.setHSL(
@@ -204,6 +212,21 @@ export function build(id, kit) {
   const b = batch()
   const { box } = b
   const update = wheel(kit, b, eda)
+  if (kit.resort) {
+    const lights = kit.resort(kit, b)
+    const mesh = b.mesh()
+    mesh.userData.contact = 'building'
+    scene.add(mesh)
+    return (t, cue, lit) => {
+      update(t, cue)
+      lights.visible = lit
+      lights.material.color.setHSL(
+        cue >= 24 && cue < 27 ? 0.34 : 0.09,
+        0.6,
+        0.75 + 0.12 * Math.sin(cue * 3),
+      )
+    }
+  }
   const ribbons = kit.plaza?.(kit, b)
   if (eda) outlet(b)
   else if (!ribbons) mall(kit, b)

@@ -745,7 +745,7 @@
           ><button hidden id="formation"></button><button hidden id="north"></button
           ><button hidden id="south"></button><button hidden id="ferry"></button
           ><button hidden id="marina"></button><button hidden id="mangrove"></button
-          ><button hidden id="boulevard"></button><button hidden id="whale32"></button><button hidden id="cab32"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
+          ><button hidden id="boulevard"></button><button hidden id="lawn33"></button><button hidden id="mall33"></button><button hidden id="park33"></button><button hidden id="troy33"></button><button hidden id="whale32"></button><button hidden id="cab32"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
@@ -984,6 +984,23 @@
       info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a download href="kaohsiung27.json">Kaohsiung / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>'
       $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
       $('#otherSources').after(info)
+    }
+    if(scene==='eda'&&!query.has('v26')){
+      const previous=new URLSearchParams(query)
+      const old=query.has('v32')
+      if(old)previous.delete('v32')
+      else previous.set('v32','1')
+      const swap=document.createElement('a')
+      swap.id='compare27'
+      swap.href='?'+previous
+      swap.textContent=old?(en?'See V33 ↗':'觀看 V33 ↗'):(en?'Compare V32 ↗':'對照 V32 ↗')
+      $('#exhibit').replaceWith(swap)
+      $('section small').textContent=old?'E-DA / 32':'E-DA / 33'
+      if(!old){
+        const info=document.createElement('div')
+        info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL 1.0</a> · <a download href="eda33.json">E-DA / OSM + DTM</a><br><a href="https://data.gov.tw/dataset/178729">內政部地政司 2026 高雄市 20m DTM</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>'
+        $('#otherSources').after(info)
+      }
     }
     if(scene==='dream'&&!query.has('v26')){
       const previous=new URLSearchParams(query)

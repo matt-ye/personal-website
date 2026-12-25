@@ -31,7 +31,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30'),params.has('v31')) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30'),params.has('v31'),params.has('v32')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -86,7 +86,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + id).hidden = !Object.hasOwn(coast.views, id)
     for (const [id, view] of Object.entries(coast.views)) {
       $('#' + id).textContent = view[en ? 1 : 0]
-      if (['whale32','cab32','night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
+      if (['lawn33','park33','troy33','mall33','whale32','cab32','night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
     }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
@@ -113,6 +113,7 @@ export async function start($, en, fallback, place = 'taipei') {
         if(!el.hidden) $('#views').prepend(el)
       }
     }
+    if(data.eda) $('summary').textContent='© OpenStreetMap contributors · 內政部 DTM'
     if (data.harbor || place==='dream') $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
     $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
   }
@@ -466,7 +467,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + key).setAttribute('aria-pressed', String(key === id))
     if (river) {
       const [, , pos, target] = coast.views[id]
-      if(data.extended||data.lake||data.dadao) {
+      if(place==='eda'||data.extended||data.lake||data.dadao) {
         data.aimTarget=target
         data.view=id
       }
@@ -718,7 +719,7 @@ export async function start($, en, fallback, place = 'taipei') {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.dadao?'dadao30':data.lake?'lake29':data.extended ? 'love28' : data.harbor ? 'love27' : place))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.eda?'eda33':data.dadao?'dadao30':data.lake?'lake29':data.extended ? 'love28' : data.harbor ? 'love27' : place))
         dialog.showModal()
       }, 'image/png')
     } catch {

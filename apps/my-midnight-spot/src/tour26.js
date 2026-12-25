@@ -58,7 +58,8 @@ function horizon(scene, batch, id, extended) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false,v31=false) {
+export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false,v31=false,v32=false) {
+  const eda=id==='eda'&&!legacy&&!v32?await import('./eda33.js'):null
   const dream=id==='dream'&&!legacy&&!v31?await import('./dream32.js'):null
   const quay=id==='dadaocheng'&&!legacy&&!v29?await import('./dadao30.js'):null
   const lake=id==='sunmoon'&&!legacy&&!v28?await import('./lake29.js'):null
@@ -114,6 +115,13 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     buildings: [],
     parks: [],
     banks: [],
+  }
+  if(id==='eda'&&!legacy){
+    views.lawn33=['大草坪','Great lawn',[62,56,188],[48,52,-39]]
+    views.park33=['希臘山城','Greek village',[336,25,55],[297,0,-15]]
+    views.troy33=['特洛依城堡','Troy',[376,32,44],[426,0,-38]]
+    views.mall33=['購物廣場','Outlet',[149,63,142],[105,14,16]]
+    if(eda)await eda.prepare(data)
   }
   if(quay)data.v30=v30
   const mapped=lake??quay
@@ -171,10 +179,10 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   }
   function create(scene, data, mobile, map, batch) {
     const sky = nightSky(scene, map, lake?7000:quay?2950:data.extended ? 2100 : 1100)
-    if(!lake) horizon(scene, batch, id, data.extended||quay)
+    if(!lake&&!eda) horizon(scene, batch, id, data.extended||quay)
     const model = new T.Group()
     scene.add(model)
-    const kit = { scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
+    const kit = { data, resort:eda?.resort, scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
     const animate = mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
     const staticMesh = model.children.find((child) => child.userData.contact)
@@ -234,7 +242,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
-    const detail = !!(mapped&&['dihua','traffic31','night31','boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+    const detail = !!(mapped&&['dihua','traffic31','night31','boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['lawn33','park33','troy33','mall33','harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
       data.view,
     )
     const start = camera.position.clone()
@@ -283,7 +291,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   return {
     poster,
     views,
-    score: dream?.dreamScore??mapped?.score??harbor?.score ?? score,
+    score: eda?.score??dream?.dreamScore??mapped?.score??harbor?.score ?? score,
     create,
     shot,
     cruise,
@@ -292,12 +300,12 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
       mapped?.chapters??harbor?.chapters ??
       chapters.map(([time, a, b], i) => [
         time,
-        ...({
+        ...(eda?eda.labels[i]:({
           0: [zh, en],
           1: ['逐光', 'Chase'],
           4: ['雙星環', 'Twin halos'],
           8: [zh + '終章', en + ' finale'],
-        }[i] ?? [a, b]),
+        }[i] ?? [a, b])),
       ]),
   }
 }

@@ -7,7 +7,7 @@ const cell = (x) => Math.floor(x / 3)
 const key = (x, z) => x + z * 4096
 export function createContact(scene, data, grid) {
   const [ox, oz] = data.origin ?? [6.3, 6.4]
-  const radius = data.dadao?765:data.lake?1850:data.extended ? 850 : 360
+  const radius = data.eda?600:data.dadao?765:data.lake?1850:data.extended ? 850 : 360
   const bound = Math.ceil(radius / 3) + 2
   const bins = new Map(),
     tri = new Triangle()
@@ -29,7 +29,7 @@ export function createContact(scene, data, grid) {
     for (let k = 0; k < mesh.v.length; k += 9) {
       read(mesh, k)
       // The tour floor is already enforced by the river altitude limit.
-      if (data.tour && Math.max(a.y,b.y,c.y) <= 0) continue
+      if (data.tour && !data.eda && Math.max(a.y,b.y,c.y) <= 0) continue
       const left = cell(Math.min(a.x, b.x, c.x)),
         right = cell(Math.max(a.x, b.x, c.x))
       const top = cell(Math.min(a.z, b.z, c.z)),
@@ -94,7 +94,7 @@ export function createContact(scene, data, grid) {
       to.x *= radius / len
       to.z *= radius / len
     }
-    to.y = Math.min(230, data.river ? Math.max(r + 0.08, to.y) : to.y)
+    to.y = Math.min(230, data.river && !data.eda ? Math.max(r + 0.08, to.y) : to.y)
     const n = Math.ceil(from.distanceTo(to) / (r * 0.48))
     if (!n) return to
     step.subVectors(to, from).divideScalar(n)
@@ -123,7 +123,7 @@ export function createContact(scene, data, grid) {
   // solid here, except for covered walkways with a traversable interior.
   function spawn(p) {
     if(data.ground)p.y=Math.max(Math.min(p.y,230),data.ground(p.x,p.z)+.6)
-    if (data.river) p.y = Math.max(p.y, 0.3)
+    if (data.river && !data.eda) p.y = Math.max(p.y, 0.3)
     const list = bins.get(key(cell(p.x), cell(p.z)))
     if (!list) return p
     ray.origin.set(p.x, 250, p.z)

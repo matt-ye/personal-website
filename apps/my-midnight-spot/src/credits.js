@@ -15,6 +15,7 @@ https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 
 export function creditPNG(blob, place = 'taipei') {
   const source =
+    place==='eda33'?attribution.split('Geofabrik')[0]+'eda33.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ · 內政部地政司 高雄市 2026 20m DTM https://data.gov.tw/dataset/178729 · 政府資料開放授權條款第 1 版 https://data.gov.tw/license':
     place==='dadao30'?attribution.split('Geofabrik')[0]+'Overpass API · dadao30.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/\n臺北市建築管理工程處 臺北市建築執照套繪圖 https://data.gov.tw/dataset/151936 · 政府資料開放授權條款第 1 版 https://data.gov.tw/license':place==='lake29'?attribution.split('Geofabrik')[0]+'Overpass API · lake29.json, relief29.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'+attribution.slice(attribution.indexOf('地形改作')): place === 'love28' || place === 'dream'
       ? attribution.split('Geofabrik')[0] + 'Overpass API · '+(place==='dream'?'dream28.json, OSM API · dream32.json':'kaohsiung27.json, skyline28.json, distant28.json')+' · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'
       : place === 'love27' ? attribution.split('Geofabrik')[0]+'Overpass API, modified database kaohsiung27.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' : place === 'penghu'
