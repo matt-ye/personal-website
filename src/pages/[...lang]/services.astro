@@ -1,5 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import ArticleBody from '../../components/page-templates/ArticleBody.astro';
 import T from '../../components/T.astro';
 import { localeHref } from '../../lib/i18n';
 
@@ -124,66 +125,58 @@ const steps = [
   { zh: '確認後開始', en: 'Start once agreed', descZh: '你同意報價內容後才動工。', descEn: 'Work begins after you agree to the quote.' },
 ];
 ---
-<BaseLayout
+<TemplateShell
   title={isEn ? 'Services & pricing' : '服務與報價'}
   description={isEn
     ? 'Consulting, talks and workshops, and project development by Matt Ye, with prices in New Taiwan dollars.'
     : '葉淨維 Matt Ye 提供的諮詢、課程與專案開發服務，以及各項目的新台幣價格。'}
-  lang={isEn ? 'en' : 'zh-TW'}
+  lede={isEn
+    ? 'I offer three kinds of service: consulting, talks and workshops, and project development. All amounts are in New Taiwan dollars. Every engagement starts with a free 15-minute needs review.'
+    : '我提供三類服務：諮詢、課程、專案開發。金額皆為新台幣。每個案子都從 15 分鐘的免費需求盤點開始。'}
+  breadcrumbs={[
+    { label: isEn ? 'Home' : '首頁', href: localeHref('/', Astro.currentLocale) },
+    { label: isEn ? 'Services & pricing' : '服務與報價' },
+  ]}
+  noindex
 >
-  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <ArticleBody>
+    {groups.map((g) => (
+      <section aria-labelledby={`sv-${g.id}`}>
+        <h2 id={`sv-${g.id}`}><T zh={g.zh} en={g.en} /></h2>
+        <p><T zh={g.leadZh} en={g.leadEn} /></p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><T zh="項目" en="Service" /></th>
+              <th scope="col" class="pt-num"><T zh="價格" en="Price" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.items.map((it) => (
+              <tr>
+                <td><strong><T zh={it.zh} en={it.en} /></strong><br /><T zh={it.descZh} en={it.descEn} /></td>
+                <td class="pt-num"><T zh={it.priceZh} en={it.priceEn} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p><a href={booking(g.service)}><T zh={g.ctaZh} en={g.ctaEn} /></a></p>
+      </section>
+    ))}
 
-  <h1 class="sv-title"><T zh="服務與報價" en="Services & pricing" /></h1>
-  <p class="sv-lead">
-    <T
-      zh="我提供三類服務：諮詢、課程、專案開發。金額皆為新台幣。每個案子都從 15 分鐘的免費需求盤點開始。"
-      en="I offer three kinds of service: consulting, talks and workshops, and project development. All amounts are in New Taiwan dollars. Every engagement starts with a free 15-minute needs review."
-    />
-  </p>
-
-  {groups.map((g) => (
-    <section class="sv-group" aria-labelledby={`sv-${g.id}`}>
-      <h2 id={`sv-${g.id}`}><T zh={g.zh} en={g.en} /></h2>
-      <p class="sv-group-lead"><T zh={g.leadZh} en={g.leadEn} /></p>
-      <ul class="sv-list">
-        {g.items.map((it) => (
-          <li class="sv-item">
-            <span class="sv-name"><T zh={it.zh} en={it.en} /></span>
-            <span class="sv-price"><T zh={it.priceZh} en={it.priceEn} /></span>
-            <span class="sv-desc"><T zh={it.descZh} en={it.descEn} /></span>
-          </li>
+    <section aria-labelledby="sv-how">
+      <h2 id="sv-how"><T zh="合作流程" en="How it works" /></h2>
+      <ol>
+        {steps.map((s) => (
+          <li><strong><T zh={s.zh} en={s.en} /></strong><T zh="：" en=": " /><T zh={s.descZh} en={s.descEn} /></li>
         ))}
-      </ul>
-      <a href={booking(g.service)} class="hero-cta"><T zh={g.ctaZh} en={g.ctaEn} /></a>
+      </ol>
     </section>
-  ))}
-
-  <section class="sv-group" aria-labelledby="sv-how">
-    <h2 id="sv-how"><T zh="合作流程" en="How it works" /></h2>
-    <ol class="sv-steps">
-      {steps.map((s) => (
-        <li><strong><T zh={s.zh} en={s.en} /></strong><T zh="：" en=": " /><T zh={s.descZh} en={s.descEn} /></li>
-      ))}
-    </ol>
-  </section>
-</BaseLayout>
+  </ArticleBody>
+</TemplateShell>
 
 <style>
-  .sv-title { margin-bottom: var(--spacing-xs); }
-  .sv-lead { color: var(--color-text-muted); margin-bottom: var(--spacing-lg); }
-  .sv-group { margin-bottom: var(--spacing-xl); }
-  .sv-group h2 { margin-bottom: var(--spacing-xs); }
-  .sv-group-lead { color: var(--color-text-muted); font-size: var(--fs-small); margin-bottom: var(--spacing-sm); }
-  .sv-list { list-style: none; padding: 0; margin: 0 0 var(--spacing-md); display: grid; gap: var(--spacing-xs); }
-  .sv-item {
-    display: grid; grid-template-columns: 1fr auto; gap: 0.25rem var(--spacing-sm); align-items: baseline;
-    padding: var(--spacing-sm); border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card-bg);
-  }
-  .sv-name { font-weight: 600; }
-  .sv-price { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .sv-desc { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--color-text-muted); }
-  .sv-steps { padding-left: 1.25rem; display: grid; gap: var(--spacing-xs); }
-  @media (max-width: 480px) {
-    .sv-item { grid-template-columns: 1fr; }
-  }
+  /* pt-prose 的表格是 display:block（給橫向捲動用），寬度會縮到內容寬。
+     讓第一欄吃滿，三張表才會等寬、價格欄才會對齊右緣。 */
+  :is(th, td):first-child { width: 100%; }
 </style>
