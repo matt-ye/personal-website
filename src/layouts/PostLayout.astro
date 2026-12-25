@@ -18,6 +18,7 @@ import { tagLabel } from '../lib/tagLabels';
 import { localeHref } from '../lib/i18n';
 import { getPostsByLocale } from '../lib/writing';
 import { ptLabels } from '../components/page-templates/labels';
+import { DRAFT_MARKER } from '../../scripts/lib/preview-drafts.mjs';
 
 interface Props {
   title: string;
@@ -29,9 +30,11 @@ interface Props {
   ymyl?: boolean;
   series?: string;
   template?: 'evidence';
+  /** 草稿預覽：只有預覽部署會帶 true 進來（見 scripts/lib/preview-drafts.mjs） */
+  draft?: boolean;
 }
 
-const { title, description, pubDate, updatedDate, lang = 'zh', tags, ymyl = false, series, template } = Astro.props;
+const { title, description, pubDate, updatedDate, lang = 'zh', tags, ymyl = false, series, template, draft = false } = Astro.props;
 
 const isEn = lang === 'en';
 const t = (zh: string, en: string) => (isEn ? en : zh);
@@ -97,9 +100,17 @@ const related = (await getPostsByLocale(lang))
     { label: title },
   ]}
   related={related}
+  noindex={draft}
   ogType="article"
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
+  {/* 草稿記號：hreflang 檢查靠它放行草稿頁；noindex 由上面的 noindex={draft} 輸出 */}
+  {draft && <Fragment slot="head" set:html={DRAFT_MARKER} />}
+  {draft && (
+    <p slot="notice" class="pt-callout" role="note">
+      {t('草稿預覽：這一頁只出現在預覽站，尚未發佈。', 'Draft preview: this page exists only on the preview site and is not published.')}
+    </p>
+  )}
 
   {/* 作者署名。rel="author" 是這層關係的機器可讀宣告，連到 /about/ 讓資歷可查證。 */}
   <p slot="meta" class="pt-byline">

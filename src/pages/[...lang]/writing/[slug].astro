@@ -13,9 +13,11 @@
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../../layouts/PostLayout.astro';
 import { YMYL_SERIES } from '../../../content.config';
+import { SHOW_DRAFTS } from '../../../../scripts/lib/preview-drafts.mjs';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  /* 草稿只在預覽部署建出來（規則見 scripts/lib/preview-drafts.mjs）；正式站照舊排除。 */
+  const posts = await getCollection('blog', ({ data }) => SHOW_DRAFTS || !data.draft);
 
   /* 守衛：已知的 YMYL 系列裡，有沒有文章忘記填 `ymyl: true`。
      漏標的後果是財經文章少了免責聲明，而且沒有任何可見症狀——所以在這裡
@@ -40,7 +42,9 @@ export async function getStaticPaths() {
   const zhPosts = posts.filter((p) => !p.id.startsWith('en/'));
   const enSlugs = new Set(posts.filter((p) => p.id.startsWith('en/')).map((p) => p.id.slice(3)));
 
-  const missingEn = zhPosts.filter((p) => !enSlugs.has(p.id));
+  /* 草稿可以先只有中文：預覽時它沒有 hreflang 也不進列表，不會有連結指到缺的英文頁。
+     翻成 draft: false 之後這道守衛照常擋。 */
+  const missingEn = zhPosts.filter((p) => !enSlugs.has(p.id) && !p.data.draft);
   if (missingEn.length > 0) {
     throw new Error(
       `這些文章沒有英文對應檔，hreflang 會指向不存在的網址：\n` +
@@ -70,6 +74,7 @@ const { Content } = await render(post);
   ymyl={post.data.ymyl}
   series={post.data.series}
   template={post.data.template}
+  draft={post.data.draft}
 >
   <Content />
 </PostLayout>

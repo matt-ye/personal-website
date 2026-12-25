@@ -1,0 +1,118 @@
+# PR 預覽直達連結：PR 改到文章時，在 PR 留一則留言，列出每篇文章在預覽站上的網址。
+#
+# 起因：Cloudflare Pages 回報給 GitHub 的只有預覽站的根網址，審稿的人點進去是首頁，
+# 還要自己找這個 PR 改的是哪一篇。這支把「分支預覽網址＋文章路徑」組好貼出來。
+#
+# 網址怎麼來：
+#   - 文章路徑從檔名推：src/content/blog/<slug>.md → /writing/<slug>/、
+#     src/content/blog/en/<slug>.md → /en/writing/<slug>/（同 [...lang]/writing/[slug].astro）
+#   - 分支預覽網域是 Cloudflare Pages 的分支別名：分支名轉小寫、非英數字元換成 -、
+#     取前 28 個字元、去掉頭尾的 -，再接上專案網域
+#
+# 草稿（draft: true）在預覽站看得到，正式站不會有（規則見 scripts/lib/preview-drafts.mjs）。
+# 這支不 checkout、不執行 PR 裡的程式，只讀 GitHub API 回的檔名。
+name: preview-links
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'src/content/blog/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-links-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  comment:
+    # fork 來的 PR 沒有寫入權限，Cloudflare 也不會替它部署分支預覽
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          PAGES_DOMAIN: personal-website-1m7.pages.dev
+        with:
+          script: |
+            const MARKER = '<!-- preview-links -->';
+            const pr = context.payload.pull_request;
+
+            const alias = pr.head.ref
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .slice(0, 28)
+              .replace(/^-+|-+$/g, '');
+            const base = `https://${alias}.${process.env.PAGES_DOMAIN}`;
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            /* slug 只收英數、底線與連字號：檔名會被放進留言的連結裡 */
+            const rows = [];
+            for (const f of files) {
+              if (f.status === 'removed') continue;
+              const m = f.filename.match(/^src\/content\/blog\/(en\/)?([A-Za-z0-9_-]+)\.md$/);
+              if (!m) continue;
+              const path = `${m[1] ? '/en' : ''}/writing/${m[2]}/`;
+              rows.push({ slug: m[2], en: Boolean(m[1]), path, status: f.status });
+            }
+            rows.sort((a, b) => a.slug.localeCompare(b.slug) || Number(a.en) - Number(b.en));
+
+            const existing = (await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              per_page: 100,
+            })).find((c) => c.body && c.body.includes(MARKER));
+
+            if (rows.length === 0) {
+              /* 文章的改動都撤掉了：把舊留言改成說明，不留下指向 404 的連結 */
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: existing.id,
+                  body: `${MARKER}\n這個 PR 目前沒有改到文章，預覽站：${base}/`,
+                });
+              }
+              return;
+            }
+
+            const STATUS = { added: '新增', modified: '修改', renamed: '改名' };
+            const body = [
+              MARKER,
+              '### 這個 PR 改到的文章（預覽站直達連結）',
+              '',
+              '| 文章 | 語言 | 改動 | 預覽 |',
+              '|---|---|---|---|',
+              ...rows.map((r) =>
+                `| \`${r.slug}\` | ${r.en ? 'EN' : '中文'} | ${STATUS[r.status] ?? r.status} | ${base}${r.path} |`),
+              '',
+              `- 預覽站首頁：${base}/`,
+              '- 連結要等 Cloudflare Pages 這次部署跑完才打得開；每次推送後內容會更新，網址不變。',
+              '- `draft: true` 的文章只在預覽站看得到，頁面上方會標「草稿預覽」，正式站不會出現。',
+            ].join('\n');
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body,
+              });
+            }
