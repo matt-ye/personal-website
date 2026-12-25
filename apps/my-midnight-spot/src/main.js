@@ -170,7 +170,7 @@ export async function start($, en, fallback, place = 'taipei') {
     draw()
   }
   const plumes = smoke(scene, mobile, map, fireworksAt.cues)
-  const sound = listener($, en, mobile, fireworksAt.cues, camera, river)
+  const sound = listener($, en, mobile, fireworksAt.cues, camera, river, tour)
   const clouds = $('#clouds')
   $('#weather').hidden = false
   if (en) $('#weather span').textContent = 'Clouds & smoke'
