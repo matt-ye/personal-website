@@ -1,5 +1,17 @@
 # My Midnight Spot｜開發交接與示意圖
-2026-12-20 · 台北與淡水試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+2026-12-21 · 台北、淡水與澎湖試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+
+## 第二十一版現場操作
+
+沿用下方建置步驟。開[海上花火循環](http://127.0.0.1:4178/?scene=penghu&play=1&loop=1)或[燈光秀特寫](http://127.0.0.1:4178/?scene=penghu&view=formation&play=1&loop=1)。取消「無人機燈光秀」可只看煙火，網址加 &solo 效果相同。開 [V20](http://127.0.0.1:4178/?scene=penghu&v20) 回看舊模型。兩版都可加 &view=street 或 &view=bridge，開場定格在 29.05 秒。
+
+除 V20 驗收外，另執行 node check-skyshow21.mjs。遊戲支線見[一鏡穿城](midnight-missions.md)，尚未實作。
+
+## 第二十版現場操作
+
+在 apps/my-midnight-spot 執行 npm run build 和 node preview.mjs。開 [澎湖](http://127.0.0.1:4178/?scene=penghu) 看終章，按重播從頭看。也可以直接看[自動循環](http://127.0.0.1:4178/?scene=penghu&cinema)或[追尾穿橋](http://127.0.0.1:4178/?scene=penghu&flyby&pov=chase)。用頁首三站切換，換站後需重選本機音樂。
+
+執行 node check-penghu.mjs 和 node check-penghu-score.mjs。以 Playwright CLI 在預覽站執行 run-code --filename=places-smoke.cjs，另回歸 tamsui-smoke.cjs 和 smoke.cjs。圖資重建見[馬公說明](../apps/my-midnight-spot/tools/magong20.md)。
 
 ## 第十九版現場操作
 

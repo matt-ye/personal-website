@@ -54,7 +54,7 @@ function spring(value, rate) {
     return value
   }
 }
-export function director(camera, constrain, river = false) {
+export function director(camera, constrain, river = false, penghu = false) {
   const p = camera.position
   const distance = Math.hypot(p.x, p.z)
   const radius = spring(distance, 2.3),
@@ -71,11 +71,17 @@ export function director(camera, constrain, river = false) {
     const [a, b] = shots[id]
     const u = MathUtils.smoothstep(progress, 0, 0.87)
     const goal = (i) => MathUtils.lerp(a[i], b[i], u)
-    const r = radius(goal(0) * (river ? 1.34 : 1), dt)
+    const r = radius(goal(0) * (penghu ? 0.88 : river ? 1.34 : 1), dt)
     yaw += MathUtils.degToRad(speed(goal(3) * pace, dt)) * dt
-    p.set(Math.sin(yaw) * r, altitude(goal(1) * (river ? 0.61 : 1), dt), Math.cos(yaw) * r)
+    p.set(
+      Math.sin(yaw) * r,
+      altitude(goal(1) * (penghu ? 0.42 : river ? 0.61 : 1), dt),
+      Math.cos(yaw) * r,
+    )
     constrain(p)
-    camera.lookAt(target.set(0, focus(goal(2) * (river ? 0.41 : 1), dt), 0))
+    camera.lookAt(
+      target.set(penghu ? -10 : 0, focus(goal(2) * (penghu ? 0.31 : river ? 0.41 : 1), dt), 0),
+    )
     if (elapsed < 1.25)
       camera.quaternion.slerp(orientation, 1 - MathUtils.smoothstep(elapsed, 0, 1.25))
   }

@@ -6,7 +6,7 @@ import { nightSky } from './atmosphere.js'
 import { banks17 } from './banks17.js'
 import { bridge17 } from './bridge17.js'
 import { riverSurface } from './river17.js'
-export { chapters, tamsuiScore } from './tamsui-score.js'
+export { chapters, tamsuiScore, tamsuiScore as score } from './tamsui-score.js'
 
 // Local east/south in 5 m units, with the main pylon at the origin.
 export const views = {
