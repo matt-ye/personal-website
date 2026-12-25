@@ -1,3 +1,4 @@
+import { lighting, spaced } from './street-furniture.js'
 import * as T from 'three'
 
 // Street colours and speeds are illustrative. The strips follow the OSM centrelines.
@@ -92,17 +93,23 @@ export function landscape(scene, data, level, batch, rand, mobile) {
     colors.push(shade, shade, shade)
   }
   crown.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-  const capacity = mobile ? 1050 : 2400
-  const trees = new T.InstancedMesh(crown, new T.MeshBasicMaterial({ vertexColors: true }), capacity)
+  lighting(scene, data.lamps, level, batch, mobile, !!data.skywalk)
+  const street = spaced(data.trees, mobile ? 1150 : 3150, mobile ? 16 : 9)
+  const capacity = street.length + (mobile ? 650 : 1450)
+  const trees = new T.InstancedMesh(
+    crown,
+    new T.MeshBasicMaterial({ vertexColors: true }),
+    capacity,
+  )
   const trunks = batch()
   const transform = new T.Object3D()
   let count = 0
-  function plant(x, z, radius, street) {
+  function plant(x, z, radius, street, metres) {
     if (count >= capacity) return
     const y = level(x, z)
-    const height = radius * (0.83 + rand() * 0.54)
-    const base = street ? y + 0.57 : y - 0.18
-    if (street && !mobile) {
+    const height = street ? metres * 0.072 : radius * (0.83 + rand() * 0.54)
+    const base = street ? y + metres * 0.081 : y - 0.18
+    if (street && (!mobile || count < 450)) {
       const u = x / 5,
         v = z / 5,
         top = base + height * 0.6
@@ -126,14 +133,16 @@ export function landscape(scene, data, level, batch, rand, mobile) {
     transform.scale.set(radius, height, radius * 0.94)
     transform.updateMatrix()
     trees.setMatrixAt(count, transform.matrix)
-    const color = street ? new T.Color(0x205447) : new T.Color(0x115148)
+    const color = street
+      ? new T.Color([0x277764, 0x49805b, 0x33684e, 0x458477][count % 4])
+      : new T.Color(0x115148)
     trees.setColorAt(count++, color.multiplyScalar(0.54 + rand() * 0.8))
   }
 
   // Exclude nearby streets, including cross streets. Grid cells are 4 metres wide.
   const blocked = new Set()
   const cell = (x, z) => Math.round(x / 4) + Math.round(z / 4) * 2048
-  const edges = []
+
   for (const [rank, path] of data.roads) {
     const width = [0, 3, 5, 7, 9][rank]
     for (let i = 1; i < path.length; i++) {
@@ -147,22 +156,14 @@ export function landscape(scene, data, level, batch, rand, mobile) {
         for (let n = -width; n <= width; n += 2)
           blocked.add(cell(x + dx * t - (dz * n) / len, z + dz * t + (dx * n) / len))
       }
-      if (rank >= 2 && len > 18) edges.push({ x, z, dx, dz, len, width })
     }
   }
-  edges.sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z))
-  const streetLimit = mobile ? 400 : 950
-  for (const { x, z, dx, dz, len, width } of edges) {
-    if (count >= streetLimit) break
-    for (let j = 10; j < len - 8; j += mobile ? 25 : 19) {
-      for (const side of [-1, 1]) {
-        const u = x + (dx * j - dz * (width + 4.5) * side) / len
-        const v = z + (dz * j + dx * (width + 4.5) * side) / len
-        if (blocked.has(cell(u, v)) || count >= streetLimit) continue
-        blocked.add(cell(u, v))
-        plant(u, v, 0.76 + rand() * 0.49, true)
-      }
-    }
+  for (const [x, z, h, r] of street) {
+    blocked.add(cell(x, z))
+    // Trim the illustrated canopy around the elevated pedestrian corridor.
+    const arcade = data.skywalk && x > 229 && x < 278 && z < -218 && z > -552
+    if (arcade && (Math.abs(z + 344.5) < 11 || Math.abs(z + 524) < 7)) continue
+    plant(x, z, arcade ? Math.min(r, 2.15) / 5 : r / 5, true, arcade ? Math.min(h, 9) : h)
   }
   // Scatter groups on the elevated southeastern slope. Positions are art direction,
   // not a survey of individual trees. Use the actual elevation field for every crown.
@@ -180,6 +181,6 @@ export function landscape(scene, data, level, batch, rand, mobile) {
   }
   trees.count = count
   scene.add(trees)
-  if (!mobile) scene.add(trunks.mesh())
-  return traffic(scene, data, level, rand, mobile)
+  scene.add(trunks.mesh())
+  if (!data.lanes) return traffic(scene, data, level, rand, mobile)
 }
