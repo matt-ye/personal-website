@@ -78,21 +78,3 @@ function nanshan({ face, tri, box }, level, rand, mobile) {
     box(65, y + 1.35 * j + 1.18, -10, 14.2 - j * 0.65, 0.15, 8.2 - j * 0.45, 0xffca87)
   }
 }
-
-// Shared uniform, local falloff. Only building surfaces receive reflected light.
-export function reflectedLight(mesh, flash) {
-  mesh.material.onBeforeCompile = (shader) => {
-    shader.uniforms.flash = flash
-    shader.vertexShader =
-      'uniform float flash;\n' +
-      shader.vertexShader.replace(
-        '#include <color_vertex>',
-        `
-      #include <color_vertex>
-      vec3 d = (modelMatrix * vec4(position, 1.)).xyz - vec3(0., 63., 0.);
-      float power = max(0., 1. - length(d) / 192.);
-      vColor.rgb += vec3(.36,.17,.068)*power*power*flash;
-    `,
-      )
-  }
-}
