@@ -24,7 +24,7 @@ export function spaced(rows, limit, cell) {
   )
 }
 
-export function lighting(scene, rows, level, batch, mobile) {
+export function lighting(scene, rows, level, batch, mobile, retail) {
   const locations = [],
     power = [],
     poles = batch()
@@ -58,11 +58,13 @@ export function lighting(scene, rows, level, batch, mobile) {
     const energy = T.MathUtils.clamp(Math.sqrt(w / 100), 0.72, 1.28)
     locations.push(u, top, v)
     power.push(energy)
-    if (i >= pools.instanceMatrix.count) continue
+    const arcade = retail && x > 231 && x < 278 && z < -220 && z > -565
+    if (i >= pools.instanceMatrix.count && !arcade) continue
     const r = 0.032
     poles.face([u - r, y, v], [u + r, y, v], [u + r, top, v], [u - r, top, v], 0x93949b)
     poles.face([u, y, v - r], [u, y, v + r], [u, top, v + r], [u, top, v - r], 0x565976)
     if (!mobile) poles.box(u, top - 0.09, v, 0.35, 0.09, 0.21, 0xffdfa3)
+    if (i >= pools.instanceMatrix.count) continue
     const size = (2.5 + h * 0.25) * energy
     transform.position.set(u, y + 0.265, v)
     transform.scale.set(size, size, 1)
