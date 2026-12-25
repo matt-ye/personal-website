@@ -1,6 +1,6 @@
 import { waves, mixer, acoustics } from './sound.js'
 
-export function listener($, en, mobile, cues, camera, river = false) {
+export function listener($, en, mobile, cues, camera, river = false, tour = false) {
   const toggle = $('#sound'),
     volume = $('#volume'),
     readout = $('#delay')
@@ -23,7 +23,7 @@ export function listener($, en, mobile, cues, camera, river = false) {
     if (last !== delay) {
       last = delay
       readout.textContent =
-        (river ? (en ? 'Bridge ~' : '主橋約 ') : en ? 'Tower ~' : '塔身約 ') + delay + ' s'
+        (tour ? (en ? 'Center ~' : '中心約 ') : river ? (en ? 'Bridge ~' : '主橋約 ') : en ? 'Tower ~' : '塔身約 ') + delay + ' s'
     }
   }
   toggle.onchange = async () => {
