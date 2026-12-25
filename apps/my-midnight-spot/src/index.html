@@ -873,7 +873,7 @@
       $('#otherSources').hidden = true
       $('#osmLabel').hidden = true
       $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
-      $('#otherSources').after(en ? 'Approximate scenery and original show.' : '地形、建築及距離為示意，煙火為原創編排。')
+      if(scene!=='sunmoon'||query.has('v28')||query.has('v26')) $('#otherSources').after(en ? 'Approximate scenery and original show.' : '地形、建築及距離為示意，煙火為原創編排。')
     }
     const bay = scene==='love' && !query.has('v26')
     const extended=bay && !query.has('v27')
@@ -904,6 +904,24 @@
       info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a download href="kaohsiung27.json">Kaohsiung / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>'
       $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
       $('#otherSources').after(info)
+    }
+    const lake=scene==='sunmoon'&&!query.has('v26')&&!query.has('v28')
+    if(scene==='sunmoon'){
+      const swap=document.createElement('a')
+      const previous=new URLSearchParams(query)
+      previous.delete('v26')
+      if(lake){
+        previous.set('v28','1')
+        $('section small').textContent='SHUISHE / 29'
+        const info=document.createElement('div')
+        info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="lake29.json">Overpass</a> · <a href="relief29.json">Mesh</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br><a href="https://data.gov.tw/dataset/178729">內政部地政司 2026 年版全臺灣20公尺網格數值地形模型DTM資料</a> · <a href="dem29.json">南投裁切重採樣</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>'
+        info.append(document.createElement('br'),en?'Estimated heights, night sailings and original fireworks.':'多數樓高為推估，夜航與煙火為示意編排。')
+        $('#otherSources').after(info)
+      }else previous.delete('v28')
+      swap.id='compare27'
+      swap.href='?'+previous
+      swap.textContent=lake?(en?'Compare V28 ↗':'對照 V28 ↗'):(en?'See V29 ↗':'觀看 V29 ↗')
+      $('#exhibit').replaceWith(swap)
     }
     if (scene==='love') {
       const swap=document.createElement('a')
@@ -937,7 +955,7 @@
       $('#controls').hidden = true
       $('#hint').hidden = true
       $('#fallback').hidden = false
-      const poster = extended ? 'love28.png' : scene==='dream' ? 'dream28.png' : bay ? 'love27.png' : scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
+      const poster = lake?'sunmoon29.png':extended ? 'love28.png' : scene==='dream' ? 'dream28.png' : bay ? 'love27.png' : scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
       $('#save').href = poster
       const still = new Image()
       still.src = poster

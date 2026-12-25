@@ -58,7 +58,8 @@ function horizon(scene, batch, id, extended) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false, v27 = false) {
+export async function destination(id, legacy = false, v27 = false,v28=false) {
+  const lake=id==='sunmoon'&&!legacy&&!v28?await import('./lake29.js'):null
   const love = id === 'love' && !legacy
   const harbor = love ? await import('./harbor27.js') : null
   const wheel = id === 'dream' || id === 'eda'
@@ -112,7 +113,8 @@ export async function destination(id, legacy = false, v27 = false) {
     parks: [],
     banks: [],
   }
-  if (harbor) {
+  if(lake) await lake.prepare(data,views)
+  else if (harbor) {
     data.extended = !v27
     data.harbor = await harbor.load(data, views)
     data.region = await import('./region28.js')
@@ -161,24 +163,25 @@ export async function destination(id, legacy = false, v27 = false) {
     })
   }
   function create(scene, data, mobile, map, batch) {
-    const sky = nightSky(scene, map, data.extended ? 2100 : 1100)
-    horizon(scene, batch, id, data.extended)
+    const sky = nightSky(scene, map, lake?7000:data.extended ? 2100 : 1100)
+    if(!lake) horizon(scene, batch, id, data.extended)
     const model = new T.Group()
     scene.add(model)
     const kit = { scene: model, batch, mobile, beam, mapped: !!data.region }
-    const animate = harbor ? harbor.build(kit, data.harbor) : build(id, kit)
+    const animate = lake?lake.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
     const staticMesh = model.children.find((child) => child.userData.contact)
-    data.outline = harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
+    data.outline = lake?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()
     model.traverse((obj) => {
       if (obj.material?.color) materials.add(obj.material)
     })
     const tones = [...materials].map((m) => [m, m.color.clone()])
-    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750)
+    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.lake)
     function update(time, light, duration, clock, on, t, lit) {
       sky(clock, on, data.sky)
-      scene.fog.density *= data.extended ? 0.59 : 0.78
+      if(lake) data.baseFog=scene.fog.density
+      else scene.fog.density *= data.extended ? 0.59 : 0.78
       if (!harbor) animate?.(clock)
       for (const [m, tint] of tones)
         m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + light * 0.55)
@@ -186,7 +189,10 @@ export async function destination(id, legacy = false, v27 = false) {
       extra?.(clock, light, lit)
       sea?.update(clock)
     }
-    update.focusDetail = extra?.focus
+    update.focusDetail = lake ? eye => {
+      // Zoom and preset changes also redraw paused frames.
+      scene.fog.density=(data.baseFog??.00118)*Math.min(.38, 150/Math.max(1,eye.position.y))
+    } : extra?.focus
     update.water = sea
     return update
   }
@@ -213,7 +219,7 @@ export async function destination(id, legacy = false, v27 = false) {
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
-    const detail = ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+    const detail = !!(lake&&['marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
       data.view,
     )
     const start = camera.position.clone()
@@ -231,7 +237,7 @@ export async function destination(id, legacy = false, v27 = false) {
           tower85: 0.48,
           gate85: 0.18,
           pier28: 0.27,
-        }[data.view]
+        }[data.view]??.25
         p.copy(offset)
           .applyAxisAngle(up, arc * Math.sin(phase))
           .add(target)
@@ -262,13 +268,13 @@ export async function destination(id, legacy = false, v27 = false) {
   return {
     poster,
     views,
-    score: harbor?.score ?? score,
+    score: lake?.score??harbor?.score ?? score,
     create,
     shot,
     cruise,
     data,
     chapters:
-      harbor?.chapters ??
+      lake?.chapters??harbor?.chapters ??
       chapters.map(([time, a, b], i) => [
         time,
         ...({

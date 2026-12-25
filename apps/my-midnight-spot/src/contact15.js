@@ -4,10 +4,10 @@ import { tradeRoof } from './drone.js'
 // Non-indexed static city batches only. Share the renderer's vertex arrays.
 // A cell stores pairs of (batch, vertex offset), not Triangle objects.
 const cell = (x) => Math.floor(x / 3)
-const key = (x, z) => x + z * 1024
+const key = (x, z) => x + z * 4096
 export function createContact(scene, data, grid) {
   const [ox, oz] = data.origin ?? [6.3, 6.4]
-  const radius = data.extended ? 850 : 360
+  const radius = data.lake?1850:data.extended ? 850 : 360
   const bound = Math.ceil(radius / 3) + 2
   const bins = new Map(),
     tri = new Triangle()
@@ -101,6 +101,7 @@ export function createContact(scene, data, grid) {
     to.copy(from)
     for (let i = 0; i < n; i++) {
       candidate.copy(to).add(step)
+      if(data.lake)candidate.y=Math.max(candidate.y,data.ground(candidate.x,candidate.z)+r)
       let ok = false
       for (let j = 0; j < 5; j++) {
         const d = distance(candidate, r)
@@ -121,6 +122,7 @@ export function createContact(scene, data, grid) {
   // Orbit cameras can be dragged into terrain. A roof above the camera is
   // solid here, except for covered walkways with a traversable interior.
   function spawn(p) {
+    if(data.lake)p.y=Math.max(Math.min(p.y,230),data.ground(p.x,p.z)+.6)
     if (data.river) p.y = Math.max(p.y, 0.3)
     const list = bins.get(key(cell(p.x), cell(p.z)))
     if (!list) return p

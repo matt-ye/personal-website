@@ -276,7 +276,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       })
       contact.spawn(position.copy(camera.position))
       notice = ''
-      if(data.extended) angles()
+      if(data.extended||data.lake) angles()
       else aim()
       hint.textContent = matchMedia('(pointer: coarse), (max-width:720px)').matches
         ? en

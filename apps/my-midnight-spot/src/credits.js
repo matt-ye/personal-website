@@ -15,7 +15,7 @@ https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 
 export function creditPNG(blob, place = 'taipei') {
   const source =
-    place === 'love28' || place === 'dream'
+    place==='lake29'?attribution.split('Geofabrik')[0]+'Overpass API · lake29.json, relief29.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'+attribution.slice(attribution.indexOf('地形改作')): place === 'love28' || place === 'dream'
       ? attribution.split('Geofabrik')[0] + 'Overpass API · '+(place==='dream'?'dream28.json':'kaohsiung27.json, skyline28.json, distant28.json')+' · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'
       : place === 'love27' ? attribution.split('Geofabrik')[0]+'Overpass API, modified database kaohsiung27.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' : place === 'penghu'
       ? attribution.split('Geofabrik')[0] +

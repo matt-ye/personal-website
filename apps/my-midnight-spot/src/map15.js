@@ -1,4 +1,4 @@
-const extent = data => data.extended ? 920 : 440
+const extent = data => data.lake?1900:data.extended ? 920 : 440
 const side = 1024
 
 // Cache the city once on entering flight. Scene unit = 5 m, north = -Z.
@@ -15,6 +15,16 @@ function baseMap(data) {
   function path(points) {
     g.beginPath()
     for (const [east, south] of points) g.lineTo(east / 5 - ox, south / 5 - oz)
+  }
+  if(data.lake){
+    g.fillStyle='#25423b'
+    g.fillRect(-edge,-edge,edge*2,edge*2)
+    for(const ring of [data.lake.lake,...data.lake.islands]){
+      g.fillStyle=ring===data.lake.lake?'#132542':'#387767'
+      g.beginPath()
+      for(const [x,z] of ring)g.lineTo(x,z)
+      g.fill()
+    }
   }
   if (data.river) {
     g.fillStyle = '#283546'
@@ -159,6 +169,10 @@ export function miniMap({ $, en, data, sites, select }) {
         maxX = Math.max(maxX, site.x)
         maxZ = Math.max(maxZ, site.z)
       }
+    if(data.lake && expanded){
+      minX=Math.min(minX,-610);maxX=Math.max(maxX,1600)
+      minZ=Math.min(minZ,-500);maxZ=Math.max(maxZ,1770)
+    }
     if(data.extended && expanded){
       minX=Math.min(minX,-265)
       maxZ=Math.max(maxZ,700)
@@ -192,6 +206,13 @@ export function miniMap({ $, en, data, sites, select }) {
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)
     label(data.tour ? '◆' : data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
+    if(data.lake&&expanded){
+      for(const [name,a,b] of data.lake.terminals){
+        if(name==='朝霧碼頭')continue
+        const title=en?({'水社碼頭':'Shuishe','玄光碼頭':'Xuanguang','伊達紹碼頭':'Ita Thao'})[name]:name.slice(0,-2)
+        label(title,ox+a*scale,oz+b*scale-18,'#ffd881')
+      }
+    }
     if(data.extended) for(const [name,a,b] of [['85',-58,678],[en?'Port':'旅',-239,398]]){
       label(name,ox+a*scale,oz+b*scale,'#ffd881')
     }

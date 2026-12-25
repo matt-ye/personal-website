@@ -30,7 +30,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27')) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -103,6 +103,7 @@ export async function start($, en, fallback, place = 'taipei') {
     $('#lock').textContent = en ? 'Lock landmark' : '鎖定地標'
     $('#corridor').textContent = en ? 'Fly past' : '掠景試飛'
     $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
+    if(data.lake){camera.far=14000;camera.updateProjectionMatrix();$('summary').textContent='© OpenStreetMap contributors · 內政部地政司 DTM'}
     if(data.extended){ camera.far=3400; camera.updateProjectionMatrix() }
     if(data.harbor){
       for(const id of ['pier28','gate85','terminal','tower85','skyline','harborView']){
@@ -447,7 +448,7 @@ export async function start($, en, fallback, place = 'taipei') {
     const compare=$('#compare27')
     if(compare){
       const url=new URL(compare.href)
-      url.searchParams.set('view', ['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
+      url.searchParams.set('view', data.lake&&['marina','south','mangrove','ferry'].includes(id)?'hill':['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
       for(const flag of ['cinema','auto','play','drone','walk','mv','flyby','mix'])url.searchParams.delete(flag)
       compare.href=url.href
     }
@@ -455,7 +456,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + key).setAttribute('aria-pressed', String(key === id))
     if (river) {
       const [, , pos, target] = coast.views[id]
-      if(data.extended) {
+      if(data.extended||data.lake) {
         data.aimTarget=target
         data.view=id
       }
@@ -464,7 +465,7 @@ export async function start($, en, fallback, place = 'taipei') {
       orbit.minPolarAngle = 0.14
       orbit.maxPolarAngle = tour ? Math.PI / 2 + 0.13 : Math.PI / 2 - 0.01
       orbit.minDistance = 12
-      orbit.maxDistance = data.extended ? 410 : 350
+      orbit.maxDistance = data.lake&&id==='mangrove'?5500:data.extended ? 410 : 350
       orbit.update()
       draw()
       return
@@ -671,8 +672,9 @@ export async function start($, en, fallback, place = 'taipei') {
   for (const id in presets) $('#' + id).onclick = () => view(id)
   $('#reset').onclick = () => view(preset)
   orbit.addEventListener('change', () => {
-    if (tour && camera.position.y < 1.2) {
-      camera.position.y = 1.2
+    const floor = data.lake ? data.ground(camera.position.x,camera.position.z)+1.2 : 1.2
+    if (tour && camera.position.y < floor) {
+      camera.position.y = floor
       camera.lookAt(orbit.target)
     }
     draw()
@@ -706,7 +708,7 @@ export async function start($, en, fallback, place = 'taipei') {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.extended ? 'love28' : data.harbor ? 'love27' : place))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.lake?'lake29':data.extended ? 'love28' : data.harbor ? 'love27' : place))
         dialog.showModal()
       }, 'image/png')
     } catch {
