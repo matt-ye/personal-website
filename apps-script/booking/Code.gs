@@ -14,12 +14,22 @@
  */
 
 // ───────────────────────── 設定（可改） ─────────────────────────
+// 已下架的服務（2026-12 併入「需求盤點」）。不能再被預約，只留給試算表裡既有的預約列
+// 在確認／婉拒／到期時查名稱與時長用。
+var LEGACY_SERVICES = {
+  collab: { minutes: 60, zh: '合作洽詢', en: 'Collaboration inquiry' },
+  talk: { minutes: 30, zh: '演講／工作坊邀約', en: 'Talk or workshop invitation' },
+};
+/** 既有預約列的服務：現行清單找不到就查已下架的。 */
+function serviceOfRow_(id) {
+  return CONFIG.services[id] || LEGACY_SERVICES[id];
+}
+
 var CONFIG = {
   // 服務：id 要與 Worker 的白名單、/booking 頁的選項一致（三處都改）
   services: {
+    intake: { minutes: 15, zh: '需求盤點', en: 'Needs review' },
     coffee: { minutes: 30, zh: 'Coffee chat', en: 'Coffee chat' },
-    collab: { minutes: 60, zh: '合作洽詢', en: 'Collaboration inquiry' },
-    talk: { minutes: 30, zh: '演講／工作坊邀約', en: 'Talk or workshop invitation' },
     research: { minutes: 30, zh: '研究交流', en: 'Research exchange' },
     mentoring: { minutes: 30, zh: '職涯／求學諮詢', en: 'Career & study advice' },
     bni: { minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' },
@@ -481,7 +491,7 @@ function notifyOwner_(row, exp) {
     var body = warn.concat([
       '有一筆新的預約等你確認：',
       '',
-      '服務：' + CONFIG.services[row.service].zh,
+      '服務：' + serviceOfRow_(row.service).zh,
       '時間：' + fmtWhen_(row),
       '姓名：' + row.name,
       'Email：' + row.email,
@@ -513,7 +523,7 @@ function notifyOwner_(row, exp) {
 function mailVisitor_(row, kind) {
   try {
     var en = row.lang === 'en';
-    var svc = CONFIG.services[row.service][en ? 'en' : 'zh'];
+    var svc = serviceOfRow_(row.service)[en ? 'en' : 'zh'];
     var when = String(row.start).replace('T', ' ').slice(0, 16) + (en ? ' (Taipei time, UTC+8)' : '（台北時間）');
     var text;
     if (kind === 'received') {
@@ -554,7 +564,7 @@ function doGet(e) {
     if (!hit) return page_('找不到預約', '');
     var row = hit.row;
     if (row.status !== 'pending') return page_('已處理過', '這筆預約目前狀態：' + row.status);
-    var svc = CONFIG.services[row.service];
+    var svc = serviceOfRow_(row.service);
 
     if (p.action === 'approve' && startPassed(row.start, Date.now())) {
       try { Calendar.Events.remove('primary', row.eventId); } catch (err) { /* 已不存在 */ }

@@ -95,7 +95,7 @@ assert.deepEqual(openWindowsFor(events, 'coffee', IDS), [
 const ow = (svc) => openWindowsFor(events, svc, IDS);
 assert.deepEqual(generateSlots(CONFIG, 60, [], now, jan, feb, ow('bni')),
   ['2027-01-05T10:00:00+08:00', '2027-01-07T20:00:00+08:00'], 'BNI 只開在 BNI／全部 時段，不受固定窗限制');
-assert.deepEqual(generateSlots(CONFIG, 60, [], now, jan, feb, ow('collab')),
+assert.deepEqual(generateSlots(CONFIG, 60, [], now, jan, feb, ow('coffee')),
   ['2027-01-06T14:00:00+08:00', '2027-01-06T14:30:00+08:00', '2027-01-07T20:00:00+08:00'],
   '60 分要整段落在窗內：14:00–15:30 → 14:00、14:30；相連的兩段可以跨');
 assert.deepEqual(generateSlots(CONFIG, 30, [], now, jan, feb, ow('coffee')).filter((s) => s.startsWith('2027-01-06')),
