@@ -208,6 +208,77 @@ export const staticPageMeta: StaticPageMeta[] = [
     ]
   },
   {
+    "key": "projects__marketing__email-newsletter",
+    "template": "course",
+    "toc": [
+      {
+        "id": "overview",
+        "label": "單元總覽",
+        "labelEn": "Overview"
+      },
+      {
+        "id": "topic-why",
+        "label": "為什麼要名單",
+        "labelEn": "Why a List"
+      },
+      {
+        "id": "topic-platforms",
+        "label": "平台選擇",
+        "labelEn": "Platforms"
+      },
+      {"id": "topic-others", "label": "Medium 與其他", "labelEn": "Medium & Others"},
+      {
+        "id": "topic-growth",
+        "label": "名單成長",
+        "labelEn": "Growth"
+      },
+      {
+        "id": "topic-law",
+        "label": "同意與法規",
+        "labelEn": "Consent & Law"
+      },
+      {
+        "id": "topic-deliver",
+        "label": "寄送設定",
+        "labelEn": "Deliverability"
+      },
+      {"id": "topic-rss", "label": "RSS 自動寄", "labelEn": "RSS to Email"},
+      {
+        "id": "topic-metrics",
+        "label": "看哪些數字",
+        "labelEn": "Metrics"
+      },
+      {
+        "id": "practice",
+        "label": "實作練習",
+        "labelEn": "Practice"
+      }
+    ],
+    "route": "/projects/marketing/email-newsletter/",
+    "title": "電子報經營 — Email Newsletters | Marketing Column · Matt Ye",
+    "description": "平台選擇、名單成長、個資告知與退訂、SPF／DKIM／DMARC 寄送設定與指標判讀，附兩週實作練習。",
+    "ogTitle": "電子報經營：養一份帶得走的名單",
+    "ogDescription": "依官方文件整理的兩週學習單元。中英雙語 W16-17。",
+    "jsonLdEn": {
+      "行銷專欄 Marketing Column": "Marketing Column"
+    },
+    "titleEn": "Email Newsletters | Marketing Column · Matt Ye",
+    "descriptionEn": "Choosing a platform, growing a list, consent and unsubscribe, SPF/DKIM/DMARC setup and reading metrics, with two weeks of practice.",
+    "ogTitleEn": "Email Newsletters: Build a List You Can Take With You",
+    "ogDescriptionEn": "A two-week unit built on official documentation. Bilingual, W16-17.",
+    "ogType": "article",
+    "ogImage": "https://mattye.dev/og-logo.png",
+    "canonical": "https://mattye.dev/projects/marketing/email-newsletter/",
+    "ogLocale": "zh_TW",
+    "htmlAttrs": {
+        "data-theme": "light",
+        "data-lang": "zh"
+      },
+    "jsonLd": [
+      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"電子報經營：養一份帶得走的名單\",\n  \"description\": \"依官方文件整理的兩週學習單元。中英雙語 W16-17。\",\n  \"url\": \"https://mattye.dev/projects/marketing/email-newsletter/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"datePublished\": \"2026-12-25\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/marketing/email-newsletter/\",\n  \"isPartOf\": {\n    \"@type\": \"CreativeWorkSeries\",\n    \"name\": \"行銷專欄 Marketing Column\",\n    \"url\": \"https://mattye.dev/projects/marketing/\"\n  }\n}"
+    ]
+  },
+  {
     "key": "projects__marketing__marketing-foundations",
     "template": "course",
     "toc": [
