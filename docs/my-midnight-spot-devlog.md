@@ -650,6 +650,7 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 | V31.2 | aae66a0 | [橫向操作](midnight-gallery/v31-layout.png) | aae66a0 | 全螢幕與取景 |
 | V32 | 9f13c74 | [同鏡位](midnight-gallery/v32-compare.png) | 9f13c74 | 夢時代與亞灣花火 |
 | V33 | 2d61e25 | [同鏡位](midnight-gallery/v33-compare.png) | 2d61e25 | 義大世界山城與大草坪煙火 |
+| V34 | 0f26121 | [同鏡位](midnight-gallery/v34-compare.png) | 0f26121 | 故宮南院與至善湖水舞 |
 | --- | ---: | ---: |
 | Chrome 390 × 844 主畫面三角形 | 60,143 | 63,627 |
 | Chrome 1280 × 880 主畫面三角形 | 68,355 | 72,775 |
@@ -739,6 +740,20 @@ V31 已有緩慢轉動的輪體。這次依[高雄旅遊網](https://khh.travel/
 - [2024 年報導](https://news.tvbs.com.tw/life/2353233)提到寬幅開場，參考[迎接 2025 年轉播](https://www.youtube.com/watch?v=2Wy0r3fyh0Q&t=240s)約 4:04–4:26 的橫向金色連爆與輪體構圖，再依[市府 2026 公告](https://kcginfo.kcg.gov.tw/pda/active_content.aspx?s=6A5498C4F751D2E4)定位大草坪，加入[綠冠金身煙火樹](https://www.cna.com.tw/news/aloc/202511260153.aspx)。編成 32 秒九段秀，16 秒為光之柱，24 秒為煙火樹，27 秒進入金幕。八個發射點與時碼為自編，未確認實際炮位，未使用影片素材。
 
 固定在 29.18 秒，比對全景、輪體、大草坪、購物廣場、山城、城堡及空拍七組相機位置與四元數。新增鏡位透過同一介面回看舊模型。桌面全景 V32 → V33 為 43,902 → 136,494 三角形，10 → 11 次繪製。手機細節等級為 32,292 → 78,880 三角形。35 項 check 腳本通過，含地形、降落候選點、座艙保持直立和旋轉週期。Chrome 模擬已驗證全螢幕、設定與雙桿回中，實機 FPS 與發熱未確認。
+
+## V34｜故宮南院，讓水舞接住天空的焰火
+
+[湖畔播放](undefined?scene=npm&view=lake34&play&loop) · [同鏡位比較，左 V33 右 V34](midnight-gallery/v34-compare.png) · [圖資轉換腳本](../apps/my-midnight-spot/tools/npm34.py)
+
+**先釐清節慶。** 歷年固定在南院舉行的跨年焰火未確認。[2022 國慶籌備委員會發布資料](https://www.cna.com.tw/postwrite/chi/325572)記載高空焰火從園區外的台糖空地施放，並結合水舞光雕。這版把七個示意發射點安排在園區外方向，湖內只放水舞與掃光。實際炮位、年份間的節奏、噴嘴配置和燈控時碼未確認。32 秒九段均為自編，16 至 20 秒留給藍光水幕，27 秒起接高空終章。隨機排列時水舞依章節換位。
+
+**從平面到曲面。** [南院簡介](https://south.npm.gov.tw/AboutUs/Info.htm)與[空拍 0:34–0:48](https://www.youtube.com/watch?v=-auQD1PR-E8&t=34s)可對照深色館體、玻璃大廳和跨湖動線。沿 OSM 的外牆與中庭邊線建曲面，分開處理深色金屬裝飾、帷幕分格、暖光與屋頂。至美橋採 15 個中心線節點插值，補上橋面、偏置拱肋、吊索與欄杆。高度、弧度、鋪面、植栽及燈位均為微縮推估。
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 提供[主館](https://www.openstreetmap.org/way/388629208)、[至美橋](https://www.openstreetmap.org/way/607114213)、[至善湖](https://www.openstreetmap.org/way/388629461)及[至德湖](https://www.openstreetmap.org/way/388629209)等輪廓，另有 188 段路徑、65 筆周邊建物。[裁切資料 npm34.json](../apps/my-midnight-spot/src/npm34.json) 採 ODbL 1.0。
+
+**水舞與倒影。** 參考[院方活動回顧](https://south.npm.gov.tw/ActivityInfoDetailC003210.aspx?Cond=de7a9cbb-ad22-4746-aa6e-d458204ac324&State=2&appname=ActivityInfo3213)與[水舞實拍 1:13–1:28](https://www.youtube.com/watch?v=g92kWto6Qqo&t=73s)，用 GPU 驅動 29 組水柱、交叉水弧與九道掃光。水柱與水霧共用章節時間，可暫停、拖曳與重播。鏡射貼圖跟著螢幕轉向，水柱區增加局部波紋。手機水滴由 2,535 減至 1,248，池面反射使用 192 × 341 或橫向對調，播放時限制更新頻率，暫停調整鏡位仍重繪。
+
+固定第 29.07 秒，驗證全景、近景、至善湖、至美橋、湖心水舞、墨韻樓、倒影、空拍八組相機位置與四元數。新增的機位也能套用舊模型。桌面全景主畫面 V33 → V34 為 33,908 → 92,400 三角形，8 → 12 次繪製，未包含額外鏡射通道。36 項 check 腳本通過，含水舞時鐘、倒影、相機和細節層級。 Chrome 觸控模擬由 390×844 轉 844×390，可跳到第 18 秒、切回 V33，英文版也測過設定面板和雙搖桿回中。手機播放約 5.24 萬三角形，實機幀率和發熱未確認。
 
 ## 版本與影像索引
 
