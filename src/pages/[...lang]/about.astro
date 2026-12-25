@@ -74,8 +74,9 @@ const certGroups = [
   { key: 'programming', zh: '程式與資料科學', en: 'Programming & Data Science' },
   { key: 'other', zh: '其他', en: 'Other' },
 ].map((g) => {
-  // 組內依日期由新到舊（date 已是 YYYY.MM.DD，字串比較即可）；超過 CERT_VISIBLE 筆時其餘收進 <details>
-  const items = certifications.filter((c) => c.category === g.key).sort((a, b) => b.date.localeCompare(a.date));
+  // 組內照 Sheet 的 order 欄排（getCertifications 已排好）：要把哪張放前面，改 Sheet 的 order 即可。
+  // 超過 CERT_VISIBLE 筆時其餘收進 <details>
+  const items = certifications.filter((c) => c.category === g.key);
   const chunks = [{ Tag: 'div', items: items.slice(0, CERT_VISIBLE) }];
   if (items.length > CERT_VISIBLE) chunks.push({ Tag: 'details', items: items.slice(CERT_VISIBLE) });
   return { ...g, total: items.length, chunks };

@@ -56,7 +56,7 @@
     "show": "TRUE"
   },
   {
-    "order": "5",
+    "order": "6",
     "category": "ai",
     "name": "Claude Code 101",
     "name_eng": "Claude Code 101",
@@ -70,7 +70,7 @@
     "show": "TRUE"
   },
   {
-    "order": "6",
+    "order": "14",
     "category": "ai",
     "name": "Claude 101",
     "name_eng": "Claude 101",
@@ -84,7 +84,7 @@
     "show": "TRUE"
   },
   {
-    "order": "7",
+    "order": "10",
     "category": "ai",
     "name": "AI Fluency for Educators",
     "name_eng": "AI Fluency for Educators",
@@ -98,7 +98,7 @@
     "show": "TRUE"
   },
   {
-    "order": "8",
+    "order": "15",
     "category": "ai",
     "name": "AI Fluency for Builders",
     "name_eng": "AI Fluency for Builders",
@@ -112,7 +112,7 @@
     "show": "TRUE"
   },
   {
-    "order": "9",
+    "order": "16",
     "category": "ai",
     "name": "AI Fluency for Small Businesses",
     "name_eng": "AI Fluency for Small Businesses",
@@ -126,7 +126,7 @@
     "show": "TRUE"
   },
   {
-    "order": "10",
+    "order": "17",
     "category": "ai",
     "name": "AI Fluency for Nonprofits",
     "name_eng": "AI Fluency for Nonprofits",
@@ -140,7 +140,7 @@
     "show": "TRUE"
   },
   {
-    "order": "11",
+    "order": "18",
     "category": "ai",
     "name": "AI Fluency for Students",
     "name_eng": "AI Fluency for Students",
@@ -154,7 +154,7 @@
     "show": "TRUE"
   },
   {
-    "order": "12",
+    "order": "11",
     "category": "ai",
     "name": "AI Fluency Framework",
     "name_eng": "AI Fluency Framework",
@@ -168,7 +168,7 @@
     "show": "TRUE"
   },
   {
-    "order": "13",
+    "order": "12",
     "category": "ai",
     "name": "AI Capabilities and Limitations",
     "name_eng": "AI Capabilities and Limitations",
@@ -182,7 +182,7 @@
     "show": "TRUE"
   },
   {
-    "order": "14",
+    "order": "9",
     "category": "ai",
     "name": "Teaching the AI Fluency Framework",
     "name_eng": "Teaching the AI Fluency Framework",
@@ -196,7 +196,7 @@
     "show": "TRUE"
   },
   {
-    "order": "15",
+    "order": "5",
     "category": "ai",
     "name": "Claude Academy: Introduction to evals",
     "name_eng": "Claude Academy: Introduction to evals",
@@ -210,7 +210,7 @@
     "show": "TRUE"
   },
   {
-    "order": "16",
+    "order": "13",
     "category": "ai",
     "name": "Introduction to Claude Cowork",
     "name_eng": "Introduction to Claude Cowork",
@@ -224,7 +224,7 @@
     "show": "TRUE"
   },
   {
-    "order": "17",
+    "order": "7",
     "category": "ai",
     "name": "Introduction to Agent Skills",
     "name_eng": "Introduction to Agent Skills",
@@ -238,7 +238,7 @@
     "show": "TRUE"
   },
   {
-    "order": "18",
+    "order": "8",
     "category": "ai",
     "name": "Introduction to Subagents",
     "name_eng": "Introduction to Subagents",
