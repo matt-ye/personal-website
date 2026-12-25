@@ -645,12 +645,50 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 
 | 第 28.88 秒全景 | V29.1 | V29.2 |
 | V29.2 | 75e2ae2 | [隔潭與半島](midnight-gallery/v29-ridges.png) · [映光對照](midnight-gallery/v29-light.png) | 75e2ae2 | 遠山空氣透視與煙火局部映光 |
+| V30 | d3a26fb | [同鏡位比較](midnight-gallery/v30-compare.png) · [橋與市集](midnight-gallery/v30-detail.png) | d3a26fb | 大稻埕碼頭、台北橋、兩岸與夏日節 |
 | --- | ---: | ---: |
 | Chrome 390 × 844 主畫面三角形 | 60,143 | 63,627 |
 | Chrome 1280 × 880 主畫面三角形 | 68,355 | 72,775 |
 | 兩種尺寸的主畫面繪製次數 | 17 | 17 |
 
 手機減少木格柵和植栽密度，沿用原本的反射緩衝。表中不計反射通道，頂點運算增加，實機幀率、耗電和 iOS Safari 未確認。[測試](../apps/my-midnight-spot/check-lake29.mjs)另驗證紅色花火的左右光源、跳回起點清空光色，以及重新定位到同一秒能重現結果。
+
+## V30｜大稻埕碼頭，從水上看市集，從岸上看煙火
+
+[全景循環播放](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&play&auto&loop) · [PIER 5 市集](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=marina) · [台北橋](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=north) · [三重河岸](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=south) · [岸上看煙火](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=boulevard&play&loop) · [V29.2 全景](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&v29)
+
+V29.2 的大稻埕沿用 V26 示意舞台，河岸是一條直線。這版先保留八個共用鏡位和第 28.86 秒的時間點，再把貨櫃市集放回五號水門旁。船席在市集北側，台北橋和忠孝橋分別穿過上、下游不同方向的河段。比較按鈕會保留共用鏡位，六個新增鏡位回到舊版時則改看全景。
+
+![第 28.86 秒。左起為 V29.2、V30 全景，再來是 V29.2、V30 高空](midnight-gallery/v30-compare.png)
+
+### 河岸與街廓
+
+[大稻埕空拍 02:37](https://www.youtube.com/watch?v=pQvR3ci7cSg&t=157s)能辨認碼頭旁的水岸動線、綠帶和高架車道。另參考[市集營運方介紹](https://mediasphere.com.tw/venues/1)及 [PIER 5 輪廓](https://www.openstreetmap.org/way/655884914)安排貨櫃、吧台、餐桌、遮陽傘、燈串與招牌。未逐攤測量，部分空拍時間點跳轉逾時，沒有採用停在緩衝中的畫面。
+
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，2026-12-25 經 Overpass 取得[淡水河多邊形](https://www.openstreetmap.org/relation/4010571)、河中沙洲、碼頭、道路與建築。裁切後保留 979 段道路和步道、3,690 個建築輪廓。橋梁以多條道路中心線簡化，另建主橋、兩側機慢車道、橋墩、路燈和移動車燈。橋寬、坡度、橋墩間距、樹木和燈位為示意，交流道未逐一還原。
+- 高空取景時，民生西路附近部分街廓缺樓。用臺北市建築管理工程處[臺北市建築執照套繪圖](https://data.gov.tw/dataset/151936) taipei_1151005 版補入 153 個輪廓，排除與已採用建物、道路緩衝區及水面重疊者。此開放資料依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。套繪範圍和現存建物可能不同。三重側未套用臺北市執照。
+- 共 3,843 筆建築，2,491 筆有高度或樓層資訊。樓層換算採每層約 3.3 公尺，其餘採示意高度。場景一單位代表兩公尺，座標軸沿市集轉向，飛行方位和小地圖同步校正。
+- [轉檔程式](../apps/my-midnight-spot/tools/dadao30.py)使用 requests、Shapely 2、pyshp 和 pyproj。重建完整版本時依序傳入 AREA、WATER 的 Overpass JSON 與 V10 同版套繪 ZIP。程式只取輪廓和地上層數。[衍生圖資](../apps/my-midnight-spot/src/dadao30.json)依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 釋出。
+
+![左起為台北橋、碼頭市集、船席、岸上看煙火](midnight-gallery/v30-detail.png)
+
+### 河面上展開的煙火
+
+[2024 年「戀曲 140」公告](https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=1741512AAEB314C5)記載在三至五號水門間的淡水河水域施放 480 秒。[2025 年開幕場紀錄](https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=DDC76B88590CAD05&sms=72544237BBE4C5F6)提到百鳥雷鳴、變色雙層菊和七彩流瀑。[夏日節影片約 00:10](https://www.youtube.com/watch?v=G8l5P2QXSeY&t=10s)可見橫向多點展開、紅色底花與銀白射線。
+
+將上述節奏重編成[九段、32 秒的原創花火](../apps/my-midnight-spot/src/festival30.js)。七個浮台沿市集前方河面橫向展開，先從中央開花，兩側交替追光，中段放慢讓彩色流瀑落下，最後向中央收束。為了直式畫幅，展演範圍縮到碼頭前。實際船數和歷年座標未確認，影片及音樂未嵌入。
+
+### 手機取捨與檢查
+
+只在進入大稻埕時載入約 373 KB 的圖資。依距離、輪廓面積和高度排序，手機保留 1,654 棟、桌面 2,901 棟，並共用窗景貼圖、局部煙火映光和低解析度河面倒影。橋上車燈以 96 秒循環，對應三輪花火。
+
+| 第 28.86 秒全景 | V29.2 | V30 |
+| --- | ---: | ---: |
+| Chrome 390 × 844 主畫面三角形 | 23,574 | 59,483 |
+| Chrome 1280 × 880 主畫面三角形 | 24,808 | 78,541 |
+| 主畫面繪製次數 | 8 | 15 |
+
+表中不含反射通道。33 支 Node 檢查全數通過。[大稻埕檢查](../apps/my-midnight-spot/check-dadao30.mjs)測試共用鏡位、七個水上發射點、兩種細節、橋面碰撞、巡航和全段花火。每 0.05 秒取樣，手機同時運算的粒子頭數峰值為 411，桌面為 1,080。Chrome 手機尺寸另驗證版本對照、巡航、搖桿與直式截圖。實機幀率、耗電和 iOS Safari 未確認。
 
 ## 版本與影像索引
 
