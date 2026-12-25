@@ -103,7 +103,7 @@ export const MAP = {
   '負債＋權益總計': 'Total liabilities + equity',
   '左右永遠相等（第 4 週的恆等式），而右邊回答「左邊的錢從哪來」：這家店':
     'The two sides are always equal (the identity from week 4), and the right side answers where the money on the left came from. This shop is',
-  '87% 靠股東、13% 靠欠供應商': '87% funded by shareholders and 13% by what it owes suppliers',
+  '87% 靠股東、13% 靠欠供應商和客戶預付': '87% funded by shareholders and 13% by what it owes suppliers and customer prepayments',
   '——幾乎沒有財務風險。': ' — almost no financial risk at all.',
 
   /* ── 流動 vs 非流動 ── */
@@ -241,7 +241,7 @@ export const MAP = {
     ': the balance sheet is the business itself (taking deposits is a liability, making loans is an asset), leverage is inherently high, and the benchmarks are completely different — ',
   '金融股的分析框架獨立於一般產業':
     'financial stocks need a framework of their own, separate from ordinary industries',
-  '，本課程後段另行處理': ', and the later part of this course handles them separately',
+  '，本課程不涵蓋': ', which this course does not cover',
 
   /* ── 闢謠 ── */
   '6. 常見誤解闢謠': '6. Three things people get wrong',
@@ -263,8 +263,8 @@ export const MAP = {
   '40 分': '40 min',
   '《財報就像一本故事書》資產負債表章節':
     '《財報就像一本故事書》, the balance sheet chapter',
-  'MJ 的「資產負債表是體質」框架。':
-    "MJ's framing of the balance sheet as the body's underlying constitution.",
+  '用「資產負債表是體質」的角度再看一遍。':
+    "Look again through the lens of the balance sheet as the body\'s underlying constitution.",
   '50 分': '50 min',
   '公開資訊觀測站 實戰 ↗': 'Market Observation Post System, hands on ↗',
   '下載追蹤公司最新年度「合併資產負債表」逐行讀，把每個科目標成三色：流動/非流動資產、無息/有息負債、權益（就是上面遊戲練的動作）。特別找出：「一年內到期之長期借款」、「存貨」明細附註、「商譽」有沒有。':
@@ -339,8 +339,8 @@ export const MAP = {
   '要付利息的有多少？': 'how much of it pays interest?',
   '預期反應與應對': 'What they will say, and what to answer',
   '「房貸是不是壞事？」': '"Is a mortgage a bad thing?"',
-  '「跟公司一樣：比率合理、付得起利息的槓桿是工具；付不起的才是災難。重點永遠是『利息保障倍數』——我們家的版本就是月收入除以月房貸。」':
-    '"Same as a company: leverage at a sensible ratio, with interest you can comfortably pay, is a tool. Leverage you cannot service is a disaster. It always comes back to interest coverage — and the household version of that is monthly income divided by the monthly mortgage payment."',
+  '「跟公司一樣：比率合理、付得起利息的槓桿是工具；付不起的才是災難。重點永遠是「付不付得起」——公司看『利息保障倍數』，我們家類似的檢查是：月收入是月房貸的幾倍（月付含本金，不完全是同一個指標）。」':
+    '"Same as a company: leverage at a sensible ratio, with interest you can comfortably pay, is a tool. Leverage you cannot service is a disaster. It always comes back to whether you can afford it: companies look at interest coverage, and a similar check at home is how many times your monthly income covers the mortgage payment (which includes principal, so it is not quite the same measure)."',
   '「存貨也算資產？賣不掉怎麼辦」':
     '"Inventory counts as an asset? What if it never sells?"',
   '正是速動比存在的原因——分析師也不完全信任存貨。':

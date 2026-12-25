@@ -66,7 +66,7 @@
 <!-- Hero 猜謎 -->
 <div class="hero" id="hero">
   <p class="eyebrow">開始之前，先猜一題</p>
-  <p class="q">國發會每月幫台灣經濟亮一個燈：<strong>藍燈＝景氣最差、紅燈＝景氣最熱</strong>。歷史上，在哪種燈號買股票，長期報酬通常比較好？</p>
+  <p class="q">國發會每月幫台灣經濟亮一個燈：<strong>藍燈＝景氣最差、紅燈＝景氣最熱</strong>。在哪種燈號買股票、抱一年，歷史上的平均報酬比較高？</p>
   <div class="guessrow" id="guesses" role="group" aria-label="猜一個答案">
     <button data-g="red">紅燈（景氣正好）</button>
     <button data-g="green">綠燈（穩穩的）</button>
@@ -101,12 +101,12 @@
   <h2>2. 六個核心指標的判讀卡</h2>
   </div>
   <div class="icards">
-    <div class="icard"><div class="in"><span class="it">GDP</span><span class="ig now">同時</span></div><p>經濟的總成績單。看<b>年增率的趨勢</b>（連兩季負成長＝技術性衰退的慣用定義）。台灣 GDP 高度綁出口，全球景氣的 beta 很大。</p></div>
+    <div class="icard"><div class="in"><span class="it">GDP</span><span class="ig now">同時</span></div><p>經濟的總成績單。看<b>年增率的趨勢</b>（常說的「技術性衰退」看的是經季節調整的季增率連兩季為負，不是年增率）。台灣 GDP 高度綁出口，全球景氣的 beta 很大。</p></div>
     <div class="icard"><div class="in"><span class="it">CPI</span><span class="ig lag">落後</span></div><p>第 2 週學過編製；重點是它跟央行的連動：CPI 高於目標越多越久 → 升息壓力越大 → 第 3 週的整條傳導鏈啟動。<b>看 CPI 不是看物價，是看央行的下一步。</b></p></div>
     <div class="icard"><div class="in"><span class="it">失業率</span><span class="ig lag">落後</span></div><p>確認衰退用。搭配「初領失業救濟金人數」（美國，週頻）可以稍微變快。</p></div>
     <div class="icard"><div class="in"><span class="it">PMI 採購經理人指數</span><span class="ig lead">領先</span></div><p>每月問採購經理「訂單、生產、僱用比上月好嗎」。<b>50 為榮枯線</b>：&gt;50 擴張、&lt;50 收縮；「從 55 滑向 51」的<b>方向</b>比水平更重要。台灣看中經院、美國看 ISM——本儀表板的主角。</p></div>
     <div class="icard"><div class="in"><span class="it">殖利率曲線</span><span class="ig lead">領先</span></div><p>第 3 週學過：10Y−2Y 倒掛是歷史上可靠（但時點模糊）的衰退領先信號。FRED 代碼 <span class="fx">T10Y2Y</span>。</p></div>
-    <div class="icard"><div class="in"><span class="it">台灣特色組</span><span class="ig lead">領先</span></div><p><b>外銷訂單年增率</b>（經濟部，領先出口 2–3 個月）＝台灣經濟的體溫計；<b>景氣對策信號</b>（國發會）9–45 分的燈號系統——歷史經驗上「藍燈區間」常是長期投資人的貪婪時刻（前提：敢在壞消息裡執行）。</p></div>
+    <div class="icard"><div class="in"><span class="it">台灣特色組</span><span class="ig lead">領先＋綜合</span></div><p><b>外銷訂單年增率</b>（經濟部，領先出口 2–3 個月）＝台灣經濟的體溫計；<b>景氣對策信號</b>（國發會）9–45 分的燈號系統——反映當前景氣的綜合判斷，不是領先指標。常聽到「藍燈買、紅燈賣」，但<a class="srclink" href="https://news.cnyes.com/news/id/6394169" target="_blank" rel="noopener">一份台股一年期回測 ↗</a>是紅燈進場的平均報酬高於藍燈，別當成定律。</p></div>
   </div>
 
   <div>
@@ -123,23 +123,23 @@
     <h3>驚奇模擬器：CPI 公布日</h3>
     <p class="muted" style="margin:.2rem 0 0">拉兩個滑桿，看市場大概率的反應——重點永遠是<strong>與預期的差</strong>，不是絕對值。先按兩個經典情境。</p>
     <div class="presets" id="presets">
-      <button data-p="a">通膨 8.2%，市場卻大漲？</button>
+      <button data-p="a">通膨 7.7%，市場卻大漲？</button>
       <button data-p="b">通膨才 3.1%，市場卻下跌？</button>
     </div>
     <div class="sliders">
       <div class="sl">
-        <label>市場預期 CPI 年增率 <output id="o-exp">8.5%</output></label>
-        <input type="range" id="in-exp" min="1.5" max="9.5" step="0.1" value="8.5" aria-label="市場預期 CPI">
+        <label>市場預期 CPI 年增率 <output id="o-exp">7.9%</output></label>
+        <input type="range" id="in-exp" min="1.5" max="9.5" step="0.1" value="7.9" aria-label="市場預期 CPI">
       </div>
       <div class="sl">
-        <label>實際公布 CPI 年增率 <output id="o-act">8.2%</output></label>
-        <input type="range" id="in-act" min="1.5" max="9.5" step="0.1" value="8.2" aria-label="實際公布 CPI">
+        <label>實際公布 CPI 年增率 <output id="o-act">7.7%</output></label>
+        <input type="range" id="in-act" min="1.5" max="9.5" step="0.1" value="7.7" aria-label="實際公布 CPI">
       </div>
     </div>
     <div class="simout">
       <div class="surp">
         <div class="sl2">驚奇（實際 − 預期）</div>
-        <div class="sv num" id="r-surp">−0.3pp</div>
+        <div class="sv num" id="r-surp">−0.2pp</div>
       </div>
       <div class="react" id="react">
         <span class="emo" id="r-emo">📈</span>
@@ -260,11 +260,11 @@
   </div>
   <div class="script">
     <p class="who">核心比喻：氣象台</p>
-    <p>「總經指標是氣象預報，不是命運。氣象台說可能有颱風（藍燈、倒掛），我們做的是<strong>檢查門窗</strong>（預備金、配置），不是把房子賣掉逃難；說天氣很好（紅燈），反而要小心大家都出門了、風景區在最擠的時候（估值最貴）。」</p>
+    <p>「總經指標是氣象預報，不是命運。氣象台說可能有颱風（藍燈、倒掛），我們做的是<strong>檢查門窗</strong>（預備金、配置），不是把房子賣掉逃難；說天氣很好（紅燈），也別因此借錢加碼——燈號說的是現在，不保證接下來。」</p>
   </div>
   <div class="script">
     <p class="who">互動：反直覺時刻</p>
-    <p>「猜猜看：歷史上台灣亮<strong>藍燈</strong>（景氣最差）的時候買股票，跟亮<strong>紅燈</strong>（景氣最好）的時候買，長期哪個賺比較多？」——引導出「便宜在壞消息裡」，並誠實補充：這需要紀律和閒錢，正是我們家在學的東西。</p>
+    <p>「猜猜看：歷史上台灣亮<strong>藍燈</strong>（景氣最差）的時候買股票，跟亮<strong>紅燈</strong>（景氣最好）的時候買，抱一年下來哪個平均賺比較多？」——多數人會猜藍燈，但上面那份回測是紅燈較高（約 42% 比 22%），更長期間沒查到可靠比較。引導出：燈號不是進場鈴，紀律和閒錢比猜時機重要。</p>
   </div>
   <div class="script">
     <p class="who">預期反應與應對</p>
@@ -306,15 +306,14 @@
     this.querySelectorAll("button").forEach(function(b){ b.classList.remove("picked"); });
     btn.classList.add("picked");
     reveal.classList.add("show");
-    verdict.textContent = btn.dataset.g === "blue"
-      ? "答對了——而且這很反直覺。藍燈代表景氣最差、新聞最悲觀，但也代表價格最便宜；紅燈人人樂觀，價格早就漲上去了。「便宜在壞消息裡」——前提是有紀律和閒錢，這正是整套課程在練的。"
-      : "直覺的答案——但歷史經驗相反：藍燈（景氣最差）區間買進的長期報酬通常更好。因為藍燈時新聞最悲觀、價格最便宜；紅燈時人人樂觀、價格早已反映。「便宜在壞消息裡」——前提是紀律和閒錢。";
+    verdict.textContent = (btn.dataset.g === "red" ? "跟這份回測一致。" : "跟常聽到的「藍燈買、紅燈賣」不一樣。") +
+      "鉅亨買基金統計台股：紅燈時進場、持有一年，平均約 42%；藍燈約 22%；綠燈約 4%。這只是一年期的過去統計，不保證未來；抱三年、五年哪個燈號較好，我們沒查到可靠資料。燈號描述的是現在的景氣，別拿它當進場鈴。";
   });
 
   /* ---------- 驚奇模擬器 ---------- */
   var inExp = document.getElementById("in-exp"), inAct = document.getElementById("in-act");
   var react = document.getElementById("react");
-  var presets = { a:[8.5, 8.2], b:[2.9, 3.1] };
+  var presets = { a:[7.9, 7.7], b:[2.9, 3.1] };
   function sim(fromPreset){
     var exp = +inExp.value, act = +inAct.value;
     var d = act - exp;
@@ -333,7 +332,7 @@
     } else {
       emo = "📈"; cls = "up";
       title = "涼爽驚奇：股債大概率上漲";
-      desc = "實際比預期涼 " + Math.abs(d).toFixed(1) + "pp → 市場下調升息預期 → 折現率預期下降、估值鬆一口氣。就算絕對值很高（例如 8.2%），只要比預期低，也是「利多」。";
+      desc = "實際比預期涼 " + Math.abs(d).toFixed(1) + "pp → 市場下調升息預期 → 折現率預期下降、估值鬆一口氣。就算絕對值很高（例如 7.7%），只要比預期低，也是「利多」。";
     }
     document.getElementById("r-emo").textContent = emo;
     document.getElementById("r-title").textContent = title;

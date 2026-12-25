@@ -138,7 +138,7 @@
   </div>
 
   <h2>4. 市場溫度計：把感覺變成檢查表</h2>
-  <p>Marks 在《掌握市場週期》給過一張「市場評估清單」，本課綱簡化為<strong>五指標</strong>。逐項點選你的判定，下面會給出綜合溫度與對應姿態——這就是本週的交付物，練習時把實際證據填進去：</p>
+  <p>Marks 在著作裡給過一張「市場評估清單」，本課綱簡化為<strong>五指標</strong>。逐項點選你的判定，下面會給出綜合溫度與對應姿態——這就是本週的交付物，練習時把實際證據填進去：</p>
   </div>
 
   <!-- 市場溫度計 -->
@@ -160,7 +160,7 @@
       <tbody>
         <tr><td class="f">鏡頭</td><td>由下而上：這家公司值多少</td><td>由上而下：現在的環境獎勵什麼</td></tr>
         <tr><td class="f">核心問句</td><td>「這生意十年後還在嗎？」</td><td>「現在市場在鐘擺哪一端？」</td></tr>
-        <tr><td class="f">風險觀</td><td>不懂的不碰（能力圈）</td><td>最危險的話：這次不一樣</td></tr>
+        <tr><td class="f">風險觀</td><td>不懂的不碰（能力圈）</td><td>最危險的話：這次不一樣（Marks 常引 Templeton）</td></tr>
         <tr><td class="f">共同點</td><td colspan="2">價格 vs 價值、逆共識需要獨立判斷、時間是朋友</td></tr>
       </tbody>
     </table>
@@ -245,7 +245,7 @@
   <p class="muted">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
   <div class="script">
     <p class="who">開場（夜店與消防通道）</p>
-    <p>「有個投資大師說：判斷該不該進夜店，不是看裡面多熱鬧，是看<strong>消防通道還剩幾條、裡面擠了多少人</strong>。人越多、越嗨，出事時越逃不出來。」</p>
+    <p>「打個比方：判斷該不該進夜店，不是看裡面多熱鬧，是看<strong>消防通道還剩幾條、裡面擠了多少人</strong>。人越多、越嗨，出事時越逃不出來。」</p>
   </div>
   <div class="script">
     <p class="who">核心比喻（鐘擺）</p>
@@ -354,6 +354,7 @@
       hot: "「這次不一樣」「新時代」", cold: "「股市已死」" }
   ];
   var scores = INDICATORS.map(function(){ return 0; });
+  var touched = false;
   var tlist = document.getElementById("tlist");
   INDICATORS.forEach(function(ind, i){
     var div = document.createElement("div");
@@ -376,7 +377,7 @@
       v.innerHTML = "<b>偏熱（" + hot + " 項偏熱）。</b>姿態：①安全邊際要求提高（如 30%→40%）②新資金部署放慢（W17 分批拉長）③檢查倉位有沒有被漲幅推破 W18 上限、確認零槓桿。<strong>長期配置與定期投入不變。</strong>";
     } else if (sum <= -3){
       v.innerHTML = "<b>偏冷（" + cold + " 項偏冷）。</b>姿態：這是 W17–18 機制最有價值的時候——照固定日期買、照規則再平衡，把 W24 的原則清單拿出來執行。難的不是判斷，是<strong>在壞消息裡照做</strong>。";
-    } else if (sum === 0 && hot === 0 && cold === 0){
+    } else if (!touched){
       v.innerHTML = "<b>還沒開始評。</b>逐項點選——正式做練習時，每一項都要填上本季的實際證據與日期，不是憑印象。";
     } else {
       v.innerHTML = "<b>中性偏" + (sum > 0 ? "熱" : sum < 0 ? "冷" : "平") + "（熱 " + hot + "／冷 " + cold + "）。</b>Marks 說鐘擺「幾乎不停在中間」——中性通常是路過。此時最該做的是研究功課與更新溫度計，不是調整部位。";
@@ -388,6 +389,7 @@
     row.querySelectorAll("button").forEach(function(b){ b.classList.remove("on"); });
     btn.classList.add("on");
     scores[i] = +btn.dataset.v;
+    touched = true;
     runThermo();
   });
   runThermo();

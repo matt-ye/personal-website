@@ -75,8 +75,8 @@ export const MAP = {
     'A 30% plunge in one month (S&amp;P peak to trough −34%)',
   'S&amp;P 約 −19%、台股約 −22%（全年）':
     'S&amp;P about −19%, Taiwan stocks about −22% (full year)',
-  '投資級債':
-    'Investment-grade bonds',
+  '美國綜合投資級債（含公債）':
+    'US aggregate investment-grade bonds (incl. Treasuries)',
   '約 +5%（避險成功）':
     'About +5% (the hedge worked)',
   '短暫下跌後央行救回':
@@ -255,8 +255,8 @@ export const MAP = {
     '5. Common misconceptions, debunked',
   '「壓測通過就安全了。」':
     '"If it passes the stress test, I\'m safe."',
-  '歷史情境是「至少要撐過已經發生的」下限；下一場危機必然有新病因——2019 年沒人壓測過「全球封城」。所以反向壓測比重演歷史更重要。':
-    'Historical scenarios are a floor of "at least survive what has already happened"; the next crisis will certainly have a new cause — in 2019 no one had stress-tested a "global lockdown." That is why reverse stress tests matter more than replaying history.',
+  '歷史情境是「至少要撐過已經發生的」下限；下一場危機必然有新病因——2019 年多數投資組合的壓測沒放進「全球封城」。所以反向壓測比重演歷史更重要。':
+    'Historical scenarios are a floor of "at least survive what has already happened"; the next crisis will certainly have a new cause — in 2019 most portfolio stress tests did not include a "global lockdown." That is why reverse stress tests matter more than replaying history.',
   '「危機時現金為王，全現金最安全。」':
     '"In a crisis cash is king, so all cash is safest."',
   '2022 年美元現金名目約 1.5%～2%、美國通膨約 6.5%，實質約 −4% 到 −5%。「安全」的資產只是把風險換成通膨風險（W2）——沒有無風險，只有選哪一種風險。':

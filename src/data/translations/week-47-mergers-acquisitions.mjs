@@ -23,8 +23,8 @@ export const MAP = {
     'the control premium',
   '。核心悖論先講：實證上，':
     '. The central paradox first: empirically, ',
-  '多數併購毀滅買方股東的價值':
-    'most acquisitions destroy value for the buyer\'s shareholders',
+  '許多併購沒替買方股東創造價值（大型上市公司併購尤其如此）':
+    'many acquisitions create no value for the buyer\'s shareholders (especially large public-company deals)',
   '——本週搞懂為什麼，以及怎麼識別例外。':
     ' — this week we work out why, and how to spot the exceptions.',
   '⏱ 預估 3–5 小時':
@@ -73,8 +73,8 @@ export const MAP = {
     ' (on average 20–40%), while the synergies are ',
   '不確定實現':
     'uncertain to be realised',
-  '的（實證實現率偏低）。所以併購的預設結果是「賣方贏、買方輸」；買方要贏，綜效必須大於溢價，而且真的做得出來。':
-    ' (the empirical realisation rate is low). So the default outcome of an acquisition is "the seller wins, the buyer loses"; for the buyer to win, the synergies must exceed the premium and must actually be delivered.',
+  '的（實證實現率偏低）。所以這類併購的起跑點是「賣方贏、買方輸」；買方要贏，綜效必須大於溢價，而且真的做得出來。':
+    ' (the empirical realisation rate is low). So the starting position in this kind of deal is "the seller wins, the buyer loses"; for the buyer to win, the synergies must exceed the premium and must actually be delivered.',
   '2. 綜效：唯一能正當化溢價的東西':
     '2. Synergies: the only thing that can justify a premium',
   '類型':
@@ -107,8 +107,8 @@ export const MAP = {
     ': they are future cash flows, to be discounted with a DCF (W20), and you must subtract ',
   '整合成本':
     'integration costs',
-  '——系統合併、留才獎金、文化內耗，常被漏列。經驗法則：':
-    ' — system mergers, retention bonuses, culture friction — which are often left off the list. Rule of thumb: ',
+  '——系統合併、留才獎金、文化內耗，常被漏列。本頁的保守假設：':
+    ' — system mergers, retention bonuses, culture friction — which are often left off the list. This page\'s conservative assumption: ',
   '營收綜效打對折、成本綜效打八折':
     'halve revenue synergies and take 20% off cost synergies',
   '；投行簡報上的綜效數字，先問「誰負責交付、寫進誰的 KPI」。':
@@ -395,8 +395,8 @@ export const MAP = {
     'What they will say, and what to answer',
   '「被買的公司股東賺翻了？」':
     '"Did the shareholders of the acquired company make a killing?"',
-  '「對，賣方幾乎永遠是贏家，現拿三成溢價——所以持股被公開收購通常是好消息；要小心的是當『買方』的股東。」':
-    '"Yes — sellers are almost always the winners, taking a 30% premium in cash — so having your shares hit by a public tender offer is usually good news; the ones to watch out for are the shareholders of the buyer."',
+  '「成交的話，賣方通常是贏的一邊，算例裡現拿三成溢價——但要看收購是否成立、能不能全部賣掉、收購人付不付得出錢。要更小心的是當『買方』的股東。」':
+    '"If the deal closes, the sellers are usually the winning side — in our example they take a 30% premium in cash — but you have to check whether the offer goes through, whether you can sell all your shares, and whether the bidder can actually pay. The ones to watch out for even more are the shareholders of the buyer."',
   '區塊 ⑤ ／ 完成檢核':
     'Block ⑤ / Completion checklist',
   '本週完成的定義':

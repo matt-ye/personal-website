@@ -121,8 +121,8 @@ export const MAP = {
     'beyond the red flags in the financial statements, the governance red flags (a one-man-show structure) had already been lit.',
   '三案的共同結構':
     'The common structure of the three cases',
-  '：①好到不像真的的成長曲線（W29「完美曲線」的公司版）；②複雜且說不清的商業或財務結構；③看門人被收買、恫嚇或催眠；④質疑者先被羞辱、後被證明正確。':
-    ': ① a growth curve too good to be true (the corporate version of W29\'s "perfect curve"); ② a complex business or financial structure no one can explain; ③ gatekeepers who are bought off, intimidated or hypnotized; ④ doubters humiliated first, proven right later.',
+  '：①好到不像真的的成長曲線（W29「完美曲線」的公司版）；②複雜且說不清的商業或財務結構；③看門人被收買、恫嚇或催眠；④質疑聲音沒被認真對待、甚至反遭攻擊（Wirecard 最典型），後來被證明正確。':
+    ': ① a growth curve too good to be true (the corporate version of W29\'s "perfect curve"); ② a complex business or financial structure no one can explain; ③ gatekeepers who are bought off, intimidated or hypnotized; ④ doubts not taken seriously or even attacked (Wirecard the clearest case), then proven right.',
   '殺信使測試':
     'Shoot-the-messenger test',
   '六則公司回應質疑的聲明。它回應的是':
@@ -181,14 +181,14 @@ export const MAP = {
     'The response to doubters is lawsuits and personal attacks rather than data',
   '新聞、公司聲明':
     'News coverage, company statements',
-  '三案皆有':
-    'All three cases',
+  'Wirecard 最典型':
+    'Wirecard is the clearest case',
   '使用規則升級':
     'Rule upgrade',
   '：報表紅旗（1–10）看「數字說謊了嗎」，治理紅旗（11–15）看「說謊的成本低嗎」——':
     ': the financial-statement red flags (1–10) ask "are the numbers lying?"; the governance red flags (11–15) ask "is lying cheap?" — ',
-  '兩層都亮，離場不需要第三個理由。':
-    'both layers lit, and you don\'t need a third reason to walk away.',
+  '兩層都亮，離場不需要第三個理由；沿用 W8，合計三支以上也直接離開。':
+    'both layers lit, and you don\'t need a third reason to walk away; and, as in W8, three or more flags in total also means leave.',
   '紅旗清單 v2 掃描器':
     'Red-flag checklist v2 scanner',
   '對你的實習公司逐項給分：✅ 沒問題、⚠️ 待查、🚩 亮紅旗。結果存在這個瀏覽器。':
@@ -221,8 +221,8 @@ export const MAP = {
     'The strongest governance tool a small investor has is their ',
   '腳':
     'feet',
-  '：治理紅旗兩支以上就離場。「治理折價」是真實的——同樣獲利，治理差的公司市場給更低倍數，這是理性定價。':
-    ': leave once there are two or more governance red flags. The "governance discount" is real — for the same earnings, the market gives a poorly governed company a lower multiple, and that is rational pricing.',
+  '：紅旗合計三支以上，或報表層與治理層都亮，就離場。「治理折價」是真實的——同樣獲利，治理差的公司市場給更低倍數，這是理性定價。':
+    ': leave once there are three or more red flags in total, or once both the financial-statement and governance layers are lit. The "governance discount" is real — for the same earnings, the market gives a poorly governed company a lower multiple, and that is rational pricing.',
   '「獨董多，治理就好。」':
     '"More independent directors means good governance."',
   '看的是':
@@ -281,8 +281,8 @@ export const MAP = {
     'Run #11–15 on the practice company: check board operations and pay in the annual report, director changes in the material-information filings, the scope of consolidation and the cash note in the financial statements, and in the news how the company responds to doubters. Give each item ✅ / ⚠️ / 🚩 plus one line of evidence, and record it in the scanner above.',
   '怎麼知道做對了：':
     'How to know you got it right: ',
-  '殺信使測試六則裡，有三則是攻擊信使、三則是回應內容。掃描器：報表層與治理層各標一支 🚩，結論必須是「兩層都亮——離場不需要第三個理由」；只有一層亮，結論是「加強追蹤」。':
-    'Of the six in the shoot-the-messenger test, three attack the messenger and three respond on substance. Scanner: mark one 🚩 each in the financial-statement layer and the governance layer, and the conclusion must be "both layers lit — you don\'t need a third reason to walk away"; with only one layer lit, the conclusion is "keep a closer watch."',
+  '殺信使測試六則裡，有三則是攻擊信使、三則是回應內容。掃描器：報表層與治理層各標一支 🚩，結論必須是「兩層都亮——離場不需要第三個理由」；只標一支，結論是「加強追蹤」。':
+    'Of the six in the shoot-the-messenger test, three attack the messenger and three respond on substance. Scanner: mark one 🚩 each in the financial-statement layer and the governance layer, and the conclusion must be "both layers lit — you don\'t need a third reason to walk away"; with only one flag marked, the conclusion is "keep a closer watch."',
   '紅旗清單 v2 成形（15 項）':
     'Red-flag checklist v2 in place (15 items)',
   '實習公司治理掃描完成':
@@ -291,16 +291,16 @@ export const MAP = {
     'I can explain each of the three cases in three sentences (cause + red flags + lesson)',
   '快問快答三題（先答，再展開對答案）':
     'Three quick questions (answer first, then open the answer)',
-  '三大案例的共同前兆中，哪一項最容易被一般投資人即時觀察到？':
-    'Of the warning signs the three cases share, which is easiest for an ordinary investor to observe in real time?',
+  '三大案例的前兆中，哪一項最容易被一般投資人即時觀察到？':
+    'Of the warning signs in the three cases, which is easiest for an ordinary investor to observe in real time?',
   '對質疑者的反應模式（殺信使）':
     'The pattern of response to doubters (shooting the messenger)',
-  '。它發生在公開場合——新聞稿、法說會、訴訟——不需要任何財報功力就能觀察。營業現金流背離等紅旗需要分析，但「用訴訟回應做空報告」人人看得見。':
-    '. It happens in public — press releases, earnings calls, lawsuits — and you don\'t need any skill with financial statements to see it. Red flags such as diverging operating cash flow take analysis, but "answering a short-seller report with a lawsuit" is visible to everyone.',
+  '。它發生在公開場合——新聞稿、法說會、訴訟——不需要任何財報功力就能觀察。營業現金流背離等紅旗需要分析，但「用訴訟回應做空報告」人人看得見（Wirecard 最典型）。':
+    '. It happens in public — press releases, earnings calls, lawsuits — and you don\'t need any skill with financial statements to see it. Red flags such as diverging operating cash flow take analysis, but "answering a short-seller report with a lawsuit" is visible to everyone (Wirecard is the clearest case).',
   '為什麼「會計師同時收顧問費」會摧毀審計品質？':
     'Why does an auditor "also collecting consulting fees" wreck audit quality?',
-  '→ 審計費是固定的小生意、顧問費是成長的大生意。當事務所的顧問收入依賴這個客戶，「簽下保留意見」等於燒掉自己的金雞母（W35：看誰付錢給誰）。獨立性在誘因面已經死亡——Enron 之後，法規因此強制審計與顧問分離。':
-    '→ Audit fees are a small, fixed business; consulting fees are a big, growing one. When a firm\'s consulting income depends on this client, "issuing a qualified opinion" means burning its own golden goose (W35: see who pays whom). Independence is dead on the incentive side — which is why, after Enron, regulation forced audit and consulting to be separated.',
+  '→ 審計費是固定的小生意、顧問費是成長的大生意。當事務所的顧問收入依賴這個客戶，「簽下保留意見」等於燒掉自己的金雞母（W35：看誰付錢給誰）。獨立性在誘因面已經死亡——Enron 之後，法規因此大幅限制審計事務所兼做顧問。':
+    '→ Audit fees are a small, fixed business; consulting fees are a big, growing one. When a firm\'s consulting income depends on this client, "issuing a qualified opinion" means burning its own golden goose (W35: see who pays whom). Independence is dead on the incentive side — which is why, after Enron, regulation sharply restricted audit firms from also doing consulting.',
   '台灣的治理檢查為什麼要特別看關係人交易？':
     'Why should a Taiwanese governance check look especially closely at related-party transactions?',
   '→ 因為台灣的主要代理問題是「':
@@ -327,8 +327,8 @@ export const MAP = {
     '"① Growth too good to be true; ② a business too complicated to explain; ③ gatekeepers who are asleep or bought off; ④ ',
   '有人質疑時，公司的反應是告他，而不是拿出證據':
     'when people raise doubts, the company\'s reaction is to sue them rather than produce evidence',
-  '。第四點最好用——正常公司面對質疑會回應數據；心虛的公司攻擊提問的人。」':
-    '. The fourth is the most useful — a normal company answers doubts with data; a guilty one attacks the person asking."',
+  '（Wirecard 最典型）。第四點最好用——正常公司面對質疑會回應數據；心虛的公司攻擊提問的人。」':
+    ' (Wirecard is the clearest case). The fourth is the most useful — a normal company answers doubts with data; a guilty one attacks the person asking."',
   '互動（殺信使測試）':
     'Interaction (the shoot-the-messenger test)',
   '「以後看到公司對做空報告或記者的回應，我們家看什麼？」（引導：它回應的是':
@@ -375,10 +375,10 @@ export const MAP = {
     "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
-  '答對了——攻擊提問的人，而不是拿出證據，是 Enron、Wirecard、博達三案共同的前兆。正常公司面對質疑會回應數據；心虛的公司才需要讓提問的人閉嘴。':
-    'Correct — attacking the person who asks, instead of producing evidence, is the shared warning sign of Enron, Wirecard and Procomp. A normal company answers doubts with data; only a guilty one needs the questioner to shut up.',
-  '其實最該警覺的是「控告對方、指責記者收錢抹黑」。攻擊提問的人而不是拿出證據，是 Enron、Wirecard、博達三案共同的前兆；公布函證、請第三方查核，是在回應內容。':
-    'Actually, the one that should alarm you most is "suing the other side and accusing journalists of being paid to smear the company." Attacking the questioner instead of producing evidence is the shared warning sign of Enron, Wirecard and Procomp; publishing confirmations and asking a third party to audit are responses on substance.',
+  '答對了——攻擊提問的人，而不是拿出證據，是很危險的前兆，Wirecard 最典型。正常公司面對質疑會回應數據；心虛的公司才需要讓提問的人閉嘴。':
+    'Correct — attacking the person who asks, instead of producing evidence, is a serious warning sign, with Wirecard the clearest case. A normal company answers doubts with data; only a guilty one needs the questioner to shut up.',
+  '其實最該警覺的是「控告對方、指責記者收錢抹黑」。攻擊提問的人而不是拿出證據，是很危險的前兆，Wirecard 最典型；公布函證、請第三方查核，是在回應內容。':
+    'Actually, the one that should alarm you most is "suing the other side and accusing journalists of being paid to smear the company." Attacking the questioner instead of producing evidence is a serious warning sign, with Wirecard the clearest case; publishing confirmations and asking a third party to audit are responses on substance.',
   '「該報告出自意圖做空獲利的機構，動機可議，本公司已委任律師提告。」':
     '"The report comes from an organization that intends to profit by shorting the stock, so its motives are questionable; the company has retained lawyers to sue."',
   '只談對方的動機，沒有回答任何一項指控。做空者有利益不代表他說錯——要回應的是內容。':
@@ -481,12 +481,14 @@ export const MAP = {
     ' shows red flags (',
   '支）：加強追蹤。</b>':
     'in total): keep a closer watch.</b>',
+  '支）：三支以上，直接離開。</b>':
+    ' in total): three or more, leave.</b>',
+  '支）：兩支，加倍查證。</b>':
+    ' in total): two, double-check.</b>',
   '數字有疑點，但制度面還在把關——查清楚疑點的成因。':
     ' The numbers look suspicious, but the system is still doing its job of guarding — find out what is behind the doubts.',
   '制度面鬆了，數字暫時還看不出問題——說謊的成本低，就要更常檢查數字。':
     ' The system has gone slack and the numbers don\'t show a problem yet — when lying is cheap, check the numbers more often.',
-  '治理紅旗已經兩支以上，散戶最有效的治理工具是腳。':
-    'With two or more governance red flags already, the most effective governance tool a small investor has is their feet.',
   '<b>目前沒有紅旗</b>，還有':
     '<b>No red flags so far</b>, and there are still',
   '項沒給分。':

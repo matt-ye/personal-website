@@ -46,8 +46,8 @@ export const MAP = {
 
   /* ── 開場猜題 ── */
   '開始之前，先猜一題': 'Before we start, take a guess',
-  '每個月存 1 萬元，連續存 30 年，用年化 6% 的報酬投資——最後會有多少錢？':
-    'You save NT$10,000 a month for 30 years and invest it at 6% a year. How much do you end up with?',
+  '每個月存 1 萬元，連續存 30 年，用年利率 6%、每月複利（月利 0.5%）投資——最後會有多少錢？':
+    'You save NT$10,000 a month for 30 years and invest it at a 6% annual rate, compounded monthly (0.5% a month). How much do you end up with?',
   猜一個答案: 'Pick an answer',
   '大約 400 萬': 'About NT$4 million',
   '大約 600 萬': 'About NT$6 million',
@@ -104,8 +104,8 @@ export const MAP = {
   每月投入: 'Monthly contribution',
   每月投入金額: 'Monthly contribution',
   '10,000 元': 'NT$10,000',
-  年化報酬: 'Annual return',
-  年化報酬率: 'Annual return',
+  '年利率（月複利）': 'Annual rate (monthly compounding)',
+  '年利率（每月複利）': 'Annual rate, compounded monthly',
   投資年數: 'Years invested',
   '30 年': '30 years',
   '終值（本金＋複利）': 'Final value (contributions + compounding)',
@@ -163,8 +163,8 @@ export const MAP = {
   '期的現值：': ' periods:',
   年金: 'Annuity',
   '算例 3': 'Worked example 3',
-  '每月存 1 萬、年化 6%（月利 0.5%）——就是開頭那題：':
-    'NT$10,000 a month at 6% a year (0.5% a month) — the question we opened with:',
+  '每月存 1 萬、年利率 6% 每月複利（月利 0.5%）——就是開頭那題：':
+    'NT$10,000 a month at a 6% annual rate compounded monthly (0.5% a month) — the question we opened with:',
   年數: 'Years',
   '10 年': '10 years',
   '120 萬': 'NT$1.2M',
@@ -179,8 +179,8 @@ export const MAP = {
     'You want NT$600,000 a year for 25 years in retirement. How large a pot do you need, assuming it still earns 4%?',
   'PV = 60萬 × (1 − 1.04': 'PV = NT$600k × (1 − 1.04',
   '937.3 萬': 'NT$9.373M',
-  '準備約 940 萬就夠——不需要 60萬 × 25年 = 1,500 萬，因為還沒領走的錢持續在生息。這條公式 Q4 算貸款、Q2 算穩定配息公司的價值，都會再出現。':
-    'About NT$9.4 million is enough — not NT$600k × 25 = NT$15 million, because the money you have not drawn yet keeps earning. This same formula returns in Q4 for loans and in Q2 for valuing steady dividend payers.',
+  '準備約 940 萬就夠——不需要 60萬 × 25年 = 1,500 萬，因為還沒領走的錢持續在生息。':
+    'About NT$9.4 million is enough — not NT$600k × 25 = NT$15 million, because the money you have not drawn yet keeps earning.',
 
   /* ── 72 法則 ── */
   '5. 72 法則：心算翻倍時間':
@@ -211,8 +211,8 @@ export const MAP = {
   '6. 常見誤解闢謠': '6. Three things people get wrong',
   '「年化 6% 就是每年穩穩 +6%」':
     '"6% a year means a steady +6% every year"',
-  '年化是幾何平均，實際路徑上下劇烈波動；同樣年化，波動大的路徑讓人半途放棄的機率高得多（Q3 週 27 會學波動拖累）。':
-    'An annualised figure is a geometric mean; the actual path swings hard. For the same annualised return, a more volatile path makes people quit partway far more often (volatility drag comes in Q3, week 27).',
+  '年化是幾何平均，實際路徑上下劇烈波動；同樣年化，波動大的路徑讓人半途放棄的機率高得多（Q3 週 27 會學波動拖累）。另外，本週每月投入算式裡的 6% 是「年利率、每月複利」，有效年化約 6.17%；如果把 6% 當成幾何年化，開頭那題會是約 975 萬。':
+    'An annualised figure is a geometric mean; the actual path swings hard. For the same annualised return, a more volatile path makes people quit partway far more often (volatility drag comes in Q3, week 27). Also, the 6% in this week\'s monthly-saving formula is an annual rate compounded monthly, an effective annual return of about 6.17%; if 6% were the geometric annualised return, the opening question would come to about NT$9.75 million.',
   '「複利要靠高報酬」': '"Compounding needs high returns"',
   '公式裡 n 是指數、r 只是底數的一部分；拉長時間比追高報酬可靠，而追高報酬通常伴隨讓你中途出場的波動。':
     'In the formula n is the exponent and r is only part of the base. Lengthening the time is more reliable than chasing returns — and chasing returns usually brings the volatility that pushes you out early.',
@@ -252,7 +252,7 @@ export const MAP = {
     'Year | opening balance | contributions | interest | closing balance',
   '參數格獨立放最上面：': 'Put the parameters in their own cells at the top:',
   '月投入 = 10,000': 'Monthly contribution = 10,000',
-  '年化報酬 = 6%': 'Annual return = 6%',
+  '年利率 = 6%（每月複利）': 'Annual rate = 6% (compounded monthly)',
   '拉出 30 年（或 360 個月），公式全部引用參數格（不要寫死數字）':
     'Fill down 30 years (or 360 months), with every formula referencing the parameter cells — never a hard-coded number',
   '驗證終值（見下方框）；若差距大，檢查：投入是期初還期末？月利率是否 = 6%÷12？':
@@ -290,8 +290,8 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。':
     'You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). The script below is written for family, but works just as well on friends and colleagues.',
   '開場（就是本頁最上面那題）': 'Opening (the question at the top of this page)',
-  '「猜猜看：每個月存一萬塊，連續存 30 年，用年化 6% 的報酬投資，最後會有多少錢？」':
-    '"Guess: you save ten thousand a month for 30 years and invest it at 6% a year. How much do you end up with?"',
+  '「猜猜看：每個月存一萬塊，連續存 30 年，用年利率 6%、每月複利的方式投資，最後會有多少錢？」':
+    '"Guess: you save ten thousand a month for 30 years and invest it at a 6% annual rate, compounded monthly. How much do you end up with?"',
   '讓每個人喊一個數字再揭曉。多數人會猜 400–600 萬——低估複利是人類通病，猜錯正好是教學起點。':
     'Have everyone call out a number before you reveal it. Most will say NT$4–6 million. Underestimating compounding is universal, and being wrong is exactly where the lesson starts.',
   揭曉: 'The reveal',
@@ -310,8 +310,8 @@ export const MAP = {
   預期反應與應對: 'What they will say, and what to answer',
   '「6% 哪裡來？會不會賠？」':
     '"Where does 6% come from? Could I lose money?"',
-  '誠實回答：這是全球股市長期歷史量級，中間會有大跌年份，這正是之後要學的。不要含糊帶過——家人的信任來自誠實。':
-    'Answer honestly: it is the long-run historical order of magnitude for global equities, and there will be years with big falls — which is exactly what the later weeks cover. Do not gloss over it; with family, trust comes from being straight.',
+  '誠實回答：這是教學用的假設值（帳面上的名目數字，還沒扣通膨），不是保證；專欄 #1 用的 7% 是扣掉通膨後的實質報酬，兩邊口徑不同，這裡算是刻意抓得保守。中間會有大跌年份，這正是之後要學的。不要含糊帶過——家人的信任來自誠實。':
+    'Answer honestly: it is an assumption for teaching (a nominal figure, before inflation), not a promise; the 7% in column #1 is a real return after inflation, so the two are measured differently and this one is deliberately conservative. There will be years with big falls — which is exactly what the later weeks cover. Do not gloss over it; with family, trust comes from being straight.',
   '「我現在才開始會不會太晚？」': '"Am I too late to start?"',
   '「最好的時間是 20 年前，第二好的時間是今天。」＋展示 10 年也有 164 萬。':
     '"The best time was 20 years ago; the second best is today." Then show them that even 10 years gets to NT$1.64 million.',

@@ -73,8 +73,8 @@ export const MAP = {
     'write A first, then B',
   '：當過 CFO 再當投資人，你會發現自己讀年報的眼神完全不同了。':
     ': once you\'ve been the CFO and then the investor, you\'ll find you read annual reports with completely different eyes.',
-  '報告 A｜CFO 視角財務健檢（素材全在 Q4）':
-    'Report A | A financial health check from the CFO\'s view (all material from Q4)',
+  '報告 A｜CFO 視角財務健檢（素材以 Q4 為主）':
+    'Report A | A financial health check from the CFO\'s view (material mainly from Q4)',
   '節':
     'Section',
   '內容':
@@ -109,8 +109,8 @@ export const MAP = {
     'All',
   '⑥ 是報告 A 的靈魂——寫成「若我是 CFO，明年最優先改的三件事」，每條都要有 Q4 工具的量化支撐。例：「CCC 較同業長 25 天，可釋放約 X 億——建議應收帳期紀律化。」':
     '⑥ is the soul of Report A — write it as "the three things I\'d fix first next year if I were the CFO," each backed by a quantified Q4 tool. Example: "The CCC is 25 days longer than peers\', which could free up about X × 100 million — recommend putting receivables terms under discipline."',
-  '報告 B｜投資人視角估值報告（素材全在 Q1–Q3）':
-    'Report B | An investor\'s valuation report (all material from Q1–Q3)',
+  '報告 B｜投資人視角估值報告（素材以 Q1–Q3 為主）':
+    'Report B | An investor\'s valuation report (material mainly from Q1–Q3)',
   '① 一句話論點':
     '① One-sentence thesis',
   '市場錯在哪、我的預期':

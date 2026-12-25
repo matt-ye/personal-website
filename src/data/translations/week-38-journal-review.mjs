@@ -107,8 +107,8 @@ export const MAP = {
     '. The paper portfolio\'s trade table already has the basics (date / action / reason / execution gap); this week we add three key columns:',
   '情緒分（1–10）':
     'Emotion score (1–10)',
-  '：下單當下的情緒強度。之後統計「高情緒決策」的品質——幾乎人人會發現系統性偏差':
-    ': how strong your emotion was at the moment you placed the order. Later you can measure the quality of your "high-emotion decisions" — almost everyone finds a systematic bias',
+  '：下單當下的情緒強度。之後統計「高情緒決策」的品質——常見的假設是有系統性偏差，用你自己的紀錄檢驗':
+    ': how strong your emotion was at the moment you placed the order. Later you can measure the quality of your "high-emotion decisions" — a common hypothesis is that there is a systematic bias; test it against your own records',
   '當時的市場環境':
     'Market conditions at the time',
   '（一句話）：溫度計讀數（W25）、大盤位置。複盤時還原「當時的天氣」':
@@ -185,18 +185,18 @@ export const MAP = {
     'Looks terrible',
   '勝率低於五成':
     'Win rate below 50%',
-  '5. 複盤最常見的發現（先打預防針）':
+  '5. 複盤常見的假設（用你自己的紀錄檢驗）':
     '5. The most common findings from reviews (a vaccination first)',
   '最好的操作常是「沒有操作」':
     'The best action is often "no action"',
-  '：多數人複盤後發現，整季什麼都不動績效反而更好——過度交易的自我審判（W10 的過路費＋W34 的執行落差）':
-    ': most people discover after a review that doing nothing all quarter would have given better results — the self-judgment of overtrading (W10\'s toll plus W34\'s execution gap)',
+  '：常見的假設是整季什麼都不動績效反而更好，用你自己的紀錄檢驗——過度交易的自我審判（W10 的過路費＋W34 的執行落差）':
+    ': a common hypothesis is that doing nothing all quarter would have given better results; test it against your own records — the self-judgment of overtrading (W10\'s toll plus W34\'s execution gap)',
   '賣出的品質遠差於買入':
     'Sells are much worse than buys',
   '：買入有清單把關（W36），賣出常是情緒（跌怕了／漲到「夠了」）——處分效應（W23）在自己身上的樣子':
     ': buys are guarded by the checklist (W36), while sells are often emotional (scared by the drop, or "that\'s enough" after a rally) — this is what the disposition effect (W23) looks like in you',
-  '高情緒分交易的勝率明顯較低':
-    'High-emotion trades have a clearly lower win rate',
+  '高情緒分交易的勝率可能較低':
+    'High-emotion trades may have a lower win rate',
   '：這是「48 小時規則」最有力的個人化證據':
     ': this is the strongest personal evidence for the "48-hour rule"',
   '違規操作偶爾大賺':
@@ -391,8 +391,8 @@ export const MAP = {
     'Solid thesis, full checklist pass, 5% position. During the holding period, the industry was suddenly hit by an export ban.',
   '半年後跌 15%，事先寫好的觸發條件沒有被碰到。':
     'Down 15% after six months; the trigger conditions written in advance were not hit.',
-  '運氣差。決策當時無法預知禁令；觸發條件沒碰到，就照計畫持有、繼續記錄。這時候改流程，才是二次傷害。':
-    'Bad luck. The ban could not have been foreseen at the time of the decision; since no trigger condition was hit, hold as planned and keep recording. Changing the process now would be the second injury.',
+  '運氣差。決策當時無法預知禁令；但重大新事件要重新檢查論點；論點仍成立、觸發條件沒碰到，才照計畫持有、繼續記錄。這時候改流程，才是二次傷害。':
+    'Bad luck. The ban could not have been foreseen at the time of the decision; but a major new event means re-checking the thesis; hold as planned and keep recording only if it still stands and no trigger condition was hit. Changing the process now would be the second injury.',
   '股市大漲後股票比例超出 IPS 目標 8 個百分點，依規則再平衡：賣一部分股票、買債券。':
     'After a big stock rally, the equity share was 8 percentage points above the IPS target, so by the rules he rebalanced: sold some stocks and bought bonds.',
   '之後股市又漲了 20%，少賺了一截。':

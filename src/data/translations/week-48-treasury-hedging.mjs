@@ -83,8 +83,8 @@ export const MAP = {
     'A Taiwanese exporter\'s daily reality: orders in US dollars, costs in Taiwan dollars — ',
   '台幣升值直接咬毛利':
     'a stronger Taiwan dollar bites straight into gross margin',
-  '（W5 的毛利率殺手之一）。這是台灣 CFO 最重要的單一風險。':
-    ' (one of the gross-margin killers from W5). This is the single most important risk for a Taiwanese CFO.',
+  '。這是台灣 CFO 最重要的單一風險。':
+    '. This is the single most important risk for a Taiwanese CFO.',
   '2. 遠期外匯：避險的原型':
     '2. Forward contracts: the prototype of hedging',
   '出口商三個月後將收':
@@ -167,8 +167,8 @@ export const MAP = {
     ' from banks, packaged as "a hedge that also earns you an exchange-rate spread." The fatal flaw in the structure: ',
   '獲利有上限（達標即出場）、虧損無下限，而且常有雙倍槓桿':
     'gains are capped (the contract ends once the target is hit), losses have no floor, and there is often double leverage',
-  '。人民幣單邊升值時月月小賺；2015 年 8 月人民幣匯改急貶後，虧損雪崩，損失以百億計。':
-    '. While the renminbi rose steadily in one direction, they made small gains every month; after the August 2015 renminbi exchange-rate reform sent it sharply lower, the losses avalanched, running into the tens of billions.',
+  '。人民幣單邊升值時月月小賺；2014 年起走勢反轉，2015 年 8 月匯改後雪上加霜；媒體估計虧損上千億元（《商業周刊》2016 年報導，非官方統計）。':
+    '. While the renminbi rose steadily in one direction, they made small gains every month; the trend reversed from 2014, and the August 2015 exchange-rate reform made things much worse; media estimates put the losses above NT$100 billion (Business Weekly, 2016; not an official statistic).',
   'TRF 形狀測試':
     'TRF shape test',
   '示意模型：每月名目 100 萬美元，履約價 6.20。匯率低於 6.20（人民幣強）時公司賺差價，累積賺滿「出場目標」就提前結束；高於 6.20 時，公司按槓桿倍數賠差價，沒有下限。單位：萬元人民幣。':
@@ -357,8 +357,8 @@ export const MAP = {
     '"Ten years ago, thousands of Taiwanese small and medium-sized businesses bought a product billed as \'a hedge that still earns you a little every month.\' Its shape was: ',
   '贏有上限、輸沒下限':
     'you win with a cap, you lose with no floor',
-  '。人民幣一路升時大家月月領糖果；2015 年一夕反轉，虧損雪崩，以百億計的學費。教訓只有三個字：':
-    '. While the renminbi climbed steadily, everyone collected candy every month; in 2015 it reversed overnight, the losses avalanched, and the tuition ran to tens of billions. The lesson is short: ',
+  '。人民幣一路升時大家月月領糖果；2014 年起反轉，2015 年 8 月匯改後雪上加霜，媒體估計學費上千億元。教訓只有三個字：':
+    '. While the renminbi climbed steadily, everyone collected candy every month; from 2014 it reversed, the August 2015 reform made things much worse, and media estimates put the tuition above NT$100 billion. The lesson is short: ',
   '。任何投資，先問『最壞虧多少』；答案含糊或『理論上無限』，轉身就走。」':
     '. Before any investment, ask \'how much could I lose at worst?\'; if the answer is vague or \'theoretically unlimited,\' turn around and walk away."',
   '互動（家庭防身題庫）':

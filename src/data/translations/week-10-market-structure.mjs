@@ -112,14 +112,14 @@ export const MAP = {
   '交易單位': 'Trading unit',
   '1 張＝1,000 股；有盤中零股交易':
     '1 lot = 1,000 shares; intraday odd-lot trading is available',
-  '小資金可買零股，但零股流動性較差、價差較大':
-    'A small account can buy odd lots, but odd lots are less liquid and the spread is wider',
+  '小資金可買零股，但零股流動性較差、價差較大；盤中零股只能下限價單':
+    'A small account can buy odd lots, but odd lots are less liquid and the spread is wider; intraday odd lots accept limit orders only',
   '當日沖銷': 'Day trading',
   '現股當沖需簽風險預告': 'Cash day trading requires signing a risk disclosure',
   '本課程定位：當沖是交易者的職業競技場，不是投資工具':
     "This course's position: day trading is a professional arena for traders, not an investing tool",
-  '美股對照（建立座標系）：做市商持續報價、無漲跌幅限制（改用熔斷）、可買 1 股、交割 T+1——台股的漲跌停與集合競價，美股都沒有，策略移植前要注意制度差異。':
-    "US comparison, to give you bearings: market makers quote continuously, there are no daily price limits (circuit breakers instead), you can buy a single share, and settlement is T+1. The US has neither Taiwan's limit-up/limit-down nor its call auctions, so mind the structural differences before you transplant a strategy.",
+  '美股對照（建立座標系）：做市商持續報價、無漲跌幅限制（改用熔斷）、可買 1 股、交割 T+1——台股的 ±10% 漲跌停美股沒有（美股改用熔斷，含個股的價格限制機制 LULD）；開盤與收盤的集合競價則兩邊都有。策略移植前要注意制度差異。':
+    'US comparison, to give you bearings: market makers quote continuously, there are no daily price limits (circuit breakers instead), you can buy a single share, and settlement is T+1. The US has no equivalent of Taiwan\'s ±10% daily limit (it uses circuit breakers, including the stock-level Limit Up-Limit Down mechanism, LULD), while both markets run opening and closing call auctions. Mind the structural differences before you transplant a strategy.',
 
   /* ── 成本表 ── */
   '3. 交易成本全表：顯性的部分': '3. The full cost table: the visible part',
@@ -137,8 +137,8 @@ export const MAP = {
   '只在': 'Only when you ',
   '賣出': 'sell',
   '時': '',
-  'ETF 為 0.1%；當沖減半屬階段性政策，使用前查證':
-    'ETFs pay 0.1%; the half rate for day trades is a temporary policy — verify it before you rely on it',
+  'ETF 為 0.1%；現股當沖減半現行到 2027 年底，使用前查證':
+    'ETFs pay 0.1%; the half rate for day trades currently runs to the end of 2027 — verify before you rely on it',
   '股利相關': 'Dividend-related',
   '領股利時': 'When dividends are paid',
   '二代健保補充保費等，Q4 稅務週詳談':
@@ -186,8 +186,8 @@ export const MAP = {
   /* ── 隱性成本 ── */
   '4. 隱性成本：買賣價差與滑價': '4. The hidden costs: spread and slippage',
   '買賣價差': 'The bid-ask spread',
-  '：最佳買價 99.9 vs 最佳賣價 100.1——你用市價單買進的瞬間就付了價差的一半。大型股價差約 0.1–0.2%，冷門股與零股可能 1% 以上。':
-    ': best bid 99.9 against best ask 100.1 — the instant you buy with a market order you have already paid half the spread. Large caps run about 0.1–0.2%; thin stocks and odd lots can be over 1%. ',
+  '：最佳買價 89.9 vs 最佳賣價 90.0——你用市價單買進的瞬間就付了價差的一半。大型股常只差一個升降單位，約 0.1–0.5%（看股價級距），冷門股與零股可能 1% 以上。':
+    ': best bid 89.9 against best ask 90.0 — the instant you buy with a market order you have already paid half the spread. Large caps are often just one tick wide, about 0.1–0.5% (depending on the price band); thin stocks and odd lots can be over 1%. ',
   '滑價': 'Slippage',
   '：你想的價格 vs 實際成交價的差——單量大於掛單簿深度時，會「吃穿」好幾檔價位。':
     ': the gap between the price you had in mind and the price you actually got — when your order is bigger than the depth on the book, it eats through several price levels.',
@@ -205,8 +205,8 @@ export const MAP = {
   '買價': 'Bid',
   '賣價': 'Ask',
   '賣量(張)': 'Ask size (lots)',
-  '價差 0.1%、每檔幾百到上千張——進出百萬':
-    'Spread 0.1%, hundreds to thousands of lots at every level — moving a million in and out is ',
+  '價差約 0.11%、每檔幾百到上千張——進出百萬':
+    'Spread about 0.11%, hundreds to thousands of lots at every level — moving a million in and out is ',
   '無痛': 'painless',
   '冷門股的五檔（示意）': 'Five levels for a thin stock (illustrative)',
   '價差 1.4%、每檔個位數張——你的單':
@@ -238,11 +238,11 @@ export const MAP = {
   '讓它變大錢（計算機那 36%）；成本是確定的，預期報酬是不確定的。':
     ' turns it into big money (that 36% in the calculator). The cost is certain; the expected return is not.',
   '「零股跟整張一樣」': '"An odd lot is the same as a full lot"',
-  '制度上能買，但流動性與價差劣勢真實存在；定期定額零股要用限價單、避開冷門標的。':
-    'You are allowed to buy them, but the liquidity and spread disadvantage is real. For regular odd-lot investing, use limit orders and stay away from thin names.',
+  '制度上能買，但流動性與價差劣勢真實存在；零股下單本來就只收限價單；定期定額先看券商的成交方式，並避開冷門標的。':
+    'You are allowed to buy them, but the liquidity and spread disadvantage is real. Odd-lot orders are limit-only anyway; for regular investing plans, check how your broker fills them, and stay away from thin names.',
   '「當沖稅減半，所以當沖划算」': '"The tax is halved for day trades, so day trading pays"',
-  '稅減半仍有雙邊手續費＋價差；當沖的統計現實是多數散戶長期為負（且該優惠屬階段性政策，隨時可能落日）。':
-    'Half the tax still leaves commission on both sides plus the spread. The statistical reality of day trading is that most retail traders end up negative over time — and the concession is a temporary policy that can lapse at any moment.',
+  '稅減半仍有雙邊手續費＋價差；當沖的統計現實是多數散戶長期為負（且該優惠現行到 2027 年底，之後是否延長未定）。':
+    'Half the tax still leaves commission on both sides plus the spread. The statistical reality of day trading is that most retail traders end up negative over time (and the concession currently runs to the end of 2027; whether it is extended is undecided).',
 
   /* ── 區塊 ② 導讀 ── */
   '區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插':
@@ -250,7 +250,8 @@ export const MAP = {
   '讀什麼、抓什麼': 'What to read, what to take from it',
   '50 分': '50 min',
   '台灣證券交易所 ↗': 'Taiwan Stock Exchange (TWSE) ↗',
-  '「交易資訊 → 交易制度」專區': ', the "Trading Information → Trading System" section',
+  '「集中市場交易制度介紹」':
+    ', "Introduction to the Trading System of the Centralized Market"',
   '讀「撮合原則」與「盤中零股交易」說明頁；順手查目前的當沖證交稅規定（驗證講義的查證點）。預期收穫：知道規則的官方出處，之後制度變動你會查第一手。':
     'Read the "matching principles" and "intraday odd-lot trading" pages, and while you are there check the current transaction tax rule for day trades (the verification point flagged in the notes). You should come away knowing the official source for the rules, so that when they change you go straight to it.',
   '30 分': '30 min',
@@ -304,9 +305,10 @@ export const MAP = {
   '開盤瞬間': 'the instant the market opens',
   '（集合競價後價格跳動大）②':
     ' (prices jump hard right after the opening call auction) ② ',
-  '冷門股／零股': 'thin stocks and odd lots',
-  '（掛單稀疏，市價單可能吃穿多檔成交在離譜價位）；另外漲跌停邊緣也危險。':
-    ' (the book is sparse, so a market order can eat through several levels and fill at an absurd price). The edges of the daily limits are dangerous too.',
+  '冷門股':
+    'thin stocks',
+  '（掛單稀疏，市價單可能吃穿多檔成交在離譜價位）；另外漲跌停邊緣也危險。零股則不能下市價單，只能限價。':
+    ' (the book is sparse, so a market order can eat through several levels and fill at an absurd price). The edges of the daily limits are dangerous too. Odd lots cannot take market orders at all, only limit orders.',
   '除息 3 元、除息日股價開盤跌 3 元——你賺了還是沒賺？':
     'A NT$3 dividend goes ex and the price opens NT$3 lower — have you gained or not?',
   '沒賺也沒虧': 'You have neither gained nor lost',
@@ -320,8 +322,8 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。':
     'You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). The script below is written for family, but works just as well on friends and colleagues.',
   '開場（過路費）': 'Opening (the toll)',
-  '「買賣一次股票，你猜政府和券商總共抽多少？」（揭曉：50 萬來回約 2,400–2,900 元。）「感覺是小錢？那如果一年進出五次、連續二十年呢？」（打開上面的計算機拉給對方看：':
-    '"Buy and sell a stock once — guess how much the government and the broker take between them?" (The reveal: about NT$2,400–2,900 on a NT$500,000 round trip.) "Feels like small money? What if you do it five times a year for twenty years?" (Open the calculator above and drag it for them: ',
+  '「買賣一次股票，你猜政府和券商總共抽多少？」（揭曉：50 萬來回約 2,200–2,900 元。）「感覺是小錢？那如果一年進出五次、連續二十年呢？」（打開上面的計算機拉給對方看：':
+    '"Buy and sell a stock once — guess how much the government and the broker take between them?" (The reveal: about NT$2,200–2,900 on a NT$500,000 round trip.) "Feels like small money? What if you do it five times a year for twenty years?" (Open the calculator above and drag it for them: ',
   '光過路費就吃掉超過三分之一的最終獲利':
     'the tolls alone eat more than a third of what you end up with',
   '——對方通常會「蛤」一聲，這一聲就是教學成功。）':

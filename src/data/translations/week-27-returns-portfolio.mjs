@@ -149,12 +149,13 @@ export const MAP = {
     ' weights each dollar by how long it was in the account: solve 10(1+r)² + 90(1+r) = 99, giving',
   '−0.91%／期':
     '−0.91%/period',
-  '同一段歷史，+80% 對上負報酬——兩個都沒算錯。TWR 回答「這個策略表現如何」，MWR 回答「你的錢實際長了多少」。差距＝你的擇時行為的成本。':
-    'Same history, +80% versus a negative return — neither one is wrong. TWR answers "how did the strategy perform"; MWR answers "how much did your money actually grow." The gap is the cost of your own market-timing behavior.',
+  '同一段歷史，+80%（兩期累積）對上 −0.91%（每期）——兩個都沒算錯；換成同一基準比，是 TWR +34.16%／期對 MWR −0.91%／期。TWR 回答「這個策略表現如何」，MWR 回答「你的錢實際長了多少」。差距＝你的擇時行為的成本。':
+    'Same history, +80% (cumulative over two periods) versus −0.91% (per period) — neither one is wrong; on the same basis it is TWR +34.16% per period against MWR −0.91% per period. TWR answers "how did the strategy perform"; MWR answers "how much did your money actually grow." The gap is the cost of your own market-timing behavior.',
+  'TWR（兩期累積）': 'TWR (cumulative, two periods)',
   '用法鐵律':
     'The iron rule for which to use',
-  '：評估策略、比較基金、對照基準 → 看 TWR；評估自己的錢包與行為 → 看 MWR。多數散戶的 MWR 顯著低於所持基金的 TWR（追高殺低的實證）——這個差距正是 W17 機械化入場與 W23 對策工程要消滅的東西。':
-    ': evaluating a strategy, comparing funds, checking against a benchmark → look at TWR; evaluating your own wallet and your own behavior → look at MWR. Most retail investors\' MWR runs well below the TWR of the funds they hold (the empirical footprint of buying high and selling low) — that gap is exactly what W17\'s mechanized entries and W23\'s countermeasure engineering are meant to eliminate.',
+  '：評估策略、比較基金、對照基準 → 看 TWR；評估自己的錢包與行為 → 看 MWR。研究（如 Morningstar 對美國基金的年度研究《Mind the Gap》）常發現，投資人實得的資金加權報酬低於基金公布的報酬——這個差距正是 W17 機械化入場與 W23 對策工程要消滅的東西。':
+    ': evaluating a strategy, comparing funds, checking against a benchmark → look at TWR; evaluating your own wallet and your own behavior → look at MWR. Research (such as Morningstar\'s annual Mind the Gap study of US funds) often finds that the money-weighted return investors actually earn is lower than the return the funds report — that gap is exactly what W17\'s mechanized entries and W23\'s countermeasure engineering are meant to eliminate.',
   'TWR / MWR 實驗台':
     'The TWR / MWR test bench',
   '起始投入固定 10 萬。動報酬、動加碼金額、換加碼時點，看兩個報酬率怎麼分道揚鑣。':
@@ -209,8 +210,8 @@ export const MAP = {
     'What are the start and end dates — a "doubled in three years" whose starting point was picked at a low is just a sales pitch',
   '含息否？':
     'Does it include income?',
-  '含股利再投入（total return）還是純價格？台股殖利率 3–4%，十年下來差距巨大':
-    'Does it include dividends reinvested (total return), or is it price only? Taiwan stocks yield 3–4%, and over ten years that gap is huge',
+  '含股利再投入（total return）還是純價格？台股殖利率約 2–4%（隨指數水位變動），十年下來差距巨大':
+    'Does it include dividends reinvested (total return), or is it price only? Taiwan stocks yield roughly 2–4% (it moves with the index level), and over ten years that gap is huge',
   '幣別？':
     'What currency?',
   '海外資產用台幣還是原幣計？（W14 的匯率課題）':
@@ -291,8 +292,8 @@ export const MAP = {
     'The performance-measurement chapter of Investments (Bodie, Kane & Marcus)',
   '學術版。重點是理解':
     'The academic version. The key point is understanding',
-  'GIPS（全球投資績效標準）為什麼規定基金必須報 TWR':
-    'why GIPS (Global Investment Performance Standards) requires funds to report TWR',
+  'GIPS（全球投資績效標準，自願遵循）為什麼原則上要求用 TWR':
+    'why GIPS (Global Investment Performance Standards, which are voluntary) in principle requires TWR',
   '——答案跟「經理人控制得了什麼」有關，快問快答 Q1 會考。':
     '— the answer has to do with what a manager can and can\'t control; this comes up in Q1 of the quick quiz. ',
   'GIPS 官網 ↗':
@@ -329,8 +330,8 @@ export const MAP = {
     'Once you\'ve finished, check your answer against the test bench above',
   '怎麼知道做對了：':
     'How you know you got it right: ',
-  '你的手算與實驗台一致：講義算例 TWR +80%、MWR −0.91%／期；加碼移到期 2 後，TWR 不動、MWR 翻成 +34.16%／期——同一個策略，時機讓 MWR 從負翻到大正，這就是兩個指標分開的意義。':
-    'Your hand calculation matches the test bench: the notes\' example gives TWR +80%, MWR −0.91%/period; move the top-up to after period 2 and TWR stays put while MWR flips to +34.16%/period — same strategy, and timing alone turns MWR from negative to strongly positive. That\'s the whole point of keeping the two metrics separate.',
+  '你的手算與實驗台一致：講義算例 TWR +80%、MWR −0.91%／期；加碼移到期 2 後，TWR 不動、MWR 翻成 +34.16%／期（複合兩期就是 +80%）——同一個策略，時機讓 MWR 從負翻到大正，這就是兩個指標分開的意義。':
+    'Your hand calculation matches the test bench: the notes\' example gives TWR +80%, MWR −0.91%/period; move the top-up to after period 2 and TWR stays put while MWR flips to +34.16%/period (compounded over two periods that is exactly +80%) — same strategy, and timing alone turns MWR from negative to strongly positive. That\'s the whole point of keeping the two metrics separate.',
   '模擬組合上線：含成本與理由欄，且每筆符合 IPS':
     'The paper portfolio is live: with costs included and a reason column, and every trade follows the IPS',
   'TWR/MWR 算例手算驗證通過':
@@ -339,14 +340,14 @@ export const MAP = {
     'A calendar reminder for the Friday valuation update is set',
   '快問快答三題（先答，再展開對答案）':
     'Three quick questions (answer first, then open them up)',
-  '為什麼基金業被規定用 TWR 揭露績效？':
-    'Why is the fund industry required to disclose performance using TWR?',
+  '為什麼基金績效揭露原則上用 TWR？':
+    'Why is fund performance in principle disclosed using TWR?',
   '→ 因為基金經理人':
     '→ Because a fund manager ',
   '無法控制投資人何時申購贖回':
     'cannot control when investors subscribe or redeem',
-  '——資金進出的時機是客戶的行為。TWR 剔除資金流的影響，才能公平衡量經理人本身的操作能力。這正是 GIPS 的核心規定。':
-    '— the timing of money moving in and out is the client\'s behavior. TWR strips out the effect of those cash flows, which is the only way to fairly measure the manager\'s own skill at running money. This is exactly what GIPS requires at its core.',
+  '——資金進出的時機是客戶的行為。TWR 剔除資金流的影響，才能公平衡量經理人本身的操作能力。這也是 GIPS（自願性標準）原則上要求用 TWR 的理由。':
+    '— the timing of money moving in and out is the client\'s behavior. TWR strips out the effect of those cash flows, which is the only way to fairly measure the manager\'s own skill at running money. This is also why GIPS (a voluntary standard) in principle requires TWR.',
   '你的 MWR 長期低於所持標的的 TWR——診斷是什麼？處方在哪幾週？':
     'Your MWR runs persistently below the TWR of what you hold — what\'s the diagnosis? Which weeks hold the treatment?',
   '→ 診斷：':
@@ -415,8 +416,6 @@ export const MAP = {
     'The paper portfolio is live — Q3\'s vehicle is in place',
   '分享環節完成（家人或朋友皆可），記錄卡住的點':
     'You have taught it to someone (family or friends) and noted where they got stuck',
-  '回填 curriculum/01-overview.md 第 27 週進度欄':
-    'Fill in the Week 27 progress column of curriculum/01-overview.md',
   '下週預告 · Week 28：風險衡量——波動、回撤與風險儀表':
     'Next week · Week 28: measuring risk — volatility, drawdown, and the risk dashboard',
   '——組合會賺還不夠，要知道它「晃得多兇、最深摔多深」。下週你會給模擬組合裝上第一組風險儀表。':
@@ -447,12 +446,12 @@ export const MAP = {
     'Total in:',
   '<b>沒有資金進出時，MWR 就是 TWR 的每期幾何平均。</b>兩個指標只有在錢進進出出時才會分家——把加碼拉上去看看。':
     '<b>With no money moving in or out, MWR is just the per-period geometric mean of TWR.</b> The two only part ways when cash flows — pull the top-up slider and see.',
-  '<b>策略賺、你的錢沒跟上（TWR＞MWR）。</b>大錢在高點才進場——策略的好行情被小錢享受，壞行情由大錢承擔。這就是追高的成本，也是多數散戶的常態。':
-    '<b>The strategy made money; your money didn\'t keep up (TWR > MWR).</b> The big money only arrived at the top — the strategy\'s good stretch was enjoyed by small money, its bad stretch borne by big money. That is the cost of chasing, and the norm for most retail investors.',
-  '<b>你的錢比策略還會賺（MWR＞TWR）。</b>加碼的時機踩對了——大錢避開了壞行情。注意：這在事後看得到，事前靠的多半是運氣；W17 的答案是用機制、不是用感覺。':
-    '<b>Your money out-earned the strategy (MWR > TWR).</b> The top-up timing landed right — big money dodged the bad stretch. Note: you can only see this after the fact; before the fact it is mostly luck. W17\'s answer is a mechanism, not a feeling.',
-  '<b>兩個指標大致同步。</b>資金進出的時機沒有明顯幫倒忙也沒幫上忙——把報酬或時點改得更極端，看差距怎麼被拉開。':
-    '<b>The two are roughly in sync.</b> Cash-flow timing neither helped nor hurt much — push the returns or the timing further and watch the gap open up.',
+  '<b>策略表現比你的錢好（TWR＞MWR）。</b>大錢進場後碰上比較差的那段——比較好的那段只有小錢參與到。這就是加碼時機的代價。':
+    '<b>The strategy did better than your money (TWR > MWR).</b> The big money went in just before the weaker stretch — only the small money was there for the better one. That is the price of when you added.',
+  '<b>你的錢比策略還會賺（MWR＞TWR）。</b>加碼的時機踩對了——大錢避開了比較差的那段。注意：這在事後看得到，事前靠的多半是運氣；W17 的答案是用機制、不是用感覺。':
+    '<b>Your money out-earned the strategy (MWR > TWR).</b> The top-up timing landed right — big money dodged the weaker stretch. Note: you can only see this after the fact; before the fact it is mostly luck. W17\'s answer is a mechanism, not a feeling.',
+  '<b>兩個指標大致同步。</b>比的時候要同一基準：TWR 是兩期累積，MWR 是每期。資金進出的時機沒有明顯幫倒忙也沒幫上忙——把報酬或時點改得更極端，看差距怎麼被拉開。':
+    '<b>The two are roughly in sync.</b> Compare them on the same basis: TWR is cumulative over two periods, MWR is per period. Cash-flow timing neither helped nor hurt much — push the returns or the timing further and watch the gap open up.',
   '✓ Q3 開場完成——模擬組合已上線，下週給它裝第一組風險儀表。':
     '✓ Q3 opener done — the paper portfolio is live. Next week it gets its first set of risk gauges.',
 };

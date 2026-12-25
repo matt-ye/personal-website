@@ -117,8 +117,7 @@ export const MAP = {
   'EV 企業價值': 'EV, enterprise value',
   '✓ 正確：EV ÷ EBITDA': '✓ Correct: EV ÷ EBITDA',
   '✕ 常見錯誤：市值 ÷ EBITDA': '✕ Common mistake: market cap ÷ EBITDA',
-  '為什麼用 EV 不用市值？EBITDA 是「還沒付利息給債主之前」的獲利，分子也要用「股東＋債主」的總價值（EV）才對稱——這也是 EV/EBITDA 能跨不同負債水準比較的原因。預設值即講義算例：EV＝1000＋200−150＝1050、EV/EBITDA＝7.0x。':
-    'Why EV rather than market cap? EBITDA is profit measured before any interest is paid to lenders, so the numerator has to be the total value belonging to shareholders and lenders together — EV — for the two halves to match. That is also why EV/EBITDA can compare companies carrying very different amounts of debt. The default values are the worked example from the notes: EV = 1000 + 200 − 150 = 1050, EV/EBITDA = 7.0x.',
+  '為什麼用 EV 不用市值？EBITDA 是「還沒付利息給債主之前」的獲利，分子也要用「股東＋債主」的總價值（EV）才對稱——這也是 EV/EBITDA 能跨不同負債水準比較的原因。預設值即講義算例：EV＝1000＋200−150＝1050、EV/EBITDA＝7.0x。這是教學簡化：公司有大額非控制權益（子公司的少數股權）或特別股時，EV 還要把它們加上。': 'Why EV rather than market cap? EBITDA is profit measured before any interest is paid to lenders, so the numerator has to be the total value belonging to shareholders and lenders together — EV — for the two halves to match. That is also why EV/EBITDA can compare companies carrying very different amounts of debt. The default values are the worked example from the notes: EV = 1000 + 200 − 150 = 1050, EV/EBITDA = 7.0x. This is a teaching simplification: where a company has large non-controlling interests (minority stakes in subsidiaries) or preferred stock, EV must add those too.',
   '<b>兩者差不多</b>——因為有息負債與現金接近抵銷（淨負債':
     '<b>Much the same either way</b> — interest-bearing debt and cash nearly cancel out, leaving net debt of just',
   '億）。負債越重的公司，用錯分子的誤差越大——把有息負債拉高看看。':
@@ -249,8 +248,7 @@ export const MAP = {
     'Download the by-industry multiples tables (P/E and EV/EBITDA by industry) and look up the median multiple for the industry you follow.',
   '10 分': '10 min',
   '回顧 W6 ↗': 'Back to W6 ↗',
-  'EV 的有息負債、杜邦的 ROIC——都是本週歸因的工具。':
-    "Interest-bearing debt for EV, ROIC from DuPont — both are tools for this week's attribution.",
+  'EV 的有息負債、杜邦拆解與 ROIC——都是本週歸因的工具。': 'Interest-bearing debt for EV, the DuPont breakdown and ROIC — both are tools for this week\'s attribution.',
   '選讀': 'Optional',
   '《Valuation》(McKinsey) 相對估值章節':
     'The relative-valuation chapters of Valuation (McKinsey)',

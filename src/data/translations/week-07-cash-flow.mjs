@@ -55,8 +55,8 @@ export const MAP = {
   折舊吃掉的: 'Depreciation ate it',
   好幾筆加減的淨結果: 'The net result of several plus and minus items',
   猜一個答案: 'Pick an answer',
-  '答對了——前三個選項都有份，還有兩筆反方向的（欠供應商的、客人預付的）在幫忙。差額要一筆筆對帳才找得回來，這正是「間接法」在做的事。往下當偵探吧。':
-    'Correct — the first three all play a part, and two more run the other way and help out (what you owe suppliers, and what customers paid in advance). The gap only comes back item by item, which is exactly what the indirect method does. Read on and play detective.',
+  '答對了——客戶欠款和存貨都有份，折舊、欠供應商、客人預付則是反方向在幫忙。差額要一筆筆對帳才找得回來，這正是「間接法」在做的事。往下當偵探吧。':
+    'Correct — money customers owe and inventory both play a part, while depreciation, what you owe suppliers and customer prepayments run the other way and help out. The gap only comes back item by item, which is exactly what the indirect method does. Read on and play detective.',
   '有猜中一部分——但真相是好幾筆加減的淨結果：客戶欠 5 萬、存貨吃 5 千、折舊其實要加回 3,333，還有欠供應商與客人預付的兩筆在幫忙。往下當偵探，一筆筆對帳。':
     'Partly right — but the truth is the net result of several items: 50,000 owed by customers, 5,000 tied up in inventory, 3,333 of depreciation that actually gets added back, plus two helping items (owed to suppliers, prepaid by customers). Read on and reconcile them one at a time.',
 
@@ -239,8 +239,8 @@ export const MAP = {
   'OCF 可以靠「拖欠供應商貨款」「狂收預收款」暫時做大；要看組成，不只看總數。':
     'OCF can be inflated for a while by dragging out supplier payments or hoovering up prepayments. Look at what it is made of, not just the total.',
   '「FCF 負＝爛公司」': '"Negative FCF means a bad company"',
-  '高速擴張期的好公司 FCF 常年為負（早期亞馬遜、擴產期台積電）；問題不是負，是「投下去的錢報酬率如何」（ROIC，Q2 深化）。':
-    'Good companies in fast expansion run negative FCF for years (early Amazon; TSMC while building capacity). The question is not the minus sign, it is what return that money earns (ROIC, taken further in Q2).',
+  '高速擴張期的好公司，FCF 可能好幾年為負或被壓低（上市初期的亞馬遜是負的；台積電 2023 年擴產時 FCF 遠低於淨利，但仍為正）；問題不是負，是「投下去的錢報酬率如何」（ROIC，Q2 深化）。':
+    'Good companies in fast expansion can have negative or depressed FCF for years (Amazon was negative soon after listing; while expanding in 2023, TSMC\'s FCF was far below net profit, though still positive). The question is not the minus sign, it is what return that money earns (ROIC, taken further in Q2).',
   '「折舊加回來，所以折舊不重要」':
     '"Depreciation gets added back, so it doesn\'t matter"',
   '間接法加回折舊只是會計調整；設備真的會壞、真的要換，':
@@ -257,7 +257,7 @@ export const MAP = {
   '40 分': '40 min',
   '《財報就像一本故事書》現金流量表章節':
     'The cash flow chapters of 《財報就像一本故事書》',
-  'MJ 的「現金是血液」框架。': 'MJ\'s "cash is the blood supply" framing.',
+  '用「現金是血液」的角度再看一遍。': 'Look again through the lens of cash as the blood supply.',
   '50 分': '50 min',
   '公開資訊觀測站 實戰 ↗': 'Market Observation Post System (MOPS), hands-on ↗',
   '下載追蹤公司最新年度「合併現金流量表」逐行讀。用間接法骨架把每一行歸類：非現金調整？營運資金變動？找出：折舊攤銷金額（跟 CapEx 比大小）、「取得不動產、廠房及設備」（＝CapEx 主體）。':

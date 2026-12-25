@@ -604,5 +604,5 @@ Every abbreviation used in this article, in one place — come back and look any
 3. Richard A. Brealey, Stewart C. Myers, Franklin Allen, Alex Edmans, *Principles of Corporate Finance*, 14th ed., McGraw-Hill, 2025
 4. Aswath Damodaran, *Investment Valuation: Tools and Techniques for Determining the Value of Any Asset*, 4th ed., Wiley Finance, 2024
 5. TSMC Annual Report 2023 — https://investor.tsmc.com/english/annual-reports
-6. MJ Lin, *Financial Statements Read Like a Storybook* (in Chinese), CommonWealth Magazine — a method for teaching financial statements visually; the connection diagram draws on its diagrammatic framework
+6. MJ Lin, *用生活常識就能看懂財務報表* (Reading Financial Statements with Everyday Common Sense, in Chinese), Business Weekly Publications — a method for teaching financial statements visually; the connection diagram draws on its diagrammatic framework
 7. DuPont analysis — the ROE decomposition framework devised by Donaldson Brown at DuPont in the 1910s and popularised from the 1920s; for the modern definition and the three- and five-factor breakdowns, see the CFA Level I material listed above

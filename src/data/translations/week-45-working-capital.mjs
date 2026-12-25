@@ -139,8 +139,8 @@ export const MAP = {
     'days',
   '要墊的營運資金':
     'Working capital to advance',
-  '約 營收 ÷ 365 × CCC':
-    'About revenue ÷ 365 × CCC',
+  '約 營收 ÷ 365 × CCC（粗估，偏高）':
+    'About revenue ÷ 365 × CCC (rough; errs high)',
   '縮短 10 天可釋放':
     'Freed by cutting 10 days',
   '一次性的現金':
@@ -443,4 +443,6 @@ export const MAP = {
     'A large part of the net income on the income statement can\'t actually be spent.',
   '✓ 看得見錢卡在哪了——下週把三表接起來往前推。':
     '✓ You can see where the cash is stuck — next week we connect the three statements and project them forward.',
+  '§1 公式的 DPO 分母是銷貨成本；這裡改用本月進貨，因為應付帳款來自進貨，而本月進貨比銷貨成本多。若照公式用銷貨成本 55,000 算，DPO 是 32.7 天、CCC 是 −9.1 天，結論一樣是負的。':
+    'The DPO denominator in the §1 formula is cost of goods sold; here we use this month\'s purchases instead, because accounts payable arise from purchases and this month\'s purchases exceed COGS. Using COGS of 55,000 as the formula says, DPO is 32.7 days and CCC is −9.1 days — still negative.',
 };

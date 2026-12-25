@@ -75,8 +75,8 @@ export const MAP = {
     'Reading it: A > C > B — ',
   'C 報酬最高但不是最高明':
     'C has the highest return but isn\'t the smartest performer',
-  '：它多賺的 4 個百分點是用加倍的顛簸換的，效率反而輸 A。用 W15 的話說：因為 A 的 Sharpe 較高，你可以放大 A 的部位調到 C 的報酬、卻承受更低風險——這就是「效率」的意義。':
-    ': the extra 4 percentage points it earned were bought with double the bumpiness, so it actually loses to A on efficiency. In W15 terms: because A has the higher Sharpe ratio, you could scale up your position in A to match C\'s return while taking less risk — that is what "efficiency" means.',
+  '：它多賺的 4 個百分點是用加倍的顛簸換的，效率反而輸 A。用 W15 的話說：因為 A 的 Sharpe 較高，理論上、且能用接近無風險利率借款時，你可以放大 A 的部位調到 C 的報酬、卻承受更低風險——這就是「效率」的意義。':
+    ': the extra 4 percentage points it earned were bought with double the bumpiness, so it actually loses to A on efficiency. In W15 terms: because A has the higher Sharpe ratio, in theory, and only if you could borrow at close to the risk-free rate, you could scale up your position in A to match C\'s return while taking less risk — that is what "efficiency" means.',
   '量級感':
     'Rule of thumb',
   '：長期而言 &gt;0.5 已屬不錯、&gt;1 很優秀、宣稱長期 &gt;2 的要高度警戒（見第 5 節）。':
@@ -277,8 +277,8 @@ export const MAP = {
     '→ Because A\'s ',
   '單位風險報酬':
     'return per unit of risk',
-  '較高——想要 12% 的人可以持有 A 並適度放大部位，比直接持有 C 更有效率。':
-    ' is higher — someone who wants 12% can hold A and scale up the position moderately, which is more efficient than holding C outright. ',
+  '較高——理論上、且能用接近無風險利率借款時，想要 12% 的人可以持有 A 並適度放大部位，比直接持有 C 更有效率。':
+    ' is higher — in theory, and only if borrowing at close to the risk-free rate is possible, someone who wants 12% can hold A and scale up the position moderately, which is more efficient than holding C outright. ',
   '對誰沒用':
     'Who it\'s no use to',
   '：不能用槓桿、且必須達到 12% 報酬目標的人，可能仍得選 C——比率是效率指標，不能代替目標設定（W14 的風險需求）。':
@@ -379,8 +379,8 @@ export const MAP = {
     'Fund 1',
   '乙':
     'Fund 2',
-  '比較高明。</b>不是因為賺得多，是<strong>每承擔一單位波動換到的超額報酬</strong>比較多。想要更高報酬的人，放大':
-    ' is the smarter performer.</b> Not because it earned more, but because it earned more <strong>excess return per unit of volatility taken</strong>. Someone who wants a higher return is better off sizing up the position in',
+  '比較高明。</b>不是因為賺得多，是<strong>每承擔一單位波動換到的超額報酬</strong>比較多。理論上、且能用接近無風險利率借款時，想要更高報酬的人放大':
+    ' is the smarter performer.</b> Not because it earned more, but because it earned more <strong>excess return per unit of volatility taken</strong>. In theory, and only if borrowing at close to the risk-free rate is possible, someone who wants a higher return is better off sizing up the position in',
   '的部位比直接持有':
     'rather than just holding',
   '更有效率——這就是「效率」勝過「絕對報酬」的意義。':

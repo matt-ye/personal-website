@@ -55,7 +55,7 @@
     <b>本週在三個角色中的定位：</b>投資人用比率跨公司比較（Q2 comps 的前身）、操盤手用它篩選與監控（Q3）、財務長用它對董事會解釋績效（Q4）。學完本週，第 13 週 capstone 的工具就齊了。
   </div>
 <div class="pt-callout">
-    <b>開始前 10 分鐘：</b>回顧上週分享「三句護身咒」時對方卡住的點——還背得出來嗎（現金跟上、應收別超速、有錢還借錢的離遠點）。先用自己的話再講一次。
+    <b>開始前 10 分鐘：</b>回顧上週分享「三句護身咒」時對方卡住的點——還背得出來嗎（現金跟上、應收別超速、有錢還借錢的要問清楚）。先用自己的話再講一次。
   </div>
 
 <!-- Hero 猜謎 -->
@@ -116,7 +116,7 @@
   </div>
   <ol class="tasks">
     <li><strong>①稅負效應</strong>（≤1）：留下幾成給股東？0.8 ＝ 有效稅率 20%</li>
-    <li><strong>②利息負擔</strong>（≤1）：EBIT 被利息咬掉多少？1 ＝ 無借款；越小＝債越重</li>
+    <li><strong>②利息負擔</strong>：EBIT 被利息咬掉多少？越小＝利息吃得越兇。嚴格算法 EBIT＝稅前淨利＋利息費用，②才保證 ≤1（1 ＝ 沒有利息費用）；若拿營業利益當 EBIT，業外淨利大於利息時②會大於 1</li>
     <li><strong>③④⑤</strong>：就是三因子的本業版（分子換成 EBIT 更純粹）</li>
   </ol>
   <div class="example">
@@ -150,7 +150,7 @@
     <div class="roeout"><span class="eq">＝</span><span class="val" id="roe">17.3%</span><span class="lbl">ROE</span></div>
     <div class="sliders">
       <div class="sl"><label>① 稅負效應 <output id="o1">0.80</output></label><input type="range" id="s1" min="0.6" max="1" step="0.05" value="0.8"></div>
-      <div class="sl"><label>② 利息負擔 <output id="o2">1.00</output></label><input type="range" id="s2" min="0.6" max="1" step="0.001" value="1"></div>
+      <div class="sl"><label>② 利息負擔 <output id="o2">1.00</output></label><input type="range" id="s2" min="0.6" max="1.1" step="0.001" value="1"></div>
       <div class="sl"><label>③ 營業利益率 <output id="o3">30%</output></label><input type="range" id="s3" min="2" max="40" step="1" value="30"></div>
       <div class="sl"><label>④ 資產周轉率 <output id="o4">0.60</output></label><input type="range" id="s4" min="0.2" max="3" step="0.05" value="0.6"></div>
       <div class="sl"><label>⑤ 權益乘數 <output id="o5">1.20</output></label><input type="range" id="s5" min="1" max="4" step="0.1" value="1.2"></div>
@@ -180,7 +180,7 @@
     <span style="display:inline-block;width:1.6rem"></span>
     存貨天數 ＝ <span class="frac"><span>存貨</span><span>銷貨成本</span></span> × 365</span>
   </div>
-  <p>注意存貨天數的分母是<strong>成本</strong>不是營收——存貨以成本計價。這兩個天數是上週紅旗 #1、#2 的精確化：<strong>天數逐年拉長＝收錢變慢／貨賣變慢</strong>，比「增速比較」更早出現訊號。</p>
+  <p>注意存貨天數的分母是<strong>成本</strong>不是營收——存貨以成本計價。這兩個天數是上週紅旗 #1、#2 的精確化：<strong>天數逐年拉長＝收錢變慢／貨賣變慢</strong>，比「增速比較」更直觀，也看得出幅度。</p>
 
   <h2>6. 常見誤解闢謠</h2>
   <div class="myth"><p class="say">「ROE 高就是好公司」</p><p>先拆五因子看來源；再看它能不能<strong>持續</strong>（護城河問題，Q2）；最後才是「用什麼價格買」（估值問題）。</p></div>
@@ -219,7 +219,7 @@
   <h2>台積電 vs 聯電：五因子對決</h2>
   <p>同產業、同市場、規模不同的兩家公司，是杜邦拆解最好的教材。</p>
   <ol class="tasks">
-    <li>從公開資訊觀測站（或財報狗輔助）取兩家最新年度：營收、EBIT（營業利益近似）、利息費用、稅前淨利、淨利、總資產、股東權益</li>
+    <li>從公開資訊觀測站（或財報狗輔助）取兩家最新年度：營收、利息費用、稅前淨利、淨利、總資產、股東權益；EBIT 用「稅前淨利＋利息費用」（這時③會含業外損益，想看純本業另算營業利益率）</li>
     <li>建五因子對照表（2 公司 × 5 因子 × 直接 ROE 驗算）</li>
     <li>驗算：五因子相乘要等於 淨利÷權益（誤差 &lt; 1%；不合就檢查「歸屬母公司」口徑是否一致）</li>
     <li>寫 200 字：兩家 ROE 的差距<strong>主要</strong>來自哪個因子？這個因子差距的商業原因是什麼（製程領先→定價權→③？）</li>
@@ -242,11 +242,11 @@
     </details>
     <details class="bonus">
       <summary><b>Q2</b> 某公司 ROE 從 12% 升到 18%，但營業利益率持平、周轉持平——發生什麼事？該開心嗎？</summary>
-      <div class="ans"><p>→ ROE 上升來自<strong>⑤權益乘數</strong>（加槓桿）或①（減稅優惠）——本業（③④）沒變好；謹慎大於開心，去資產負債表查有息負債是否明顯增加。</p></div>
+      <div class="ans"><p>→ ROE 上升來自<strong>①稅負</strong>（減稅）、<strong>②利息負擔</strong>（還債、降息或業外收益）或<strong>⑤權益乘數</strong>（加槓桿）——本業（③④）沒變好；謹慎大於開心，檢查稅率、利息與業外，再看有息負債是否明顯增加。</p></div>
     </details>
     <details class="bonus">
-      <summary><b>Q3</b> 為什麼五因子的②「利息負擔」永遠 ≤ 1（正常情況下）？</summary>
-      <div class="ans"><p>→ 因為稅前淨利＝EBIT−利息（正常無大額業外時），有借款利息就有 稅前淨利 &lt; EBIT；等於 1 表示零借款（如帳上無債的公司）。</p></div>
+      <summary><b>Q3</b> 為什麼用嚴格的 EBIT 時，②「利息負擔」不會超過 1？</summary>
+      <div class="ans"><p>→ 因為嚴格算法 EBIT＝稅前淨利＋利息費用，②＝稅前淨利÷EBIT，稅前有賺時一定 ≤ 1；等於 1 表示沒有利息費用（不代表沒有任何負債）。若用營業利益近似 EBIT，業外淨利大於利息時②就會大於 1。</p></div>
     </details>
   </div>
   </div>

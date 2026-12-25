@@ -46,8 +46,7 @@ export const MAP = {
   'Q1 完成': 'Q1 completed',
   '52 週 · 第 14 週': '52 weeks · Week 14',
   '本週在三個角色中的定位：': 'Where this week sits across the three roles: ',
-  'Brinson 研究說配置解釋組合波動的九成。本週的產出是 W18 投資政策聲明書（IPS）的核心、W27 模擬組合的藍圖。':
-    "The Brinson study says allocation explains nine tenths of a portfolio's volatility. What you produce this week becomes the core of the investment policy statement (IPS) in W18 and the blueprint for the simulated portfolio in W27.",
+  'Brinson 研究說配置解釋同一組合報酬隨時間晃動的約九成。本週的產出是 W18 投資政策聲明書（IPS）的核心、W27 模擬組合的藍圖。': 'The Brinson study says allocation explains about nine tenths of how one portfolio\'s returns swing over time. What you produce this week becomes the core of the investment policy statement (IPS) in W18 and the blueprint for the simulated portfolio in W27.',
   '開始前 10 分鐘：': 'First 10 minutes: ',
   '回顧上週 Capstone 演示時家人卡住的點——健檢結論對方複述得出來嗎、「相親第一印象 ≠ 結婚」的比喻有沒有講通。':
     'Think back to where your family got stuck during last week\'s capstone walkthrough — could they repeat the health-check conclusion back to you, and did the "a good first impression on a blind date is not marriage" metaphor land?',
@@ -60,10 +59,8 @@ export const MAP = {
   '選股功力': 'Skill at picking stocks',
   '進出場時機': 'Timing your entries and exits',
   '資產配置比例': 'The asset allocation weights',
-  '答對了——Brinson 等人的研究顯示，組合報酬的波動九成由資產配置比例解釋；選股與擇時的貢獻遠小於多數人的想像。所以本週做的是全年最重要的單一決定：股債現金各擺多少。':
-    'Correct — Brinson and colleagues found that nine tenths of the variation in portfolio returns is explained by the asset allocation weights; stock picking and timing contribute far less than most people imagine. So this week you make the single most important decision of the year: how much goes into stocks, bonds and cash.',
-  '多數人都這樣猜——但 Brinson 等人的研究顯示，組合報酬的波動九成由「資產配置比例」解釋；選股與擇時的貢獻遠小於想像。所以本週做的不是選股，是全年最重要的單一決定：股債現金各擺多少。':
-    'Most people guess that — but Brinson and colleagues found that nine tenths of the variation in portfolio returns is explained by the asset allocation weights; stock picking and timing contribute far less than you would think. So this week is not about picking stocks. It is the single most important decision of the year: how much goes into stocks, bonds and cash.',
+  '答對了——Brinson 等人的研究顯示，同一組合報酬隨時間的晃動約九成由資產配置比例解釋（講的是晃動，不是報酬高低，也不代表選股無用，見 W30）。所以本週做的是全年最重要的單一決定：股債現金各擺多少。': 'Correct — Brinson and colleagues found that about nine tenths of the swings in one portfolio\'s returns over time are explained by the asset allocation weights (that is the swings, not how high the return is, and it does not mean stock picking is useless — see W30). So this week you make the single most important decision of the year: how much goes into stocks, bonds and cash.',
+  '多數人都這樣猜——但 Brinson 等人的研究顯示，同一組合報酬隨時間的晃動約九成由「資產配置比例」解釋（講的是晃動，不是報酬高低，也不代表選股無用，見 W30）。所以本週做的不是選股，是全年最重要的單一決定：股債現金各擺多少。': 'Most people guess that — but Brinson and colleagues found that about nine tenths of the swings in one portfolio\'s returns over time are explained by the asset allocation weights (that is the swings, not how high the return is, and it does not mean stock picking is useless — see W30). So this week is not about picking stocks. It is the single most important decision of the year: how much goes into stocks, bonds and cash.',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -86,13 +83,11 @@ export const MAP = {
   '股票': 'Equities',
   '成長引擎': 'The growth engine',
   '名目 6–10%／年': '6–10% a year, nominal',
-  '年波動 15–20%，大回檔 −30～−50%':
-    '15–20% a year, with big drawdowns of −30 to −50%',
+  '年波動 15–20%，大回檔常見 −30～−50%，極端情況更深': '15–20% a year, with big drawdowns commonly of −30 to −50%, and deeper in extreme cases',
   '債券（投資級）': 'Bonds (investment grade)',
   '減震器＋現金流': 'Shock absorber, plus cash flow',
   '名目 2–5%／年': '2–5% a year, nominal',
-  '年波動 4–8%（2022 例外年 −15% 級）':
-    '4–8% a year (2022 was the exception year, around −15%)',
+  '年波動 4–8%（2022 例外年 −13～−18%）': '4–8% a year (2022 was the exception year, around −13 to −18%)',
   '現金／短債': 'Cash / short-term bonds',
   '彈藥＋安全墊': 'Ammunition, plus a cushion',
   '約略追平或小輸通膨': 'Roughly keeps up with inflation, or loses to it slightly',
@@ -128,8 +123,7 @@ export const MAP = {
   '<small> 萬</small>': '<small></small>',
   '2008 重演（一年）': 'A repeat of 2008 (one year)',
   '帳面剩下': 'What is left on paper (NT$10k)',
-  '量級假設：期望報酬用股 7%／債 4%／現金 1.5%（講義量級中值）；「2008 重演」用股 −37%／債 +20%／現金 +1.4%（Damodaran 歷史報酬表的 2008 年實際報酬）。皆為歷史量級，非預測、非保證。':
-    'Assumptions: expected returns of 7% for equities, 4% for bonds and 1.5% for cash (the midpoints of the ranges in the notes); the "repeat of 2008" uses −37% for equities, +20% for bonds and +1.4% for cash (the actual 2008 returns in Damodaran’s historical returns table). All are historical magnitudes — not forecasts, not guarantees.',
+  '量級假設：期望報酬用股 7%／債 4%／現金 1.5%（講義量級中值）；「2008 重演」用股 −37%／債 +20%／現金 +1.4%（Damodaran 歷史報酬表的 2008 年實際報酬）。債＝美國 10 年期公債；Baa 級公司債當年約 −3%，台幣匯率也未計。皆為歷史量級，非預測、非保證。': 'Assumptions: expected returns of 7% for equities, 4% for bonds and 1.5% for cash (the midpoints of the ranges in the notes); the "repeat of 2008" uses −37% for equities, +20% for bonds and +1.4% for cash (the actual 2008 returns in Damodaran’s historical returns table). "Bonds" here means US 10-year Treasuries; Baa corporate bonds returned about −3% that year, and Taiwan-dollar exchange rates are not included. All are historical magnitudes — not forecasts, not guarantees.',
   /* verdict 是 JS 現拼的句子，單位用 × NT$10k（見檔頭） */
   '<b>心理測試：</b>2008 重演時帳面剩':
     '<b>A psychological test:</b> a repeat of 2008 leaves you with',
@@ -197,11 +191,9 @@ export const MAP = {
   '規則': 'Rule',
   '評註': 'Comment',
   '股 60 債 40': '60% equities, 40% bonds',
-  '百年老經典；2022 股債齊跌暴露單一弱點，但長期紀錄仍佳':
-    'A century-old classic. 2022, when stocks and bonds fell together, exposed its one weak spot, but the long-run record still holds up',
+  '數十年的經典；2022 股債齊跌暴露單一弱點，但長期紀錄仍佳': 'A classic for decades. 2022, when stocks and bonds fell together, exposed its one weak spot, but the long-run record still holds up',
   '年齡法則': 'The age rule',
-  '債券 % ＝ 年齡（或股票 % ＝ 110 − 年齡）':
-    'Bond % = your age (or equity % = 110 − your age)',
+  '兩種版本：債券 % ＝ 年齡；或股票 % ＝ 110 − 年齡（股票多配 10 個百分點）': 'Two versions: bond % = your age; or equity % = 110 − your age (10 percentage points more in equities)',
   '粗糙但方向對：越接近用錢，波動容忍越低':
     'Crude, but pointed the right way: the closer you are to spending it, the less volatility you can take',
   '目標日期滑降': 'Target-date glide path',
@@ -221,11 +213,9 @@ export const MAP = {
   /* ── 台灣投資人的課題 ── */
   '6. 台灣投資人的三個特殊課題': '6. Three issues specific to investors in Taiwan',
   'Home bias（本土偏誤）': 'Home bias',
-  '：台股佔全球市值僅約 2% 上下，但多數台灣人 90%+ 資產在台股＋台灣房產——收入（工作）、房子、股票全押同一個經濟體與地緣風險。全球化配置（全球型股票工具）是分散這個風險的直接手段':
-    ': Taiwan is only about 2% of global market capitalisation, yet most people here hold 90%+ of their assets in Taiwanese shares and Taiwanese property — income, home and portfolio all riding on one economy and one set of geopolitical risks. A global allocation (a global equity vehicle) is the direct way to spread that',
+  '：台股佔全球市值約 3%（MSCI ACWI，2026-08），但很多家庭的資產大多在台股＋台灣房產——收入（工作）、房子、股票全押同一個經濟體與地緣風險。全球化配置（全球型股票工具）是分散這個風險的直接手段': ': Taiwan is about 3% of global market capitalisation (MSCI ACWI, August 2026), yet many households hold most of their assets in Taiwanese shares and Taiwanese property — income, home and portfolio all riding on one economy and one set of geopolitical risks. A global allocation (a global equity vehicle) is the direct way to spread that',
   '匯率': 'The exchange rate',
-  '：買全球資產＝持有外幣曝險。長期而言匯率波動遠小於股市波動且雙向，一般不避險；但要理解「台幣升值的年份，海外資產換算回來會被吃掉一塊」是正常現象，不是投資失敗':
-    ': buying global assets means holding foreign currency exposure. Over the long run, currency moves are far smaller than equity moves and they cut both ways, so most people do not hedge. But understand that in a year when the Taiwan dollar strengthens, converting overseas assets back takes a slice off the top — that is normal, not a failed investment',
+  '：買全球資產＝持有外幣曝險。長期而言匯率波動遠小於股市波動且雙向，股票部位一般不避險；海外債券部位要另外考慮匯率，因為匯率晃動可能抵掉債券的穩定功能；但要理解「台幣升值的年份，海外資產換算回來會被吃掉一塊」是正常現象，不是投資失敗': ': buying global assets means holding foreign currency exposure. Over the long run, currency moves are far smaller than equity moves and they cut both ways, so most people do not hedge the equity portion. Overseas bond holdings need separate thought about currency, because exchange-rate swings can cancel out the steadying role of bonds. And understand that in a year when the Taiwan dollar strengthens, converting overseas assets back takes a slice off the top — that is normal, not a failed investment',
   '工具類型': 'The type of vehicle',
   '（不指名個別商品）：全球股票指數工具、台股大盤工具、投資級債券工具。選擇時用 W16 的 ETF 清單檢核，稅務差異 Q4 週 50 詳談':
     ' (no individual products named): a global equity index vehicle, a Taiwan broad-market vehicle, an investment-grade bond vehicle. Use the ETF checklist from W16 when you choose; the tax differences are covered in Q4, week 50',
@@ -244,8 +234,7 @@ export const MAP = {
   '報酬；且定存解決不了長期通膨與長壽風險。':
     ' return. And a time deposit does nothing about long-run inflation or the risk of living a long time.',
   '「債券很安全」': '"Bonds are safe"',
-  '2022 年長天期債 −15% 級（W3 的存續期間）；債券的「安全」是相對股票的波動，不是不會跌。':
-    'Long-dated bonds fell on the order of 15% in 2022 (duration, from W3). "Safe" for a bond means less volatile than equities — not that it cannot fall.',
+  '2022 年 10 年期公債約 −18%，20 年以上長債約 −30%（W3 的存續期間）；債券的「安全」是相對股票的波動，不是不會跌。': 'In 2022, 10-year government bonds fell about 18% and bonds of 20 years and over about 30% (duration, from W3). "Safe" for a bond means less volatile than equities — not that it cannot fall.',
   '「配置定了就不能改」': '"Once the allocation is set you cannot change it"',
   '人生階段改變（結婚、買房、退休倒數）就該改；':
     'You should change it when your life stage changes — marriage, buying a home, the countdown to retirement. ',
@@ -357,8 +346,7 @@ export const MAP = {
   '「你不需要懂：買全球就是買『人類經濟繼續運轉』，比賭單一國家需要的知識更少，不是更多。」':
     '"You don\'t need to. Buying the world is buying \'the human economy keeps running\'. That takes less knowledge than betting on one country, not more."',
   '「債券利息那麼低幹嘛買」': '"Bond yields are so low — why bother?"',
-  '「它是鍋蓋不是火——2008 股票 −37% 時，它讓整鍋湯不會噴光，讓我們敢繼續煮。」':
-    '"It is the lid, not the flame. When equities fell 37% in 2008, it kept the whole pot from boiling over, and that is what let us keep cooking."',
+  '「它是鍋蓋不是火——2008 股票 −37% 時，美國公債是漲的，讓整鍋湯不會噴光，讓我們敢繼續煮。」': '"It is the lid, not the flame. When equities fell 37% in 2008, US Treasuries went up, which kept the whole pot from boiling over, and that is what let us keep cooking."',
 
   /* ── 區塊 ⑤ 檢核 ── */
   '區塊 ⑤ ／ 完成檢核': 'Block ⑤ / Completion checklist',

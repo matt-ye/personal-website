@@ -219,8 +219,8 @@ export const MAP = {
     ': the W6 lesson on mismatches — match long-term assets with long-term liabilities. "Borrowing short to invest long" is the most common way Taiwanese small and mid-sized companies drop dead overnight',
   '台灣現象一問':
     'A question about a Taiwan phenomenon',
-  '：科技大廠帳上千億現金、幾乎零負債——太保守嗎？兩面論：保守結構是景氣劇烈產業的生存保費（2008 年誰活得好？）；但長期囤積超額現金，等於股東的錢以 1% 閒置（W42）——這正是下週股利政策的入口。':
-    ': big tech firms sit on hundreds of billions of NT dollars in cash with almost no debt — too conservative? Both sides: a conservative structure is the survival premium in violently cyclical industries (who came through 2008 best?); but hoarding excess cash for years means shareholders\' money sitting idle at 1% (W42) — and that is exactly the doorway to next week\'s dividend policy.',
+  '：有些科技公司帳上現金比借款還多（淨負債為負）——太保守嗎？兩面論：保守結構是景氣劇烈產業的生存保費（2008 年誰活得好？）；但長期囤積超額現金，等於股東的錢以 1% 閒置（W42）——這正是下週股利政策的入口。':
+    ': some tech companies hold more cash than debt (negative net debt) — too conservative? Both sides: a conservative structure is the survival premium in violently cyclical industries (who came through 2008 best?); but hoarding excess cash for years means shareholders\' money sitting idle at 1% (W42) — and that is exactly the doorway to next week\'s dividend policy.',
   '5. 常見誤解闢謠':
     '5. Three things people get wrong',
   '「零負債就是好公司。」':
@@ -237,8 +237,8 @@ export const MAP = {
     ' — unless the tax shield exceeds the distress costs. In W9\'s terms: ROE pumped up by the equity multiplier is the lowest-quality ROE.',
   '「增資是利多，公司要擴張了。」':
     '"A share issue is good news — the company is about to expand."',
-  '順位理論的訊號效果：管理層傾向在股價貴的時候賣新股，實證上增資公告平均伴隨股價下跌。擴張是不是利多，要看投的案子 NPV（W41），不是看融資動作。':
-    'The signalling effect from pecking order theory: management tends to sell new shares when the price is high, and empirically the average share price falls after an issue announcement. Whether expansion is good news depends on the NPV of the projects (W41), not on the financing move.',
+  '順位理論的訊號效果：管理層傾向在股價貴的時候賣新股，美國研究顯示，增資公告平均伴隨股價下跌。擴張是不是利多，要看投的案子 NPV（W41），不是看融資動作。':
+    'The signalling effect from pecking order theory: management tends to sell new shares when the price is high, and US studies show that share prices fall on average after an issue announcement. Whether expansion is good news depends on the NPV of the projects (W41), not on the financing move.',
   '區塊 ② ／ 必讀導讀 · 約 2 小時':
     'Block ② / Required reading · about 2 hours',
   '從定理到三家公司':
@@ -417,4 +417,6 @@ export const MAP = {
     'Borrow beyond the peak and every extra dollar adds more in distress costs than it saves in tax.',
   '✓ 槓桿的兩面都看過了——下週處理最後一個決策：賺的錢怎麼分。':
     '✓ You\'ve seen both sides of leverage — next week we tackle the last decision: how to split what the company earns.',
+  '假設虧損可立即抵稅；若當年不能抵，壞年的槓桿 ROE 是 −3.0%。':
+    'Assumes the loss can be deducted for tax right away; if it can\'t be in that year, the levered ROE in the bad year is −3.0%.',
 };

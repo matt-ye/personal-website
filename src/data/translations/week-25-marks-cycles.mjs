@@ -163,8 +163,8 @@ export const MAP = {
   /* ── 市場溫度計 ── */
   '4. 市場溫度計：把感覺變成檢查表':
     '4. The market thermometer: turning a feeling into a checklist',
-  'Marks 在《掌握市場週期》給過一張「市場評估清單」，本課綱簡化為':
-    'In Mastering the Market Cycle, Marks offers a "market assessment checklist"; this syllabus simplifies it down to ',
+  'Marks 在著作裡給過一張「市場評估清單」，本課綱簡化為':
+    'In his books, Marks offers a "market assessment checklist"; this syllabus simplifies it down to ',
   '五指標': 'five indicators',
   '。逐項點選你的判定，下面會給出綜合溫度與對應姿態——這就是本週的交付物，練習時把實際證據填進去：':
     '. Click your call on each one and the combined temperature and matching posture appear below — this is the deliverable for the week, and in the exercise you fill in the real evidence:',
@@ -236,7 +236,8 @@ export const MAP = {
   '風險觀': 'View of risk',
   '不懂的不碰（能力圈）':
     'Do not touch what you do not understand (the circle of competence)',
-  '最危險的話：這次不一樣': 'The most dangerous words: this time is different',
+  '最危險的話：這次不一樣（Marks 常引 Templeton）':
+    'The most dangerous words: this time is different (Marks often quotes Templeton on this)',
   '共同點': 'In common',
   '價格 vs 價值、逆共識需要獨立判斷、時間是朋友':
     'Price vs value; going against the consensus takes independent judgement; time is a friend',
@@ -346,8 +347,8 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。':
     'You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). The script below is written for family, but works just as well on friends and colleagues.',
   '開場（夜店與消防通道）': 'Opening (the nightclub and the fire exits)',
-  '「有個投資大師說：判斷該不該進夜店，不是看裡面多熱鬧，是看':
-    '"An investing master once said: deciding whether to go into a nightclub is not about how lively it is inside, it is about ',
+  '「打個比方：判斷該不該進夜店，不是看裡面多熱鬧，是看':
+    '"Picture it this way: deciding whether to go into a nightclub is not about how lively it is inside, it is about ',
   '消防通道還剩幾條、裡面擠了多少人':
     'how many fire exits are left and how many people are packed in',
   '。人越多、越嗨，出事時越逃不出來。」':

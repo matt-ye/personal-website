@@ -99,6 +99,8 @@ export const MAP = {
     ': Taiwan\'s tax system is very friendly to "price gains" (suspended) and relatively heavy on "dividends" (income tax + supplementary premium). This asymmetry is the key to understanding investment taxes in Taiwan, and it echoes W44: ',
   '同樣的總報酬，「填息的價差」與「領到的股息」稅負不同':
     'for the same total return, the tax differs between "the price gain from recovering the dividend drop" and "dividends actually received"',
+  '三個條件：8 萬上限是每一申報戶；全戶股利要選同一種方式；只適用境內公司分配的股利，海外股利不能二擇一。':
+    'Three conditions: the NT$80,000 cap is per tax-filing household; the whole household must use the same method for its dividends; and it applies only to dividends from domestic companies, so foreign dividends have no such choice.',
   '2. 股利課稅二擇一：本週的核心計算':
     '2. Choosing how dividends are taxed: this week\'s core calculation',
   '合併計稅':
@@ -159,8 +161,8 @@ export const MAP = {
     'Choose combined below it',
   '補充保費':
     'Supplementary premium',
-  '2.11%，兩種都要繳':
-    '2.11%, payable under either option',
+  '2.11%，假設一次領':
+    '2.11%, assuming one payment',
   '3. 海外投資的稅（全球配置者必修，接 W14）':
     '3. Taxes on overseas investing (a must for global allocators; follows W14)',
   '美股股息預扣 30%':
@@ -177,8 +179,8 @@ export const MAP = {
     ': once overseas income (including price gains and dividends) reaches ',
   '100 萬':
     'NT$1 million',
-  '須計入基本所得額；扣除免稅額度（數百萬級，以當年公告為準）後，超過部分與一般所得稅擇高、課 20%。多數中產投資人實際上課不到，但申報義務與成本紀錄要做好':
-    ' a year, it must be counted in basic income. After deducting the exemption amount (in the millions of NT dollars; follow that year\'s announcement), the excess is taxed at 20%, and you pay whichever is higher — that or your regular income tax. Most middle-class investors never actually owe it, but the filing duty and the cost records still need to be handled',
+  '須計入基本所得額；100 萬是同一申報戶的全年合計，達標就全數計入。基本稅額＝（綜合所得淨額＋海外所得等 − 750 萬，以當年公告為準）× 20%，高於一般所得稅額時才補差額（境外已繳稅額可在限額內扣抵）。多數中產投資人實際上課不到，但申報義務與成本紀錄要做好':
+    ' a year, it must be counted in basic income. The NT$1 million is the full-year total for one tax-filing household; once reached, the whole amount counts. Basic tax = (net consolidated income + overseas income and other items − NT$7.5 million, subject to that year\'s announcement) × 20%, and you pay the difference only if it exceeds your regular income tax (foreign tax already paid can be credited, within limits). Most middle-class investors never actually owe it, but the filing duty and the cost records still need to be handled',
   '紀錄紀律':
     'Record discipline',
   '：海外券商不會幫你報稅——每筆買賣的成本、日期、匯率自己留存（W27 的模擬組合記錄格式就是現成模板）':
@@ -231,8 +233,8 @@ export const MAP = {
     'The order is always: a good investment first, tax optimization second. Distorting your allocation to avoid tax — piling into high-dividend stocks or insurance products — is picking up sesame seeds of tax while throwing away the watermelon of return (the total-return view of W16 and W44).',
   '「海外所得反正查不到。」':
     '"Overseas income can\'t be found out anyway."',
-  '金融帳戶資訊交換（CRS）已是國際常態；合法申報＋善用免稅額度，成本遠低於補稅加罰的尾部風險。用 W33 的語言說：逃稅是賣尾部風險。':
-    'Automatic exchange of financial account information (CRS) is now the international norm; filing legally and using the exemption amounts well costs far less than the tail risk of back taxes plus penalties. In W33\'s language: tax evasion is selling tail risk.',
+  '金融帳戶資訊交換（CRS）的範圍可能擴大；不論查不查得到，都有申報義務。合法申報＋善用免稅額度，成本遠低於補稅加罰的尾部風險。用 W33 的語言說：逃稅是賣尾部風險。':
+    'Automatic exchange of financial account information (CRS) may well widen; and whether or not it can be traced, you still have a duty to file. Filing legally and using the exemption amounts well costs far less than the tail risk of back taxes plus penalties. In W33\'s language: tax evasion is selling tail risk.',
   '「股利會退稅，所以多領股利多賺。」':
     '"Dividends get a tax refund, so the more dividends the better."',
   '退的是抵減，本質是把公司已繳的稅部分還給你；投資決策仍看總報酬（W44），稅只是排序相近選項時的加分項。':
@@ -281,8 +283,8 @@ export const MAP = {
     'Run the choice with your (or your family\'s) actual marginal tax rate and annual dividend amount; first recompute the notes\' table of NT$500,000 × five brackets',
   '找出你家的正確選擇，以及一年差多少錢':
     'Find the right choice for your household, and how much it differs by in a year',
-  '順手算補充保費：現有持股的配息，單筆超過 2 萬的有哪些？':
-    'While you\'re at it, work out the supplementary premium: which of your current holdings pay a single dividend of more than NT$20,000?',
+  '順手算補充保費：現有持股的配息，單筆達 2 萬的有哪些？':
+    'While you\'re at it, work out the supplementary premium: which of your current holdings pay a single dividend of NT$20,000 or more?',
   '任務 B｜海外部位稅務盤點（20 分鐘）':
     'Task B | Overseas holdings tax inventory (20 min)',
   '若有（或規劃中）海外投資：確認工具類型的稅務差異（美國註冊 vs 愛爾蘭註冊）、估算距離「海外所得 100 萬申報線」多遠、成本紀錄是否齊全。':
@@ -423,10 +425,10 @@ export const MAP = {
     '% is already above your crossover rate of',
   '<br>抵減已經觸頂 8 萬——股利越多，交叉稅率越往 28% 靠近。':
     '<br>The credit has already hit its NT$80,000 cap — the more dividends, the closer the crossover rate moves to 28%.',
-  '<br>另外，單筆股利 2 萬以上要繳 2.11% 補充保費（約':
-    '<br>Also, a single dividend payment of NT$20,000 or more incurs the 2.11% supplementary premium (about',
-  '元，以單筆計），不管選哪一種。':
-    'NT dollars, per single payment), whichever option you choose.',
+  '<br>另外，不管選哪一種，單次給付達 2 萬元要扣 2.11% 補充保費；分次領、每筆未達 2 萬不扣。假設一次領，約':
+    '<br>Also, under either option, a single payment of NT$20,000 or more has the 2.11% supplementary premium deducted; if paid in installments each under NT$20,000, nothing is deducted. Assuming one payment, about',
+  '元。':
+    'NT dollars.',
   '年':
     'years',
   '<b>每年只差':

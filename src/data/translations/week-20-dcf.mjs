@@ -216,8 +216,7 @@ export const MAP = {
     'check that EV = 1968.3, per share = 17.68, terminal value = 77%',
   '（不合就檢查終值是否忘了折現、或分母用 r−g——也可和上面組裝台對答案）':
     ' (if it does not match, check whether you forgot to discount the terminal value, or whether the denominator is r−g — you can also check your answer against the workbench above)',
-  '為 W13/W19 的目標公司建一個簡化 DCF：用它近年實際 FCF（W7 取得）當起點；自估未來 5 年成長率（保守一點；參考歷史成長但打折）；折現率先用 9%（或你查到的產業量級）；g 用 2.5%':
-    'Build a simplified DCF for the target company from W13/W19: start from its actual FCF in recent years (which you pulled in W7); estimate the next five years of growth yourself (keep it conservative — take the historical rate and haircut it); use 9% for the discount rate to begin with, or whatever level you find for the industry; use 2.5% for g',
+  '為 W13/W19 的目標公司建一個簡化 DCF：用它近年實際 FCF（W7 取得）當起點（W7 的 OCF−CapEx 通常已扣稅、也可能已扣利息；若利息列在營業現金流，要把稅後利息加回去，否則負債的成本會重複扣；沒加回就當作偏保守的粗估）；自估未來 5 年成長率（保守一點；參考歷史成長但打折）；折現率先用 9%（或你查到的產業量級）；g 用 2.5%': 'Build a simplified DCF for the target company from W13/W19: start from its actual FCF in recent years, which you pulled in W7 (W7\'s OCF − CapEx is usually after tax and may also be after interest; if interest sits in operating cash flow, add the after-tax interest back, otherwise the cost of debt is deducted twice; if you don\'t, treat the result as a conservative rough estimate); estimate the next five years of growth yourself (keep it conservative — take the historical rate and haircut it); use 9% for the discount rate to begin with, or whatever level you find for the industry; use 2.5% for g',
   '算出每股內在價值，跟現在的市價比：折價還溢價？':
     "Work out the intrinsic value per share and compare it with today's market price: at a discount, or a premium?",
   '寫 100 字：你的 DCF 對哪個假設最敏感？（先感覺一下，下週正式做敏感度）':
@@ -265,8 +264,7 @@ export const MAP = {
   '「有人要賣你一隻鵝，每年會生一顆金蛋，你願意付多少錢買？」（引導：要看牠每年生幾顆、能生幾年、還有你要求的報酬率——把未來的蛋『折算』成今天的價值。）':
     '"Someone wants to sell you a goose that lays one golden egg a year. How much would you pay for it?" (Steer them: it depends on how many eggs a year, how many years it keeps laying, and the return you demand — you discount the future eggs back into what they are worth today.)',
   '核心觀念': 'The core idea',
-  '「這就是 DCF——公司就是那隻鵝，未來每年生出的『現金』（金蛋）折算到今天，加起來就是它該值多少。跟隔壁賣多少無關，是從頭算出它的『真價值』。」':
-    '"That is a DCF. The company is the goose; the cash it lays each year, discounted back to today and added up, is what it should be worth. It has nothing to do with what the neighbours are asking — you work out its real value from scratch."',
+  '「這就是 DCF——公司就是那隻鵝，未來每年生出的『現金』（金蛋）折算到今天，加起來就是它該值多少。跟隔壁賣多少無關，是依我們的假設從頭算它值多少。」': '"That is a DCF. The company is the goose; the cash it lays each year, discounted back to today and added up, is what it should be worth. It has nothing to do with what the neighbours are asking — you work out from scratch what it is worth on our assumptions."',
   '互動（假設的力量）': 'Interaction (the power of assumptions)',
   '「但這裡有個陷阱：如果我假設這隻鵝能活 100 年、每年多生 10%——我可以把牠估到天價。所以看到別人給的『目標價』，要問一句：':
     '"But here is the trap: if I assume the goose lives 100 years and lays 10% more every year, I can value it at anything I like. So whenever somebody hands you a target price, ask one question: ',

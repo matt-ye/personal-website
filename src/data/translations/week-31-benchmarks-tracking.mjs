@@ -135,8 +135,8 @@ export const MAP = {
     ': the share of the portfolio\'s holdings that do not overlap with the benchmark\'s constituents (0% = a perfect copy, 100% = entirely different).',
   '櫃子裡的指數基金（closet indexer）':
     'Closet index funds (closet indexers)',
-  '＝ Active Share 低（如 &lt;60%）＋ TE 低，卻收 1.5% 主動管理費。它的數學宿命：報酬 ≈ 指數 − 高費用 ＝ 長期必輸（W16 的算術）；投資人付費買到的只是心理安慰。檢查方法：打開基金月報的前十大持股，跟指數前十大對照——重疊率一眼可見。':
-    ' = low Active Share (say &lt;60%) + low TE, yet charging a 1.5% active-management fee. Their mathematical fate: return ≈ index − high fees = a certain long-run loss (the arithmetic from W16); what investors pay for is only psychological comfort. How to check: open the fund\'s monthly report, take its top ten holdings, and compare them with the index\'s top ten — the overlap is visible at a glance.',
+  '＝ Active Share 低（如 &lt;60%）＋ TE 低，卻收 1.5% 主動管理費。它的數學宿命：報酬 ≈ 指數 − 高費用 ＝ 期望上落後、勝出機率很低（W16 的算術）；投資人付費買到的只是心理安慰。檢查方法：打開基金月報的前十大持股，跟指數前十大對照——重疊率一眼可見。':
+    ' = low Active Share (say &lt;60%) + low TE, yet charging a 1.5% active-management fee. Their mathematical fate: return ≈ index − high fees = expected to lag, with a low chance of coming out ahead (the arithmetic from W16); what investors pay for is only psychological comfort. How to check: open the fund\'s monthly report, take its top ten holdings, and compare them with the index\'s top ten — the overlap is visible at a glance.',
   '核心真被動、衛星真主動——最該避開的是中間：半主動的費用、被動的成績。':
     'A truly passive core, truly active satellites — the one to avoid is the middle: the fees of active, the results of passive.',
   '櫃子稽查器':
@@ -305,8 +305,8 @@ export const MAP = {
     'You can recite the three conditions for a good benchmark',
   '模擬組合五數字（報酬／基準／超額／TE／IR）入月報模板':
     'The paper portfolio\'s five numbers (return / benchmark / excess / TE / IR) are in the monthly report template',
-  '能解釋 TE 與 Active Share 各量什麼、櫃子基金為何必輸':
-    'You can explain what TE and Active Share each measure, and why closet index funds must lose',
+  '能解釋 TE 與 Active Share 各量什麼、櫃子基金為何很難贏':
+    'You can explain what TE and Active Share each measure, and why closet index funds struggle to win',
   '分享環節完成（含息尺＋櫃子防身術），記錄卡住的點':
     'Teaching session done (the dividend ruler + closet-index self-defense); note where you got stuck',
   '回填 curriculum/01-overview.md 第 31 週進度欄':
@@ -359,10 +359,14 @@ export const MAP = {
     'Closet index fund',
   '增強指數':
     'Enhanced index',
-  '<b>收主動的費、做被動的事。</b>持股跟指數大量重疊、偏離又小——報酬 ≈ 指數 − 費用，長期的數學宿命是輸。這是光譜上最該避開的中間地帶。':
-    '<b>Charging active fees to do passive work.</b> Holdings overlap heavily with the index and the deviation is small — return ≈ index − fees, and the mathematical fate over the long run is to lose. This is the middle ground on the spectrum that you most want to avoid.',
+  '<b>收主動的費、做被動的事。</b>持股跟指數大量重疊、偏離又小——報酬 ≈ 指數 − 費用，長期期望上落後、勝出機率很低。這是光譜上最該避開的中間地帶。':
+    '<b>Charging active fees to do passive work.</b> Holdings overlap heavily with the index and the deviation is small — return ≈ index − fees, so over the long run the expectation is to lag, with a low chance of coming out ahead. This is the middle ground on the spectrum that you most want to avoid.',
   '<b>偏離小、費用也低——可以接受的增強指數。</b>它不承諾大贏，也沒收大錢。':
     '<b>Small deviation and low fees too — an acceptable enhanced index.</b> It doesn\'t promise a big win, and it doesn\'t charge big money either.',
+  '介於中間':
+    'In between',
+  '<b>訊號矛盾或介於中間。</b>Active Share 不到 60%，持股跟指數仍有大量重疊，還不能算真主動；先弄清楚它的偏離從哪裡來，再看費用值不值。':
+    '<b>Mixed signals, or somewhere in between.</b> With Active Share below 60%, the holdings still overlap heavily with the index, so it does not count as truly active; work out where its deviation comes from before judging whether the fee is worth it.',
   '真主動':
     'Truly active',
   '<b>大幅偏離指數——至少給了自己贏的可能。</b>但高 Active Share 只是必要條件不是充分條件：偏離的方向對不對，要看 IR 與多年的紀錄（W38）。適合放在衛星部位。':

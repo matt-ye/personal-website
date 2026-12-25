@@ -159,8 +159,8 @@ export const MAP = {
   '應收帳款增速遠超營收': 'receivables growing far faster than revenue',
   '（第 8 週紅旗）。': ' (a week 8 red flag).',
   '總額 vs 淨額': 'Gross vs net',
-  '平台代收 100 元、抽成 10 元——記 100（總額）還是 10（淨額）？規則看「誰承擔存貨與定價風險」，但灰色地帶常被用來膨脹營收規模。':
-    'A platform collects 100 and keeps 10 as commission — does it book 100 (gross) or 10 (net)? The rule turns on who carries the inventory and pricing risk, but the grey zone is often used to inflate the size of reported revenue.',
+  '平台代收 100 元、抽成 10 元——記 100（總額）還是 10（淨額）？規則看「誰在交給客戶之前控制這項商品或服務」（存貨風險、定價權是判斷指標），但灰色地帶常被用來膨脹營收規模。':
+    'A platform collects 100 and keeps 10 as commission — does it book 100 (gross) or 10 (net)? The rule turns on who controls the good or service before it passes to the customer (inventory risk and pricing power are indicators), but the grey zone is often used to inflate the size of reported revenue.',
   '一次性 vs 經常性': 'One-off vs recurring',
   '賣設備一次認列 vs 訂閱制逐期認列。':
     'Selling equipment is recognised once; a subscription is recognised period by period. ',
@@ -204,8 +204,8 @@ export const MAP = {
   '跨產業比毛利率沒意義（軟體 80% vs 零售 20% 是商業模式差異）；同業比、跟自己的歷史比才有意義。':
     'Comparing gross margins across industries means nothing (software at 80% versus retail at 20% is a difference in business model). Compare against peers, and against the company\'s own history.',
   '「虧損公司不值得看」': '"A loss-making company is not worth looking at"',
-  '要分「毛利為負」（產品本身不賺，危險）和「毛利健康但重投資導致淨損」（亞馬遜走了二十年的路）。':
-    'Separate a negative gross margin (the product itself does not make money — dangerous) from a healthy gross margin with a net loss caused by heavy investment (the road Amazon walked for twenty years).',
+  '要分「毛利為負」（產品本身不賺，危險）和「毛利健康但重投資導致淨損」（亞馬遜早年走了好幾年的路：1997 年上市，2003 年才首次全年獲利）。':
+    'Separate a negative gross margin (the product itself does not make money — dangerous) from a healthy gross margin with a net loss caused by heavy investment (the road Amazon walked in its early years: it listed in 1997 and first made a full-year profit in 2003).',
 
   /* ── 區塊 ② 導讀 ── */
   '區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插':
@@ -214,8 +214,8 @@ export const MAP = {
   '40 分': '40 min',
   '《財報就像一本故事書》損益表章節':
     '《財報就像一本故事書》, the income statement chapter',
-  '用 MJ 的圖像法再走一遍利潤率瀑布。':
-    "Walk the margin waterfall once more using MJ's picture method.",
+  '讀的時候再走一遍利潤率瀑布。':
+    "Walk the margin waterfall once more as you read.",
   '50 分': '50 min',
   '公開資訊觀測站 實戰 ↗': 'Market Observation Post System, hands on ↗',
   '路徑：財務報表 → 採 IFRSs 後 → 合併報表 → 輸入你追蹤的公司代號。下載最新':

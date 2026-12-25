@@ -51,16 +51,13 @@ export const MAP = {
 
   /* ── 開場猜題 ── */
   '開始之前，先猜一題': 'Before we start, take a guess',
-  '全世界的基金經理人——名校畢業、全職研究、有團隊有彭博機——拉長到 10–15 年，你猜幾成輸給「什麼都不選、直接買整個市場」？':
-    'Fund managers the world over — top-school graduates, researching full time, with teams and Bloomberg terminals — over 10 to 15 years, what share of them do you think lose to "pick nothing, just buy the whole market"?',
+  '美國等主要市場的主動股票基金經理人——名校畢業、全職研究、有團隊有彭博機——拉長到 10–15 年，你猜幾成輸給自己的基準指數（大盤）？': 'Active equity fund managers in the US and other major markets — top-school graduates, researching full time, with teams and Bloomberg terminals — over 10 to 15 years, what share of them do you think lose to their own benchmark (the broad market)?',
   '猜一個答案': 'Pick an answer',
   '大約三成': 'About 30%',
   '大約一半': 'About half',
   '八九成': 'Eighty or ninety per cent',
-  '答對了——SPIVA 記分卡長期顯示，10–15 年期常見 80–90% 的主動基金落後基準指數，期間越長比例越高。所以「無腦買整個市場」其實是最聰明的預設——本週講為什麼這不是巧合，是算術。':
-    'Correct — the SPIVA scorecard has long shown that over 10 to 15 years it is commonly 80–90% of active funds that lag their benchmark, and the longer the period the higher the share. Which makes "brainlessly buy the whole market" the smartest default there is — and this week is about why that is arithmetic rather than coincidence.',
-  '比這更多——SPIVA 記分卡長期顯示，10–15 年期常見 80–90% 的主動基金落後基準指數，期間越長比例越高。「無腦買整個市場」其實是最聰明的預設——本週講為什麼這不是巧合，是算術。':
-    'More than that — the SPIVA scorecard has long shown that over 10 to 15 years it is commonly 80–90% of active funds that lag their benchmark, and the longer the period the higher the share. "Brainlessly buy the whole market" turns out to be the smartest default there is — and this week is about why that is arithmetic rather than coincidence.',
+  '答對了——SPIVA 記分卡長期顯示，美國等主要市場 10–15 年期常見 80–90% 的主動股票基金落後基準指數，期間越長比例越高。所以「無腦買整個市場」其實是最聰明的預設——本週講為什麼這不是巧合，是算術。': 'Correct — the SPIVA scorecard has long shown that in the US and other major markets, over 10 to 15 years it is commonly 80–90% of active equity funds that lag their benchmark, and the longer the period the higher the share. Which makes "brainlessly buy the whole market" the smartest default there is — and this week is about why that is arithmetic rather than coincidence.',
+  '比這更多——SPIVA 記分卡長期顯示，美國等主要市場 10–15 年期常見 80–90% 的主動股票基金落後基準指數，期間越長比例越高。「無腦買整個市場」其實是最聰明的預設——本週講為什麼這不是巧合，是算術。': 'More than that — the SPIVA scorecard has long shown that in the US and other major markets, over 10 to 15 years it is commonly 80–90% of active equity funds that lag their benchmark, and the longer the period the higher the share. "Brainlessly buy the whole market" turns out to be the smartest default there is — and this week is about why that is arithmetic rather than coincidence.',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -89,15 +86,13 @@ export const MAP = {
     'you have to answer this first: what makes me the one on the winning side?',
 
   '2. 經驗證據：SPIVA 的成績單': '2. The empirical evidence: the SPIVA scorecard',
-  'S&amp;P 每年發布的 SPIVA 記分卡長期顯示：':
-    'The SPIVA scorecard S&amp;P publishes every year has long shown that ',
+  'S&amp;P 每年發布的 SPIVA 記分卡在美國等主要市場長期顯示：': 'The SPIVA scorecard S&amp;P publishes every year has long shown that, in the US and other major markets, ',
   '拉長到 10–15 年，絕大多數（常見 80–90% 級）主動股票基金落後其基準指數':
     'over 10 to 15 years the great majority of active equity funds — commonly 80–90% of them — lag their benchmark index',
   '，且期間越長比例越高；前段班的':
     ', and the longer the period the higher the share. The ',
   '持續性': 'persistence',
-  '也差（過去十年的贏家，下個十年多半不再是）。':
-    " of the front-runners is poor too: most of the past decade's winners are not the next decade's.",
+  '也差（過去的贏家，之後多半無法一直留在前段）。SPIVA 按市場、類別分開比較；台灣基金收在「亞洲（日本除外）」版，單一年度起伏很大，別把美國的比例直接套到台股基金。': ' of the front-runners is poor too: most past winners do not stay at the front. SPIVA compares market by market and category by category; Taiwan funds sit in the Asia ex-Japan edition, where single-year results swing widely, so do not carry the US percentages straight over to Taiwan equity funds.',
   '兩層謙卑': 'Two layers of humility',
   '這是「全職、有團隊、有彭博機」的專業者的成績。個人投資者的合理起點是：':
     'That is the record of professionals with a full-time job, a team and a Bloomberg terminal. So a sensible starting point for an individual investor is: ',
@@ -140,8 +135,8 @@ export const MAP = {
   '萬。超過 0.5% 的「指數」工具要問憑什麼——同樣的市場報酬，你付了好幾倍的價錢。':
     '(NT$10k). Any "index" product charging more than 0.5% owes you an explanation — the same market return at several times the price.',
   '<b>傳統主動基金級：</b>': '<b>Traditional active fund territory:</b> over ',
-  '%）——成本是確定的，超額報酬是不確定的；付 15 倍的費用，買的是「大概率落後」的服務。':
-    '% — the cost is certain, the excess return is not. Paying fifteen times the fee buys you a service that will most likely lag.',
+  '%）——成本是確定的，超額報酬是不確定的；付': '% — the cost is certain, the excess return is not. Paying ',
+  '倍於 0.1% 指數工具的費用，買的是「大概率落後」的服務。': ' times the fee of a 0.1% index vehicle buys you a service that will most likely lag.',
   '模型：淨報酬 ＝ 7% − 費率，逐年複利。完整成本＝經理費＋保管費＋周轉的隱性成本＋（境外）稅務拖累——公開說明書的「費用率」常常只是起點。歷史量級假設，非預測。':
     'The model: net return = 7% − fee, compounded year by year. The full cost is the management fee plus custody fees plus the hidden cost of turnover plus, for offshore holdings, tax drag — the "expense ratio" in a prospectus is usually only the starting point. Order-of-magnitude assumptions, not forecasts.',
   '1.5% 的費率，30 年吃掉超過三分之一的終值':
@@ -236,8 +231,7 @@ export const MAP = {
   '把 W12 抄的數字更新成表：1／5／10／15 年落後比例各多少。':
     'Turn the numbers you copied down in W12 into a table: the share lagging over 1, 5, 10 and 15 years.',
   '15 分': '15 min',
-  '兩頁的原典（史丹佛網站公開版）——親自讀一次「不需要數據的證明」。':
-    'Two pages of the original (the public copy on the Stanford site) — read "the proof that needs no data" for yourself.',
+  '三頁的原典（史丹佛網站公開版）——親自讀一次「不需要數據的證明」。': 'Three pages of the original (the public copy on the Stanford site) — read "the proof that needs no data" for yourself.',
   '10 分': '10 min',
   '專欄 #5 重讀 ↗': 'Column #5, reread ↗',
   'ETF 與定期定額；本週補上它背後的完整論證。':
@@ -310,8 +304,7 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。本週用自家的真數字講，是全 52 週最「值錢」的一次分享。':
     "You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). This week you use your family's real numbers, which makes it the most valuable sharing session of all 52.",
   '開場（猜謎）': 'Opening (the guessing game)',
-  '「全世界的基金經理人——名校畢業、全職研究、領高薪——拉長十年，你猜幾成輸給『什麼都不選、直接買整個市場』的無腦策略？」（揭曉：八九成。「所以無腦的那個，其實是最聰明的預設。」）':
-    '"Fund managers the world over — top-school graduates, researching full time, handsomely paid — over ten years, what share of them do you think lose to the brainless strategy of just buying the whole market?" (The reveal: eighty or ninety per cent. "So the brainless one turns out to be the smartest default.")',
+  '「美國等主要市場的主動股票基金經理人——名校畢業、全職研究、領高薪——拉長十年，你猜幾成輸給『什麼都不選、直接買整個市場』的無腦策略？」（揭曉：常見八九成。「所以無腦的那個，其實是最聰明的預設。」）': '"Active equity fund managers in the US and other major markets — top-school graduates, researching full time, handsomely paid — over ten years, what share of them do you think lose to the brainless strategy of just buying the whole market?" (The reveal: commonly eighty or ninety per cent. "So the brainless one turns out to be the smartest default.")',
   '核心比喻': 'The core metaphor',
   '「基金費用像': '"Fund fees are like a ',
   '：不管你賺賠，他先抽 1.5%。一年看是小錢——但複利也替他工作：三十年下來，他抽走的可能是你最後財產的三分之一。」（秀 263 萬那格。）':
@@ -321,8 +314,7 @@ export const MAP = {
     'Bring out the results of Task A: "our family currently pays an average annual fee of ＿%, and over twenty years the difference comes to about NT$＿." (Use your family\'s real numbers.)',
   '預期反應與應對': 'What they will say, and what to answer',
   '「銀行理專說那檔基金很會賺」': '"The adviser at the bank says that fund does really well"',
-  '「理專的收入來自你買的那檔的抽成，不來自你的報酬——聽建議前先看誰付他薪水。」（W35 會深談利益衝突。）':
-    '"The adviser\'s income comes from the commission on what you buy, not from your return — before you take advice, look at who pays their salary." (W35 goes into conflicts of interest properly.)',
+  '「理專的獎金多半和賣出的商品抽成有關，和你的報酬沒有直接關係——聽建議前先看他怎麼領錢。」（W35 會深談利益衝突。）': '"An adviser\'s bonus is mostly tied to commission on the products sold, and has no direct link to your return — before you take advice, look at how they get paid." (W35 goes into conflicts of interest properly.)',
   '「那全部賣掉換指數？」': '"So do we sell it all and switch to index funds?"',
   '「不急著動作：有些有解約成本、稅務問題，我們列出來一項一項評估——':
     '"No rush to act: some of them carry surrender charges or tax consequences, so let us list them and go through them one at a time — ',
