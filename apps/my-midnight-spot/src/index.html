@@ -3,7 +3,7 @@
   <head>
   <meta charset="utf-8" />
   <link rel="icon" href="data:," />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>私房煙火 · My Midnight Spot</title>
   <style>
     #flightHud {
@@ -571,6 +571,48 @@
         width: min(26svh, 100%);
       }
     }
+
+    .viewer main {grid-template-columns:minmax(0,1fr) minmax(364px,410px); align-items:start; gap:24px; padding:16px;max-width:1920px;margin:auto}
+    .viewer figure {position:sticky;top:16px;align-self:start;aspect-ratio:16/9;width:min(100%,calc((100dvh - 92px)*16/9));margin:0 auto 60px}
+    .viewer.vertical figure {aspect-ratio:9/16;width:min(100%,calc((100dvh - 92px)*9/16))}
+    .viewer #scenes a,.viewer button,.viewer select {min-height:44px;touch-action:manipulation}
+    .viewer #scenes a {display:grid;place-items:center}
+    .viewer #scenes a[aria-current],.viewer button[aria-pressed=true] {background:#153359;color:#d5f5ff;border-color:#0891b2}
+    #stageBar {position:absolute;top:calc(100% + 8px);right:0;display:flex;gap:8px;justify-content:center;white-space:nowrap}
+    #stageBar button {font:600 14px system-ui;background:#111b2eeb;border:1px solid #334155;border-radius:8px}
+    #stageBar button:last-child {background:#1d4ed8;color:white}
+    .viewer #move {left:max(24px,env(safe-area-inset-left))}
+    .viewer #lift {right:max(24px,env(safe-area-inset-right))}
+    .viewer .stick {bottom:max(32px,calc(env(safe-area-inset-bottom) + 22px));width:clamp(76px,22%,112px)}
+    .viewer #miniMap:not(.open) {width:clamp(60px,10%,110px);top:6%}
+    .viewer #miniMap.open {z-index:5;max-height:85%;overflow:auto}
+    @media(max-width:960px){
+      .viewer main {grid-template-columns:minmax(0,1fr);padding:8px 12px 24px;gap:8px}
+      .viewer figure {position:relative;top:0}
+      .viewer section {display:contents}
+      .viewer header {grid-row:1}
+      .viewer #scenes {grid-row:2}
+      .viewer figure {grid-row:3}
+      .viewer:not(.vertical) .stick {width:min(22%,84px)}
+      .viewer:not(.vertical) #miniMap:not(.open){width:56px;top:3%}
+      .viewer #telemetry {top:3%;font-size:10px;padding:2px}
+    }
+    .immersive,.immersive body {overflow:hidden;overscroll-behavior:none}
+    .viewer.immersive figure {position:fixed;inset:0;width:100%;height:100dvh;margin:0;z-index:100;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
+    .immersive #stageBar {top:max(10px,env(safe-area-inset-top));left:env(safe-area-inset-left);right:env(safe-area-inset-right);gap:4px;pointer-events:none}
+    .immersive #stageBar button {pointer-events:auto;padding:4px 8px}
+    .immersive #telemetry {top:calc(max(10px,env(safe-area-inset-top)) + 50px)}
+    .immersive #proximity {top:calc(max(10px,env(safe-area-inset-top)) + 78px)}
+    .viewer.immersive #miniMap:not(.open),.viewer.immersive #miniMap.open {top:calc(max(10px,env(safe-area-inset-top)) + 50px);right:max(20px,env(safe-area-inset-right));max-height:68%}
+    .viewer.immersive .stick {width:clamp(84px,24vmin,128px);bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
+    @media(max-width:500px){
+      .immersive #stageBar button {font-size:12px;padding:2px;min-width:40px;white-space:normal}
+    }
+    @media(min-width:740px) and (orientation:landscape){
+      .immersive #stageBar {top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+      .immersive #telemetry {top:12px}
+    }
+    .viewer:not(.immersive) #stageBar {min-width:max-content}
   </style>
   </head>
   <body>

@@ -1,3 +1,4 @@
+import { stage } from './stage31.js'
 import { junctions } from './traffic13.js'
 import { addRetail } from './skywalk.js'
 import { music, shot as cityShot, scoreMV } from './mv.js'
@@ -408,6 +409,11 @@ export async function start($, en, fallback, place = 'taipei') {
     closeup: [38, 64, 55],
   }
   function draw(dt = 0) {
+    const aspect = canvas.clientWidth / (canvas.clientHeight || 1)
+    if (aspect && camera.aspect !== aspect) {
+      camera.aspect = aspect
+      camera.updateProjectionMatrix()
+    }
     sound.display()
     if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
     const eye = flight.render(typeof dt === 'number' ? dt : 0, mv)
@@ -505,11 +511,10 @@ export async function start($, en, fallback, place = 'taipei') {
     draw()
   }
   function resize() {
-    const w = Math.min(
-      mobile ? 540 : 720,
-      Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio)),
-    )
-    renderer.setSize(w, Math.round((w * 16) / 9), false)
+    const w = canvas.clientWidth, h = canvas.clientHeight
+    if (!w || !h) return
+    const scale = Math.min(devicePixelRatio, 2, Math.sqrt((mobile ? 540*960 : 720*1280)/(w*h)))
+    renderer.setSize(Math.round(w*scale), Math.round(h*scale), false)
     draw()
   }
   let lastMove = 0
@@ -705,7 +710,8 @@ export async function start($, en, fallback, place = 'taipei') {
       button.disabled = false
     }
     try {
-      renderer.setSize(1080, 1920, false)
+      const edge = 1920 / Math.max(1,camera.aspect)
+      renderer.setSize(Math.round(edge*camera.aspect),Math.round(edge),false)
       draw()
       canvas.toBlob((blob) => {
         button.disabled = false
@@ -719,6 +725,7 @@ export async function start($, en, fallback, place = 'taipei') {
       resize()
     }
   }
+  const disposeStage = stage($,en,resize,flight.stop,params.has('portrait'))
   canvas.addEventListener('webglcontextlost', () => {
     pause()
     song.unload()
@@ -727,6 +734,7 @@ export async function start($, en, fallback, place = 'taipei') {
     flight.dispose()
     cancelAnimationFrame(frame)
     orbit.dispose()
+    disposeStage()
     removeEventListener('resize', resize)
     fallback()
   })
