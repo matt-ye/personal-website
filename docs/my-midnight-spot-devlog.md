@@ -579,6 +579,44 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 
 31 支 Node 檢查通過。[V28 測試](../apps/my-midnight-spot/check-skyline28.mjs)涵蓋共用鏡位、兩種細節、巡航、雙塔開口和側牆碰撞。瀏覽器測試涵蓋版本切換、搖桿穿越、登船廊試飛及直式拍照。
 
+## V29｜從水社碼頭看日月潭花火
+
+[播放雙台花火](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&play&auto&loop) · [全潭鳥瞰](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&view=mangrove) · [V28 同鏡位](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&v28)
+
+這次先保留 V28 的八個鏡位，把水社放回真實湖岸。從潭面回望，旅館沿坡往上疊，四排浮台斜伸入水。切到高空，就看得到水岸轉折和從浮台間駛出的遊艇。對照按鈕保留共用鏡位，四個新特寫則回到全景。兩版的煙火編排不同，以下取相同播放時間比較。
+
+![第 28.88 秒，左起為 V28、V29 全景，再來是 V28、V29 高空](midnight-gallery/v29-compare.png)
+
+### 讓湖水沿著山腳收邊
+
+[空拍的水社段落](https://www.youtube.com/watch?v=SgeOXmTPIgU&t=198s)可以看到浮台的平行間距、淺色遮棚與兩側船席。[玄光碼頭](https://www.youtube.com/watch?v=SgeOXmTPIgU&t=135s)和[拉魯島](https://www.youtube.com/watch?v=SgeOXmTPIgU&t=308s)則用來核對航向與環島浮植帶。影片只作觀察參考。
+
+- [內政部地政司 2026 年版全臺灣 20 公尺網格數值地形模型 DTM 資料](https://data.gov.tw/dataset/178729)依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。裁切南投縣分幅，在水社附近保留約 20 公尺間距，遠山逐步放寬到 160 公尺，離線產生 19,886 個地形三角形。[滿水位 748.48 公尺](https://www.sunmoonlake.gov.tw/guides/ArticlesText?a=35)用作基準，未接即時水位。
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 經 Overpass 擷取於 2026-12-24，改作資料採 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。以[湖岸關係](https://www.openstreetmap.org/relation/3858334)的 811 個外環點裁切地形，水面挖出拉魯島。水社周邊採用 151 段道路、147 棟建築輪廓，只有 6 棟有可用高度或樓層資訊。其餘樓高、窗燈、樹叢和碼頭棚架採微縮推估。
+- 重建順序為 [lake29.py](../apps/my-midnight-spot/tools/lake29.py)、[dem29.py](../apps/my-midnight-spot/tools/dem29.py)，最後以 [relief29.py](../apps/my-midnight-spot/tools/relief29.py) 裁切三角網。網頁只為日月潭載入 [湖區資料](../apps/my-midnight-spot/src/lake29.json)及[地形網格](../apps/my-midnight-spot/src/relief29.json)。
+
+![左起為水社浮台、遊艇航線、拉魯島、全潭鳥瞰](midnight-gallery/v29-detail.png)
+
+### 遊艇從哪裡轉彎
+
+依[船班資訊](https://www.boat.com.tw/time_price_list.php)和[航線表](https://www.boat.com.tw/schedule.pdf)，把公開航線接成水社 → 玄光 → 伊達邵 → 水社。直接連接圖資會穿過水社三號浮台，也會在伊達邵撞上棧橋。靠港前加入轉向點，將折角磨圓，再沿全程約每公尺檢查水面和浮台間距。每圈 576 秒，船尾水紋沿已走過的路徑展開。夜航、船速和班距為展示設定，沒有使用即時船位。
+
+### 兩座浮台如何接力
+
+[2018 年音樂會紀錄](https://corp.taiwanmobile.com/press-release/news/press_20181020_043007.html)提到分段展演，[2025 年主辦方資料](https://corp.taiwanmobile.com/press-release/news/press_20251001_302771.html)則描述雙點施放。看片時挑了三組轉折。
+
+- [2025 年 01:05](https://www.youtube.com/watch?v=x_LscG4SucU&t=65s) 的金橘花束，用大小不同的開花交替。
+- [2026 年 01:40 起](https://www.youtube.com/watch?v=gCEhnyOjy0A&t=100s) 從低銀到右側金柳，刻意留一段暗場，讓殘星落進倒影。
+- [2025 年 04:03 起](https://www.youtube.com/watch?v=i6MkFl9h8wU&t=243s) 的紅閃轉銀白，收在中央高、兩側低的三冠。
+
+重編為 [32 秒、九段、128 個事件](../apps/my-midnight-spot/src/lake-score29.js)。兩座煙火平台按水社取景和航線留白配置，歷年實際施放座標未確認。未使用現場影音。
+
+### 手機與驗證
+
+手機保留四艘行駛中的遊艇，桌機七艘，另有八艘停泊。手機倒影緩衝為 192 × 341，動態更新上限每秒 16 次。用同一張反射貼圖拉出燈影，壓低窗光並保留煙火亮點。第 28.88 秒全景在 Chrome 手機尺寸 390 × 844 的主畫面為 61,085 個三角形，桌面為 73,659 個，兩者皆 14 次繪製，另計倒影通道。這些數字不代表實機幀率。
+
+32 支 Node 檢查全數通過。[日月潭回歸檢查](../apps/my-midnight-spot/check-lake29.mjs)涵蓋兩種細節、共用鏡位、巡航、航線、屋頂與煙火。瀏覽器另驗證對照、搖桿、巡航和 1080 像素寬截圖。實機耗電與 iOS Safari 未確認。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -627,6 +665,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V26 | 323576a | [六景](midnight-gallery/v26-tour.jpg) | 323576a | 新增六處觀景 |
 | V27 | 63f7933 | [真愛碼頭對照](midnight-gallery/v27-love.png) | 63f7933 | 高流與愛河灣 |
 | V28 | 71b5690 | [同鏡位比較](midnight-gallery/v28-compare.png) | 71b5690 | 高雄港天際線與夢時代圖資 |
+| V29 | a28460a | [同鏡位比較](midnight-gallery/v29-compare.png) · [湖區細節](midnight-gallery/v29-detail.png) | a28460a | 日月潭水社、遊艇航線與雙台花火 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
