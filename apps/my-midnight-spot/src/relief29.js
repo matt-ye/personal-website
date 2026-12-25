@@ -30,11 +30,11 @@ export function terrain(mesh) {
       const h = v[i + 1]
       const tint = new T.Color(
         Math.abs(h - 0.46) < 0.001
-          ? 0x776251
+          ? 0x514b44
           : h < 12
-            ? 0x23524a
+            ? 0x163644
             : h < 115
-              ? 0x1b4640
+              ? 0x12303a
               : h < 260
                 ? 0x173842
                 : 0x233850,
@@ -75,9 +75,37 @@ export function terrain(mesh) {
   geometry.setAttribute('position', new T.BufferAttribute(v, 3))
   geometry.setAttribute('color', new T.BufferAttribute(colors, 3))
   geometry.setIndex(new T.BufferAttribute(idx, 1))
+  // Tile a seeded canopy pattern over distant slopes. Mipmaps merge the
+  // crowns at altitude without adding thousands of meshes.
+  const uv = new Float32Array((v.length / 3) * 2)
+  for (let i = 0; i < v.length / 3; i++) {
+    uv[i * 2] = v[i * 3] / 94
+    uv[i * 2 + 1] = v[i * 3 + 2] / 94
+  }
+  geometry.setAttribute('uv', new T.BufferAttribute(uv, 2))
+  const texels = new Uint8Array(256 * 256 * 4)
+  for (let i = 0; i < 65536; i++) texels.set([82, 96, 115, 255], 4 * i)
+  for (let i = 0; i < 2600; i++) {
+    const x = Math.floor(rand() * 256),
+      z = Math.floor(rand() * 256),
+      r = 2 + rand() * 6,
+      t = 120 + rand() * 90
+    for (let j = -8; j <= 8; j++)
+      for (let k = -8; k <= 8; k++) {
+        if (j * j + k * k > r * r) continue
+        const c = Math.round(t * (0.8 - (0.19 * j) / r))
+        texels.set([c, c + 22, c + 19, 255], 4 * (((z + j) & 255) * 256 + ((x + k) & 255)))
+      }
+  }
+  const map = new T.DataTexture(texels, 256, 256)
+  map.wrapS = map.wrapT = T.RepeatWrapping
+  map.generateMipmaps = true
+  map.minFilter = T.LinearMipmapLinearFilter
+  map.magFilter = T.LinearFilter
+  map.needsUpdate = true
   const land = new T.Mesh(
     geometry,
-    new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }),
+    new T.MeshBasicMaterial({ map, vertexColors: true, side: T.DoubleSide }),
   )
   return { ground, land }
 }
@@ -106,25 +134,30 @@ export function forest({ scene, batch, mobile }, g, ground) {
   function pine(x, z, h) {
     const y = ground(x, z)
     if (y < 0.58 || blocked.has(Math.floor(x / 4) + 4096 * Math.floor(z / 4))) return
-    const r = h * 0.4,
-      tint = new T.Color([0x235642, 0x184537, 0x356444, 0x24625a, 0x234350][Math.floor(rng() * 5)])
-    const crown = [x, y + h, z]
-    const a = [x - r, y - 0.5, z - r],
-      c = [x + r, y - 0.5, z - r],
-      d = [x + r * 0.5, y - 0.5, z + r],
-      e = [x - r * 0.6, y - 0.5, z + r]
-    b.tri(a, c, crown, tint)
-    b.tri(c, d, crown, tint.multiplyScalar(1.18))
-    b.tri(d, e, crown, tint.multiplyScalar(1.16))
-    b.tri(e, a, crown, tint.multiplyScalar(0.58))
+    const r = h * 0.71,
+      tint = new T.Color([0x194446, 0x12393a, 0x315343, 0x1a4146, 0x1e3946][Math.floor(rng() * 5)])
+    const crown = [x + r * 0.19, y + h, z - r * 0.27],
+      base = [x, y - h * 0.35, z]
+    const ring = [
+      [x - r, y + 0.5 * h, z - r * 0.36],
+      [x + r * 0.43, y + h * 0.63, z - r],
+      [x + r, y + h * 0.51, z + r * 0.45],
+      [x - r * 0.51, y + h * 0.47, z + r * 0.86],
+    ]
+    for (let i = 0; i < 4; i++) {
+      const a = ring[i],
+        c = ring[(i + 1) % 4]
+      b.tri(a, c, crown, tint.clone().multiplyScalar([0.86, 1.25, 1, 0.7][i]))
+      b.tri(c, a, base, tint.clone().multiplyScalar(0.37))
+    }
   }
-  for (let i = 0; i < (mobile ? 2300 : 4700); i++) {
+  for (let i = 0; i < (mobile ? 1680 : 3670); i++) {
     const r = 32 + rng() ** 1.55 * 480,
       a = rng() * 6.283
     pine(Math.sin(a) * r, Math.cos(a) * r, 2 + rng() * 4 + r * 0.01)
   }
   for (const [x, z] of g.lake)
-    for (let i = 0; i < (mobile ? 2 : 5); i++)
+    for (let i = 0; i < (mobile ? 1 : 3); i++)
       pine(x + (rng() - 0.5) * 26, z + (rng() - 0.5) * 26, 2 + rng() * 5)
   for (let i = 0; i < 45; i++)
     pine(-16 + (rng() - 0.5) * 12, 449 + (rng() - 0.5) * 12, 2 + rng() * 3)

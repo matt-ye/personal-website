@@ -18,6 +18,11 @@ for (const mobile of [true, false]) {
     camera = new T.PerspectiveCamera()
   const render = fireworks(scene, mobile, d.score, 0)
   const update = d.create(scene, data, mobile, new T.Texture(), batch)
+  const facade = scene.getObjectByProperty('name', 'Shuishe windows')
+  assert.equal(facade.material.map.image.width, mobile ? 384 : 768)
+  const { uv, position } = facade.geometry.attributes
+  assert.equal(uv.count, position.count)
+  assert.ok(uv.array.every(Number.isFinite))
   const contact = createContact(scene, data)
   assert.ok(contact.sites.length)
   assert.equal(d.chapters.length, 9)

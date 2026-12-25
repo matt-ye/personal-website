@@ -57,6 +57,7 @@ export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
   vec3 shimmer=max(bleed-vec3(.23),vec3(0.));
   light+=shimmer*(.045+.14*harbour)*(.3+ripple);
   ${lake?'light=light*vec3(.47,.59,.71)/(1.+1.25*light)+shimmer*(.055+.17*ripple)+vec3(.001,.009,.011)*longWave;' : bay ? 'light=light*vec3(.42,.5,.57)/(1.+light*1.25)+vec3(.0,.012,.014)*harbour*(.25+.8*ripple);' : ''}
+  ${lake?'float band=smoothstep(.42,.9,swell+.44); light*=.69+.69*band; dark+=vec3(.001,.007,.008)*ripple;':''}
   float edge=smoothstep(.0,.04,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
   gl_FragColor=vec4(mix(dark,dark+light,edge),1.);
   #include <colorspace_fragment>

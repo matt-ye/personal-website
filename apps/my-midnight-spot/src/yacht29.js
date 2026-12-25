@@ -75,7 +75,7 @@ function hull(b, x, z, angle, paint, s = 1) {
       p(a * 0.88, -0.1, d * 0.8),
       p(a, 0.58, d),
       p(u, 0.58, v),
-      0xe3e9f0,
+      0xb2bdc9,
     )
     b.face(p(u, 0.58, v), p(a, 0.58, d), p(0, 0.58, 0), p(0, 0.58, 0), 0x607787)
   })
@@ -93,7 +93,31 @@ function hull(b, x, z, angle, paint, s = 1) {
   }
   box(-0.2, 0.58, 0, 6.2, 1, 1.91, 0x1c3549)
   box(-0.2, 1.58, 0, 6.73, 0.16, 2.16, paint)
-  box(1, 1.74, 0, 1.9, 0.31, 1.25, 0xe8d4ae)
+  // Wheelhouse, divided windscreen, foredeck rails and navigation mast.
+  box(1.07, 1.74, 0, 1.72, 0.53, 1.32, 0x284859)
+  box(1.07, 2.27, 0, 1.96, 0.08, 1.5, 0xd8dbce)
+  box(2.926, 1.09, 0, 0.065, 0.86, 0.058, 0x9faebd)
+  for (const side of [-1, 1]) {
+    box(2.92, 0.93, side * 0.46, 0.05, 0.47, 0.82, 0x658e9d)
+    box(3.02, 0.57, side * 0.85, 0.06, 0.45, 0.06, 0xe2d7c2)
+    b.face(
+      p(3.02, 0.96, side * 0.85),
+      p(4.36, 0.96, 0),
+      p(4.36, 1.02, 0),
+      p(3.02, 1.02, side * 0.85),
+      0xe2d7c2,
+    )
+    b.face(
+      p(2.9, 0.34, side * 1.04),
+      p(4.45, 0.34, 0),
+      p(4.45, 0.47, 0),
+      p(2.9, 0.47, side * 1.04),
+      paint,
+    )
+    for (let j = -3; j <= 2; j++) box(j, 0.5, side * 1.05, 0.23, 0.37, 0.12, 0x192939)
+  }
+  box(4.36, 0.56, 0, 0.06, 0.46, 0.06, 0xe2d7c2)
+  box(0, 2.63, 0, 0.18, 0.14, 0.18, 0xffdeb4)
   box(0, 1.73, 0, 0.09, 0.89, 0.1, 0xede8dc)
   for (let j = -3; j < 4; j++)
     box(j * 0.84 - 0.15, 0.79, 0, 0.72, 0.62, 1.95, j % 3 ? 0xffd892 : 0x8bd5da)
@@ -139,9 +163,21 @@ export function fleet({ scene, batch, mobile }, g) {
       [0, 0, 0],
       [0, 0, 0],
       [0, 0, 0],
-      new T.Color(0x90ced1).multiplyScalar(0.68 * (1 - (i % 14) / 14)),
+      0xffffff,
     )
   const wake = wakes.mesh()
+  const rgba = new Float32Array(wake.geometry.attributes.position.count * 4)
+  for (let i = 0; i < rgba.length / 4; i++) {
+    const j = Math.floor(i / 6) % 14
+    const outer = [false, true, true, true, false, false][i % 6]
+    rgba.set(
+      [0.43, 0.8, 0.85, (outer ? 0.11 : 0.61) * (1 - j / 14) ** 2 * (j % 3 === 1 ? 0.44 : 1)],
+      i * 4,
+    )
+  }
+  wake.geometry.setAttribute('color', new T.BufferAttribute(rgba, 4))
+  wake.material.transparent = true
+  wake.material.depthWrite = false
   wake.frustumCulled = false
   const attr = wake.geometry.attributes.position
   attr.setUsage(T.DynamicDrawUsage)
@@ -164,8 +200,8 @@ export function fleet({ scene, batch, mobile }, g) {
             [a, b] = at(u, point),
             [m, n] = at(u + 0.6, ahead)
           const theta = Math.atan2(n - b, m - a),
-            w = side * (0.7 + j * 0.23 + 0.12 * Math.sin(t * 4 + j))
-          const outer = w + side * (0.21 + 0.14 * Math.sin(j * 3 - t * 5))
+            w = side * (0.7 + j * 0.23 + 0.21 * Math.sin(t * 3 + j * 1.67))
+          const outer = w + side * (0.43 + 0.32 * Math.sin(j * 3 - t * 5))
           const dx = -Math.sin(theta),
             dz = Math.cos(theta)
           const x = a + w * dx,
