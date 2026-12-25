@@ -649,6 +649,7 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 | V31 | 37c4277 | [同鏡位](midnight-gallery/v31-compare.png) · [市集](midnight-gallery/v31-market.png) | 37c4277 | 台北橋車流與迪化街 |
 | V31.2 | aae66a0 | [橫向操作](midnight-gallery/v31-layout.png) | aae66a0 | 全螢幕與取景 |
 | V32 | 9f13c74 | [同鏡位](midnight-gallery/v32-compare.png) | 9f13c74 | 夢時代與亞灣花火 |
+| V33 | 2d61e25 | [同鏡位](midnight-gallery/v33-compare.png) | 2d61e25 | 義大世界山城與大草坪煙火 |
 | --- | ---: | ---: |
 | Chrome 390 × 844 主畫面三角形 | 60,143 | 63,627 |
 | Chrome 1280 × 880 主畫面三角形 | 68,355 | 72,775 |
@@ -726,6 +727,18 @@ V31 已有緩慢轉動的輪體。這次依[高雄旅遊網](https://khh.travel/
 參考 [2024 亞灣花火](https://www.cna.com.tw/news/aloc/202312250025.aspx)、[2025 觀賞點](https://www.cna.com.tw/news/aloc/202411220144.aspx)及[市府 2026 模擬影片](https://www.youtube.com/watch?v=mdmFrqulUoU)的銀閃、低空扇射與高空雙花束，編排 32 秒九段秀。輪輻、燈珠和外牆依段落變色。現場影片部分播放失敗，精確施放點和燈控時碼未確認，未使用影片影音素材。
 
 以同一 V31.2 介面切換 v31 參數，核對 29.25 秒全景、輪體、時代大道、座艙及空拍五組相機位置與四元數。桌面全景 31,601 → 61,152 三角形、14 → 15 次繪製。手機縮減遠方道路、窗格與帷幕切片。check-dream32.mjs 檢查輪徑、座艙姿態、32 秒後位移與 900 秒回原位。全部 34 個 check 腳本通過。 Chrome 模擬手機播放時由直式切到 844×390，輪體近景 14 次繪製，實機 FPS 與持續溫度未確認。
+
+## V33｜義大世界，從山坡上的大草坪看煙火
+
+[播放展示](https://db299a8f.personal-website-1m7.pages.dev/?scene=eda&view=lawn33&play&loop) · [同鏡位比較，左 V32 右 V33](midnight-gallery/v33-compare.png) · [製圖腳本](../apps/my-midnight-spot/tools/eda33.py)
+
+[空拍影片](https://www.youtube.com/watch?v=OioQYhbeIZg)開頭可看到跨街拱橋，約 2:06–2:20 則能看見摩天輪、商場和飯店的相對位置。V32 的單棟購物中心改成沿道路轉折的長街，加入拱橋、簷帶、飯店內院、大衛城柱廊、聖托里尼山城、特洛依城堡和水道。依[義大官方](https://www.edathemepark.com.tw/Intro/Info/31)維持輪徑 80 公尺、約 18 分鐘一圈。40 個座艙沿用舊版實例，補窗框、輪架與變色燈珠。
+
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 提供輪心、[大草坪](https://www.openstreetmap.org/way/221985397)、[購物廣場](https://www.openstreetmap.org/way/221985402)等位置及形狀。取用 59 個建築輪廓、149 段道路和 3 段水道。衍生資料在 [eda33.json](../apps/my-midnight-spot/src/eda33.json)，OSM 部分採 ODbL 1.0。
+- [內政部地政司 2026 年版 20 公尺 DTM](https://data.gov.tw/dataset/178729) 高雄市分幅依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。取輪心為原點，3.2 公里見方，標高以輪心地面 122 公尺為基準。桌面每 20 公尺取一格，手機每 40 公尺。道路及無人機高度查詢使用與畫面相同的三角面插值。立面、屋頂高度、樹燈和遊具造型是微縮推估。
+- [2024 年報導](https://news.tvbs.com.tw/life/2353233)提到寬幅開場，參考[迎接 2025 年轉播](https://www.youtube.com/watch?v=2Wy0r3fyh0Q&t=240s)約 4:04–4:26 的橫向金色連爆與輪體構圖，再依[市府 2026 公告](https://kcginfo.kcg.gov.tw/pda/active_content.aspx?s=6A5498C4F751D2E4)定位大草坪，加入[綠冠金身煙火樹](https://www.cna.com.tw/news/aloc/202511260153.aspx)。編成 32 秒九段秀，16 秒為光之柱，24 秒為煙火樹，27 秒進入金幕。八個發射點與時碼為自編，未確認實際炮位，未使用影片素材。
+
+固定在 29.18 秒，比對全景、輪體、大草坪、購物廣場、山城、城堡及空拍七組相機位置與四元數。新增鏡位透過同一介面回看舊模型。桌面全景 V32 → V33 為 43,902 → 136,494 三角形，10 → 11 次繪製。手機細節等級為 32,292 → 78,880 三角形。35 項 check 腳本通過，含地形、降落候選點、座艙保持直立和旋轉週期。Chrome 模擬已驗證全螢幕、設定與雙桿回中，實機 FPS 與發熱未確認。
 
 ## 版本與影像索引
 

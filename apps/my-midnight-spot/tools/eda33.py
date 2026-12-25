@@ -35,4 +35,3 @@ for a in d['elements']:
 print(len(out['blocks']),len(out['roads']),len(out['rides']))
 print([i for i,h,p in out['blocks'] if i in (221985402,221985410,221985408,733307158,733307159)])
 Path('src/eda33.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf8')
-
