@@ -134,6 +134,80 @@ export const staticPageMeta: StaticPageMeta[] = [
     ]
   },
   {
+    "key": "projects__marketing__seo-aeo-geo",
+    "template": "course",
+    "toc": [
+      {
+        "id": "overview",
+        "label": "單元總覽",
+        "labelEn": "Overview"
+      },
+      {
+        "id": "topic-basics",
+        "label": "爬取與索引",
+        "labelEn": "Crawl & Index"
+      },
+      {
+        "id": "topic-keywords",
+        "label": "關鍵字與意圖",
+        "labelEn": "Keywords & Intent"
+      },
+      {
+        "id": "topic-onpage",
+        "label": "頁面優化",
+        "labelEn": "On-Page"
+      },
+      {
+        "id": "topic-aeo",
+        "label": "AEO",
+        "labelEn": "AEO"
+      },
+      {
+        "id": "topic-geo",
+        "label": "GEO 研究",
+        "labelEn": "GEO Research"
+      },
+      {
+        "id": "topic-crawlers",
+        "label": "AI 爬蟲",
+        "labelEn": "AI Crawlers"
+      },
+      {
+        "id": "topic-measure",
+        "label": "量測與健檢",
+        "labelEn": "Measure & Audit"
+      },
+      {
+        "id": "practice",
+        "label": "實作練習",
+        "labelEn": "Practice"
+      }
+    ],
+    "route": "/projects/marketing/seo-aeo-geo/",
+    "title": "SEO 到 AEO/GEO — Search and AI Visibility | Marketing Column · Matt Ye",
+    "description": "爬取與索引、搜尋意圖、頁面優化、AEO 與 GEO 的研究證據、AI 爬蟲控制與量測，附三週實作練習。",
+    "ogTitle": "SEO 到 AEO/GEO：讓搜尋與 AI 找得到你",
+    "ogDescription": "依官方文件與研究整理的三週學習單元。中英雙語 W13-15。",
+    "jsonLdEn": {
+      "行銷專欄 Marketing Column": "Marketing Column"
+    },
+    "titleEn": "From SEO to AEO/GEO | Marketing Column · Matt Ye",
+    "descriptionEn": "Crawling and indexing, search intent, on-page work, AEO and GEO evidence, AI crawler controls and measurement, with three weeks of practice.",
+    "ogTitleEn": "From SEO to AEO/GEO: Get Found by Search and AI",
+    "ogDescriptionEn": "A three-week unit built on official docs and research. Bilingual, W13-15.",
+    "ogType": "article",
+    "ogImage": "https://mattye.dev/og-logo.png",
+    "canonical": "https://mattye.dev/projects/marketing/seo-aeo-geo/",
+    "ogLocale": "zh_TW",
+    "htmlAttrs": {
+        "data-theme": "light",
+        "data-lang": "zh"
+      },
+    "jsonLd": [
+      "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"SEO 到 AEO/GEO：讓搜尋與 AI 找得到你\",\n  \"description\": \"依官方文件與研究整理的三週學習單元。中英雙語 W13-15。\",\n  \"url\": \"https://mattye.dev/projects/marketing/seo-aeo-geo/\",\n  \"inLanguage\": \"zh-TW\",\n  \"image\": \"https://mattye.dev/og-logo.png\",\n  \"datePublished\": \"2026-12-25\",\n  \"author\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"publisher\": {\n    \"@id\": \"https://mattye.dev/#person\"\n  },\n  \"mainEntityOfPage\": \"https://mattye.dev/projects/marketing/seo-aeo-geo/\",\n  \"isPartOf\": {\n    \"@type\": \"CreativeWorkSeries\",\n    \"name\": \"行銷專欄 Marketing Column\",\n    \"url\": \"https://mattye.dev/projects/marketing/\"\n  }\n}"
+    ]
+  },
+  {
     "key": "projects__marketing__marketing-foundations",
     "template": "course",
     "toc": [

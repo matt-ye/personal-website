@@ -62,4 +62,13 @@ export const marketingUnits: OmsDoc[] = [
     date: '2026-07-05',
     url: '/projects/marketing/faceless-pipeline/',
   },
+  {
+    slug: 'seo-aeo-geo',
+    title: 'SEO 到 AEO/GEO',
+    titleEn: 'From SEO to AEO/GEO',
+    description: '爬取與索引、搜尋意圖、頁面優化，再到 AEO／GEO 的研究證據、AI 爬蟲控制與量測。行銷學習地圖 W13-15，Q2 開篇。',
+    tags: ['SEO', 'AEO/GEO', 'AI 搜尋'],
+    date: '2026-12-25',
+    url: '/projects/marketing/seo-aeo-geo/',
+  },
 ];
