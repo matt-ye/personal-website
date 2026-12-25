@@ -1,3 +1,4 @@
+import { roadNetwork } from './roads.js'
 import { skywalks } from './skywalk.js'
 import * as T from 'three'
 import { landscape } from './landscape.js'
@@ -76,6 +77,7 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
   }
   land.geometry.setAttribute('uv', new T.BufferAttribute(uv, 2))
   land.material.map = new T.CanvasTexture(mask)
+  land.userData.contact = 'terrain'
   scene.add(land)
   function polygon(ring, base, color, target) {
     const vertices = ring.map(([x, z]) => new T.Vector2(x, z))
@@ -83,6 +85,7 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
     for (const [a, b, c] of T.ShapeUtils.triangulateShape(vertices, []))
       target.tri(pts[a], pts[b], pts[c], color)
   }
+  const streets = data.lanes && roadNetwork(scene, data, level, batch, mobile)
   for (const [rank, path] of data.roads) {
     const w = [0, 3, 5, 7, 9][rank]
     for (let i = 1; i < path.length; i++) {
@@ -103,16 +106,16 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
         function strip(lo, hi, y, color) {
           asphalt.face(at(a, lo, y), at(b, lo, y), at(b, hi, y), at(a, hi, y), color)
         }
-        strip(-w, w, 0.18, rank >= 3 ? 0x614452 : 0x393147)
+        if (!streets) strip(-w, w, 0.18, rank >= 3 ? 0x614452 : 0x393147)
         if (rank >= 2) {
-          strip(-0.24, 0.24, 0.22, rank >= 3 ? 0xcb8849 : 0x956040)
+          if (!streets) strip(-0.24, 0.24, 0.22, rank >= 3 ? 0xcb8849 : 0x956040)
           // Preserve the seed sequence used by V9 for facade colours.
           if (L / count > 8) rand()
         }
       }
     }
   }
-  scene.add(asphalt.mesh())
+  if (!streets) scene.add(asphalt.mesh())
   const blocks = new Map()
   const radius = mobile ? 260 : 350
   for (const [height, source, ring, start = 0] of data.buildings) {
@@ -227,6 +230,7 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
     base.material.polygonOffset = true
     base.material.polygonOffsetFactor = 1
     base.material.polygonOffsetUnits = 1
+    base.userData.contact = 'building'
     scene.add(base)
     if (Math.hypot(u, v) > radius) continue
     const lod = new T.LOD(),
@@ -242,5 +246,6 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
     scene.add(lod)
   }
   if (data.skywalk) skywalks(scene, data, level, batch, glass, mobile)
-  return landscape(scene, data, level, batch, treeRandom, mobile)
+  const oldTraffic = landscape(scene, data, level, batch, treeRandom, mobile)
+  return streets || oldTraffic
 }
