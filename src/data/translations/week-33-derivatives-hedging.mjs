@@ -153,8 +153,8 @@ export const MAP = {
     ': a premium of 2.5% per quarter → insuring continuously for a full year is roughly ',
   '~10%／年':
     '~10% per year',
-  '——約等於股市長期平均年報酬，等於把期望報酬幾乎全付掉！所以長期持有保護性賣權幾乎必然侵蝕報酬。保險要買在「特定曝險、特定期間」（重大事件前、集中部位、W37 壓測發現的具體弱點），不是常態配備。長期投資人的「保險」正解是 W14 的配置與預備金——便宜得多。':
-    ' — about the stock market\'s long-run average annual return, which means paying away almost all of your expected return! So holding protective puts for the long term almost inevitably erodes returns. Buy insurance for "a specific exposure over a specific period" (before a major event, a concentrated position, a specific weakness found in the W37 stress test), not as standard equipment. The right "insurance" for a long-term investor is W14\'s allocation and the emergency fund — much cheaper.',
+  '——約等於股市長期平均年報酬，理賠只能拿回一部分！所以長期持有保護性賣權幾乎必然侵蝕報酬。保險要買在「特定曝險、特定期間」（重大事件前、集中部位、W37 壓測發現的具體弱點），不是常態配備。長期投資人的「保險」正解是 W14 的配置與預備金——便宜得多。':
+    ' — about the stock market\'s long-run average annual return, and payouts only give you part of it back! So holding protective puts for the long term almost inevitably erodes returns. Buy insurance for "a specific exposure over a specific period" (before a major event, a concentrated position, a specific weakness found in the W37 stress test), not as standard equipment. The right "insurance" for a long-term investor is W14\'s allocation and the emergency fund — much cheaper.',
   '4. Covered Call：把上漲賣掉換租金':
     '4. Covered call: sell the upside for rent',
   '持股 100，賣出履約價 105 的買權、收權利金 2：跌到 95 時值 97（多墊 2）、100 時 102、105 時 107——':
@@ -309,8 +309,8 @@ export const MAP = {
     '"You\'ve bought car insurance, right? You pay a premium, there\'s a deductible, it pays out only when something happens, and if nothing happens the premium is gone. The stock world has exactly the same thing — today I\'m talking about insurance for investing."',
   '核心演示':
     'The core demo',
-  '「假想有一張剛好合身的理想保單：我們的股票 100 萬，付 2.5 萬保費，跌到哪都剩 92.5 萬。」（真實的台指選擇權最小一口名目約 190 萬，保的是指數、不是你的持股，有基差，不能說「保證」。）（結構與車險完全同構，家人秒懂。）「':
-    '"Imagine an ideal policy that fits exactly: we hold NT$1,000,000 of stock, pay NT$25,000 in premium, and have NT$925,000 left no matter how far it falls." (A real TAIEX option has a minimum notional of about NT$1,900,000 per contract and insures the index, not your holdings; there is basis risk, so nothing is "guaranteed".) (The structure is exactly the same as car insurance, so the family gets it instantly.) "',
+  '「假想有一張剛好合身的理想保單：我們的股票 100 萬，付 2.5 萬保費，跌到哪都剩 92.5 萬。」（真實的台指選擇權最小一口名目約 190 萬，保的是指數、不是你的持股，有基差，不能說「保證」。結構與車險完全同構，家人秒懂。）「':
+    '"Imagine an ideal policy that fits exactly: we hold NT$1,000,000 of stock, pay NT$25,000 in premium, and have NT$925,000 left no matter how far it falls." (A real TAIEX option has a minimum notional of about NT$1,900,000 per contract and insures the index, not your holdings; there is basis risk, so nothing is "guaranteed". The structure is exactly the same as car insurance, so the family gets it instantly.) "',
   '但你猜這保險一年要多少？大概 10%':
     'But guess what this insurance costs for a year? About 10%',
   '——比車險貴太多了。所以我們平常不保，靠的是配置：債券與現金那部分就是天然的減震。」':
