@@ -1,7 +1,7 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-20 · Astra 第十六版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-21 · Astra 第二十一版台北、淡水與澎湖互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
-[開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+[開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md) · [植被、照明及下一站澎湖](./midnight-lighting-vegetation.md)
 
 ## 第十六版現場操作
 
@@ -74,7 +74,7 @@
 
 ## 1. 作品是什麼
 
-**找一個自己的位置，看一場煙火，帶走那一刻。** 這是可全年體驗的虛擬微縮夜景，不是只能在跨年開啟的賀卡，也不是真實活動直播或煙火重播。第一站只有台北 101；未來可加入淡水河口、東京鐵塔等地標，首版不承諾任何第二站。
+**找一個自己的位置，看一場煙火，帶走那一刻。** 這是可全年體驗的虛擬微縮夜景，不是只能在跨年開啟的賀卡，也不是真實活動直播或煙火重播。澎湖另有可獨立開關的無人機燈光秀。[拍攝任務](midnight-missions.md)尚在規劃。已提供台北 101、淡水河口與澎湖馬公三站，切換時重新載入，各自提供預設取景、自由飛行、自動運鏡和 MV。
 
 - 位置：**personal-website** 同 repo 的獨立靜態 app，正式體驗網址定為 `https://midnight.mattye.dev/`。個人站的 `/projects/my-midnight-spot/` 作為轉址入口。不修改 Dreamcatcher／聖誕賀卡，不另開 repo。
 - [Taipei · First Snow](https://pocket-astrolabe-taipei.z-praeger.chatgpt.site/globe/) 的參考點是可轉動、有反應的掌中小世界；[某處 · SOMEWHERE](https://somewhere.itsmigu.com/web/) 的參考點是選一塊地方、變成微縮模型。這裡的新意是使用者親自找構圖並留下照片；不取用參考站原始碼或美術，除非後續查明授權。

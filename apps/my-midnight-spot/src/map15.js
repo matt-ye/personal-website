@@ -10,9 +10,17 @@ function baseMap(data) {
   g.scale(side / (edge * 2), side / (edge * 2))
   g.fillStyle = '#101828'
   g.fillRect(-edge, -edge, 2 * edge, 2 * edge)
+  const [ox, oz] = data.origin ?? [6.3, 6.4]
   function path(points) {
     g.beginPath()
-    for (const [east, south] of points) g.lineTo(east / 5 - 6.3, south / 5 - 6.4)
+    for (const [east, south] of points) g.lineTo(east / 5 - ox, south / 5 - oz)
+  }
+  if (data.river) {
+    g.fillStyle = '#283546'
+    for (const [ring] of data.banks) {
+      path(ring)
+      g.fill()
+    }
   }
   g.fillStyle = '#204346'
   for (const park of data.parks) {
@@ -28,6 +36,12 @@ function baseMap(data) {
     path(points)
     g.lineWidth = rank >= 3 ? 4 : 1.6
     g.strokeStyle = rank >= 3 ? '#5b748b' : '#34465b'
+    g.stroke()
+  }
+  for (const line of data.bridgeWays ?? []) {
+    path(line)
+    g.strokeStyle = '#ffda92'
+    g.lineWidth = 3.4
     g.stroke()
   }
   return image
@@ -62,7 +76,7 @@ export function miniMap({ $, en, data, sites, select }) {
   picker.setAttribute('aria-label', sitesLabel)
   picker.add(new Option(free, '-1'))
   function name(site, i) {
-    if (en) return site.nameEn || (i === 0 ? 'TWTC' : 'Roof ' + (i + 1))
+    if (en) return site.nameEn || (!data.river && i === 0 ? 'TWTC' : 'Roof ' + (i + 1))
     return site.name || '屋頂 ' + (i + 1)
   }
   const pins = sites.map((site, i) => {
@@ -159,7 +173,7 @@ export function miniMap({ $, en, data, sites, select }) {
     label(expanded ? '−' : '+', w - 16, 24, '#f6f8ff')
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)
-    label('101', ox, oz + 25, '#ffffff')
+    label(data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
     pins.forEach((pin, i) => {
       const active = selected === pin.site
       if (!expanded && !active) return
