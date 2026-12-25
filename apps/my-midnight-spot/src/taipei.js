@@ -1,3 +1,5 @@
+import { tower as legacyTower } from './tower12.js'
+import { glass } from './glass.js'
 import { nightSky } from './atmosphere.js'
 import { tower } from './tower.js'
 import { district } from './district.js'
@@ -8,7 +10,7 @@ export function random(seed) {
 }
 
 // Collect the static faces into one draw per block and detail tier.
-function batch() {
+export function batch() {
   const pos = [],
     rgb = []
   function face(a, b, c, d, color) {
@@ -47,7 +49,7 @@ function batch() {
   return { face, box, mesh, tri }
 }
 
-export function taipei(scene, data, grid, mobile, map) {
+export function taipei(scene, data, grid, mobile, map, cues, trace) {
   const rand = random(101)
   const sky = nightSky(scene, map)
   const stars = []
@@ -57,22 +59,22 @@ export function taipei(scene, data, grid, mobile, map) {
   }
   const g = new T.BufferGeometry()
   g.setAttribute('position', new T.Float32BufferAttribute(stars, 3))
-  scene.add(
-    new T.Points(
-      g,
-      new T.PointsMaterial({ size: 1.15, sizeAttenuation: false, fog: false, color: 0x8182a5 }),
-    ),
+  const legacyStars = new T.Points(
+    g,
+    new T.PointsMaterial({ size: 1.15, sizeAttenuation: false, fog: false, color: 0x8182a5 }),
   )
+  scene.add(legacyStars)
   const surroundings = new T.Group()
   surroundings.position.set(-6.3, 0, -6.4)
-  const flash = { value: 0 }
-  const traffic = district(surroundings, data, grid, batch, rand, mobile, flash, random(318))
+  const facade = glass(mobile, cues)
+  const traffic = district(surroundings, data, grid, batch, rand, mobile, facade, random(318))
   scene.add(surroundings)
-  const illuminate = tower(scene, batch, mobile)
-  return (time, light, duration, clock, on) => {
-    sky(clock, on)
-    flash.value = light
-    illuminate(light)
+  const illuminate = (data.v12 ? legacyTower : tower)(scene, batch, mobile, trace, data.buildings)
+  return (time, light, duration, clock, on, timecode, lit) => {
+    sky(clock, on, data.sky)
+    legacyStars.visible = data.sky === 'dusk'
+    facade.update(timecode, light, lit)
+    illuminate(light, lit)
     traffic(time, duration)
   }
 }

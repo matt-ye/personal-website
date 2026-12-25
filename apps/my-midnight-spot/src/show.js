@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { patterns, travel, fall } from './patterns.js'
 // Each cue owns a seed. Lower particle counts preserve the first rays of every cue.
-export function fireworks(scene, mobile, score) {
+export function fireworks(scene, mobile, score, floor = -Infinity) {
   const cues = []
-  function cue(time, tint, count, life, trail, spread, sample, glitter = false) {
+  function cue(time, tint, count, life, trail, spread, sample, glitter = false, sound = 'shell') {
     let seed = 2311 + cues.length
     const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
     const rays = []
@@ -21,7 +21,17 @@ export function fireworks(scene, mobile, score) {
         color: new T.Color(rand() < 0.15 ? 0xfff2db : tint),
       })
     }
-    cues.push({ tint, glitter, time, original: time, count, life: life + spread, trail, rays })
+    cues.push({
+      sound,
+      tint,
+      glitter,
+      time,
+      original: time,
+      count,
+      life: life + spread,
+      trail,
+      rays,
+    })
   }
   score(patterns(cue))
   const steps = mobile ? 3 : 5
@@ -131,7 +141,7 @@ export function fireworks(scene, mobile, score) {
           const x = ray.x + ray.vx * distance,
             y = ray.y + ray.vy * distance - fall(a),
             z = ray.z + ray.vz * distance
-          const f = power * (1 - j / steps) ** 2
+          const f = y < floor ? 0 : power * (1 - j / steps) ** 2
           if (!j) {
             head.pos.setXYZ(m, x, y, z)
             head.rgb.setXYZ(m++, r * f, g * f, b * f)
@@ -143,6 +153,8 @@ export function fireworks(scene, mobile, score) {
         }
       }
     }
+    render.trace.count = m
+    render.trace.version++
     streak.finish(n)
     head.finish(m)
     return Math.min(1, light)
@@ -168,6 +180,7 @@ export function fireworks(scene, mobile, score) {
       cue.time = cue.original + (offsets[id] - chapters[id][0])
     }
   }
+  render.trace = { version: 0, pos: streak.pos.array, rgb: streak.rgb.array, count: 0, steps }
   render.cues = cues
   return render
 }
