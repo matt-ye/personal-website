@@ -617,6 +617,16 @@ V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 0
 
 32 支 Node 檢查全數通過。[日月潭回歸檢查](../apps/my-midnight-spot/check-lake29.mjs)涵蓋兩種細節、共用鏡位、巡航、航線、屋頂與煙火。瀏覽器另驗證對照、搖桿、巡航和 1080 像素寬截圖。實機耗電與 iOS Safari 未確認。
 
+### V29.1｜靠近水社浮台
+
+[精修後的碼頭](https://4ec24d6e.personal-website-1m7.pages.dev/?scene=sunmoon&view=marina) · [精修前的碼頭](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&view=marina) · [播放全景](https://4ec24d6e.personal-website-1m7.pages.dev/?scene=sunmoon&play&auto&loop)
+
+![第 28.88 秒。左起是精修前後的水社浮台，再來是精修前後的全景](midnight-gallery/v29-polish.png)
+
+靠近浮台時，舊版窗燈像整排色紙，遊艇也只看得見一塊白色船頭。這次讓房間共用一張有窗框、窗簾與明暗差異的貼圖，沿建築輪廓另做陽台、遮棚和地面店鋪。岸邊加欄杆和暖燈，山坡換成多面樹冠和遠距林紋。從船頭能看到分隔風擋、駕駛艙、欄杆與護舷。尾波向外變薄，透出湖面倒影。這些造型和燈位是推估，沿用原來的湖岸、地形和航線。
+
+手機窗景貼圖 384 × 384，桌面 768 × 768，啟動場景時在裝置上產生。Chrome 相同全景第 28.88 秒的主畫面三角形數，390 × 844 從 61,085 降至 60,143，桌面從 73,659 降至 68,355。兩者繪製次數從 14 增至 17。這組比較未計反射通道，也未量測實機幀率。回歸檢查新增貼圖尺寸、頂點和貼圖座標配對。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -666,6 +676,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V27 | 63f7933 | [真愛碼頭對照](midnight-gallery/v27-love.png) | 63f7933 | 高流與愛河灣 |
 | V28 | 71b5690 | [同鏡位比較](midnight-gallery/v28-compare.png) | 71b5690 | 高雄港天際線與夢時代圖資 |
 | V29 | a28460a | [同鏡位比較](midnight-gallery/v29-compare.png) · [湖區細節](midnight-gallery/v29-detail.png) | a28460a | 日月潭水社、遊艇航線與雙台花火 |
+| V29.1 | e3d9eff | [水社精修前後](midnight-gallery/v29-polish.png) | e3d9eff | 湖畔夜景、浮台與遊艇 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
