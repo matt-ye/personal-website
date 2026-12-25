@@ -335,6 +335,8 @@ export const MAP = {
     'All 52 weeks complete. This page is the release day of your operating system v1.0.',
   '這台裝置上還沒有勾過任何一週的完成檢核——也許你是在別的裝置上學的。點任何一格，都能回到那一週。':
     'No weekly completion checklist has been ticked on this device yet — maybe you studied on another device. Click any cell to go back to that week.',
+  '還沒有整週完成的。黃色格子是做到一半的週，點進去可以補完。':
+    'No week is fully complete yet. Yellow cells are half-done weeks — click one to finish it.',
   '已完成':
     'Completed',
   '週。點任何一格，都能回到那一週補完。':

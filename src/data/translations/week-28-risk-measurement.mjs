@@ -143,8 +143,8 @@ export const MAP = {
     ' — VaR says "a 5% chance of losing more than X," but not how much more once you cross that line (it could be three times X). The patch is CVaR / expected shortfall; just know the idea',
   '常態假設':
     'The normal-distribution assumption',
-  '——真實市場肥尾（W15），極端日遠比鐘形曲線預測的多。「25 個標準差事件連續三天」（2007 年 Goldman 的名言）其實是模型錯了，不是宇宙異常':
-    ' — real markets have fat tails (W15), and extreme days happen far more often than the bell curve predicts. "A 25-standard-deviation event, three days in a row" (a famous 2007 Goldman line) really means the model was wrong, not that the universe misbehaved',
+  '——真實市場肥尾（W15），極端日遠比鐘形曲線預測的多。「25 個標準差事件，連續好幾天」（2007 年 8 月《金融時報》引述的 Goldman 財務長名言）其實是模型錯了，不是宇宙異常':
+    ' — real markets have fat tails (W15), and extreme days happen far more often than the bell curve predicts. "25-standard-deviation moves, several days in a row" (a famous line from Goldman\'s CFO, reported by the Financial Times in August 2007) really means the model was wrong, not that the universe misbehaved',
   '回頭看':
     'Looking backward',
   '——用平靜期資料算的 VaR，在風暴來時必然低估；風險最大的時候（W25），儀表讀數最溫和':

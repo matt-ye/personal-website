@@ -169,8 +169,8 @@ export const MAP = {
     'The evidence agrees: buyers in cash deals perform better over the long run than buyers in share-swap deals.',
   'EPS 增厚的陷阱（本週最重要的防身術）':
     'The EPS accretion trap (the most important self-defence of the week)',
-  '：高本益比公司換股買低本益比公司，EPS':
-    ': when a high-P/E company buys a low-P/E company with its shares, EPS ',
+  '：換股併購時，只要含溢價後付出的本益比仍低於買方本益比，EPS':
+    ': in a share-for-share deal, as long as the P/E paid (premium included) is still below the buyer\'s P/E, EPS ',
   '必然':
     'always',
   '增厚。A（本益比 20、淨利 100、股數 100、股價 20）換股買 B（本益比 10、淨利 50、市值 500）：發新股 500 ÷ 20 ＝ 25 股 → 合併 EPS ＝ 150 ÷ 125 ＝':
@@ -465,20 +465,26 @@ export const MAP = {
     '<b>EPS accretion of',
   '%，買方股東卻損失':
     '%, yet the buyer\'s shareholders lose',
-  '。</b>多付的溢價直接送給賣方，但因為 A 的本益比比較高，EPS 照樣上升——拿 EPS 增厚當併購理由的簡報，最該被追問的就是這一頁。':
-    '.</b> The extra premium goes straight to the seller, but because A\'s P/E is higher, EPS rises anyway — a deck that uses EPS accretion as the reason for a deal should be asked its toughest questions on exactly this page.',
   '%，價值一分沒變。</b>零綜效、零溢價，只因為用':
     '%, but value hasn\'t changed at all.</b> Zero synergy, zero premium — just paying with',
   '倍的紙買了':
     '× paper to buy',
-  '倍的獲利。增厚或稀釋，只反映兩邊本益比的相對高低。':
-    '× earnings. Accretion or dilution only reflects the relative P/E of the two sides.',
+  '倍的獲利。增厚或稀釋，只反映付出的本益比與買方本益比的相對高低。':
+    '× earnings. Accretion or dilution only reflects how the P/E paid compares with the buyer\'s P/E.',
   '<b>EPS 稀釋':
     '<b>EPS dilution of',
-  '%</b>——因為目標的本益比比買方高。稀釋也不代表毀值：判準永遠是價值方程式，不是 EPS。':
-    '%</b> — because the target\'s P/E is higher than the buyer\'s. Dilution doesn\'t mean value destruction either: the test is always the value equation, not EPS.',
-  '<b>兩邊本益比相同：EPS 不變。</b>':
-    '<b>The two P/Es are the same: EPS is unchanged.</b>',
+  '<b>含溢價後付出的本益比和買方相同：EPS 不變。</b>':
+    '<b>The P/E paid, premium included, equals the buyer\'s: EPS is unchanged.</b>',
   '✓ 看得穿併購了——下週處理公司的匯率與利率風險。':
     '✓ You can see through acquisitions now — next week we deal with the company\'s currency and interest-rate risk.',
+  '。</b>多付的溢價直接送給賣方，但因為含溢價後付出的本益比（':
+    '.</b> The extra premium goes straight to the seller, but because the P/E paid, premium included (',
+  '倍）仍低於 A，EPS 照樣上升——拿 EPS 增厚當併購理由的簡報，最該被追問的就是這一頁。':
+    '×), is still below A\'s, EPS rises anyway — a deck that uses EPS accretion as the reason for a deal should be asked its toughest questions on exactly this page.',
+  '%</b>——因為含溢價後付出的本益比（':
+    '%</b> — because the P/E paid, premium included (',
+  '倍）高於買方的':
+    '×), is higher than the buyer\'s ',
+  '倍。稀釋也不代表毀值：判準永遠是價值方程式，不是 EPS。':
+    '×. Dilution doesn\'t mean value destruction either: the test is always the value equation, not EPS.',
 };

@@ -39,8 +39,8 @@ export const MAP = {
     'Look back at last week\'s shoot-the-messenger test — has your family remembered to "look at whether it responds to the substance or attacks motives"?',
   '開始之前，先猜一題':
     'Before we start, take a guess',
-  '一位綜所稅率 5% 的上班族，今年領了 50 萬股利，選擇合併計稅。他要多繳多少稅？':
-    'A salaried worker with a 5% marginal income-tax rate receives NT$500,000 in dividends this year and chooses combined taxation. How much extra tax does he owe?',
+  '一位上班族把股利併入後，綜所稅率仍是 5%。今年領了 50 萬股利，選擇合併計稅。他要多繳多少稅？':
+    'A salaried worker whose marginal income-tax rate is still 5% after the dividends are added receives NT$500,000 in dividends this year and chooses combined taxation. How much extra tax does he owe?',
   '多繳 2.5 萬':
     'NT$25,000 more',
   '多繳 14 萬':
@@ -139,12 +139,12 @@ export const MAP = {
     't is less than 36.5%',
   '。只有適用最高級距 40% 的人該選分離。但股利大到抵減觸頂 8 萬（約 94 萬以上）時，交叉點會往下移——要細算。':
     '. Only people in the top 40% bracket should choose separate taxation. But when dividends are large enough that the credit hits its NT$80,000 cap (from about NT$940,000 up), the crossover point moves lower — calculate carefully.',
-  '簡化說明：這裡用「邊際稅率 × 股利」估算增加的稅；股利金額大到跨越級距時，實際稅負要分段計算。':
-    'Simplified: this uses "marginal rate × dividends" to estimate the added tax; when dividends are large enough to cross brackets, the real tax has to be calculated bracket by bracket.',
+  '簡化說明：上表與下方計算機的稅率，指股利併入後適用的級距；這裡用「邊際稅率 × 股利」估算增加的稅，股利讓所得跨越級距時，實際稅負要分段計算。':
+    'Simplified: the rates in the table above and the calculator below are the bracket that applies after the dividends are added. "Marginal rate × dividends" estimates the added tax; when the dividends push income across a bracket, the real tax has to be calculated bracket by bracket.',
   '二擇一計算機':
     'Dividend-choice calculator',
-  '選你的綜所稅邊際稅率，輸入一年的股利。':
-    'Pick your marginal income-tax rate and enter a year\'s dividends.',
+  '選你併入股利後的綜所稅邊際稅率，輸入一年的股利。':
+    'Pick your marginal income-tax rate after adding the dividends, and enter a year\'s dividends.',
   '一年股利':
     'Annual dividends (NT$10k)',
   '50 萬':
@@ -211,8 +211,8 @@ export const MAP = {
     'Corporate income tax 20%',
   '未分配盈餘加徵 5%':
     '5% surtax on undistributed earnings',
-  '——賺 100、稅後 80，若全保留，次年再繳 4。這是台灣特有的「催吐條款」，也是高配發率文化的另一個制度推手（W44 的拼圖補完）；產創條例的實質投資可以扣除，是「保留下來蓋廠」的緩衝':
-    ' — earn 100, 80 after tax; if all of it is retained, you pay 4 more the next year. This is Taiwan\'s own "forced-payout clause," and another institutional push behind the high-payout culture (completing the W44 puzzle); substantial investment under the Statute for Industrial Innovation can be deducted, which is the cushion for "retaining earnings to build a plant"',
+  '——賺 100、稅後 80，若全保留，扣掉 10% 法定盈餘公積後約 72，加徵約 3.6，在第三年 5 月申報時繳。這是台灣特有的「催吐條款」，也是高配發率文化的另一個制度推手（W44 的拼圖補完）；產創條例的實質投資可以扣除，是「保留下來蓋廠」的緩衝':
+    ' — earn 100, 80 after tax; if all of it is retained, about 72 remains after the 10% legal reserve, so the surtax is about 3.6, paid with the May filing in the third year. This is Taiwan\'s own "forced-payout clause," and another institutional push behind the high-payout culture (completing the W44 puzzle); substantial investment under the Statute for Industrial Innovation can be deducted, which is the cushion for "retaining earnings to build a plant"',
   '研發投資抵減':
     'R&D investment credits',
   '：科技業有效稅率常低於 20% 的原因':
@@ -305,8 +305,8 @@ export const MAP = {
     '→ Because the combined-taxation credit (dividends × 8.5%) is ',
   '大於':
     'greater than',
-  '低邊際稅率產生的稅額。稅率 5% 的人領 50 萬股利，增加的稅 25,000 小於抵減 42,500，差額 17,500 直接退還——制度等於補貼低所得的存股族。':
-    ' the tax produced by a low marginal rate. A person at 5% who receives NT$500,000 in dividends adds NT$25,000 of tax, which is less than the NT$42,500 credit, and the NT$17,500 difference is refunded directly — the system effectively subsidizes low-income dividend holders.',
+  '低邊際稅率產生的稅額。併入股利後仍在 5% 級距的人領 50 萬股利，增加的稅 25,000 小於抵減 42,500，差額 17,500 直接退還——制度等於補貼低所得的存股族。':
+    ' the tax produced by a low marginal rate. A person still in the 5% bracket after adding the dividends who receives NT$500,000 in dividends adds NT$25,000 of tax, which is less than the NT$42,500 credit, and the NT$17,500 difference is refunded directly — the system effectively subsidizes low-income dividend holders.',
   '台灣稅制的哪兩條規則，共同解釋了高配息文化？':
     'Which two Taiwanese tax rules together explain the high-dividend culture?',
   '→ ①個人端：':
@@ -335,8 +335,8 @@ export const MAP = {
     'You only really understand it once someone else does. The script below is written for family, but works just as well on friends and colleagues.',
   '開場（報稅季的一個勾）':
     'Opening (one tick box at tax time)',
-  '「每年報稅有個很多人亂勾的選項：股利要『合併』還是『分開』算稅。勾錯，多繳幾千到幾萬。今天教你怎麼勾——結論先講：':
-    '"Every year when you file your taxes, there\'s an option a lot of people tick at random: whether dividends should be taxed \'combined\' or \'separately.\' Tick the wrong one and you overpay by thousands to tens of thousands. Today I\'ll teach you how to tick it — conclusion first: ',
+  '「每年報稅有個很多人看不懂的選項：股利要『合併』還是『分開』算稅。網路報稅軟體會自動幫你選稅額低的那個，但懂它為什麼這樣選，手寫申報、事先估算配置時才用得上。今天教你看懂它——結論先講：':
+    '"Every year when you file your taxes, there\'s an option a lot of people don\'t understand: whether dividends should be taxed \'combined\' or \'separately.\' The online filing software automatically picks the one with less tax, but knowing why it picks it matters when you file on paper or plan your holdings ahead. Today I\'ll teach you to read it — conclusion first: ',
   '我們家大概率選合併':
     'our family will most likely choose combined',
   '，因為有 8.5% 的抵減。」':

@@ -207,8 +207,8 @@ export const MAP = {
     'The same market',
   '差距':
     'Gap (NT$10k)',
-  '費差的代價':
-    'The cost of the fee difference',
+  '主動基金相對 ETF':
+    'Active fund versus ETF',
   '4. 公開說明書：十分鐘讀懂一檔基金':
     '4. The prospectus: understand a fund in ten minutes',
   '費用表':
@@ -409,6 +409,16 @@ export const MAP = {
     '',
   '年':
     'years',
+  '<b>這組設定裡主動基金反而比較便宜：每年少':
+    '<b>With these settings the active fund is actually cheaper: its fee is lower by',
+  '年後多':
+    'years it ends ahead by',
+  '%。</b>要比的是實際收費，不是主動或被動的招牌。':
+    '% of the ETF\'s final value.</b> Compare the actual fees, not the active or passive label.',
+  '<b>兩邊費用相同，':
+    '<b>Both fees are the same: after',
+  '年後終值一樣。</b>這時要比的是費用以外的表現與風險。':
+    'years the final values are identical.</b> Then compare performance and risk beyond fees.',
   '<b>每年只差':
     '<b>A fee gap of just',
   '個百分點，':

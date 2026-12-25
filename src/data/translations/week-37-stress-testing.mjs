@@ -133,8 +133,8 @@ export const MAP = {
     'The formula is so simple you don\'t need software; the hard part is facing the results honestly. The defaults of the stress-test board below are the worked example from the notes: a 70/30 stock-bond portfolio, with three scenario assumptions — 2008-style (stocks −45% / bonds +5%), 2020-style (−30% / 0%), 2022-style (−20% / −13%).',
   '三場風暴壓測台':
     'Three-storm stress-test board',
-  '拉你的配置與金額；剩下的比例算現金（名目 0%）。超過你 IPS 容忍度的情境會被標記。':
-    'Drag your allocation and amount; whatever is left is cash (nominal 0%). Scenarios that exceed your IPS tolerance get flagged.',
+  '拉你的配置與金額；剩下的比例算現金（簡化假設：名目 0%）。超過你 IPS 容忍度的情境會被標記。':
+    'Drag your allocation and amount; whatever is left is cash (simplifying assumption: nominal 0%). Scenarios that exceed your IPS tolerance get flagged.',
   '70／30（講義算例）':
     '70/30 (the notes\' worked example)',
   '40／50／10（對照組）':
@@ -165,8 +165,8 @@ export const MAP = {
     ' scenario, the bond-heavier portfolio\'s loss is ',
   '減半':
     'cut in half',
-  '（−15.5% 對 −30.0%）——債券在信用危機裡是真減震器':
-    ' (−15.5% vs −30.0%) — bonds really are a shock absorber in a credit crisis',
+  '（−15.5% 對 −30.0%）——主要是因為股票少了（70% → 40%）；債券在這個情境沒扯後腿、還小漲':
+    ' (−15.5% vs −30.0%) — mainly because there is less stock (70% → 40%); in this scenario bonds did not drag and even rose slightly',
   '2022 型':
     '2022-style',
   '下，兩種配置':
@@ -259,8 +259,8 @@ export const MAP = {
     'Historical scenarios are a floor of "at least survive what has already happened"; the next crisis will certainly have a new cause — in 2019 no one had stress-tested a "global lockdown." That is why reverse stress tests matter more than replaying history.',
   '「危機時現金為王，全現金最安全。」':
     '"In a crisis cash is king, so all cash is safest."',
-  '2022 年現金名目 0%、實質約 −8%（美國通膨）。「安全」的資產只是把風險換成通膨風險（W2）——沒有無風險，只有選哪一種風險。':
-    'In 2022 cash returned 0% nominal and about −8% real (US inflation). A "safe" asset just swaps one risk for inflation risk (W2) — there is no risk-free, only a choice of which risk.',
+  '2022 年美元現金名目約 1.5%～2%、美國通膨約 6.5%，實質約 −4% 到 −5%。「安全」的資產只是把風險換成通膨風險（W2）——沒有無風險，只有選哪一種風險。':
+    'In 2022 US dollar cash returned about 1.5–2% nominal while US inflation was about 6.5%, roughly −4% to −5% real. A "safe" asset just swaps one risk for inflation risk (W2) — there is no risk-free, only a choice of which risk.',
   '「壓測是機構的事。」':
     '"Stress testing is for institutions."',
   '機構壓測怕的是贖回與監管；個人壓測怕的是自己。演習過的人，崩盤那天才不會踩踏。':
@@ -407,8 +407,8 @@ export const MAP = {
     'What they will say, and what to answer',
   '「那還是很可怕。」':
     '"That\'s still scary."',
-  '「可怕的是意外，不是數字——我們現在做的，就是把意外變成劇本。而且歷史上每一次，照計畫留在場上的人都活得很好（W12 的證據）。」':
-    '"What\'s scary is the surprise, not the numbers — what we\'re doing now is turning the surprise into a script. And every time in history, the people who stayed in the market per the plan came out fine (the evidence from W12)."',
+  '「可怕的是意外，不是數字——我們現在做的，就是把意外變成劇本。分散的全球股市過去多半會收復，但可能要很多年，單一市場不保證。」':
+    '"What\'s scary is the surprise, not the numbers — what we\'re doing now is turning the surprise into a script. Diversified global stock markets have mostly recovered in the past, but it can take many years, and no single market is guaranteed to."',
   '區塊 ⑤ ／ 完成檢核':
     'Block ⑤ / Completion checklist',
   '本週完成的定義':

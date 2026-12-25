@@ -51,8 +51,8 @@ export const MAP = {
     ' — you can buy it directly with low-cost tools. "Beating something you can\'t buy" is meaningless',
   '事先指定':
     'Specified in advance',
-  '——開始操作前就寫進 IPS（W18 已做）。事後挑一個輸給自己的指數來比，是自欺的第一名手法':
-    ' — written into the IPS before you start investing (already done in W18). Picking an index afterward that your portfolio happens to beat is the number-one way of fooling yourself',
+  '——開始操作前就寫進 IPS（W18 的模板沒有這一欄，現在補一行「績效基準」）。事後挑一個輸給自己的指數來比，是自欺的第一名手法':
+    ' — written into the IPS before you start investing (the W18 template has no such line, so add a "performance benchmark" line now). Picking an index afterward that your portfolio happens to beat is the number-one way of fooling yourself',
   '與策略一致':
     'Consistent with the strategy',
   '——投資全球股票卻拿台股加權比，漲跌全是匯率與市場差異的雜訊，不是你的能力':
@@ -157,8 +157,8 @@ export const MAP = {
     'Example: NT$1,000,000, index returning 7% a year',
   '4. 給自己的組合定座標':
     '4. Setting coordinates for your own portfolio',
-  '你的模擬組合基準（依 W18 IPS，例：70% 全球股＋30% 債）應是':
-    'Your paper portfolio\'s benchmark (per the W18 IPS, e.g. 70% global stocks + 30% bonds) should be a ',
+  '你的模擬組合基準（寫進你的 IPS，例：70% 全球股＋30% 債）應是':
+    'Your paper portfolio\'s benchmark (written into your IPS, e.g. 70% global stocks + 30% bonds) should be a ',
   '複合基準':
     'composite benchmark',
   '＝ 0.7 × 全球股票報酬指數 ＋ 0.3 × 債券指數。每月月報固定揭露':
@@ -257,8 +257,8 @@ export const MAP = {
     ' — active and incompetent, the most expensive combination. The latter: barely strays and wins a little — it may be an excellent enhanced index, or just low fees plus a bit of luck; check the fees and the period before judging.',
   '為什麼台股績效比較必須用報酬指數？差多少量級？':
     'Why must Taiwan stock performance comparisons use the total return index? By how much does it differ?',
-  '→ 現金股利在除息日從價格指數中消失（W10 的除息機制），但投資人實際拿到了——不含息指數系統性低估真實報酬。每年 3–4 個百分點，十年複利下來是 34–48 個百分點的差距。':
-    '→ Cash dividends vanish from the price index on the ex-dividend date (the ex-dividend mechanism from W10), but investors really received them — an index without dividends systematically understates the true return. At 3–4 percentage points a year, compounded over ten years that is a gap of 34–48 percentage points.',
+  '→ 現金股利在除息日從價格指數中消失（W10 的除息機制），但投資人實際拿到了——不含息指數系統性低估真實報酬。以價格年報酬 6%、殖利率 3.5% 為例，十年累積報酬相差約 69 個百分點。':
+    '→ Cash dividends vanish from the price index on the ex-dividend date (the ex-dividend mechanism from W10), but investors really received them — an index without dividends systematically understates the true return. For example, with a 6% annual price return and a 3.5% dividend yield, the ten-year cumulative returns differ by about 69 percentage points.',
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
     'Block ④ / Teach it · the Feynman technique · about 30 minutes',
   '量身高的尺':

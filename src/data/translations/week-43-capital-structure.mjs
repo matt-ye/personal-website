@@ -251,8 +251,8 @@ export const MAP = {
     'The MM theorem plus trade-off theory and pecking order theory — the backbone of this week.',
   '15 分鐘':
     '15 min',
-  '讀教科書的轉述版即可：知道這篇讓兩人拿了諾貝爾獎，以及「無關」為何是革命性的起點。':
-    'The textbook\'s retelling is enough: know that this paper earned both men a Nobel Prize, and why "irrelevance" was such a revolutionary starting point.',
+  '讀教科書的轉述版即可：知道兩位作者後來先後（1985、1990 年）獲諾貝爾經濟學獎，這項研究是重要貢獻之一，以及「無關」為何是革命性的起點。':
+    'The textbook\'s retelling is enough: know that both authors later received the Nobel Prize in economics (1985 and 1990), with this research among their important contributions, and why "irrelevance" was such a revolutionary starting point.',
   '30 分鐘':
     '30 min',
   '實習公司＋兩家對照':

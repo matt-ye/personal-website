@@ -87,8 +87,8 @@ export const MAP = {
     'Whistleblowing and regulation',
   '最後防線':
     'The last line of defense',
-  '三大案例裡，吹哨者都曾被忽視多年':
-    'In all three big cases, the whistleblowers were ignored for years',
+  '質疑聲音常在爆發前就出現，卻沒被認真對待':
+    'Doubts often surface before the collapse, yet are not taken seriously',
   '台灣特色':
     'Taiwan\'s particularity',
   '：家族企業佔比高——優點是長期經營視角，風險在「大股東 vs 小股東」的利益衝突（關係人交易、集團內利益輸送）取代了教科書的「股東 vs 經理人」。所以 W8 的紅旗 #8（董監質押）與 #9（關係人交易），其實早就是治理紅旗。':

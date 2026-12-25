@@ -528,11 +528,11 @@ export const courseWeekMeta: CourseWeekMeta[] = [
     "title": "第 46 週：財務規劃與預算——三表連動預測｜給家人的投資課 · Matt Ye",
     "description": "52 週投資課第 46 週：銷售驅動法五步驟、外部資金需求、可持續成長率 g* 的三個用途、預算的政治學與情境化。附一頁式預測台與借來的成長推演。",
     "ogTitle": "第 46 週：財務規劃與預算 — 給家人的投資課",
-    "ogDescription": "不借錢、不增資，成長有速限：ROE ×（1 − 配發率）。學會讓三張報表往前推一年，看成長養不養得起。",
+    "ogDescription": "不增資、負債比不變，成長有速限：ROE ×（1 − 配發率）。學會讓三張報表往前推一年，看成長養不養得起。",
     "titleEn": "Week 46: Financial Planning | Family Investing Course · Matt Ye",
     "descriptionEn": "Week 46 of 52: driving three statements from one revenue assumption, external financing needs, the sustainable growth rate and budget politics.",
     "ogTitleEn": "Week 46: Financial Planning — Linked Forecasts",
-    "ogDescriptionEn": "Without new debt or equity, growth has a speed limit: ROE times the retention ratio. Push three statements a year forward."
+    "ogDescriptionEn": "With no new equity and a constant debt ratio, growth has a speed limit: ROE times the retention ratio. Push three statements a year forward."
   },
   {
     "slug": "week-47-mergers-acquisitions",
@@ -572,11 +572,11 @@ export const courseWeekMeta: CourseWeekMeta[] = [
     "title": "第 50 週：稅務基礎——台灣投資人的稅務地圖｜給家人的投資課 · Matt Ye",
     "description": "52 週投資課第 50 週：台灣投資稅制地圖、股利二擇一的 36.5% 交叉點、美股預扣稅與最低稅負制、公司端的未分配盈餘加徵。附二擇一計算機與預扣稅帳單。",
     "ogTitle": "第 50 週：稅務基礎——台灣投資人的稅務地圖 — 給家人的投資課",
-    "ogDescription": "報稅季那個勾，勾錯多繳幾千到幾萬。稅率 5% 的人領 50 萬股利，選對了還能退稅。",
+    "ogDescription": "報稅季的股利合併還是分開，看懂為什麼這樣選。併入股利後仍在 5% 級距的人領 50 萬股利，合併計稅還能退稅。",
     "titleEn": "Week 50: Taxes in Taiwan | Family Investing Course · Matt Ye",
     "descriptionEn": "Week 50 of 52: Taiwan's investment tax map, the 36.5% crossover for dividend taxation, US withholding tax, the minimum tax and corporate taxes.",
     "ogTitleEn": "Week 50: Tax Basics for Taiwan Investors",
-    "ogDescriptionEn": "Tick the wrong box at tax time and you overpay. At a 5% bracket, NT$500,000 in dividends can even get you a refund."
+    "ogDescriptionEn": "Combined or separate dividend tax, and why. If you stay in the 5% bracket after adding NT$500,000 of dividends, combining can even get you a refund."
   },
   {
     "slug": "week-51-investor-relations",

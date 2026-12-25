@@ -215,8 +215,8 @@ export const MAP = {
     ' (a sister exercise to W41\'s after-the-fact audit).',
   '4. 台灣的高配息文化：兩面讀':
     '4. Taiwan\'s high-dividend culture: read it both ways',
-  '台灣上市公司的平均配發率長期偏高，成因包括：稅制歷史（兩稅合一時代的遺產）、散戶對「現金流」的偏好（W23 心理帳戶——股利感覺是「收入」，賣股感覺是「動老本」，儘管財務上等價），以及高股息 ETF 的巨大需求回頭形塑公司行為。':
-    'The average payout ratio of Taiwan-listed companies has long been high. The causes include: tax history (a legacy of the imputation-credit era), retail investors\' preference for "cash flow" (the W23 mental accounts — a dividend feels like "income," selling shares feels like "dipping into the principal," though they\'re equivalent financially), and the huge demand for high-dividend ETFs feeding back into company behaviour.',
+  '台灣上市公司的平均配發率長期偏高，成因包括：稅制歷史（兩稅合一時代的遺產）、散戶對「現金流」的偏好（心理帳戶——股利感覺是「收入」，賣股感覺是「動老本」，儘管財務上等價），以及高股息 ETF 的巨大需求回頭形塑公司行為。':
+    'The average payout ratio of Taiwan-listed companies has long been high. The causes include: tax history (a legacy of the imputation-credit era), retail investors\' preference for "cash flow" (mental accounting — a dividend feels like "income," selling shares feels like "dipping into the principal," though they\'re equivalent financially), and the huge demand for high-dividend ETFs feeding back into company behaviour.',
   'CFO 視角':
     'The CFO\'s view',
   '：高配發是雙面刃——迎合股東偏好、支撐股價；但成長期公司高配發＝一邊發錢一邊增資，左手發、右手要回來，還各付一次成本與稅':
@@ -331,8 +331,8 @@ export const MAP = {
     '→ Mental accounting puts labels on money: a dividend goes into the "income account" (spendable, feels great), while selling shares dips into the "principal account" (feels like a loss, painful) — even though the effect on total wealth is exactly the same. What high-dividend products sell is precisely the ',
   '感受':
     'feeling',
-  '，投資人為這個感受付出稅務與總報酬的代價（W16、W32 的高股息拆解）。':
-    ' of "cash flow without touching the principal," and investors pay for that feeling in tax and in total return (the high-dividend breakdowns in W16 and W32).',
+  '，投資人為這個感受付出稅務與總報酬的代價（W32 的高股息拆解）。':
+    ' of "cash flow without touching the principal," and investors pay for that feeling in tax and in total return (the high-dividend breakdown in W32).',
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
     'Block ④ / Teach it · the Feynman technique · about 30 minutes',
   '果樹的選擇':
@@ -417,8 +417,8 @@ export const MAP = {
     '<b>ROE equals WACC: paying out or keeping makes almost no difference.</b> This is the world of MM\'s dividend irrelevance — until taxes show up.',
   '<br>股利稅':
     '<br>A dividend tax of',
-  '% 讓發出來的每一塊錢先被課一刀——稅務上，留者勝。':
-    '% means every dollar paid out gets cut by the taxman first — on tax grounds, keeping wins.',
+  '% 讓發出來的每一塊錢先被課一刀——稅讓天平往「留下」偏。':
+    '% means every dollar paid out gets cut by the taxman first — tax tilts the scale toward keeping.',
   '元':
     '',
   '<b>EPS 從 1.00 變':
@@ -437,4 +437,14 @@ export const MAP = {
     'Intrinsic value per share is unchanged: buying back at a fair price is just another way of returning cash to shareholders.',
   '✓ 三大決策集齊——下週進入 CFO 的日常：營運資金。':
     '✓ The three big decisions are complete — next week we move into the CFO\'s day-to-day: working capital.',
+  '<b>股利稅讓結果翻轉：留下反而較好。</b>ROE':
+    '<b>The dividend tax flips the result: keeping is actually better.</b> ROE ',
+  '% 沒有高於 WACC':
+    '% is not above WACC ',
+  '%，但扣稅之後，全部留下是':
+    '%, but after tax, keeping everything gives ',
+  '<b>全部留下和全部發掉幾乎打平。</b>股利稅剛好抵掉了 ROE 與 WACC 的差距。':
+    '<b>Keeping everything and paying everything out come out almost even.</b> The dividend tax just offsets the gap between ROE and WACC.',
+  '不過在這組數字下，還不足以翻轉結果。':
+    ' With these numbers, though, it is not enough to flip the result.',
 };

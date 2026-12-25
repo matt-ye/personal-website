@@ -132,7 +132,7 @@
     <div class="stats">
       <div class="stat"><p class="sl">主動基金終值</p><p class="sv" id="s-fva">—</p><p class="sh">市場年報酬 7% 為例</p></div>
       <div class="stat"><p class="sl">ETF 終值</p><p class="sv" id="s-fve">—</p><p class="sh">同一個市場</p></div>
-      <div class="stat"><p class="sl">差距</p><p class="sv neg" id="s-gap">—</p><p class="sh">費差的代價</p></div>
+      <div class="stat"><p class="sl">差距</p><p class="sv neg" id="s-gap">—</p><p class="sh">主動基金相對 ETF</p></div>
     </div>
     <div class="ibox" id="gapnote">拉動滑桿。</div>
   </div>
@@ -272,8 +272,13 @@
     var a = amt * Math.pow(1 + (7 - fa) / 100, yr), e = amt * Math.pow(1 + (7 - fe) / 100, yr);
     document.getElementById("s-fva").textContent = a.toFixed(1) + " 萬";
     document.getElementById("s-fve").textContent = e.toFixed(1) + " 萬";
-    document.getElementById("s-gap").textContent = "−" + (e - a).toFixed(1) + " 萬";
-    document.getElementById("gapnote").innerHTML = "<b>每年只差 " + (fa - fe).toFixed(2) + " 個百分點，" + yr + " 年後差 " + (e - a).toFixed(1) + " 萬——相當於 ETF 終值的 " + ((e - a) / e * 100).toFixed(0) + "%。</b>主動基金必須每年多賺回這個費差，才只是打平。";
+    var gap = document.getElementById("s-gap"), diff = Math.abs(e - a).toFixed(1), pc = (Math.abs(e - a) / e * 100).toFixed(0);
+    gap.textContent = (fa > fe ? "−" : fa < fe ? "+" : "") + diff + " 萬";
+    gap.className = "sv " + (fa > fe ? "neg" : fa < fe ? "pos" : "");
+    var note = document.getElementById("gapnote");
+    if (fa > fe) note.innerHTML = "<b>每年只差 " + (fa - fe).toFixed(2) + " 個百分點，" + yr + " 年後差 " + diff + " 萬——相當於 ETF 終值的 " + pc + "%。</b>主動基金必須每年多賺回這個費差，才只是打平。";
+    else if (fa < fe) note.innerHTML = "<b>這組設定裡主動基金反而比較便宜：每年少 " + (fe - fa).toFixed(2) + " 個百分點，" + yr + " 年後多 " + diff + " 萬——相當於 ETF 終值的 " + pc + "%。</b>要比的是實際收費，不是主動或被動的招牌。";
+    else note.innerHTML = "<b>兩邊費用相同，" + yr + " 年後終值一樣。</b>這時要比的是費用以外的表現與風險。";
   }
   [iAmt, iYr, iFa, iFe].forEach(function(el){ el.addEventListener("input", runGap); });
   runGap();

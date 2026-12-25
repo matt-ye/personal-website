@@ -17,8 +17,8 @@ export const MAP = {
     'The "8%" in last week\'s NPV — this week you work it out yourself. WACC is the ',
   '跨欄高度':
     'height of the hurdle',
-  '——跨不過的案子毀滅價值。它也是 W20 DCF 折現率的正式版，以及 W9「ROIC 高於 WACC ＝ 護城河」那條鐵律的分母。':
-    ' every investment project in the company has to clear — projects that cannot clear it destroy value. It is also the formal version of the discount rate in W20\'s DCF, and the denominator of W9\'s iron law "ROIC above WACC = a moat".',
+  '——跨不過的案子毀滅價值。它也是 W20 DCF 折現率的正式版，以及 W22「ROIC 高於 WACC ＝ 護城河」那條鐵律的分母。':
+    ' every investment project in the company has to clear — projects that cannot clear it destroy value. It is also the formal version of the discount rate in W20\'s DCF, and the denominator of W22\'s iron law "ROIC above WACC = a moat".',
   '⏱ 預估 3–5 小時':
     '⏱ About 3–5 hours',
   '前置：第 15、20、41 週':
@@ -297,8 +297,8 @@ export const MAP = {
     'Sensitivity: the four corners of β ±0.2 and ERP ±1% — how wide is the WACC range?',
   '收官':
     'The finish',
-  '：拿實習公司的 ROIC（W9 算過）跟自算 WACC 比——它在創造還是毀滅價值？寫三行結論':
-    ': compare the practice company\'s ROIC (computed in W9) with your own WACC — is it creating or destroying value? Write a three-line conclusion',
+  '：拿實習公司的 ROIC（W9 列過這個比率，沒算過就現在算）跟自算 WACC 比——它在創造還是毀滅價值？寫三行結論':
+    ': compare the practice company\'s ROIC (a ratio listed in W9; compute it now if you have not) with your own WACC — is it creating or destroying value? Write a three-line conclusion',
   '怎麼知道做對了：':
     'How to know you got it right: ',
   '組裝台預設必須是股東要求報酬 8.10%、稅後借款成本 2.00%、WACC 6.58%（精確值 6.575%）。九宮格四角是 5.00%（β 0.9、ERP 5%）到 8.45%（β 1.3、ERP 7%）——只晃兩個輸入，WACC 就差了將近 3.5 個百分點。錯用門檻的預設：用 6.5% 算 NPV +4.22 億，用 9% 算 −3.71 億。':

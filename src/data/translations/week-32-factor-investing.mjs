@@ -171,8 +171,8 @@ export const MAP = {
     '. Decode them in three steps: (1) Which factor is it actually buying? (2) How much more does it cost than a plain cap-weighted fund? (3) Can I hold on through its lost period?',
   '台灣視角':
     'The Taiwan angle',
-  '：高股息 ETF 熱潮是全球罕見的現象級規模。用因子眼鏡看：它給的是價值＋低波動曝險與「現金流的心理帳戶」（W23），代價是市值型的長期總報酬期望與較高費用。不是不能買，是要知道自己買了什麼——並回到 W31：跟正確的含息基準比。':
-    ': the high-dividend ETF craze is a phenomenon of rare scale worldwide. Through the factor glasses: it gives you value + low-volatility exposure and a "mental account for cash flow" (W23), at the cost of a cap-weighted fund\'s long-run total-return expectation and higher fees. It\'s not that you can\'t buy one — you should know what you\'ve bought — and go back to W31: compare against the right dividend-inclusive benchmark.',
+  '：高股息 ETF 熱潮是全球罕見的現象級規模。用因子眼鏡看：它給的是價值＋低波動曝險與「現金流的心理帳戶」，代價是市值型的長期總報酬期望與較高費用。不是不能買，是要知道自己買了什麼——並回到 W31：跟正確的含息基準比。':
+    ': the high-dividend ETF craze is a phenomenon of rare scale worldwide. Through the factor glasses: it gives you value + low-volatility exposure and a "mental account for cash flow", at the cost of a cap-weighted fund\'s long-run total-return expectation and higher fees. It\'s not that you can\'t buy one — you should know what you\'ve bought — and go back to W31: compare against the right dividend-inclusive benchmark.',
   '解碼四檔 smart beta':
     'Decoding four smart beta funds',
   '每檔產品，主要在買哪一種因子曝險？':

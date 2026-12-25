@@ -101,8 +101,8 @@ export const MAP = {
     '. The bigger the business, the more free funding your suppliers lend you.',
   '負 CCC 的巨人們':
     'The negative-CCC giants',
-  '：好市多、全聯（先收現金後付貨款）、預收制的健身房與訂閱軟體（W4 的預收收入）——它們的成長':
-    ': Costco, PX Mart (cash first, pay for the goods later), prepaid gyms and subscription software (W4\'s unearned revenue) — their growth ',
+  '：全聯（先收現金後付貨款）這類量販超市；好市多的 CCC 則接近零。預收制的健身房與訂閱軟體（W4 的預收收入）更進一步——CCC 公式沒算預收，實際現金狀況比 CCC 顯示的更好。它們的成長':
+    ': supermarkets such as PX Mart (cash first, pay for the goods later); Costco\'s CCC is close to zero. Prepaid gyms and subscription software (W4\'s unearned revenue) go a step further — the CCC formula leaves prepayments out, so their actual cash position is better than the CCC shows. Their growth ',
   '自帶融資':
     'finances itself',
   '。W6 快問快答「超商流動比小於 1 也健康」的原因，就是這個。':
@@ -279,8 +279,8 @@ export const MAP = {
     'Investopedia: Cash Conversion Cycle and Days Payable Outstanding',
   '負 CCC 案例一篇':
     'A negative-CCC case study',
-  '搜「Costco 負營運資金」或「Amazon negative cash conversion cycle」的分析文章——看巨頭怎麼把 CCC 變成成長引擎。':
-    'Search for analyses of "Costco negative working capital" or "Amazon negative cash conversion cycle" — see how the giants turn CCC into a growth engine.',
+  '搜「Amazon negative cash conversion cycle」的分析文章——看巨頭怎麼把 CCC 變成成長引擎。':
+    'Search for analyses of "Amazon negative cash conversion cycle" — see how the giants turn CCC into a growth engine.',
   '10 分鐘':
     '10 min',
   '回顧 W6–7 自己的產出':
@@ -327,8 +327,8 @@ export const MAP = {
     ' in the annual report footnotes.',
   '為什麼說「預收收入是最美的負債」？':
     'Why is it said that "unearned revenue is the most beautiful liability"?',
-  '→ 它同時是：W4 的「已收現金、未計收入」（會計上最誠實的負債）、W6 的無息負債（免費資金），以及本週壓低應收天數、甚至讓 CCC 轉負的引擎。客戶預先付錢＝產品搶手＋營運資金別人出——三重好消息藏在「負債」科目裡。':
-    '→ It is at once: W4\'s "cash received but revenue not yet recognised" (the most honest liability in accounting), W6\'s interest-free liability (free funding), and this week\'s engine for pushing receivable days down, even turning CCC negative. Customers paying in advance = a hot product + someone else funds your working capital — three pieces of good news hidden inside a "liability" account.',
+  '→ 它同時是：W4 的「已收現金、未計收入」（會計上最誠實的負債）、W6 的無息負債（免費資金），以及本週 CCC 公式沒算進去的一筆現金——實際周轉比 CCC 顯示的更好。客戶預先付錢＝產品搶手＋營運資金別人出——三重好消息藏在「負債」科目裡。':
+    '→ It is at once: W4\'s "cash received but revenue not yet recognised" (the most honest liability in accounting), W6\'s interest-free liability (free funding), and, this week, cash that the CCC formula leaves out — the real cash cycle is better than the CCC shows. Customers paying in advance = a hot product + someone else funds your working capital — three pieces of good news hidden inside a "liability" account.',
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
     'Block ④ / Teach it · the Feynman technique · about 30 minutes',
   '我們的店的祕密':
@@ -349,8 +349,8 @@ export const MAP = {
     '"Cash in a business is like three sections of pipe: how many days the goods sit in the warehouse (inventory) + how many days customers owe us (receivables) − how many days we owe suppliers (payables). If the total is positive, we have to advance the money ourselves; ',
   '是負的，等於全世界幫你出營運資金':
     'if it\'s negative, the whole world is funding your working capital',
-  '——全聯、好市多、健身房年費，全是這一招。」':
-    '— PX Mart, Costco, gym annual fees, all use this exact trick."',
+  '——全聯是這一招；健身房年費（先收錢）也是同一個道理。」':
+    '— PX Mart uses this exact trick; gym annual fees (cash collected up front) work on the same principle."',
   '互動（識破成長陷阱）':
     'Interaction (spotting the growth trap)',
   '「反過來：一家公司生意暴增 30%，帳面大賺，卻跑來借錢——有問題嗎？」（引導：不一定！墊在貨和帳款上的錢跟著暴增，成長本身很花錢。）「所以聽到『那家公司成長超快』，我們家多問一句：':
@@ -361,8 +361,8 @@ export const MAP = {
     'What they will say, and what to answer',
   '「欠供應商錢還算優點？」':
     '"Is owing suppliers money actually a virtue?"',
-  '「月結是產業慣例、雙方同意的信用，不是賴帳——重點是這個模式讓誰墊錢。當然，拖到供應商活不下去，就是另一回事了（W49 治理課有反例）。」':
-    '"Monthly settlement is an industry norm, credit both sides agree to, not welshing — what matters is who this model makes advance the money. Of course, stalling until the supplier can\'t survive is another matter (the W49 governance lesson has counterexamples)."',
+  '「月結是產業慣例、雙方同意的信用，不是賴帳——重點是這個模式讓誰墊錢。當然，拖到供應商活不下去，就是另一回事了。」':
+    '"Monthly settlement is an industry norm, credit both sides agree to, not welshing — what matters is who this model makes advance the money. Of course, stalling until the supplier can\'t survive is another matter."',
   '區塊 ⑤ ／ 完成檢核':
     'Block ⑤ / Completion checklist',
   '本週完成的定義':

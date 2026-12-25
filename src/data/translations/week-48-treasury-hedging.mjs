@@ -353,8 +353,8 @@ export const MAP = {
     'a business earns its money from doing business, not from betting on exchange rates',
   '核心故事（TRF）':
     'Core story (TRF)',
-  '「十年前台灣幾百家中小企業買了一種商品，號稱『避險還能月月賺小錢』。它的形狀是：':
-    '"Ten years ago, hundreds of Taiwanese small and medium-sized businesses bought a product billed as \'a hedge that still earns you a little every month.\' Its shape was: ',
+  '「十年前台灣數千家中小企業買了一種商品，號稱『避險還能月月賺小錢』。它的形狀是：':
+    '"Ten years ago, thousands of Taiwanese small and medium-sized businesses bought a product billed as \'a hedge that still earns you a little every month.\' Its shape was: ',
   '贏有上限、輸沒下限':
     'you win with a cap, you lose with no floor',
   '。人民幣一路升時大家月月領糖果；2015 年一夕反轉，虧損雪崩，以百億計的學費。教訓只有三個字：':
@@ -438,9 +438,9 @@ export const MAP = {
   '，實際累積 −':
     ' (CNY 10k), yet the actual cumulative result is −',
   '，是上限的':
-    ' (CNY 10k), which is',
-  '倍。</b>前幾個月的小賺讓人安心，反轉後每個月的虧損還在擴大，而且':
-    'times the cap.</b> The small gains of the first few months feel reassuring, but after the reversal the loss grows larger every month. ',
+    ' (CNY 10k); as a multiple of the cap, that is',
+  '。</b>前幾個月的小賺讓人安心，反轉後每個月的虧損還在擴大，而且':
+    '.</b> The small gains of the first few months feel reassuring, but after the reversal the loss grows larger every month. ',
   '倍讓虧損翻倍。':
     'times doubles the loss.',
   '沒有任何下限。':

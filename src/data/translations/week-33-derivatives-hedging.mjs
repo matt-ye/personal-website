@@ -39,8 +39,8 @@ export const MAP = {
     'About 1%, as cheap as car insurance',
   '約 3%':
     'About 3%',
-  '約 10%——比多數年份的股市報酬還貴':
-    'About 10% — more than the stock market returns in most years',
+  '約 10%——跟股市長期平均年報酬差不多':
+    'About 10% — roughly the stock market\'s long-run average annual return',
   '區塊 ① ／ 講義 · 約 2 小時':
     'Block ① / Notes · about 2 hours',
   '1. 期貨：標準化的「先講好價格」':
@@ -63,12 +63,12 @@ export const MAP = {
     'always check the exchange\'s current announcement before placing an order',
   '保證金＝內建槓桿':
     'Margin = built-in leverage',
-  '：指數 20,000 點的大台名目價值 400 萬，保證金若約 40 萬 → 10 倍槓桿——指數動 1%，你的保證金動 10%。這就是「期貨危險」的全部來源：不是商品危險，是':
-    ': a large contract on an index at 20,000 points has a notional value of NT$4,000,000; if margin is about NT$400,000, that is 10x leverage — the index moves 1%, your margin moves 10%. This is the whole source of "futures are dangerous": it\'s not the product that\'s dangerous, it\'s ',
+  '：指數 38,000 點（2026 年 12 月前後的量級）的大台名目價值 760 萬，保證金若約 76 萬 → 10 倍槓桿——指數動 1%，你的保證金動 10%。這就是「期貨危險」的全部來源：不是商品危險，是':
+    ': a large contract on an index at 38,000 points (the range around December 2026) has a notional value of NT$7,600,000; if margin is about NT$760,000, that is 10x leverage — the index moves 1%, your margin moves 10%. This is the whole source of "futures are dangerous": it\'s not the product that\'s dangerous, it\'s ',
   '槓桿沒被尊重':
     'leverage that isn\'t respected',
-  '。避險用法恰恰相反：持有 400 萬現股、放空一口大台 → 淨曝險歸零（鎖住價值，代價是也放棄上漲）。':
-    '. Hedging uses them the opposite way: hold NT$4,000,000 of stock and short one large contract → net exposure goes to zero (you lock in the value, at the price of giving up the upside too).',
+  '。避險用法恰恰相反：持有 760 萬現股、放空一口大台 → 淨曝險歸零（鎖住價值，代價是也放棄上漲）。':
+    '. Hedging uses them the opposite way: hold NT$7,600,000 of stock and short one large contract → net exposure goes to zero (you lock in the value, at the price of giving up the upside too).',
   '槓桿顯微鏡：一口大台':
     'Leverage microscope: one large contract',
   '每點 200 元。拉指數點位、保證金比例與指數漲跌，看同一口合約對「保證金」造成多大的晃動——以及有現股對沖時的淨結果。':
@@ -153,8 +153,8 @@ export const MAP = {
     ': a premium of 2.5% per quarter → insuring continuously for a full year is roughly ',
   '~10%／年':
     '~10% per year',
-  '——比多數年份的股市報酬還貴！所以長期持有保護性賣權幾乎必然侵蝕報酬。保險要買在「特定曝險、特定期間」（重大事件前、集中部位、W37 壓測發現的具體弱點），不是常態配備。長期投資人的「保險」正解是 W14 的配置與預備金——便宜得多。':
-    ' — more expensive than the stock market returns in most years! So holding protective puts for the long term almost inevitably erodes returns. Buy insurance for "a specific exposure over a specific period" (before a major event, a concentrated position, a specific weakness found in the W37 stress test), not as standard equipment. The right "insurance" for a long-term investor is W14\'s allocation and the emergency fund — much cheaper.',
+  '——約等於股市長期平均年報酬，理賠只能拿回一部分！所以長期持有保護性賣權幾乎必然侵蝕報酬。保險要買在「特定曝險、特定期間」（重大事件前、集中部位、W37 壓測發現的具體弱點），不是常態配備。長期投資人的「保險」正解是 W14 的配置與預備金——便宜得多。':
+    ' — about the stock market\'s long-run average annual return, and payouts only give you part of it back! So holding protective puts for the long term almost inevitably erodes returns. Buy insurance for "a specific exposure over a specific period" (before a major event, a concentrated position, a specific weakness found in the W37 stress test), not as standard equipment. The right "insurance" for a long-term investor is W14\'s allocation and the emergency fund — much cheaper.',
   '4. Covered Call：把上漲賣掉換租金':
     '4. Covered call: sell the upside for rent',
   '持股 100，賣出履約價 105 的買權、收權利金 2：跌到 95 時值 97（多墊 2）、100 時 102、105 時 107——':
@@ -195,8 +195,8 @@ export const MAP = {
     ' — the buyer has to be right on direction, right on size, and right within the time limit, all three; the seller wins as long as the three don\'t all happen',
   '樂透偏好':
     'Lottery preference',
-  '（W23）——價外選擇權便宜、報酬倍數誘人，恰是期望值最差的角落':
-    ' (W23) — out-of-the-money options are cheap and the payoff multiples are tempting, which is exactly the corner with the worst expected value',
+  '——價外選擇權便宜、報酬倍數誘人，恰是期望值最差的角落':
+    ' — out-of-the-money options are cheap and the payoff multiples are tempting, which is exactly the corner with the worst expected value',
   '雙邊成本與價差':
     'Two-way costs and spreads',
   '——選擇權的買賣價差比例遠大於股票（W10 隱性成本的放大版）':
@@ -309,8 +309,8 @@ export const MAP = {
     '"You\'ve bought car insurance, right? You pay a premium, there\'s a deductible, it pays out only when something happens, and if nothing happens the premium is gone. The stock world has exactly the same thing — today I\'m talking about insurance for investing."',
   '核心演示':
     'The core demo',
-  '「我們的股票 100 萬，付 2.5 萬保費，保證跌到哪都剩 92.5 萬。」（結構與車險完全同構，家人秒懂。）「':
-    '"We hold NT$1,000,000 of stock. Pay NT$25,000 in premium and we\'re guaranteed to have NT$925,000 left, no matter how far it falls." (The structure is exactly the same as car insurance, so the family gets it instantly.) "',
+  '「假想有一張剛好合身的理想保單：我們的股票 100 萬，付 2.5 萬保費，跌到哪都剩 92.5 萬。」（真實的台指選擇權最小一口名目約 190 萬，保的是指數、不是你的持股，有基差，不能說「保證」。結構與車險完全同構，家人秒懂。）「':
+    '"Imagine an ideal policy that fits exactly: we hold NT$1,000,000 of stock, pay NT$25,000 in premium, and have NT$925,000 left no matter how far it falls." (A real TAIEX option has a minimum notional of about NT$1,900,000 per contract and insures the index, not your holdings; there is basis risk, so nothing is "guaranteed". The structure is exactly the same as car insurance, so the family gets it instantly.) "',
   '但你猜這保險一年要多少？大概 10%':
     'But guess what this insurance costs for a year? About 10%',
   '——比車險貴太多了。所以我們平常不保，靠的是配置：債券與現金那部分就是天然的減震。」':
@@ -359,10 +359,10 @@ export const MAP = {
     'Pick a guess',
   '到期損益圖':
     'Payoff at expiry chart',
-  '答對了——一季保費約 2.5%，四季加起來約 10%，比多數年份的股市報酬還高。所以長期常態投保幾乎必然侵蝕報酬；保險要買在特定事件、特定部位、特定期間。':
-    'Correct — a quarter\'s premium is about 2.5%, and four quarters add up to about 10%, more than the stock market returns in most years. So buying insurance all the time almost inevitably eats into returns; buy it for a specific event, a specific position, a specific period.',
-  '大部分人都低估了——價外 5% 的三個月期賣權，權利金常在 2.5% 上下，四季加起來約 10%，比多數年份的股市報酬還高。所以長期常態投保幾乎必然侵蝕報酬。':
-    'Most people underestimate it — a three-month put 5% out of the money often costs about 2.5% in premium, and four quarters add up to about 10%, more than the stock market returns in most years. So buying insurance all the time almost inevitably eats into returns.',
+  '答對了——一季保費約 2.5%，四季加起來約 10%，約等於股市長期平均年報酬。所以長期常態投保幾乎必然侵蝕報酬；保險要買在特定事件、特定部位、特定期間。':
+    'Correct — a quarter\'s premium is about 2.5%, and four quarters add up to about 10%, about the stock market\'s long-run average annual return. So buying insurance all the time almost inevitably eats into returns; buy it for a specific event, a specific position, a specific period.',
+  '大部分人都低估了——價外 5% 的三個月期賣權，權利金常在 2.5% 上下，四季加起來約 10%，約等於股市長期平均年報酬。所以長期常態投保幾乎必然侵蝕報酬。':
+    'Most people underestimate it — a three-month put 5% out of the money often costs about 2.5% in premium, and four quarters add up to about 10%, about the stock market\'s long-run average annual return. So buying insurance all the time almost inevitably eats into returns.',
   '元':
     'TWD',
   '萬':
