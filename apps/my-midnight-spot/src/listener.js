@@ -1,12 +1,12 @@
 import { waves, mixer, acoustics } from './sound.js'
 
-export function listener($, en, mobile, cues, camera) {
+export function listener($, en, mobile, cues, camera, river = false) {
   const toggle = $('#sound'),
     volume = $('#volume'),
     readout = $('#delay')
   const path = waves(cues)
   let ctx, bus, last
-  const tower = { x: 0, y: 55, z: 0 }
+  const tower = { x: 0, y: river ? 24 : 55, z: 0 }
   const failed = () => {
     toggle.checked = false
     readout.textContent = en ? 'Audio unavailable' : '音效無法啟用'
@@ -22,7 +22,8 @@ export function listener($, en, mobile, cues, camera) {
     const delay = acoustics(tower, camera.position).delay.toFixed(1)
     if (last !== delay) {
       last = delay
-      readout.textContent = (en ? 'Tower ~' : '塔身約 ') + delay + ' s'
+      readout.textContent =
+        (river ? (en ? 'Bridge ~' : '主橋約 ') : en ? 'Tower ~' : '塔身約 ') + delay + ' s'
     }
   }
   toggle.onchange = async () => {

@@ -1,3 +1,4 @@
+import { network, drive } from './traffic14.js'
 import { schedules, sample } from './traffic13.js'
 import * as T from 'three'
 
@@ -5,7 +6,7 @@ import * as T from 'three'
 export const arrival = 27
 
 // One shared low-poly model. Local +X is forward. Only body paint varies.
-export function fleet(scene, batch, level, segments, mobile, modern) {
+export function fleet(scene, batch, level, segments, mobile, modern, v13) {
   const body = batch()
   body.box(0, 0, 0, 0.84, 0.132, 0.355, 0xeeeeee, 0.96)
   body.box(-0.025, 0.132, 0, 0.52, 0.118, 0.335, 0x253549, 0.76)
@@ -33,7 +34,7 @@ export function fleet(scene, batch, level, segments, mobile, modern) {
       vColor.xyz = color.xyz * mix(vec3(1.),instanceColor.xyz,paint);
       if(position.x<-.39 && position.y>.055 && color.r>color.g*3.) {
         vColor.xyz*=status.x;
-        if(status.y>.5 && position.z>0.) vColor.xyz=vec3(1.,.42,.02);
+        if(status.y*position.z>0.) vColor.xyz=vec3(1.,.42,.02);
       }
     `,
       )
@@ -47,7 +48,7 @@ export function fleet(scene, batch, level, segments, mobile, modern) {
   const palette = [0xf4eee6, 0x678aaf, 0xfbc448, 0x9aabb9, 0xd16858, 0x404a69, 0xeaf7ff].map(
     (c) => new T.Color(c),
   )
-  const runs = modern ? schedules(mobile).map((run) => ({ run })) : [],
+  const runs = modern ? (v13 ? schedules(mobile) : network(mobile)).map((run) => ({ run })) : [],
     active = []
   // A single instanced pass for direction-aligned tail glows.
   let trails
@@ -73,7 +74,7 @@ export function fleet(scene, batch, level, segments, mobile, modern) {
     let k = 0
     if (modern) {
       active.length = 0
-      for (const car of runs) if (sample(car.run, clock * 32, car)) active.push(car)
+      for (const car of runs) if ((v13 ? sample : drive)(car.run, clock * 32, car)) active.push(car)
       for (const car of active) {
         if (k >= cars.instanceMatrix.count) break
         const { x, z, angle, scale, speed, braking, blink, paint } = car

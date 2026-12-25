@@ -5,411 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>私房煙火 · My Midnight Spot</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at 40% 65%, #19243e, #070c19 75%);
-      color: #fffbef;
-      font: 15px/1.6 system-ui;
-      display: grid;
-      place-items: center;
-      min-height: 100svh;
-    }
-    main {
-      display: flex;
-      align-items: center;
-      gap: 6vw;
-    }
-    section {
-      width: 362px;
-    }
-
-    #music {
-      border-block: 1px solid #ffffff24;
-      padding: 6px 0;
-      font-size: 13px;
-      color: #edcf9e;
-    }
-    #music nav {
-      align-items: center;
-      margin: 0;
-      gap: 5px;
-    }
-    #music button,
-    #music select,
-    #bpm {
-      font: inherit;
-      padding: 6px 8px;
-      background: #1b2746;
-      color: #f8e7cc;
-      border: 1px solid #ffffff38;
-      border-radius: 10px;
-    }
-    #music #demo {
-      background: #e8bf86;
-      color: #151c35;
-    }
-    #track {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    #mvSettings nav {
-      margin: 5px 0;
-    }
-    #musicLevel {
-      width: 54px;
-      accent-color: #edcf9e;
-    }
-    #bpm {
-      width: 76px;
-    }
-    @media (max-width: 360px) {
-      #musicLevel {
-        width: 40px;
-      }
-      #music select {
-        max-width: 104px;
-      }
-    }
-    #music small {
-      letter-spacing: 0;
-      font-size: 11px;
-    }
-    .directing :is(#modes, #views, #pilot, #pace, #chapter, #shuffle, #sequence) {
-      display: none;
-    }
-    .directing .score {
-      margin-top: 4px;
-    }
-    .directing #loop {
-      margin-left: auto;
-    }
-    #phase {
-      align-self: center;
-      color: #bdc9e2;
-      font-size: 12px;
-    }
-    #offset {
-      width: 57px;
-      background: #101934;
-      color: inherit;
-      border: 1px solid #ffffff40;
-      border-radius: 7px;
-      padding: 5px 2px;
-    }
-    #shot {
-      align-self: center;
-      color: #f5cd93;
-      font-size: 13px;
-    }
-    .audio {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #bdc9e2;
-      font-size: 13px;
-      accent-color: #f5cd93;
-      margin: 6px 0;
-    }
-    .audio label {
-      cursor: pointer;
-      padding: 6px 0;
-      color: #f5cd93;
-    }
-    .audio input {
-      margin: 0;
-      vertical-align: middle;
-    }
-    #volume {
-      flex: 1;
-      min-width: 40px;
-      width: 70px;
-    }
-    #delay {
-      font-variant-numeric: tabular-nums;
-    }
-    #exhibit {
-      display: inline-block;
-      color: #ffda9f;
-      text-decoration: none;
-      font-size: 14px;
-      padding: 5px 0;
-      border-bottom: 1px solid #ffda9f77;
-    }
-    #exhibit:hover {
-      color: white;
-    }
-    #hint {
-      margin: 6px 0 10px;
-    }
-    #weather {
-      color: #bdc9e2;
-      font-size: 14px;
-      padding: 10px 4px;
-      cursor: pointer;
-    }
-    #clouds {
-      accent-color: #f5cd93;
-      vertical-align: middle;
-      margin: 0 5px;
-    }
-    small {
-      color: #f5cd93;
-      letter-spacing: 0.2em;
-    }
-    h1 {
-      font:
-        normal 48px Georgia,
-        serif;
-      letter-spacing: 0.08em;
-      margin: 14px 0;
-    }
-    p {
-      color: #bdc9e2;
-    }
-    figure {
-      margin: 0;
-      width: min(50svh, 48vw);
-      aspect-ratio: 9/16;
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 90px #010311;
-    }
-    canvas,
-    img {
-      width: 100%;
-      display: block;
-    }
-    canvas {
-      height: 100%;
-      touch-action: none;
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-      margin: 12px 0;
-    }
-    button,
-    a {
-      font: inherit;
-      color: inherit;
-      border-radius: 24px;
-      border: 1px solid #ffffff40;
-      background: #101934;
-      padding: 10px 14px;
-      text-decoration: none;
-      cursor: pointer;
-      flex: auto;
-      text-align: center;
-    }
-    button:hover,
-    a:hover {
-      border-color: #fbd39c;
-    }
-    button:disabled {
-      opacity: 0.45;
-    }
-    #play {
-      background: #ffda9f;
-      color: #111731;
-    }
-    #views {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    #crossing {
-      grid-column: 1/-1;
-      padding: 8px 12px;
-      background: #17243d;
-      border: 1px solid #ffda9f70;
-      color: #ffdfb0;
-      font: inherit;
-      border-radius: 10px;
-    }
-    #views button {
-      padding: 8px 4px;
-      font-size: 14px;
-    }
-    #views [aria-pressed='true'] {
-      border-color: #ffda9f;
-      color: #ffda9f;
-      background: #302936;
-    }
-    .timeline {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 18px;
-    }
-    #seek {
-      flex: 1;
-      margin: 0;
-      accent-color: #ffda9f;
-      cursor: pointer;
-      min-width: 0;
-      height: 28px;
-    }
-    #stamp {
-      color: #dfd7cc;
-      font:
-        13px ui-monospace,
-        monospace;
-    }
-    @media (max-width: 720px) {
-      .timeline {
-        margin-top: 2px;
-      }
-      #views button {
-        font-size: 13px;
-      }
-    }
-    dialog {
-      background: #0f182e;
-      color: white;
-      border: 0;
-      border-radius: 16px;
-    }
-    dialog img {
-      width: min(37svh, 75vw);
-    }
-    #lang {
-      float: right;
-      padding: 3px 10px;
-      font-size: 12px;
-    }
-    output {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: #0009;
-      font: 12px monospace;
-      pointer-events: none;
-    }
-    @media (max-width: 720px) {
-      main {
-        flex-direction: column;
-        gap: 10px;
-        padding: 10px 0;
-      }
-      figure {
-        width: min(35svh, 95vw);
-      }
-      section {
-        width: min(95vw, 390px);
-      }
-      h1 {
-        font-size: 18px;
-        display: inline;
-        margin: 0 8px;
-      }
-      small {
-        font-size: 10px;
-      }
-      p {
-        font-size: 12px;
-        margin: 3px;
-      }
-      nav {
-        margin: 6px 0;
-      }
-      button {
-        padding: 9px;
-      }
-    }
-    details {
-      font-size: 12px;
-      color: #bbc4d8;
-    }
-    details a {
-      padding: 0;
-      border: none;
-      text-decoration: underline;
-      background: transparent;
-    }
-    summary {
-      cursor: pointer;
-    }
-    @media (max-width: 420px) {
-      nav button {
-        padding: 8px 6px;
-        font-size: 14px;
-      }
-    }
-    .score {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    #chapter,
-    #loop {
-      border: 1px solid #ffffff38;
-      color: #dce4fc;
-      background: #101934;
-      font: inherit;
-      font-size: 14px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-    }
-    #chapter {
-      flex: 1;
-      min-width: 0;
-    }
-    #loop {
-      flex: none;
-    }
-    #loop[aria-pressed='true'] {
-      color: #151e30;
-      background: #ffda9f;
-    }
-    #loop[aria-pressed='true']::after {
-      content: ' ✓';
-    }
-    @media (max-width: 720px) {
-      .score {
-        margin-top: 5px;
-      }
-      figure {
-        width: min(32svh, 95vw);
-      }
-      #chapter,
-      #loop {
-        font-size: 13px;
-        padding: 7px 10px;
-      }
-    }
-    [hidden] {
-      display: none !important;
-    }
-    #modes {
-      background: #080e20;
-      border: 1px solid #ffffff25;
-      padding: 3px;
-      border-radius: 28px;
-    }
-    #modes button,
-    #pilot button,
-    #shuffle {
-      padding: 8px 10px;
-      font-size: 14px;
-    }
-    #modes button {
-      border: 0;
-      background: transparent;
-      color: #bbc4d8;
-    }
-    #modes [aria-pressed='true'],
-    #pilot [aria-pressed='true'],
-    #shuffle[aria-pressed='true'] {
-      background: #ffda9f;
-      color: #131c31;
-    }
     #flightHud {
       position: absolute;
       inset: 0;
@@ -426,9 +21,28 @@
       border: 1px solid #ffffff40;
       color: #fff;
       padding: 5px 10px;
-      border-radius: 20px;
+      border-radius: 2px;
       font: 12px monospace;
       white-space: pre;
+    }
+    #proximity {
+      position: absolute;
+      top: 14%;
+      left: 3%;
+      font:
+        600 12px/1.4 Consolas,
+        monospace;
+      color: #dcf4ff;
+      background: #0b1226dc;
+      padding: 4px 6px;
+      border-left: 2px solid currentColor;
+      pointer-events: none;
+    }
+    #proximity[data-close='true'] {
+      color: #ffd19b;
+    }
+    #flightHud:has(#miniMap.open) #proximity {
+      visibility: hidden;
     }
     #flightHud::before {
       content: '＋';
@@ -477,74 +91,476 @@
     #lift {
       right: 6%;
     }
-    #shuffle {
-      flex: none;
+    * {
+      box-sizing: border-box;
     }
-    #sequence {
-      font-size: 12px;
-      color: #ffda9f;
-      text-align: center;
-      letter-spacing: 0.08em;
+    [hidden],
+    .directing :is(#modes, #views, #pilot, #pace, #chapter, #shuffle, #sequence) {
+      display: none !important;
     }
-    .score {
-      gap: 6px;
+    :root {
+      color-scheme: dark;
+      --line: #303747;
+      --ice: #99ceff;
+      --dim: #abb3c8;
+      --paper: #edf1fb;
+      background: #0b0d18;
+      color: var(--paper);
+      font:
+        15px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        'PingFang TC',
+        'Noto Sans TC',
+        'Microsoft JhengHei',
+        sans-serif;
+      accent-color: var(--ice);
     }
-    .score #chapter,
-    .score #loop,
-    .score #shuffle {
-      padding: 8px;
-      font-size: 13px;
+    body,
+    figure,
+    h1,
+    p {
+      margin: 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: min(51svh, 43vw) minmax(350px, 465px);
+      gap: clamp(24px, 5vw, 84px);
+      justify-content: center;
+      align-items: center;
+      min-height: 100svh;
+      padding: 3svh 20px;
+    }
+    figure {
+      position: sticky;
+      top: 3svh;
+      width: 100%;
+      aspect-ratio: 9/16;
+      background: #070915;
+      align-self: center;
+      outline: 1px solid var(--line);
+    }
+    canvas,
+    figure img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    output {
+      position: absolute;
+      bottom: 0;
+      background: #000a;
+      font: 12px monospace;
+    }
+    section {
       min-width: 0;
     }
-    canvas:focus {
-      outline: none;
+    header,
+    nav,
+    .timeline,
+    .score,
+    .audio,
+    .scene,
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    @media (max-width: 720px) {
-      figure {
-        width: min(31svh, 94vw);
+    header {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.375rem);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+    header a {
+      margin-left: auto;
+    }
+    small,
+    #stamp,
+    #sequence,
+    #track,
+    #delay,
+    #shot {
+      font:
+        12px/1.6 'SF Mono',
+        Consolas,
+        monospace;
+      color: var(--dim);
+    }
+    header small {
+      letter-spacing: 0.12em;
+    }
+    a {
+      color: var(--ice);
+      text-underline-offset: 4px;
+    }
+    header a {
+      text-decoration: none;
+      font-size: 14px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      min-width: 0;
+    }
+    button,
+    select,
+    dialog a {
+      color: inherit;
+      background: #191e2e;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      min-height: 40px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    button:hover:enabled,
+    select:hover {
+      border-color: var(--ice);
+    }
+    button[aria-pressed='true'] {
+      color: var(--ice);
+      background: #21344e;
+    }
+    #lang,
+    #music button {
+      background: none;
+      color: var(--ice);
+    }
+    #controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #transport {
+      order: -6;
+      padding-top: 16px;
+    }
+    #transport button,
+    #pace button,
+    #modes button {
+      flex: 1;
+    }
+    #play {
+      background: #b7dcff;
+      color: #0d1c31;
+      font-weight: 600;
+    }
+    #play:before {
+      content: '▶';
+      margin-right: 6px;
+      font-size: 0.8em;
+    }
+    #snap:before {
+      content: '';
+      display: inline-block;
+      background: radial-gradient(circle, #edf1fb 25%, transparent 32%);
+      border: 1.5px solid;
+      width: 14px;
+      height: 10px;
+      margin-right: 7px;
+      box-shadow: 0 -6px 0 -4px;
+      vertical-align: middle;
+    }
+    .timeline {
+      order: -5;
+    }
+    input[type='range'] {
+      flex: 1;
+      cursor: pointer;
+      height: 24px;
+      margin: 0;
+    }
+    input[type='number'] {
+      width: 64px;
+    }
+    input[type='checkbox'] {
+      margin: 0;
+      width: 16px;
+      height: 16px;
+    }
+    .score {
+      order: -4;
+    }
+    #chapter,
+    #shot,
+    #sky,
+    #pov {
+      flex: 1;
+    }
+    #sequence {
+      order: -3;
+    }
+    #modes {
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    #modes button {
+      background: none;
+      border-radius: 0;
+      border-width: 0 0 2px;
+    }
+    #modes button[aria-pressed='true'] {
+      border-color: var(--ice);
+    }
+    #views {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    #views button {
+      background: #131827;
+    }
+    #views button[aria-pressed='true'] {
+      background: #203049;
+      box-shadow: inset 2px 0 var(--ice);
+    }
+    #crossing,
+    #flightStatus {
+      grid-column: 1/-1;
+    }
+    #pilot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    #here {
+      grid-column: span 2;
+    }
+    #cameraBar {
+      font-size: 14px;
+    }
+    #cameraTitle {
+      color: var(--dim);
+    }
+    #corridor {
+      color: var(--ice);
+    }
+    .directing #corridor {
+      display: none;
+    }
+    #pilot #land {
+      padding-inline: 3px;
+    }
+    #pov {
+      min-width: 0;
+    }
+    #flightStatus {
+      color: var(--ice);
+      font-size: 14px;
+    }
+    #hint {
+      margin: 0;
+      color: var(--dim);
+      font-size: 14px;
+    }
+    .scene,
+    .audio {
+      gap: 18px;
+    }
+    .scene {
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .audio {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+    #volume {
+      min-width: 65px;
+    }
+    #music {
+      order: 5;
+      border-top: 1px solid var(--line);
+    }
+    #track {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    #musicLevel {
+      width: 70px;
+    }
+    details {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.8;
+    }
+    summary {
+      cursor: pointer;
+    }
+    dialog {
+      background: #11142a;
+      border: 1px solid var(--line);
+      max-width: 95vw;
+    }
+    dialog img {
+      display: block;
+      max-height: 78svh;
+      max-width: 84vw;
+      margin-bottom: 10px;
+    }
+    dialog::backdrop {
+      background: #05060dd9;
+    }
+    dialog nav {
+      justify-content: space-between;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: minmax(0, 460px);
+        padding: 0 12px 20px;
+        gap: 0;
       }
-      #modes button,
-      #pilot button {
-        padding: 6px 10px;
-        font-size: 13px;
+      figure {
+        position: relative;
+        top: auto;
+        width: min(28svh, 100%);
+        margin: auto;
+      }
+      section {
+        display: contents;
+      }
+      header {
+        grid-row: 1;
+        border: 0;
+        padding: 6px 0;
+      }
+      header small {
+        display: none;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      #controls {
+        gap: 8px;
+        font-size: 14px;
+      }
+      #transport {
+        padding-top: 10px;
+      }
+      button,
+      select {
+        padding: 6px 4px;
+      }
+      .scene,
+      .audio {
+        gap: 10px;
       }
       #telemetry {
-        font-size: 11px;
+        font-size: 10px;
+        top: 4%;
+        padding: 3px;
+      }
+      .stick {
+        bottom: 10%;
+      }
+    }
+    @media (max-width: 380px) {
+      #snap:before,
+      #play:before {
+        display: none;
+      }
+      #controls {
+        font-size: 13px;
       }
       #hint {
-        min-height: 1.6em;
+        font-size: 12px;
       }
-      .score #chapter,
-      .score #loop,
-      .score #shuffle {
+      header a {
         font-size: 12px;
       }
     }
-    @media (max-height: 540px) and (orientation: landscape) {
+
+    @media (max-height: 520px) and (orientation: landscape) and (min-width: 560px) {
       main {
-        flex-direction: row;
-        gap: 2vw;
-      }
-      section {
-        width: min(54vw, 370px);
+        grid-template-columns: 52svh minmax(0, 460px);
+        gap: 18px;
+        align-items: start;
+        padding: 8px 10px;
       }
       figure {
-        width: min(48svh, 40vw);
+        width: 100%;
+        position: sticky;
+        top: 8px;
+        align-self: start;
+      }
+      section {
+        display: block;
+      }
+      #telemetry {
+        font-size: 10px;
+        padding: 2px;
+      }
+      header {
+        padding: 0;
+        border: 0;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      header small {
+        display: none;
+      }
+      #controls {
+        gap: 6px;
+        font-size: 14px;
+      }
+      #transport {
+        padding-top: 4px;
       }
     }
-    #pace button {
+    @media (max-width: 420px) {
+      #play:before {
+        display: none;
+      }
+    }
+
+    #scenes {
+      display: flex;
+      gap: 0;
+      background: #12192a;
+    }
+    #scenes a {
+      flex: 1;
+      min-height: 39px;
+      text-decoration: none;
+      padding: 8px 0;
+      text-align: center;
+      font-weight: 600;
       font-size: 14px;
-      padding: 8px 4px;
+      color: var(--dim);
+      border-bottom: 2px solid transparent;
     }
-    #pace [aria-pressed='true'] {
-      color: #ffda9f;
-      border-color: #ffda9f;
-      background: #302936;
+    #scenes a[aria-current] {
+      border-color: #eab871;
+      color: #ffe1aa;
+      background: #242635;
     }
-    @media (max-width: 720px) {
-      #pace button {
-        padding: 6px;
-        font-size: 13px;
+    #scenes a:focus-visible {
+      outline: 2px solid #ffce90;
+      outline-offset: -3px;
+    }
+    #scenes a:hover {
+      color: white;
+    }
+    @media (max-width: 800px) and (orientation: portrait) {
+      #scenes {
+        grid-row: 2;
+        margin-bottom: 6px;
+      }
+      figure {
+        width: min(26svh, 100%);
       }
     }
   </style>
@@ -552,19 +568,24 @@
     <figure>
       <canvas tabindex="0" aria-label="台北 101 · Taipei 101"></canvas><output hidden></output>
       <div id="flightHud" hidden>
+        <div id="proximity" hidden></div>
+        <div id="miniMap"></div>
         <div id="telemetry"></div>
         <div class="stick" id="move"><i></i><span>前後左右</span></div>
         <div class="stick" id="lift"><i></i><span>升降・轉向</span></div>
       </div>
     </figure>
     <section>
-      <button id="lang">EN</button><small>XINYI / 13</small>
-      <label id="weather" hidden
-        ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
-      >
-      <h1>私房煙火</h1>
-      <a id="exhibit" href="./tower.html">101 建築展示 ↗</a>
-      <p id="hint">拖曳環繞，雙指或滾輪縮放。按「定格」暫停。</p>
+      <header>
+        <h1>私房煙火</h1>
+        <small>XINYI / 21</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        ><button id="lang">EN</button>
+      </header>
+      <nav id="scenes" aria-label="場景 / Scene">
+        <a id="taipei" href="./">台北 101</a><a id="river" href="?scene=tamsui">淡水河口</a
+        ><a id="penghu" href="?scene=penghu">澎湖馬公</a>
+      </nav>
+
       <div id="controls" hidden>
         <div id="music">
           <nav>
@@ -595,14 +616,6 @@
             <small id="by">Kevin MacLeod · incompetech.com · CC BY 4.0 · Edit</small>
           </div>
         </div>
-        <div class="audio">
-          <label id="lightSwitch"
-            ><input type="checkbox" id="lights" checked /> <span>建築燈光</span></label
-          >
-          <label><input type="checkbox" id="sound" /> <span>煙火音效</span></label>
-          <input id="volume" type="range" min="0" max="100" value="68" aria-label="Volume / 音量" />
-          <span id="delay"></span>
-        </div>
         <nav id="modes">
           <button id="orbit" aria-pressed="true">環繞取景</button
           ><button id="fly" aria-pressed="false">自由飛行</button>
@@ -613,7 +626,17 @@
           <button data-speed="1" aria-pressed="true">標準</button>
           <button data-speed="1.4" aria-pressed="false">快速</button>
         </nav>
+        <nav id="cameraBar">
+          <label for="pov" id="cameraTitle">無人機視角</label
+          ><select id="pov" aria-label="無人機視角 / Drone camera">
+            <option value="fpv">第一人稱</option>
+            <option value="chase">後方跟拍</option>
+            <option value="front">正面跟拍</option></select
+          ><button id="corridor">空橋試飛</button>
+        </nav>
         <nav id="pilot" hidden>
+          <button id="here" title="降落至正下方的平坦屋頂">原地降落</button
+          ><button id="land">降落</button><span id="flightStatus" role="status"></span>
           <button id="aim">看向 101</button><button id="lock" aria-pressed="false">鎖定 101</button
           ><button id="home">回起點</button>
         </nav>
@@ -622,9 +645,31 @@
           ><button id="avenue">信義路</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="mirror">倒影</button
           ><button id="bridge">空橋</button><button id="junction">路口</button
-          ><button id="reset">重設</button
+          ><button hidden id="formation"></button><button hidden id="north"></button
+          ><button hidden id="south"></button><button hidden id="ferry"></button
+          ><button hidden id="marina"></button><button hidden id="mangrove"></button
+          ><button hidden id="boulevard"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
+        <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
+        <div class="scene">
+          <select id="sky" aria-label="夜空 / Sky">
+            <option value="midnight">深夜</option>
+            <option value="stars">澄澈星空</option>
+            <option value="dusk">暮色</option></select
+          ><label id="weather" hidden
+            ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
+          ><label id="swarmSwitch" hidden
+            ><input type="checkbox" id="swarm" checked /><span>無人機燈光秀</span></label
+          ><label id="lightSwitch"
+            ><input type="checkbox" id="lights" checked /> <span>建築燈光</span></label
+          >
+        </div>
+        <div class="audio">
+          <label><input type="checkbox" id="sound" /> <span>煙火音效</span></label>
+          <input id="volume" type="range" min="0" max="100" value="68" aria-label="Volume / 音量" />
+          <span id="delay"></span>
+        </div>
         <div class="score">
           <span id="shot" hidden></span>
           <label id="phase" hidden
@@ -647,9 +692,9 @@
           />
           <span id="stamp"></span>
         </label>
-        <nav>
-          <button id="play">點亮夜空</button><button id="hold">定格</button
-          ><button id="snap">拍照</button>
+        <nav id="transport">
+          <button id="play">播放</button><button id="hold">暫停</button
+          ><button id="hover" aria-pressed="false">懸停</button><button id="snap">拍照</button>
         </nav>
       </div>
       <div id="fallback" hidden>
@@ -658,6 +703,10 @@
       </div>
       <details>
         <summary>© OpenStreetMap contributors · 內政部地政司 · 臺北市政府</summary>
+        <a href="https://poly.pizza/m/DNbUoMtG3H">Drone · NateGazzard</a> · adapted mesh /
+        <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><br />星表改編自
+        <a href="https://github.com/astronexus/HYG-Database">Astronexus HYG v4.1</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
         <div>
           <a
             href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1500026"
@@ -666,31 +715,46 @@
           — Kevin MacLeod (incompetech.com) ·
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · excerpt / mix<br />
           <a href="https://www.openstreetmap.org/copyright">OSM</a> · Geofabrik Taiwan 2026-12-16
-          <a download href="xinyi.json">街廓資料 / Data</a> ·
-          <a download href="lanes.json">Lanes</a> / <a download href="skywalk.json">Skywalk</a> /
-          <a download href="podiums.json">Podiums</a> / <a download href="trees10.json">Trees</a> /
-          <a download href="lamps10.json">Lights</a> /
-          <a download href="heights10.json">Heights</a> ·
-          <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
-          <br />部分樓高、路寬及空橋高度與門位為估算。
-          <br />空橋參考臺北市政府工務局新建工程處《人行天橋一覽表》（2025-07-01）。
-          <br />臺北市政府工務局公園處
-          <a href="https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8"
-            >行道樹</a
+          <span id="penghuSources" hidden
+            ><a download href="magong20.json">馬公 / Magong</a> ·
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br /><span
+              id="estimate"
+              >部分街廓、樓高、樹木與燈位為推估。煙火為原創編排。</span
+            ></span
+          ><span id="otherSources"
+            ><a download href="lamps19.json">新北路燈 / Lamps</a> ·
+            <a download href="trees19.json">河岸植被 / Vegetation</a> ·
+            <a download href="terrain18.json">近岸地形與估算樓層 / Banks</a> ·
+            <a download href="ridges17.json">新北遠山 / Terrain</a> ·
+            <a download href="tamsui.json">淡水兩岸 / Tamsui</a> ·
+            <a download href="xinyi.json">街廓資料 / Data</a> ·
+            <a download href="lanes.json">Lanes</a> / <a download href="skywalk.json">Skywalk</a> /
+            <a download href="podiums.json">Podiums</a> /
+            <a download href="trees10.json">Trees</a> / <a download href="lamps10.json">Lights</a> /
+            <a download href="heights10.json">Heights</a> ·
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+            <br />部分樓高、路寬及空橋高度與門位為估算。
+            <br />空橋參考臺北市政府工務局新建工程處《人行天橋一覽表》（2025-07-01）。
+            <br />臺北市政府工務局公園處
+            <a href="https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8"
+              >行道樹</a
+            >
+            ·
+            <a href="https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616"
+              >路燈</a
+            >
+            <br />臺北市建築管理工程處
+            <a href="https://data.gov.tw/dataset/151936">建築執照套繪圖</a> ·
+            <a href="https://data.gov.tw/dataset/128203">歷年使用執照摘要</a>
+            <br />新北市政府 <a href="https://data.gov.tw/dataset/123962">路燈資料</a> ·
+            <a href="https://data.gov.tw/dataset/125339">行道樹資料</a
+            >。部分燈位沿路肩校正，樹位依路段統計推估。<br />地形改作自內政部地政司
+            <a href="https://data.gov.tw/dataset/178729"
+              >2026 年版全臺灣20公尺網格數值地形模型DTM資料</a
+            >。 此開放資料依政府資料開放授權條款 (Open Government Data License)
+            進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+            <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a></span
           >
-          ·
-          <a href="https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616"
-            >路燈</a
-          >
-          <br />臺北市建築管理工程處
-          <a href="https://data.gov.tw/dataset/151936">建築執照套繪圖</a> ·
-          <a href="https://data.gov.tw/dataset/128203">歷年使用執照摘要</a>
-          <br />地形改作自內政部地政司
-          <a href="https://data.gov.tw/dataset/178729"
-            >2026 年版全臺灣20公尺網格數值地形模型DTM資料</a
-          >。 此開放資料依政府資料開放授權條款 (Open Government Data License)
-          進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
-          <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>
         </div>
       </details>
     </section>
@@ -706,6 +770,10 @@
     const $ = (s) => document.querySelector(s)
     const en = new URLSearchParams(location.search).has('en')
     if (en) {
+      $('#here').textContent = 'Land here'
+      $('#here').title = 'Land on flat roof below'
+      $('#cameraTitle').textContent = 'Drone view'
+      $('#corridor').textContent = 'Skywalk'
       $('.audio label:not(#lightSwitch) span').textContent = 'Fireworks audio'
       Array.from($('#style').options).forEach(
         (o, i) => (o.textContent = ['Auto edit', 'Panorama', 'Flyby', 'Beat cuts'][i]),
@@ -716,56 +784,94 @@
       $('#move span').textContent = 'Move'
       $('#lift span').textContent = 'Lift · Turn'
       document.documentElement.lang = 'en'
-      const labels = [
-        '中文',
-        'Midnight Spot',
-        'Drag to orbit. Pinch to zoom. Tap Freeze to pause.',
-        '♫ Demo',
-        'Local audio',
-        'Exit',
-        'Orbit',
-        'Free flight',
-        'Auto camera',
-        'Slow',
-        'Normal',
-        'Fast',
-        'Face 101',
-        'Lock 101',
-        'Return',
-        'Xiangshan',
-        'Blocks',
-        'Ave.',
-        'Air',
-        'Tower',
-        'Glass',
-        'Walk',
-        'Crossing',
-        'Reset',
-        '⇄ Mix',
-        '↻ Loop',
-        'Light the sky',
-        'Freeze',
-        'Photo',
-        'Preset photo · Still mode',
-        'Save preset',
-        'Back',
-        'Save PNG',
-      ]
-      document
-        .querySelectorAll('button,h1,p,a:not(details a, #exhibit)')
-        .forEach((e, i) => (e.textContent = labels[i]))
+      const labels = {
+        lang: '中文',
+        hint: 'Drag to orbit, pinch to zoom. Hover keeps the show running.',
+        demo: '♫ Demo',
+        choose: 'Local audio',
+        leave: 'Exit',
+        orbit: 'Orbit',
+        fly: 'Free flight',
+        auto: 'Auto camera',
+        aim: 'Face 101',
+        lock: 'Lock 101',
+        home: 'Return',
+        hill: 'Xiangshan',
+        street: 'Blocks',
+        avenue: 'Ave.',
+        air: 'Air',
+        closeup: 'Tower',
+        mirror: 'Glass',
+        bridge: 'Walk',
+        junction: 'Crossing',
+        reset: 'Reset',
+        shuffle: '⇄ Mix',
+        loop: '↻ Loop',
+        play: 'Play',
+        hold: 'Pause',
+        hover: 'Hover',
+        snap: 'Photo',
+        note: 'Preset photo · Still mode',
+        save: 'Save preset',
+        back: 'Back',
+        download: 'Save PNG',
+        land: 'Land',
+      }
+      for (const [id, label] of Object.entries(labels)) $('#' + id).textContent = label
+      $('h1').textContent = 'Midnight Spot'
+      for (const [selector, text] of [
+        ['#pace button', ['Slow', 'Normal', 'Fast']],
+        ['#pov option', ['First person', 'Chase', 'Front']],
+        ['#sky option', ['Midnight', 'Starry', 'Dusk']],
+      ])
+        document.querySelectorAll(selector).forEach((el, i) => (el.textContent = text[i]))
     }
-    $('#lang').onclick = () => (location.search = en ? '' : '?en')
+    const query = new URLSearchParams(location.search)
+    const places = [
+      ['taipei', 'taipei', '台北 101', 'Taipei 101'],
+      ['tamsui', 'river', '淡水河口', 'Tamsui'],
+      ['penghu', 'penghu', '澎湖馬公', 'Penghu'],
+    ]
+    const place = places.find(([key]) => query.get('scene') === key) ?? places[0]
+    const [scene, active] = place
+    if (scene !== 'taipei') {
+      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 21' : 'TAMSUI / 21'
+    }
+    if (scene === 'penghu') {
+      $('#penghuSources').hidden = false
+      $('#otherSources').hidden = true
+      $('summary').textContent = '© OpenStreetMap contributors · Magong'
+      if (en)
+        $('#estimate').textContent =
+          'Some buildings, heights, trees and lights are estimated. Original fireworks choreography.'
+    }
+    for (const [, link, zh, english] of places) {
+      const a = $('#' + link)
+      a.textContent = en ? english : zh
+      if (en) a.href = link === 'taipei' ? '?en' : a.getAttribute('href') + '&en'
+    }
+    $('#' + active).setAttribute('aria-current', 'page')
+    document.title = place[en ? 3 : 2] + ' · ' + $('h1').textContent
+    $('#lang').onclick = () => {
+      if (en) query.delete('en')
+      else query.set('en', '')
+      location.search = query.toString()
+    }
     function fallback() {
       $('#controls').hidden = true
       $('#hint').hidden = true
       $('#fallback').hidden = false
-      $('figure').innerHTML = '<img src="taipei.png" alt="台北 101 煙火 · Taipei fireworks">'
+      const poster = scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
+      $('#save').href = poster
+      const still = new Image()
+      still.src = poster
+      still.alt = place[en ? 3 : 2] + (en ? ' fireworks' : '煙火')
+      $('figure').replaceChildren(still)
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) fallback()
     else
       import('./main.js')
-        .then((m) => m.start($, en, fallback))
+        .then((m) => m.start($, en, fallback, scene))
         .catch((e) => {
           console.error(e)
           fallback()

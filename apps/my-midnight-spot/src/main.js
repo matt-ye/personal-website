@@ -1,6 +1,6 @@
 import { junctions } from './traffic13.js'
 import { addRetail } from './skywalk.js'
-import { music, shot, scoreMV } from './mv.js'
+import { music, shot as cityShot, scoreMV } from './mv.js'
 import { listener } from './listener.js'
 import { cloudMap } from './atmosphere.js'
 import { smoke } from './smoke.js'
@@ -10,11 +10,11 @@ import { createShuffle } from './playlist.js'
 import { director } from './director.js'
 import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
-import { random, taipei } from './taipei.js'
+import { batch, taipei } from './taipei.js'
 
 import { fireworks } from './show.js'
-import { duration, chapters, taipeiScore } from './taipei-score.js'
-export async function start($, en, fallback) {
+import { duration, chapters as cityChapters, taipeiScore } from './taipei-score.js'
+export async function start($, en, fallback, place = 'taipei') {
   const canvas = $('canvas'),
     scene = new T.Scene()
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
@@ -26,31 +26,93 @@ export async function start($, en, fallback) {
   orbit.minPolarAngle = 0.72
   orbit.maxPolarAngle = 1.61
   orbit.target.set(0, 55, 0)
-  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = await Promise.all(
-    ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
-      async (id) => {
-        const res = await fetch('./' + id + '.json')
-        if (!res.ok) throw Error(id)
-        return res.json()
-      },
-    ),
-  )
-  data.trees = trees
-  data.lamps = lamps
-  // Apply before creating either the render meshes or the flight clearance grid.
-  for (const [index, metres] of heights) data.buildings[index][0] = metres
   const params = new URLSearchParams(location.search)
+  const penghu = place === 'penghu'
+  const river = penghu || place === 'tamsui'
+  const coast = penghu
+    ? await import('./penghu20.js')
+    : river
+      ? await import('./tamsui17.js')
+      : null
+  const chapters = coast?.chapters ?? cityChapters
+  const shot = coast?.shot ?? cityShot
+  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = river
+    ? [await fetch(penghu ? './magong20.json' : './tamsui.json').then((r) => r.json())]
+    : await Promise.all(
+        ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
+          async (id) => {
+            const res = await fetch('./' + id + '.json')
+            if (!res.ok) throw Error(id)
+            return res.json()
+          },
+        ),
+      )
+  if (!river) {
+    data.trees = trees
+    data.lamps = lamps
+    // Apply before creating either the render meshes or the flight clearance grid.
+    for (const [index, metres] of heights) data.buildings[index][0] = metres
+  }
   data.v12 = ['v10', 'v11', 'v12'].some((id) => params.has(id))
-  if (params.has('v12')) $('section small').textContent = 'XINYI / 12'
-  if (!params.has('v10')) addRetail(data, podiums, skywalk)
-  else $('section small').textContent = 'XINYI / 10'
-  if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
-  else if (!params.has('v10')) data.lanes = lanes
-  if (en) $('#junction').textContent = 'Crossing'
+  data.v13 = data.v12 || params.has('v13')
+  if (params.has('v13')) $('section small').textContent = 'XINYI / 13'
+  const sky = $('#sky')
+  sky.value = data.v13
+    ? 'dusk'
+    : ['stars', 'dusk'].includes(params.get('sky'))
+      ? params.get('sky')
+      : 'midnight'
+  data.sky = sky.value
+  sky.onchange = () => {
+    data.sky = sky.value
+    show(time)
+    draw()
+  }
+  if (!river) {
+    if (params.has('v12')) $('section small').textContent = 'XINYI / 12'
+    if (!params.has('v10')) addRetail(data, podiums, skywalk)
+    else $('section small').textContent = 'XINYI / 10'
+    if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
+    else if (!params.has('v10')) data.lanes = lanes
+    if (en) $('#junction').textContent = 'Crossing'
+  } else {
+    canvas.setAttribute(
+      'aria-label',
+      penghu ? '西瀛虹橋 · Xiying Rainbow Bridge' : '淡江大橋 · Danjiang Bridge',
+    )
+    for (const id of ['north', 'south', 'ferry', 'marina', 'mangrove', 'boulevard'])
+      $('#' + id).hidden = !Object.hasOwn(coast.views, id)
+    for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
+    $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
+    $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
+    $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
+    $('summary').textContent = penghu
+      ? '© OpenStreetMap contributors · Magong'
+      : '© OpenStreetMap contributors · 內政部 · 新北市'
+    $('#hint').textContent = en
+      ? 'Drag to orbit. Pinch or scroll to zoom.'
+      : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
+  }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
-  const fireworksAt = fireworks(scene, mobile, taipeiScore)
-  const update = taipei(scene, data, grid, mobile, map, fireworksAt.cues)
+  const fireworksAt = fireworks(scene, mobile, coast?.score ?? taipeiScore, river ? 0 : -Infinity)
+  const legacy = penghu && params.has('v20')
+  if (penghu) {
+    const toggle = $('#swarm')
+    $('#swarmSwitch').hidden = legacy
+    $('#formation').hidden = legacy
+    if (en) $('#swarmSwitch span').textContent = 'Drone lights'
+    if (legacy) $('section small').textContent = 'MAGONG / 20'
+    toggle.checked = data.swarm = !params.has('solo')
+    toggle.onchange = () => {
+      data.swarm = toggle.checked
+      show(time)
+      draw()
+    }
+  }
+  const update = river
+    ? coast.create(scene, data, mobile, map, batch, legacy)
+    : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {
@@ -58,7 +120,7 @@ export async function start($, en, fallback) {
     draw()
   }
   const plumes = smoke(scene, mobile, map, fireworksAt.cues)
-  const sound = listener($, en, mobile, fireworksAt.cues, camera)
+  const sound = listener($, en, mobile, fireworksAt.cues, camera, river)
   const clouds = $('#clouds')
   $('#weather').hidden = false
   if (en) $('#weather span').textContent = 'Clouds & smoke'
@@ -230,7 +292,7 @@ export async function start($, en, fallback) {
       if (time < before) sound.step(before, duration, 0)
       sound.step(Math.max(0, time < before ? 0 : before), time, dt)
     }
-    const kind = shot(camera, flight.constrain, beat, $('#style').value)
+    const kind = shot(hovering ? parked : camera, flight.constrain, beat, $('#style').value)
     const label =
       $('#style option[value="' + kind + '"]').textContent +
       ' · ' +
@@ -259,9 +321,9 @@ export async function start($, en, fallback) {
   function show(t, dt = 0) {
     wind += dt
     update(trafficTime, fireworksAt(t, dt), duration, wind, clouds.checked, t, lights.checked)
-    plumes(t, clouds.checked, Math.min(1, (duration - t) / 1.2), dt)
+    plumes(t, clouds.checked, (penghu ? 0.34 : 1) * Math.min(1, (duration - t) / 1.2), dt)
     const section = sectionAt(t)
-    if (auto && dt > 0) {
+    if (!hovering && auto && dt > 0) {
       const length = (starts[section + 1] ?? duration) - starts[section]
       auto(order[section], (t - starts[section]) / length, dt, pace)
     }
@@ -286,6 +348,7 @@ export async function start($, en, fallback) {
     frame,
     preset = 'hill'
   const presets = {
+    ...(river ? coast.views : {}),
     junction: [23, 14, 24],
     hill: [-106, 86, -154],
     street: [117, 46, 126],
@@ -295,9 +358,13 @@ export async function start($, en, fallback) {
     air: [-92, 212, -174],
     closeup: [38, 64, 55],
   }
-  function draw() {
+  function draw(dt = 0) {
     sound.display()
-    renderer.render(scene, camera)
+    if (debug) $('output').dataset.pose = [...camera.position, ...camera.quaternion].join(',')
+    const eye = flight.render(typeof dt === 'number' ? dt : 0, mv)
+    update.focusDetail?.(eye)
+    update.water?.reflect(renderer, eye, typeof dt === 'number' ? dt : 0)
+    renderer.render(scene, eye)
     const info = renderer.info.render
     if (debug)
       $('output').textContent =
@@ -326,12 +393,25 @@ export async function start($, en, fallback) {
   )
   selector.onchange = () => view('junction')
   function view(id) {
-    selector.hidden = id !== 'junction'
+    hover(false)
+    selector.hidden = river || id !== 'junction'
     const index = selector.selectedIndex
     const spot = junctions[index]
     preset = id
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
+    if (river) {
+      const [, , pos, target] = coast.views[id]
+      orbit.target.set(...target)
+      camera.position.set(...pos)
+      orbit.minPolarAngle = 0.14
+      orbit.maxPolarAngle = Math.PI / 2 - 0.01
+      orbit.minDistance = 12
+      orbit.maxDistance = 350
+      orbit.update()
+      draw()
+      return
+    }
     if (id === 'junction') orbit.target.set(spot.x / 5 - 6.3, 0, spot.z / 5 - 6.4)
     else if (id === 'bridge') orbit.target.set(42.6, 2.24, -74.5)
     else if (id === 'mirror') orbit.target.set(41, 40, -16)
@@ -357,7 +437,10 @@ export async function start($, en, fallback) {
           ][index],
         ),
       )
-    else camera.position.set(...presets[id])
+    else if (id === 'closeup' && params.has('skyline')) {
+      camera.position.set(58, 38, 18)
+      orbit.target.set(0, 30, 0)
+    } else camera.position.set(...presets[id])
     orbit.update()
     draw()
   }
@@ -374,9 +457,31 @@ export async function start($, en, fallback) {
     if (frame == null) frame = requestAnimationFrame(tick)
   }
   const flight = flightControls({ $, en, camera, orbit, canvas, data, grid, wake, scene })
+  let pausedFlight = false,
+    hovering = false
+  const parked = camera.clone()
+  function hover(on) {
+    if (hovering === on) return
+    hovering = on
+    flight.freeze(on)
+    orbit.enableRotate = orbit.enableZoom = !on
+    $('#hover').setAttribute('aria-pressed', String(on))
+    $('#hover').textContent = on ? (en ? 'Release' : '續飛') : en ? 'Hover' : '懸停'
+    if (mv && !on) frameMV(0)
+    wake()
+  }
+  $('#hover').onclick = () => hover(!hovering)
+  $('#here').addEventListener('click', () => {
+    pausedFlight = false
+  })
+  const land = $('#land')
+  land.addEventListener('click', () => {
+    pausedFlight = false
+  })
   const orbitHint = $('#hint').textContent
   const saved = camera.clone()
   function mode(id) {
+    hover(false)
     if (id === 'auto') {
       if (auto) return
       const start = camera.clone()
@@ -384,7 +489,7 @@ export async function start($, en, fallback) {
       saved.copy(camera)
       camera.copy(start)
       orbit.enabled = false
-      auto = director(camera, flight.constrain)
+      auto = director(camera, flight.constrain, river, penghu)
       $('#views').hidden = true
       $('#hint').textContent = en
         ? 'Camera follows the fireworks. Choose an orbit speed.'
@@ -427,7 +532,7 @@ export async function start($, en, fallback) {
     frame = null
     if (mobile && now - lastMove < 30) return wake()
     const delta = Math.max(0, Math.min(0.1, (now - lastMove) / 1000))
-    const moving = flight.step(Math.min(0.065, delta))
+    const moving = flight.step(Math.min(0.065, delta), pausedFlight)
     lastMove = now
     if (running && mv) {
       trafficTime = (trafficTime + delta) % duration
@@ -454,7 +559,7 @@ export async function start($, en, fallback) {
     } else if (time >= duration && sound.pending) {
       sound.step(duration, duration, delta)
     }
-    draw()
+    draw(delta)
     if (running || moving || (time >= duration && sound.pending)) wake()
   }
   function pause(ended = false) {
@@ -468,12 +573,13 @@ export async function start($, en, fallback) {
     $('#hold').textContent = en ? 'Resume' : '繼續'
   }
   function play() {
+    pausedFlight = false
     if (mv) song.play()
     sound.resume()
     running = true
     previous = performance.now()
     $('#hold').disabled = false
-    $('#hold').textContent = en ? 'Freeze' : '定格'
+    $('#hold').textContent = en ? 'Pause' : '暫停'
     $('#play').textContent = en ? 'Replay' : '重播'
     wake()
   }
@@ -499,19 +605,35 @@ export async function start($, en, fallback) {
     draw()
     play()
   }
-  $('#hold').onclick = () => (running ? pause() : play())
+  $('#hold').onclick = () => {
+    if (running) {
+      pausedFlight = true
+      pause()
+    } else play()
+  }
   for (const id in presets) $('#' + id).onclick = () => view(id)
   $('#reset').onclick = () => view(preset)
   orbit.addEventListener('change', draw)
   const dialog = $('dialog')
   $('#back').onclick = () => dialog.close()
-  dialog.onclose = () => URL.revokeObjectURL($('#download').href)
+  let priorPause = false
+  function restoreFlight() {
+    pausedFlight = priorPause
+    wake()
+  }
+  dialog.onclose = () => {
+    URL.revokeObjectURL($('#download').href)
+    restoreFlight()
+  }
   $('#snap').onclick = () => {
     flight.stop()
+    priorPause = pausedFlight
+    pausedFlight = true
     pause()
     const button = $('#snap')
     button.disabled = true
     const failed = () => {
+      restoreFlight()
       $('#hint').textContent = en ? 'Capture failed. Try again.' : '拍攝失敗，請再試一次。'
       button.disabled = false
     }
@@ -521,7 +643,7 @@ export async function start($, en, fallback) {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, place))
         dialog.showModal()
       }, 'image/png')
     } catch {
@@ -534,6 +656,7 @@ export async function start($, en, fallback) {
     pause()
     song.unload()
     sound.dispose()
+    update.water?.dispose()
     flight.dispose()
     cancelAnimationFrame(frame)
     orbit.dispose()
@@ -549,32 +672,92 @@ export async function start($, en, fallback) {
   })
   show(time)
   view(
-    params.has('junction')
-      ? 'junction'
-      : params.has('bridge')
-        ? 'bridge'
-        : params.has('mirror')
-          ? 'mirror'
-          : params.has('avenue')
-            ? 'avenue'
-            : 'hill',
+    river
+      ? Object.hasOwn(coast.views, params.get('view')) &&
+        !(legacy && params.get('view') === 'formation')
+        ? params.get('view')
+        : 'hill'
+      : params.has('glass')
+        ? 'closeup'
+        : params.has('junction')
+          ? 'junction'
+          : params.has('bridge')
+            ? 'bridge'
+            : params.has('mirror')
+              ? 'mirror'
+              : params.has('avenue')
+                ? 'avenue'
+                : 'hill',
   )
   if (params.has('dark')) {
     lights.checked = false
     lights.onchange()
   }
-  if (params.has('mirror')) jump(14.02)
-  else if (params.has('junction')) jump(3.1)
+  if (river) {
+    jump(29.05)
+    $('#play').textContent = en ? 'Restart' : '重播'
+  } else if (params.has('glass')) jump(7.35)
+  else if (params.has('mirror')) jump(14.02)
+  else if (params.has('junction')) jump(6.4)
+  else if (time < 0) {
+    jump(14.02)
+    $('#play').textContent = en ? 'Restart' : '重播'
+  }
   resize()
   pause()
-  if (time < 0) $('#hold').textContent = en ? 'Freeze' : '定格'
+  if (time < 0) $('#hold').textContent = en ? 'Pause' : '暫停'
   $('#fallback').hidden = true
   $('#controls').hidden = false
+  function corridor() {
+    mode('fly')
+    $('#pov').value = 'chase'
+    shot(camera, flight.constrain, 0.45, 'fly')
+    flight.takeOver()
+    pausedFlight = false
+    wake()
+  }
+  $('#corridor').onclick = corridor
+  if (['front', 'chase'].includes(params.get('pov'))) {
+    $('#pov').value = params.get('pov')
+    wake()
+  }
+  // Native links also work in still mode and support history and new tabs.
+  // Carry playback preferences, never a local file, GPS position or stale preset.
+  for (const link of document.querySelectorAll('#scenes a')) {
+    link.addEventListener('click', (event) => {
+      if (link.ariaCurrent === 'page') {
+        event.preventDefault()
+        return
+      }
+      const url = new URL(link.getAttribute('href'), location.href)
+      const set = (key, on) => (on ? url.searchParams.set(key, '1') : url.searchParams.delete(key))
+      set('play', running && !mv)
+      set('auto', !!auto && !mv)
+      set('loop', repeat)
+      set('mix', mixed)
+      set('dark', !lights.checked)
+      if (sky.value !== 'midnight') url.searchParams.set('sky', sky.value)
+      else url.searchParams.delete('sky')
+      link.href = url.href
+    })
+  }
+  if (params.has('walk')) corridor()
+  if (params.has('drone')) {
+    $('#pov').value = 'chase'
+    mode('fly')
+    $('#loop').click()
+    $('#play').click()
+  }
   if (params.has('flyby')) $('#style').value = 'fly'
   if (params.has('mv') || params.has('flyby')) loadTrack()
-  else if (new URLSearchParams(location.search).has('cinema')) {
-    $('#shuffle').click()
-    $('#loop').click()
-    mode('auto')
+  else if (!params.has('drone') && !params.has('walk')) {
+    const cinema = params.has('cinema')
+    if (cinema || params.has('mix')) $('#shuffle').click()
+    if (cinema || params.has('loop')) $('#loop').click()
+    if (cinema || params.has('play')) $('#play').click()
+    if (cinema || params.has('auto')) {
+      mode('auto')
+      if (!cinema && !params.has('play')) pause()
+    }
   }
 }

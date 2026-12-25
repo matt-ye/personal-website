@@ -77,6 +77,7 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
   }
   land.geometry.setAttribute('uv', new T.BufferAttribute(uv, 2))
   land.material.map = new T.CanvasTexture(mask)
+  land.userData.contact = 'terrain'
   scene.add(land)
   function polygon(ring, base, color, target) {
     const vertices = ring.map(([x, z]) => new T.Vector2(x, z))
@@ -229,6 +230,7 @@ export function district(scene, data, grid, batch, rand, mobile, glass, treeRand
     base.material.polygonOffset = true
     base.material.polygonOffsetFactor = 1
     base.material.polygonOffsetUnits = 1
+    base.userData.contact = 'building'
     scene.add(base)
     if (Math.hypot(u, v) > radius) continue
     const lod = new T.LOD(),

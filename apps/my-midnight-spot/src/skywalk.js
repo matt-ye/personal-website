@@ -277,7 +277,9 @@ export function skywalks(scene, data, level, batch, glass, mobile) {
     panes = windows.mesh()
   glass.coat(shell, true)
   glass.windows.push(panes.material)
-  scene.add(shell, decks.mesh())
+  const bridge = decks.mesh()
+  for (const part of [bridge, shell, detail]) part.userData.contact = 'bridge'
+  scene.add(shell, bridge)
   const lod = new T.LOD()
   lod.position.set(50, 0, -65)
   const group = new T.Group()

@@ -68,3 +68,68 @@ for (const mobile of [false, true]) {
   assert.deepEqual(snapshot(32), a)
   assert.deepEqual(snapshot(18.5), b)
 }
+
+// V14 only. Test oriented body bounds here, never in the render loop.
+import { network, drive } from './src/traffic14.js'
+function separate(p, q) {
+  const dx = p.x - q.x,
+    dz = p.z - q.z
+  if (dx * dx + dz * dz > 25) return true
+  const c = Math.abs(Math.cos(p.angle - q.angle)),
+    s = Math.abs(Math.sin(p.angle - q.angle))
+  for (const a of [p.angle, q.angle]) {
+    const x = Math.abs(Math.cos(a) * dx - Math.sin(a) * dz)
+    const z = Math.abs(Math.sin(a) * dx + Math.cos(a) * dz)
+    if (x >= 2.1 * (1 + c) + 0.9 * s || z >= 0.9 * (1 + c) + 2.1 * s) return true
+  }
+  return false
+}
+
+for (const mobile of [false, true]) {
+  const trips = network(mobile)
+  const links = trips.filter((r) => r.src)
+  assert.equal(
+    new Set(links.map((r) => junctions.indexOf(r.src.j) + '>' + junctions.indexOf(r.dst.j))).size,
+    8,
+  )
+  assert(links.some((r) => links.some((next) => next.src === r.dst)))
+  for (const edge of links) {
+    assert(edge.span > 0 && edge.span < 32)
+    for (const [a, b, t] of [
+      [edge.src, edge, edge.epoch],
+      [edge, edge.dst, edge.epoch + edge.span],
+    ]) {
+      const p = {},
+        q = {}
+      assert(drive(a, (t + 32 - 0.001) % 32, p) && drive(b, (t + 0.001) % 32, q))
+      assert.equal(p.paint, q.paint)
+      assert(p.scale === 1 && q.scale === 1)
+      assert(Math.hypot(p.x - q.x, p.z - q.z) < 0.04)
+    }
+    if (edge.change) {
+      const p = {}
+      assert(drive(edge, (edge.epoch + edge.span / 2) % 32, p))
+      assert(
+        Math.abs(Math.hypot(p.x - edge.a.x - edge.dx / 2, p.z - edge.a.z - edge.dz / 2) - 3.4) <
+          0.001,
+      )
+    }
+  }
+  let peak = 0,
+    left = 0,
+    changes = 0
+  for (let i = 0; i < 1920; i++) {
+    const cars = []
+    for (const r of trips) {
+      const p = {}
+      if (!drive(r, i / 60, p)) continue
+      for (const q of cars) assert(separate(p, q), 'overlapping vehicles at frame ' + i)
+      if (r.left && p.blink === -1 && p.d > 0) left++
+      if (r.change && p.blink) changes++
+      cars.push(p)
+    }
+    peak = Math.max(peak, cars.length)
+  }
+  assert(peak <= (mobile ? 64 : 136) && left && changes)
+  console.log({ version: 14, mobile, links: links.length, peak })
+}

@@ -1,6 +1,6 @@
 # 私房煙火開發誌｜從一張 101 跨年照，到會自己取景的微縮台北
 
-2026-12-18 · My Midnight Spot · 台北信義試片
+2026-12-20 · My Midnight Spot · 台北信義試片
 
 如果跨年當晚不用卡位，能把鏡頭停在任何一扇窗外，會想從哪裡拍 101？一開始我們想做一個能帶到開發者聚會的小作品。選台北、找角度、在煙火最好看時按下快門，帶走一張直式照片。做著做著，連「如果我不碰螢幕，這座城市還能演多久」也變成了設計問題。
 
@@ -232,6 +232,201 @@ Chrome 390 × 844，固定鏡位和時間，比較三角形與繪製次數。實
 | 空拍 | 212,604 / 46 | 221,342 / 48 |
 | 街廓 | 263,671 / 58 | 271,099 / 60 |
 
+## V14 · 鏡頭停下來，城市還在動
+
+從前按「定格」，音樂和畫面會一起停下來。這次想做的，是飛到世貿一館上空，停在剛好能看清 101 的地方，等下一束煙火從塔角噴出。於是把時間和相機分開控制。「暫停」停住演出、音樂與自動飛行，「懸停」只固定位置與朝向。MV 的拍點在背景繼續走，按「續飛」就接回當下分鏡。
+
+![後方跟拍，世貿一館屋頂](midnight-gallery/v14-drone.png)
+
+自由飛行可選機上、後方或正面。正面跟拍時，按前進會朝鏡頭飛。模型改自 [NateGazzard 的 Drone](https://poly.pizza/m/DNbUoMtG3H)（[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)），重新處理顏色、光照、旋翼中心與壓縮格式，第一次用外部視角才載入。先選世貿一館作為唯一降落點，最後一段沿固定路徑降到屋頂。近障提示估算機身相對安全高度的餘裕，尚未逐面求牆距。[飛行與降落筆記](../apps/my-midnight-spot/tools/drone14.md)
+
+### 等對向車過了再轉
+
+下列三組都用同一台相機和同一秒，左 V13，右 V14。比較開關沿用 V13 車流與暮色，兩側共用新版介面。信義路五段與松智路的第 6.4 秒，看路口中央的藍車。
+
+![左 V13，右 V14，信義路五段與松智路左轉](midnight-gallery/v14-junction.png)
+
+參考 [Migu 的車輛程式](https://github.com/ianlkl11234s/taiwan-diorama/blob/4eafa1b2d6f1c13bd4df821330ebd35aca9de83b/web/vehicles.js)和 [SUMO 的路口模型](https://sumo.dlr.de/docs/Simulation/Intersections.html)，把五個號誌點間的四段路雙向串起。指定直行車能連過幾個路口，信義路會打方向燈換道，左轉依對向車通過時間預排。轉彎仍是局部路線，號誌和路權是模擬值。[車流筆記與測試方法](../apps/my-midnight-spot/tools/traffic14.md)
+
+32 秒循環每秒抽樣 60 次，兩種配置都沒測到車身矩形重疊。桌面同屏最多 89 輛，手機 47 輛。路口第 6.4 秒，手機尺寸 V13 與 V14 都是 32 次繪製。手機實機幀率未確認。
+
+### 遠方的紅光退下來了
+
+![望象山第 1.35 秒](midnight-gallery/v14-hill.png)
+
+![信義路第 14.02 秒](midnight-gallery/v14-avenue.png)
+
+預設「深夜」只留下最亮的一群星。右圖用「澄澈星空」，薄霧中保留山稜，拉低地平線紅光。兩者都用 [Astronexus HYG v4.1](https://github.com/astronexus/HYG-Database) 推算 2027 年元旦零時台北的星位。星表改作依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。亮度和能見度為美術設定。[星表推算與限制](../apps/my-midnight-spot/tools/sky14.md)
+
+介面參考收藏中的 [avoid-ai-design](https://github.com/funboy322/avoid-ai-design) 和個人網站的字級、暗色底與系統字體。播放、暫停、懸停、拍照固定在控制區第一列。切到自由飛行，原本九格取景的位置才換成機位與降落控制。
+
+## V15 · 在空橋裡飛，自己選一座屋頂
+
+V14 的無人機有個破綻。手從搖桿移開，城市仍在動，螺旋槳卻停了。原因有兩個，沒有輸入時程式不再要求下一幀，懸停也會關掉旋翼更新。這次把機身動畫從飛行指令中分出來。外部視角只要還在空中，四片槳就持續對轉，直到腳架落地。機頭隨前進下壓、後退抬高，橫移會側傾。角度依位移平滑估算，尚未模擬真實的馬達與氣動力。
+
+### 同一個位置，現在知道自己朝哪裡
+
+![望象山後方跟拍，左 V14，右 V15，14.02 秒](midnight-gallery/v15-map.png)
+
+兩張皆用望象山的後方跟拍，固定時間在 14.02 秒。地圖上方朝北，藍綠箭頭代表機頭，金色圓點是目的地。展開後可選世貿一館或另外七處模型屋頂。按「飛往屋頂」會先垂直爬升再轉場。空橋頂棚若擋住上升路徑，無人機就停下來提示移到空曠處。
+
+也能自己飛到喜歡的位置，等「原地降落」亮起。程式會比對機身下方與半徑 2.4 公尺圓周上八點的屋面高度，並排除邊緣和鄰近的直立障礙。這次用手機尺寸選取第 4 號屋頂，降落後再起飛，改用原地降落，回到了相同座標。這些檢查只適用微縮模型，現場天線、設備與屋頂使用權均未確認。
+
+![手機空橋試飛與地圖展開](midnight-gallery/v15-mobile.png)
+
+### 從橋內看飛行
+
+![MV 快速穿越第 1.70 秒，左 V14，右 V15](midnight-gallery/v15-flyby.png)
+
+上圖用同一首示範曲的第 1.70 秒。下圖用街廓取景第 14.02 秒。兩組皆核對原始相機位置與朝向，V14 為機上畫面，V15 額外架一台相機到機身後方，所以畫面邊界有位移。切到正面跟拍也不會改變飛行路線。
+
+![街廓同機位，左 V14，右 V15](midnight-gallery/v15-cinema.png)
+
+原本只有保守的地面高度，無法分辨橋面和頂棚。現在直接利用場景三角面，用 15 公尺方格縮小搜尋範圍。畫面數字為機心到最近表面的模型距離，15 公尺內顯示，低於 1.5 公尺轉為橘色。飛行用 0.8 公尺半徑做分段碰撞檢查。跟拍位置太窄會暫時切回機上視角。樹木、路燈與動態車流未納入。
+
+手機與桌機模型均測試八段快速穿越，每段 240 個位置。橋內第一段最小距離約 1.42 公尺。手機沿用每秒約 30 幀的更新上限，地圖底圖快取、移動時每秒最多約 12.5 次重繪。手機實機幀率未確認。
+
+### 模型與資料出處
+
+- 沿用 NateGazzard 的 [Drone](https://poly.pizza/m/DNbUoMtG3H)，依 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 改作，包含壓縮、配色、旋翼軸心及姿態動畫。[模型轉檔](../apps/my-midnight-spot/tools/drone14.md)與[跟拍實作](../apps/my-midnight-spot/tools/rig15.md)。
+- 地圖沿用 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的道路、建築與公園。城市、101 和空橋沿用本專案的程序模型，沒有另載整座城市的網格。[地圖與授權](../apps/my-midnight-spot/tools/map15.md)及 [Three.js 碰撞計算](../apps/my-midnight-spot/tools/contact15.md)。
+
+## V16 · 把煙火映回 101，台北篇告一段落
+
+從「倒影」鏡位望向鄰棟，能看到隨煙火變化的光斑。把相機移到 101 旁邊，原來的玻璃只會隨整場演出泛暖光。兩種效果都沒有把大樓複製到另一面牆上。
+
+![左 V15，右 V16，塔身關燈，7.35 秒](midnight-gallery/v16-7.35.png)
+
+V16 共用演出中的粒子位置、顏色與尾跡。每節玻璃的傾斜角不同，先把粒子鏡射至窗後，再從觀看位置連向虛像，求出落在該節窗面的交點。最後依窗框、樓板和室內燈光調整反射強度。轉換到無人機跟拍時，採用實際拍攝機位。鄰棟則挑出投影較大的建物，從輪廓外框和高度估算剪影，窗光為程序生成。塔角細部沿用主牆面的近似，沒有重建每一扇窗的反射或遮擋。
+
+[14.85 秒紅金煙火](midnight-gallery/v16-14.85.png) · [17.85 秒銀河閃爍](midnight-gallery/v16-17.85.png)
+
+手機兩個可見方向共用 128 × 384 的 RGBA 紋理，約 192 KiB，鄰棟取六棟。桌面為 256 × 768，約 768 KiB，最多十二棟。塔身關燈第 7.35 秒的桌面比較，兩版同為 379,937 個三角形和 51 次繪製。紋理投影及取樣仍有成本，手機實機幀率未確認。建築展示沿用 V13 造型，沒有街區的展示頁只反射煙火。
+
+### 下一個城市怎麼挑
+
+- [台灣十站及施放紀錄](midnight-taiwan.md)先看淡水河口。若要最快做出水面倒影，先拿大稻埕試算，現有的台北市資料處理流程可沿用。
+- [海外十站及地方圖資](midnight-world.md)先看隅田川與橫濱港。日本兩站可共用 PLATEAU 匯入流程。原規劃的東京鐵塔本體跨年煙火未確認。
+- [共用圖資與驗收](midnight-geodata.md)把固定主景、沿街飛行、橋下穿越及屋頂降落分別評估。二十站皆停在盤點階段，尚未逐區測量圖資覆蓋率。
+
+## V17 · 從塔身走到河面
+
+之前的煙火都圍著 101 往上跑。到了淡水，從八里看過去，主塔和煙火會疊在一起。把無人機轉到河上，六個施放點才沿著橋面排開。我把這兩個方向都留在預設鏡位裡，另加一條從橋下穿過的跟拍路線。
+
+![淡江大橋水面倒影、漁人碼頭與河口空拍](midnight-gallery/v17-river.png)
+
+### 哪些地方有紀錄
+
+[新北市府的活動規劃](https://www.ntpc.gov.tw/ch/home.jsp?dataserno=1a97157a0b82392b7d7a274e0415f8b8&id=e8ca970cde5c00e1)提到大橋兩側共六個燃放點和電腦燈光束。[事後紀錄](https://www.ntpc.gov.tw/ch/home.jsp?dataserno=165f8a0bd23b365970f1a284a6c64839&id=e8ca970cde5c00e1)記載 2025 年 12 月 31 日演出長 13 分 14 秒。小型模型協助抽查[前一年漁人碼頭影片](https://www.youtube.com/watch?v=NvzBaQvb_9o)，一個畫面可見暖色倒影、散開的光點和藍綠光束。播放器跳轉失敗，[迎 2026 影片](https://www.youtube.com/watch?v=uk3JixPp3Lc)也未能確認完整施放段落。逐秒節奏和實際座標未確認。[查證筆記](../apps/my-midnight-spot/tools/tamsui-film.md)
+
+因此這場 32 秒、九段的秀採原創編排。六個模擬點在橋軸兩側交錯，測試會檢查是否落在岸上。共用的 chase 負責交替、內收和追逐，lift 銜接升空與綻放，curtain 讓金、白火花沿橋相向落下。第 20 秒看瀑布，第 29 秒看河面與空中的花束疊在一起。光束跟著演出時間擺動。切換台北與淡水會重載場景，保留語言，音樂與鏡位重新開始。
+
+### 地圖能告訴我們多少
+
+依[工程資料與定位筆記](../apps/my-midnight-spot/tools/bridge17.md)近似 211 公尺主塔、94 條斜索、八里引橋、情人橋、飯店和情人塔。以 2025 年底為演出背景，主橋不放車流。兩岸沿道路移動的是車燈，沒有套用信義區的路口號誌模擬。
+
+[兩岸圖資腳本](../apps/my-midnight-spot/tools/tamsui.py)採用 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，Geofabrik Taiwan 2026-12-16，衍生資料 tamsui.json 採 ODbL 1.0。共 1,801 筆建物、1,333 條道路、223 處綠地、47 段碼頭。僅 228 筆建物有高度或樓層，其餘估算。植栽、窗光、船隻與街燈以程序配置。[遠山腳本](../apps/my-midnight-spot/tools/ridges17.py)取自[內政部地政司 2026 年版 20 公尺 DTM](https://data.gov.tw/dataset/178729)，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)改作。保留從橋塔看的山脊方位與仰角，壓縮距離，近岸 2.88 公里內仍為平地。
+
+### 手機上的取捨
+
+水面用鏡射相機重畫場景，再用波紋偏移取樣。桌機倒影 320 × 569，手機 192 × 341，手機連續動態更新上限約 16 次／秒，拍照時強制更新。倒影多一次繪製，畫面統計只顯示主畫面。遠山與植物在手機降密度，九段任意兩段接續的 72 種組合都沒有超出粒子容量。手機版和桌機版各有八個候選屋頂。已測瀏覽器窄螢幕，實體手機幀率與長時間耗電未確認。
+
+## V18 · 讓車子開下淡江大橋
+
+從河中央看，V17 的斜索和倒影已經很醒目。Matt 把鏡頭拉到岸邊，卻看到車道在水上就結束了。舊模型依固定里程切斷橋面，橋下的地圖又只畫了一條直線。這次先把相機放在兩端，盯著車子從橋面開進街道。
+
+![淡水與八里兩端，同鏡位各為左 V17、右 V18](midnight-gallery/v18-ramps.png)
+
+### 接地與車道
+
+V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。每幅橋面漸縮到場景路寬 14.2 公尺，與路面重疊 3.5 公尺，高差留 1 公分避免閃爍。這些是模型接縫參數。沿途坡度與斷面為插值，實際竣工線形未確認。橋面、車道、小地圖和行車路徑共用同一組曲線。[幾何與工程來源](../apps/my-midnight-spot/tools/bridge18.md)
+
+這次改成通車後的想像夜景，加入橋上雙向車流。立體車沿主跨進出兩岸道路，地形高差大的長直線補上中間採樣。32 秒播放跨界時，車陣循環會交換繪製實例。最初測試抓到同一位置的車突然換色，改用與位移週期相符的配色後，桌機和手機取樣中的換色數都降到零。一般支路各自循環，未套用台北的號誌與轉彎避讓。
+
+### 橋塔、港灣與渡輪
+
+![同一時刻的渡輪、情人橋與橋塔](midnight-gallery/v18-water.png)
+
+[空拍與工程查證](../apps/my-midnight-spot/tools/air18.md)中，通車前的橋面畫面可辨認分隔車道與兩側空間。影片跳轉時停在同一畫面，漁人碼頭空拍播放出錯，未能逐段核對。依地工資料把塔頂改以水面以上約 200 公尺起算，補上雙掌凹縫、錨區、護欄與步道。情人橋依市府記錄採 14 索。官方橋長另有 164 與 196 公尺兩種數字，保留圖資跨水段，測量範圍待查。
+
+兩艘渡輪沿 352 秒的封閉路線航行，每次煙火重播時繼續前進。船尾每一段泡沫都沿先前的航跡展開，轉彎時能看見弧形尾流。船身和航行燈共用水面鏡射。參考[順風航業航線](https://www.shuf168.com.tw/ship.php)，船型、航跡及速度為示意，沒有排入實際靠泊班表。測試以 0.1 秒間隔走完整圈，檢查兩船距離、岸線和靜態障礙物。
+
+### 兩岸地形、樓高與效能
+
+![八里左岸及淡水右岸同鏡位比較](midnight-gallery/v18-town.png)
+
+[近岸圖資與重建方法](../apps/my-midnight-spot/tools/terrain18.md)記錄本次使用的內政部 20 公尺 DTM、© OpenStreetMap contributors、授權與估算方式。近岸使用 60 公尺網格，岸邊、橋頭、碼頭刻意壓平。1,801 筆建物中有 228 筆帶樓高或層數，另 1,573 筆按鄰近樣本和占地推估。近景增加店面、雨遮、腰帶與簷口。手機版簡化車體、船欄、尾流與立面，保留 543 輛車，桌機 894 輛。實體手機幀率、溫度和續航未確認。
+
+比較以 f124e95 的 V17 為基準，只加同一組相機入口。兩版在第 29.05 秒暫停，比對相機位置和四元數，固定九個取景點，挑出六組並排。通過 19 組 Node 檢查與瀏覽器桌機、390 像素窄螢幕操作測試。
+
+## V19 · 從挖子尾回望大橋，淡水篇收尾
+
+橋、車和船都到位了，Matt 想再看一眼岸邊。把鏡頭移到八里，V18 的前景是一整片空地。回到淡水，路面則有一格一格的矩形色塊。這一版把兩岸的夜景從近處重新看過。
+
+![左兩張為挖子尾，右兩張為淡水街道，各組依序為 V18、V19](midnight-gallery/v19-banks.png)
+
+### 先分清楚哪裡有燈、哪裡有樹
+
+[新北市路燈資料](https://data.gov.tw/dataset/123962)可以定位燈具。早先試查用主塔半徑 2 公里，僅計淡水、八里兩區。成品改用涵蓋港區與兩岸街廓的 3.15 公里取樣圈，也計入高灘地。從 7,129 筆候選點排除水面、過遠或無法對位的點以及重複網格，保留 5,535 盞。其中 1,997 盞為配合路肩或避開建物移位超過 10 公分，最多 8 公尺。3,961 盞使用來源高度，另 1,574 盞依道路等級估算。[重建路燈的方法](../apps/my-midnight-spot/tools/lamps19.md)
+
+[新北市行道樹資料](https://data.gov.tw/dataset/125339)提供路段和樹種統計。以 33 個具名路段的 18 種樹種配置 3,718 個行道樹位置，再加上 7,822 個綠地植栽與 2,313 個挖子尾低矮樹叢。這些是模型取樣數。紅樹林參考 OSM 自然保留區外環，只在場景陸域配置，未核實潮間帶的實際林線。[樹種和位置估算](../apps/my-midnight-spot/tools/trees19.md)
+
+![左兩張為遊艇泊區，右兩張為漁人碼頭](midnight-gallery/v19-marina.png)
+
+### 讓燈光落在地面和水上
+
+每個燈具保留一個光點，5,528 處加上沿地形投影的漸層光暈。距岸線太近的 7 處略過光暈，避免照到河面。水面另用鏡射相機捕捉港邊光點、船影和煙火，港內減弱波紋扭曲。停泊船改用有尖艏、船舷飾帶、艙窗、桅杆與繫纜的微縮模型。船型、泊位密度與照明強度是美術設定。
+
+![左兩張為八里左岸，右兩張為八里橋頭](midnight-gallery/v19-bali.png)
+
+### 手機在哪裡省面數
+
+第一輪手機測試把紅樹林也抽稀，結果一片林地變成幾個孤立小點。最後手機保留全部挖子尾樹叢並放寬簡化樹冠，遠處一般樹木按距離抽樣。實體燈桿以鏡頭為中心，手機上限 400、桌機 1,000，每水平移動 20 公尺更新。遠方仍然看得到光點。植栽、泊船與路燈以批次或實例繪製，未逐盞建立動態光源。
+
+比較基準是 42406a3 的 V18，只補入同一組相機入口。在第 29.05 秒擷取六組畫面，程式比對相機位置與四元數一致。通過 20 組 Node 檢查，以及桌機和 390 像素窄螢幕的場景切換、拍照、無人機及 MV 測試。實體手機的幀率與耗電未確認。
+
+### 下一站，澎湖馬公
+
+[路燈、植被和夜間步行地圖清單](midnight-lighting-vegetation.md)收錄新北之森、雙北資料、臺灣樹木專案、全球樹冠與地表圖層，並區分可參考的服務及有授權的程式。用同一份臺灣 OSM 檔抽查馬公，逐燈與逐樹標記很少，下一站先校正觀音亭、西瀛虹橋和海堤。V19 尚未建立澎湖場景。
+
+## V20 · 到馬公看海上花火
+
+淡水篇收尾後，第三站沿用海面反射與無人機，把觀眾的位置移到澎湖觀音亭。先從海堤看西瀛虹橋，再貼近水面看橋燈，最後從海上回頭望馬公。三張圖都停在 29.05 秒。
+
+![澎湖海上花火、海面倒影與海上回望](midnight-gallery/v20-penghu.png)
+
+- [馬公街廓](../apps/my-midnight-spot/tools/magong20.md)取自 OpenStreetMap。362 棟有建物輪廓，另外沿道路生成 1,292 棟補景。路燈、植栽和部分樓高是推估。手機縮短植栽細節距離，海上遊艇由 15 艘減到 9 艘。
+- [西瀛虹橋與觀音亭](../apps/my-midnight-spot/tools/xiying20.md)依橋線、廟宇輪廓與照片建模。第一輪穿越從岸側進中央拱洞，出橋後抬頭看煙火。觀音亭原先被前方屋頂擋住，調高鏡頭並移到西側後，能同時看到前殿和後殿。
+- [海上花火分鏡](../apps/my-midnight-spot/tools/penghu-score.md)參考澎湖縣政府旅遊處記錄的高、中、低空層次。32 秒九段原創編排，七個海上施放點均為示意。實際平台位置與歷年逐秒時序未確認。
+- 景點列提供台北 101、淡水河口、澎湖馬公三個獨立網址。換站時重新載入圖資，一般播放從新場次開頭接續，保留語言、自動運鏡、隨機、循環、夜空與建築燈設定。手動機位與本機歌曲只留在原場景。
+- 桌機和 390 像素寬度的 Chrome 測試各走完六種切換方向，另驗證 11 個澎湖鏡位、六處屋頂、追尾、MV、照片署名與靜態模式。兩種細節設定各抽查 1,440 個運鏡位置，實機幀率未確認。
+
+## V21 · 抬頭看鯨魚，低頭看虹橋
+
+這回想解決兩個取景問題。走上橋面時，階梯和護欄要有足夠的細節，讓人感覺自己真的在橋上。從岸上看向天空時，即使煙火剛落下，也可以等下一個隊形慢慢成形。
+
+### 同一秒、同一台相機
+
+上下排分別是 V20、V21。兩次都停在 29.05 秒，逐鏡核對相機位置和四元數。左起為觀音亭、橋面、海上花火。另有[橋拱、街廓和海面](midnight-gallery/v21-bay.png)三組對照。
+
+![觀音亭、橋面與海上花火的上下對照](midnight-gallery/v21-penghu.png)
+
+[開幕空拍](https://www.youtube.com/watch?v=6fUhh_5phbU)約 26 秒能看到海上火光和橋線，[園區夕陽影片](https://www.youtube.com/watch?v=vIN3k1VXjRo)約 21 秒能看到步道與橋墩。兩支影片後段跳播遇到緩衝，沒有完整看完。我們依[三張照片與建築紀錄](../apps/my-midnight-spot/tools/xiying21.md)重畫藍階、紅墩、橋下斜撐、廟前雙拱門和鐘鼓樓。[海堤石塊、廟埕鋪面、燈與街屋雨棚](../apps/my-midnight-spot/tools/magong21.md)按原有地圖位置補景，尺寸與樣式為推估。
+
+### 讓圖案有時間被讀懂
+
+[2023 年縣府施政報告](https://www.penghu.gov.tw/uploaddowndoc?file=bulletin33%2F202305231128580.pdf&filedisplay=%E7%AC%AC20%E5%B1%86%E7%AC%AC1%E6%AC%A1%E5%AE%9A%E6%9C%9F%E6%9C%83%E6%96%BD%E6%94%BF%E5%A0%B1%E5%91%8A.pdf&flag=doc#page=3)和[2024 年旅遊處紀錄](https://www.penghu.gov.tw/tourism/home.jsp?act=view&dataserno=11306250009&id=81)都提過 700 架無人機。實際演出會[依風況及觀眾視角調整](https://www.penghu.gov.tw/ch/home.jsp?act=view&dataserno=11305030010&id=10819)。本版另編 32 秒的海上共演，隊形、位置和施放時序是藝術設計。燈光秀沿時間軸循環，每八秒一幕，前五秒停留、後三秒變換。隨機排列只改煙火段落。
+
+![帆船、鯨魚、雙心和海鳥](midnight-gallery/v21-sky.png)
+
+燈點放在海面上方的三維空間，從側面看會縮窄。想看清輪廓可切「燈光秀」，要同時收進大橋就用「海上花火」。沿輪廓等距取樣，預先依水平位置分組、再按高度配對。每幀只更新同一批位置與顏色，手機 144 點、桌機 216 點。這是視覺模擬，沒有計算實體機群的飛行間距。
+
+建置與 23 支 Node 檢查通過，另以 Chrome 驗證手機寬度中英文、燈光秀切換不中斷、三站六向切換、相片、MV、靜態替代圖和 V20 回看。手機實機幀率未確認。
+
+### 支線提案
+
+[一鏡穿城](midnight-missions.md)先讓玩家用八秒拍一段澎湖穿橋 MV，再去淡水追渡輪、台北穿空橋。評分結合取景、節拍和避險。這版只寫企劃，觀景模式仍可自由飛行。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -265,6 +460,14 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V11 | [a2175bf](https://github.com/matt-ye/personal-website/tree/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/a2175bffd330e89d03d5526b98bc211c1631fd6e/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 | V12 | [f8a4523](https://github.com/matt-ye/personal-website/tree/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/f8a4523592440d95e91e081503941ba519e4a714/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方三組對照 |
 | V13 | [73780f5](https://github.com/matt-ye/personal-website/tree/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot) | [PNG](https://github.com/matt-ye/personal-website/blob/73780f54d2b4d972abe88872f95430afb72f7686/apps/my-midnight-spot/src/taipei.png) | 4cf2979 | 沿用 V10 封面，另見上方七組對照 |
+| V14 | [4220f47](https://github.com/matt-ye/personal-website/tree/4220f4706f4bd1a4ebb65c31d052febc38e0b6ae/apps/my-midnight-spot) | [屋頂降落](midnight-gallery/v14-drone.png) | 4cf2979 | 沿用 V10 封面，另見三組對照 |
+| V15 | [2802391](https://github.com/matt-ye/personal-website/tree/28023918715557546f5b46b79fca4615a8138b18/apps/my-midnight-spot) | [小地圖](midnight-gallery/v15-map.png) | 4cf2979 | 沿用 V10 封面，另見三組對照和手機操作圖 |
+| V16 | [701f123](https://github.com/matt-ye/personal-website/tree/701f1230eadfd415c44c6a11c9936f296e433e39/apps/my-midnight-spot) | [塔身反射](midnight-gallery/v16-7.35.png) | 4cf2979 | 沿用 V10 封面，台北篇收尾 |
+| V17 | [8036fa0](https://github.com/matt-ye/personal-website/tree/8036fa0cfa1accc81e3d0b99dc48872d7bbd4aa5/apps/my-midnight-spot) | [河口三景](midnight-gallery/v17-river.png) | 8036fa0 | 台北與淡水切換、橋下試飛 |
+| V18 | [8001778](https://github.com/matt-ye/personal-website/tree/80017781013313c69ba28cfd305e7c5747659d00/apps/my-midnight-spot) | [橋頭](midnight-gallery/v18-ramps.png) · [渡輪](midnight-gallery/v18-water.png) · [兩岸](midnight-gallery/v18-town.png) | 8001778 | 兩岸銜接、立體車流及尾流 |
+| V19 | [6e3c56c](https://github.com/matt-ye/personal-website/tree/6e3c56c4ce01b4d3be9000a475dd7bc89e9554cc/apps/my-midnight-spot) | [林地與街燈](midnight-gallery/v19-banks.png) · [港灣](midnight-gallery/v19-marina.png) · [八里](midnight-gallery/v19-bali.png) | 6e3c56c | 淡水篇收尾 |
+| V20 | [6e07e6a](https://github.com/matt-ye/personal-website/tree/6e07e6a84a2ad09a00338923d5d978c8e7957b7a/apps/my-midnight-spot) | [馬公三景](midnight-gallery/v20-penghu.png) | 6e07e6a | 三站切換與海上花火 |
+| V21 | [bf777a0](https://github.com/matt-ye/personal-website/tree/bf777a02ed502bbaebe49e36df51ca0833e57408/apps/my-midnight-spot) | [同鏡位](midnight-gallery/v21-penghu.png) · [街景](midnight-gallery/v21-bay.png) · [燈光秀](midnight-gallery/v21-sky.png) | bf777a0 | 澎湖海空共演 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
