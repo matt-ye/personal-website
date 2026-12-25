@@ -250,19 +250,21 @@
   /* 年度看板 */
   var SLUGS = ["week-01-tvm","week-02-inflation","week-03-interest-rates","week-04-accounting","week-05-income-statement","week-06-balance-sheet","week-07-cash-flow","week-08-quality-red-flags","week-09-dupont-ratios","week-10-market-structure","week-11-macro-indicators","week-12-cycles-rotation","week-13-q1-capstone","week-14-asset-allocation","week-15-mpt","week-16-index-investing","week-17-entry-strategy","week-18-position-rebalancing","week-19-relative-valuation","week-20-dcf","week-21-margin-of-safety","week-22-moat-five-forces","week-23-behavioral-finance","week-24-buffett-letters","week-25-marks-cycles","week-26-q2-capstone-thesis","week-27-returns-portfolio","week-28-risk-measurement","week-29-sharpe-family","week-30-brinson-attribution","week-31-benchmarks-tracking","week-32-factor-investing","week-33-derivatives-hedging","week-34-execution","week-35-fund-industry","week-36-decision-process","week-37-stress-testing","week-38-journal-review","week-39-q3-capstone-report","week-40-cfo-overview","week-41-capital-budgeting","week-42-wacc-capm","week-43-capital-structure","week-44-dividend-policy","week-45-working-capital","week-46-financial-planning","week-47-mergers-acquisitions","week-48-treasury-hedging","week-49-governance-fraud","week-50-taxes-taiwan","week-51-investor-relations","week-52-annual-capstone"];
   function boardRender(){
-    var html = "", cnt = [[0,0],[0,0],[0,0],[0,0]], done = 0;
+    var html = "", cnt = [[0,0],[0,0],[0,0],[0,0]], done = 0, part = 0;
     for (var n = 1; n <= 52; n++){
       var key = "fic-w" + (n < 10 ? "0" + n : n) + "-w" + n + "-final", st = [], cls = "";
       try { st = JSON.parse(localStorage.getItem(key) || "[]"); } catch(e){}
       if (st.length && st.every(Boolean)) cls = "done"; else if (st.some(Boolean)) cls = "part";
       var q = Math.min(3, Math.floor((n - 1) / 13));
       cnt[q][1]++; if (cls === "done"){ cnt[q][0]++; done++; }
+      if (cls === "part") part++;
       html += '<a class="' + cls + '" href="/projects/family-investing-course/' + SLUGS[n - 1] + '/" title="第 ' + n + ' 週">' + n + '</a>';
     }
     document.getElementById("board").innerHTML = html;
     var names = ["Q1 共同地基", "Q2 投資人", "Q3 操盤手", "Q4 財務長"];
     document.getElementById("qrow").innerHTML = cnt.map(function(c, i){ return "<div><b>" + c[0] + "／" + c[1] + "</b>" + names[i] + "</div>"; }).join("");
     document.getElementById("boardnote").textContent = done === 52 ? "52 週全部完成。這一頁，是你的操作系統 v1.0 的發布日。"
+      : done === 0 && part ? "還沒有整週完成的。黃色格子是做到一半的週，點進去可以補完。"
       : done === 0 ? "這台裝置上還沒有勾過任何一週的完成檢核——也許你是在別的裝置上學的。點任何一格，都能回到那一週。"
       : "已完成 " + done + " 週。點任何一格，都能回到那一週補完。";
   }

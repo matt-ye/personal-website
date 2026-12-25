@@ -75,8 +75,8 @@ export const MAP = {
     'Reading it: A > C > B — ',
   'C 報酬最高但不是最高明':
     'C has the highest return but isn\'t the smartest performer',
-  '：它多賺的 4 個百分點是用加倍的顛簸換的，效率反而輸 A。用 W15 的話說：同樣的 Sharpe 之下，你可以放大 A 的部位調到 C 的報酬、卻承受更低風險——這就是「效率」的意義。':
-    ': the extra 4 percentage points it earned were bought with double the bumpiness, so it actually loses to A on efficiency. In W15 terms: at the same Sharpe ratio, you could scale up your position in A to match C\'s return while taking less risk — that is what "efficiency" means.',
+  '：它多賺的 4 個百分點是用加倍的顛簸換的，效率反而輸 A。用 W15 的話說：因為 A 的 Sharpe 較高，你可以放大 A 的部位調到 C 的報酬、卻承受更低風險——這就是「效率」的意義。':
+    ': the extra 4 percentage points it earned were bought with double the bumpiness, so it actually loses to A on efficiency. In W15 terms: because A has the higher Sharpe ratio, you could scale up your position in A to match C\'s return while taking less risk — that is what "efficiency" means.',
   '量級感':
     'Rule of thumb',
   '：長期而言 &gt;0.5 已屬不錯、&gt;1 很優秀、宣稱長期 &gt;2 的要高度警戒（見第 5 節）。':
@@ -237,10 +237,18 @@ export const MAP = {
     'is roughly the one-year time-deposit rate (check Bank of Taiwan\'s posted rate, about 1.5–2%, ',
   '註明查詢日':
     'note the date you looked it up',
-  '算 Sharpe；用「只取負報酬週」算下行偏差 → Sortino':
-    'Calculate Sharpe; use only the negative-return weeks to compute downside deviation → Sortino',
-  '基準先用 W18 IPS 指定的基準（下週正式深化），算超額報酬序列 → 追蹤誤差 → IR':
-    'For the benchmark, start with the one your W18 IPS specifies (we\'ll go deeper next week); calculate the excess-return series → tracking error → IR',
+  '算 Sharpe；算下行偏差（門檻取 R':
+    'Calculate Sharpe; compute downside deviation (threshold = R',
+  '，週頻用年利率 ÷ 52：每週取 min(週報酬 − 週 R':
+    ', weekly = annual rate ÷ 52: for each week take min(weekly return − weekly R',
+  ', 0)，高於門檻的週記 0；平方加總後除以':
+    ', 0), so weeks above the threshold count as 0; sum the squares, divide by the ',
+  '總週數':
+    'total number of weeks',
+  '再開根，× √52 年化）→ Sortino':
+    ', take the square root, and annualize with × √52) → Sortino',
+  '基準先在你的 W18 IPS 補一行「績效基準」（原模板沒有這欄，下週正式深化），算超額報酬序列 → 追蹤誤差 → IR':
+    'For the benchmark, first add a "performance benchmark" line to your W18 IPS (the original template doesn\'t have one; we\'ll go deeper next week); calculate the excess-return series → tracking error → IR',
   '驗證手感':
     'Sanity check',
   '：用講義算例手算一次三個比率，確認公式沒帶錯':

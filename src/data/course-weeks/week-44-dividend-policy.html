@@ -152,7 +152,7 @@
   <p><strong>Buffett 的兩條件</strong>（1984、2011 年致股東信）：買回只該在①公司留有充足營運資金後、②<strong>股價顯著低於保守估計的內在價值</strong>時進行。實證的殘酷對照：企業整體的買回時機紀錄很差——牛市高點大買（現金多、股價貴）、熊市低點停手（現金緊、股價便宜），與價值原則完全相反。<strong>一家公司的買回紀錄對照其後股價，是檢驗管理層資本配置紀律的照妖鏡</strong>（W41 事後查核的姊妹篇）。</p>
 
   <h2>4. 台灣的高配息文化：兩面讀</h2>
-  <p>台灣上市公司的平均配發率長期偏高，成因包括：稅制歷史（兩稅合一時代的遺產）、散戶對「現金流」的偏好（W23 心理帳戶——股利感覺是「收入」，賣股感覺是「動老本」，儘管財務上等價），以及高股息 ETF 的巨大需求回頭形塑公司行為。</p>
+  <p>台灣上市公司的平均配發率長期偏高，成因包括：稅制歷史（兩稅合一時代的遺產）、散戶對「現金流」的偏好（心理帳戶——股利感覺是「收入」，賣股感覺是「動老本」，儘管財務上等價），以及高股息 ETF 的巨大需求回頭形塑公司行為。</p>
   <ul>
     <li><strong>CFO 視角</strong>：高配發是雙面刃——迎合股東偏好、支撐股價；但成長期公司高配發＝一邊發錢一邊增資，左手發、右手要回來，還各付一次成本與稅</li>
     <li><strong>投資人視角</strong>：殖利率高低不是重點，<strong>「配出來的錢，是不是公司留著也賺不到 WACC 的錢」</strong>才是。高 ROIC 公司高配發反而可惜</li>
@@ -196,7 +196,7 @@
   <div class="qagroup">
     <details class="bonus"><summary><b>Q1</b> ROIC 25% 的成長公司把配發率從 30% 提高到 80%——利多還是警訊？</summary><div class="ans"><p>→ <strong>警訊成分居多</strong>。ROIC 25% 的公司每保留一塊錢都在高效複利，大幅提高配發率等於管理層自白「找不到夠多 25% 的機會了」——成長期結束的訊號。除非它同時說明產業成熟、估值也已反映，否則成長股投資人該重新檢視論點（W26 觸發條件的素材）。</p></div></details>
     <details class="bonus"><summary><b>Q2</b> 「買回庫藏股讓 EPS 上升，所以創造了價值」——錯在哪？</summary><div class="ans"><p>→ EPS 上升是<strong>算術</strong>（分母變小），不是價值創造：總獲利能力與總價值沒變，只是切成較少份。<strong>只有買回價低於每股內在價值時</strong>，留下的股東才真正變富——等於用便宜價買下離開股東的份額；高於內在價值的買回，是反向的財富移轉。</p></div></details>
-    <details class="bonus"><summary><b>Q3</b> 用心理帳戶解釋：為什麼「領股息」和「自己賣 2% 持股」感受完全不同？</summary><div class="ans"><p>→ 心理帳戶替錢貼標籤：股利進「收入帳戶」（可以花，爽），賣股動到「本金帳戶」（虧損感，痛）——即使兩者對總財富的影響一模一樣。高股息產品販賣的正是「不動本金的現金流」的<strong>感受</strong>，投資人為這個感受付出稅務與總報酬的代價（W16、W32 的高股息拆解）。</p></div></details>
+    <details class="bonus"><summary><b>Q3</b> 用心理帳戶解釋：為什麼「領股息」和「自己賣 2% 持股」感受完全不同？</summary><div class="ans"><p>→ 心理帳戶替錢貼標籤：股利進「收入帳戶」（可以花，爽），賣股動到「本金帳戶」（虧損感，痛）——即使兩者對總財富的影響一模一樣。高股息產品販賣的正是「不動本金的現金流」的<strong>感受</strong>，投資人為這個感受付出稅務與總報酬的代價（W32 的高股息拆解）。</p></div></details>
   </div>
   </div>
 </section>
@@ -268,10 +268,13 @@
     document.getElementById("s-d").textContent = r.D.toFixed(1);
     document.getElementById("s-t").textContent = r.T.toFixed(1);
     var n = document.getElementById("frnote");
-    if (roe > w) n.innerHTML = "<b>ROE " + iR.value + "% 高於 WACC " + iW.value + "%：土地肥沃，留越多越富。</b>全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。高 ROE 公司高配發，是把會長大的種子吃掉了。";
-    else if (roe < w) n.innerHTML = "<b>ROE " + iR.value + "% 低於 WACC " + iW.value + "%：土地貧瘠，發出來比較好。</b>全部留下只有 " + keep.T.toFixed(1) + "，全部發掉是 " + pay.T.toFixed(1) + "——留著的錢賺不到股東自己能賺的，硬留就是在毀滅價值。";
-    else n.innerHTML = "<b>ROE 等於 WACC：發或留幾乎沒差。</b>這就是 MM 股利無關論的世界——直到稅出現。";
-    if (tax > 0) n.innerHTML += "<br>股利稅 " + iX.value + "% 讓發出來的每一塊錢先被課一刀——稅務上，留者勝。";
+    var diff = keep.T - pay.T;
+    if (diff > 0.05 && roe > w) n.innerHTML = "<b>ROE " + iR.value + "% 高於 WACC " + iW.value + "%：土地肥沃，留越多越富。</b>全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。高 ROE 公司高配發，是把會長大的種子吃掉了。";
+    else if (diff > 0.05) n.innerHTML = "<b>股利稅讓結果翻轉：留下反而較好。</b>ROE " + iR.value + "% 沒有高於 WACC " + iW.value + "%，但扣稅之後，全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。";
+    else if (diff < -0.05) n.innerHTML = "<b>ROE " + iR.value + "% 低於 WACC " + iW.value + "%：土地貧瘠，發出來比較好。</b>全部留下只有 " + keep.T.toFixed(1) + "，全部發掉是 " + pay.T.toFixed(1) + "——留著的錢賺不到股東自己能賺的，硬留就是在毀滅價值。";
+    else if (roe === w) n.innerHTML = "<b>ROE 等於 WACC：發或留幾乎沒差。</b>這就是 MM 股利無關論的世界——直到稅出現。";
+    else n.innerHTML = "<b>全部留下和全部發掉幾乎打平。</b>股利稅剛好抵掉了 ROE 與 WACC 的差距。";
+    if (tax > 0) n.innerHTML += "<br>股利稅 " + iX.value + "% 讓發出來的每一塊錢先被課一刀——稅讓天平往「留下」偏。" + (diff < -0.05 ? "不過在這組數字下，還不足以翻轉結果。" : "");
   }
   [iR, iW, iP, iX].forEach(function(e){ e.addEventListener("input", runF); });
   document.getElementById("frpre").addEventListener("click", function(e){

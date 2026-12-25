@@ -35,8 +35,8 @@ export const MAP = {
     'Looking back at last week\'s negative-CCC secret of the drinks shop — did the family understand "growth brings its own wallet"?',
   '開始之前，先猜一題':
     'Before we start, take a guess',
-  '一家公司 ROE 15%、每年把四成獲利發成股利。不借錢、不增資的話，它最快每年能成長多少？':
-    'A company has an ROE of 15% and pays out 40% of its earnings as dividends. If it neither borrows nor issues shares, how fast can it grow each year, at most?',
+  '一家公司 ROE 15%、每年把四成獲利發成股利。不增資、負債比（負債／權益）不變的話，它最快每年能成長多少？':
+    'A company has an ROE of 15% and pays out 40% of its earnings as dividends. If it issues no new shares and keeps its debt-to-equity ratio unchanged, how fast can it grow each year, at most?',
   '15%，跟 ROE 一樣':
     '15%, the same as ROE',
   '沒有上限，看市場需求':
@@ -115,8 +115,8 @@ export const MAP = {
     'Growth rate at which the surplus hits zero',
   '其他假設不變':
     'Other assumptions unchanged',
-  '3. 可持續成長率：不借錢、不增資，最快長多快':
-    '3. The sustainable growth rate: how fast can you grow with no borrowing and no new shares',
+  '3. 可持續成長率：不增資、負債比不變，最快長多快':
+    '3. The sustainable growth rate: how fast can you grow with no new shares and an unchanged debt ratio',
   '可持續成長率 g* ＝ ROE ×（1 − 配發率）':
     'Sustainable growth rate g* = ROE × (1 − payout ratio)',
   '算例':
@@ -303,10 +303,10 @@ export const MAP = {
     'Interaction (the speed limit on growth)',
   '「公司有個神奇公式：':
     '"Companies have a magic formula: ',
-  '不借錢的話，成長速度有極限':
-    'with no borrowing, growth has a speed limit',
-  '——賺的錢扣掉發掉的，就是能再投入的全部。我們家也一樣：投資部位的『自然成長速度』＝報酬率 × 存下來的比例。想更快？要嘛多存，要嘛借錢——而我們家的 IPS 說不借。」':
-    ' — what you earn minus what you pay out is all you can put back in. Our family is the same: the investment portfolio\'s \'natural growth rate\' = return × the share we save. Want it faster? Either save more or borrow — and our family\'s IPS says no borrowing."',
+  '不增資、借款比例不提高的話，成長速度有極限':
+    'with no new shares and no rise in the share of borrowing, growth has a speed limit',
+  '——自家本錢只能靠賺的錢扣掉發掉的那部分長大，借款頂多跟著等比例增加。我們家也一樣：投資部位的『自然成長速度』＝報酬率 × 存下來的比例。想更快？要嘛多存，要嘛借更多——而我們家的 IPS 說不借。」':
+    ' — your own capital grows only by what you earn minus what you pay out, with borrowing at most rising in proportion. Our family is the same: the investment portfolio\'s \'natural growth rate\' = return × the share we save. Want it faster? Either save more or borrow more — and our family\'s IPS says no borrowing."',
   '預期反應與應對':
     'What they will say, and what to answer',
   '「計畫趕不上變化，做預算幹嘛？」':
@@ -339,10 +339,10 @@ export const MAP = {
     "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick an answer',
-  '答對了——可持續成長率 ＝ ROE ×（1 − 配發率）＝ 15% × 0.6 ＝ 9%。權益只能靠保留盈餘長大，想長得比這更快，就得借錢、增資，或少發股利。':
-    'Correct — sustainable growth rate = ROE × (1 − payout ratio) = 15% × 0.6 = 9%. Equity can only grow through retained earnings; to grow faster than that, you have to borrow, issue shares, or pay out less in dividends.',
-  '答案是 9%：可持續成長率 ＝ ROE ×（1 − 配發率）＝ 15% × 0.6。權益只能靠保留盈餘長大，想長得比這更快，就得借錢、增資，或少發股利。':
-    'The answer is 9%: sustainable growth rate = ROE × (1 − payout ratio) = 15% × 0.6. Equity can only grow through retained earnings; to grow faster than that, you have to borrow, issue shares, or pay out less in dividends.',
+  '答對了——可持續成長率 ＝ ROE ×（1 − 配發率）＝ 15% × 0.6 ＝ 9%。不增資時權益只能靠保留盈餘長大；負債比不變下，想長得比這更快，就得提高負債比、增資，或少發股利（連新債都不借的話，速度還更低）。':
+    'Correct — sustainable growth rate = ROE × (1 − payout ratio) = 15% × 0.6 = 9%. With no new shares, equity can only grow through retained earnings; holding the debt ratio constant, to grow faster than that you have to raise the debt ratio, issue shares, or pay out less in dividends (with no new borrowing at all, the limit is lower still).',
+  '答案是 9%：可持續成長率 ＝ ROE ×（1 − 配發率）＝ 15% × 0.6。不增資時權益只能靠保留盈餘長大；負債比不變下，想長得比這更快，就得提高負債比、增資，或少發股利（連新債都不借的話，速度還更低）。':
+    'The answer is 9%: sustainable growth rate = ROE × (1 − payout ratio) = 15% × 0.6. With no new shares, equity can only grow through retained earnings; holding the debt ratio constant, to grow faster than that you have to raise the debt ratio, issue shares, or pay out less in dividends (with no new borrowing at all, the limit is lower still).',
   '<tr><td class=\\"f\\">營收</td><td>1,000 ×':
     '<tr><td class="f">Revenue</td><td>1,000 ×',
   '<tr><td class=\\"f\\">淨利</td><td>營收 ×':

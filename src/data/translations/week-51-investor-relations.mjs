@@ -51,13 +51,13 @@ export const MAP = {
     'Character',
   '財報':
     'Financial statements',
-  '季':
-    'Quarterly',
-  '受審計、格式強制——最硬的資訊（你的 Q1 主場）':
-    'Audited, mandatory format — the hardest information (your Q1 home turf)',
+  '季／年':
+    'Quarterly / annual',
+  '年報經查核簽證、季報經核閱，格式強制——最硬的資訊（你的 Q1 主場）':
+    'Annual reports audited, quarterly reports reviewed, mandatory format — the hardest information (your Q1 home turf)',
   '法說會':
     'Earnings call',
-  '季／半年':
+  '至少每年一次，大公司多為每季':
     'Quarterly / semiannual',
   '數字＋管理層口頭詮釋＋':
     'Numbers + management\'s spoken interpretation + ',
@@ -325,8 +325,8 @@ export const MAP = {
     'You only really understand it once someone else does. The script below is written for family, but works just as well on friends and colleagues.',
   '開場（家長會）':
     'Opening (the parent-teacher meeting)',
-  '「上市公司每季要開一場『家長會』——跟股東報告成績。今天教你們怎麼聽出弦外之音，以後新聞播法說會，你們就是內行人。」':
-    '"A listed company holds a \'parent-teacher meeting\' every quarter — reporting its grades to the shareholders. Today I\'ll teach you how to hear the meaning behind the words, so when the news covers an earnings call, you\'ll be the insiders."',
+  '「上市公司每季要交成績單（財報），每年至少開一次『家長會』（法說會，很多大公司每季開）——跟股東報告成績。今天教你們怎麼聽出弦外之音，以後新聞播法說會，你們就是內行人。」':
+    '"A listed company hands in a report card (financial statements) every quarter and holds a \'parent-teacher meeting\' (an earnings call) at least once a year, many large companies every quarter — reporting its grades to the shareholders. Today I\'ll teach you how to hear the meaning behind the words, so when the news covers an earnings call, you\'ll be the insiders."',
   '核心三招（放三分鐘法說片段實測）':
     'Three core moves (test them on a three-minute clip of an earnings call)',
   '①「聽':
@@ -463,6 +463,10 @@ export const MAP = {
     ' — a vanished commitment is worth chasing more than a delayed one; at the next earnings call you can simply ask where it went.',
   '目前沒有消失的承諾——說到做到的管理層，市場會給更窄的估值不確定區間。':
     ' No commitments have vanished — for management that does what it says, the market gives a narrower band of valuation uncertainty.',
+  '目前沒有消失的承諾，但有':
+    ' No commitments have vanished, but the number delayed is',
+  '筆延宕——追問延宕的原因和新時程。':
+    '— ask why they slipped and what the new timeline is.',
   '✓ 最後一塊新知識到手——下週，交出兩份報告。':
     '✓ The last piece of new knowledge is in hand — next week, hand in the two reports.',
 };

@@ -13,8 +13,8 @@ export const MAP = {
     'Family Investing Course · Q3 The Portfolio Manager\'s Quarter · Week 30',
   '績效歸因——Brinson 模型':
     'Performance Attribution: The Brinson Model',
-  'W29 算出「贏基準 2.4 個百分點」，本週回答「':
-    'W29 worked out that we "beat the benchmark by 2.4 percentage points." This week answers "',
+  '假設你的組合贏基準 2.4 個百分點，本週回答「':
+    'Suppose your portfolio beat its benchmark by 2.4 percentage points. This week answers "',
   '贏在哪':
     'where the win came from',
   '」——是把錢押對類別（配置），還是在類別裡挑對標的（選股）？歸因是操盤手的復盤 X 光。':
@@ -137,8 +137,8 @@ export const MAP = {
     'Reading it',
   '：這個例子裡選股貢獻（1.6）是配置（0.7）的兩倍多——這位操盤手的優勢在挑標的，不在調股債比。但':
     ': in this example the selection contribution (1.6) is more than double the allocation (0.7) — this portfolio manager\'s edge is in picking holdings, not in adjusting the stock/bond mix. But ',
-  '連續 4–8 季的歸因才能分辨技能與運氣':
-    'only 4–8 straight quarters of attribution can tell skill from luck',
+  '技能與運氣要靠很多季的紀錄才分得開（4–8 季只夠當調整做法的行動門檻，不是統計證明）':
+    'it takes many quarters of records to separate skill from luck (4–8 quarters is only an action threshold for changing what you do, not statistical proof)',
   '——單季什麼都證明不了（W38 的 resulting）。':
     ' — a single quarter proves nothing (the "resulting" trap in W38).',
   'Brinson 拆帳台':
@@ -225,8 +225,8 @@ export const MAP = {
     ' — simply adding single-period results produces a compounding error; in practice there are linking methods (Carino and others). For personal use, "calculate period by period, watch the trend" is enough',
   '交互項的處理':
     'Handling the interaction term',
-  '——有些機構把它併入選股效果（Brinson-Fachler 慣例不同）；重點是三塊加總勾稽，歸類方式註明即可':
-    ' — some institutions fold it into the selection effect (Brinson-Fachler conventions differ); the key is that the three pieces cross-check to the total, and you just note how you classified it',
+  '——併入選股效果是實務慣例之一（本頁的配置效果採 Brinson-Fachler 算法：相對整體基準）；重點是三塊加總勾稽，歸類方式註明即可':
+    ' — folding it into the selection effect is one common practice (the allocation effect on this page uses the Brinson-Fachler method, measured against the overall benchmark); the key is that the three pieces cross-check to the total, and you just note how you classified it',
   '費用也要歸因':
     'Fees need attribution too',
   '——毛報酬歸因完，記得超額還要扣掉交易成本（W10）；很多「有選股能力」的人，扣費後歸零':
@@ -267,8 +267,8 @@ export const MAP = {
     'The general framework and terminology of attribution. ',
   '5 分鐘':
     '5 min',
-  '回顧 W18 IPS 的基準設定':
-    'Revisit the benchmark setting in your W18 IPS',
+  '在 W18 IPS 補上績效基準':
+    'Add a performance benchmark to your W18 IPS',
   '歸因的前提是基準明確——「跟誰比」下週正式深化。':
     'Attribution presupposes a clear benchmark — "who are you comparing against" gets formal depth next week.',
   '區塊 ③ ／ 練習 · 約 1 小時':
@@ -279,8 +279,8 @@ export const MAP = {
     'Task A | Attribution for the paper portfolio (40 minutes)',
   '兩類別簡化：股票部位 vs 債券／現金部位':
     'Two classes, simplified: the stock position vs. the bond / cash position',
-  '查同期類別基準報酬（台股加權報酬指數、你 IPS 指定的債券基準）':
-    'Look up the class benchmark returns for the same period (the Taiwan TAIEX total return index, and the bond benchmark your IPS specifies)',
+  '查同期類別基準報酬（台股加權報酬指數、你補進 IPS 的債券基準）':
+    'Look up the class benchmark returns for the same period (the Taiwan TAIEX total return index, and the bond benchmark you added to your IPS)',
   '跑四步驟：總報酬 → 配置 → 選股 → 交互 →':
     'Run the four steps: total return → allocation → selection → interaction → ',
   '勾稽':
@@ -315,14 +315,14 @@ export const MAP = {
     'a negative times a negative is a positive',
   '。直覺：把錢從爛類別移走，跟把錢放進好類別是同一枚硬幣的兩面。':
     '. Intuition: moving money out of a bad class and putting money into a good class are two sides of the same coin.',
-  '你的「選股效果」連續八季為負——理性的結論與行動是什麼？':
-    'Your "selection effect" has been negative for eight straight quarters — what is the rational conclusion and action?',
+  '你的「選股效果」連續八季每季都為負——理性的結論與行動是什麼？':
+    'Your "selection effect" has been negative in each of eight straight quarters — what is the rational conclusion and action?',
   '→ 結論：你在「類別內挑標的」上':
     '→ Conclusion: you have ',
   '沒有可辨識的優勢':
     'no identifiable edge',
-  '（八季已扣除運氣的合理觀察期）。行動：類別內改用指數工具（W16），把時間投入你有正貢獻的環節（配置紀律、成本控制）。這不是認輸，是把自己當成一項資產來歸因後的理性配置。':
-    ' in "picking holdings within a class" (eight quarters is a reasonable observation window after allowing for luck). Action: use index tools within each class (W16), and put your time into the parts where you contribute positively (allocation discipline, cost control). This isn\'t giving up — it\'s the rational allocation you get after attributing yourself as if you were an asset.',
+  '（這是行動門檻，不是統計證明）。行動：類別內改用指數工具（W16），把時間投入你有正貢獻的環節（配置紀律、成本控制）。這不是認輸，是把自己當成一項資產來歸因後的理性配置。':
+    ' in "picking holdings within a class" (this is a threshold for action, not statistical proof). Action: use index tools within each class (W16), and put your time into the parts where you contribute positively (allocation discipline, cost control). This isn\'t giving up — it\'s the rational allocation you get after attributing yourself as if you were an asset.',
   '「報酬波動的 90% 由配置決定」與「報酬高低的 90% 來自配置」差在哪？':
     'What is the difference between "90% of the volatility of returns is determined by allocation" and "90% of the level of returns comes from allocation"?',
   '→ 前者（正確版）講的是':
@@ -367,8 +367,8 @@ export const MAP = {
     'What they will say, and what to answer',
   '「一個月的成績能看出什麼？」':
     '"What can a single month\'s result tell you?"',
-  '「看不出來，跟一次月考看不出實力一樣——要連續拆一兩年才知道是實力還是運氣。所以我們每個月拆、每季回顧。」':
-    '"Nothing, just as one monthly exam doesn\'t show real ability — we have to split it up for a year or two to know whether it\'s skill or luck. That\'s why we break it down every month and review every quarter."',
+  '「看不出來，跟一次月考看不出實力一樣——要連續拆很多年，才比較分得出是實力還是運氣。所以我們每個月拆、每季回顧。」':
+    '"Nothing, just as one monthly exam doesn\'t show real ability — we have to keep splitting it up for many years before we can better tell whether it\'s skill or luck. That\'s why we break it down every month and review every quarter."',
   '區塊 ⑤ ／ 完成檢核':
     'Block ⑤ / Completion checklist',
   '本週完成的定義':
@@ -405,10 +405,20 @@ export const MAP = {
     'Cross-check: ',
   '</b>權重貼基準、選股也平手——沒有下注就沒有超額。歸因不會獎勵「什麼都沒做」，它只是誠實。':
     '</b>Weights hug the benchmark and stock picking is a tie — no bets, no excess return. Attribution doesn\'t reward "doing nothing"; it\'s just honest.',
-  '</b>這一期的本事主要在<strong>選股</strong>——類別裡挑的標的贏過類別指數。注意：連續 4–8 季都這樣，才能說是技能不是運氣。':
-    '</b>This period\'s edge is mainly in <strong>selection</strong> — the holdings picked within classes beat the class indexes. Note: only when it holds for 4–8 straight quarters can you call it skill rather than luck.',
-  '</b>這一期的本事主要在<strong>配置</strong>——押對（或躲對）了類別。減碼爛類別跟加碼好類別一樣是功勞：公式裡負負得正。':
-    '</b>This period\'s edge is mainly in <strong>allocation</strong> — you were right (or avoided the wrong ones) on asset classes. Underweighting a bad class earns as much credit as overweighting a good one: in the formula, a negative times a negative is a positive.',
+  '</b>這一期的超額主要來自<strong>選股</strong>——類別裡挑的標的贏過類別指數。':
+    '</b>This period\'s excess comes mainly from <strong>selection</strong> — the holdings picked within classes beat the class indexes. ',
+  '</b>這一期主要是<strong>選股</strong>在扣分——類別裡挑的標的輸給類別指數。':
+    '</b>This period it is mainly <strong>selection</strong> that cost you — the holdings picked within classes lagged the class indexes. ',
+  '單期證明不了技能；要很多季的紀錄才分得出技能與運氣。':
+    'One period cannot prove skill; it takes many quarters of records to tell skill from luck.',
+  '</b>這一期的超額主要來自<strong>配置</strong>——押對（或躲對）了類別。減碼爛類別跟加碼好類別一樣是功勞：公式裡負負得正。':
+    '</b>This period\'s excess comes mainly from <strong>allocation</strong> — you were right (or avoided the wrong ones) on asset classes. Underweighting a bad class earns as much credit as overweighting a good one: in the formula, a negative times a negative is a positive.',
+  '</b>這一期主要是<strong>配置</strong>在扣分——押錯了類別：加碼了落後的，或減碼了領先的。':
+    '</b>This period it is mainly <strong>allocation</strong> that cost you — the class bets were wrong: you overweighted the laggard or underweighted the leader.',
+  '</b>配置與選股都在扣分，幅度相當。單期先別下結論，逐月拆、看趨勢。':
+    '</b>Allocation and selection both cost you, by about the same amount. Don\'t draw conclusions from one period; break it down month by month and watch the trend.',
+  '</b>配置與選股一正一負、幅度相當，互相抵銷了一部分。單期先別下結論，逐月拆、看趨勢。':
+    '</b>Allocation and selection pulled in opposite directions by similar amounts and partly cancelled out. Don\'t draw conclusions from one period; break it down month by month and watch the trend.',
   '</b>配置與選股貢獻相當——兩條技能樹都有出力。單期先別下結論，逐月拆、看趨勢。':
     '</b>Allocation and selection contribute about equally — both skill trees pulled their weight. Don\'t draw conclusions from one period; break it down month by month and watch the trend.',
   '「退休基金淨值曲線的起伏（變異），約九成由股債配置政策解釋。」':

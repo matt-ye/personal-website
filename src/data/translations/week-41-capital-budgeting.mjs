@@ -241,8 +241,8 @@ export const MAP = {
     'Trap 1 for mutually exclusive projects: IRR is a ratio, but what a company lives on is amounts of money.',
   '「NPV 是精確科學。」':
     '"NPV is an exact science."',
-  '它繼承 DCF 的所有毛病（W21 的假設放大器）：現金流是估的、WACC 也是估的。上面的實驗台已經示範——現金流打 9 折，NPV 就翻負。所以公司內部也要做敏感度與情境分析。':
-    'It inherits all of DCF\'s flaws (W21\'s assumption amplifier): the cash flows are estimates, and so is WACC. The test bench above already showed it — cut the cash flows to 90% and NPV turns negative. That is why companies also run sensitivity and scenario analyses internally.',
+  '它繼承 DCF 的所有毛病（W20 的假設放大器）：現金流是估的、WACC 也是估的。上面的實驗台已經示範——現金流打 9 折，NPV 就翻負。所以公司內部也要做敏感度與情境分析。':
+    'It inherits all of DCF\'s flaws (W20\'s assumption amplifier): the cash flows are estimates, and so is WACC. The test bench above already showed it — cut the cash flows to 90% and NPV turns negative. That is why companies also run sensitivity and scenario analyses internally.',
   '「回收期短就是好案子。」':
     '"A short payback period means a good project."',
   '回收期偏好短期、懲罰長期布局（研發、品牌）；只用回收期的公司，會系統性地放棄最有價值的長線投資。':
@@ -313,8 +313,8 @@ export const MAP = {
     '→ The mistake is letting the ',
   '沉沒成本':
     'sunk cost',
-  '參與決策：那 5,000 萬不管做不做都拿不回來，唯一該問的是「從今天起的增量現金流 NPV 是否為正」。行為版本是損失趨避＋承諾升級（W23）——不想讓已投入的損失「定案」，於是加碼爛案。':
-    ' take part in the decision: the NT$50 million can\'t be recovered whether you go ahead or not, and the only question is "from today on, is the incremental cash flow NPV positive?" The behavioral version is loss aversion plus escalation of commitment (W23) — not wanting to make the sunk loss "final", so you pile more money into a bad project.',
+  '參與決策：那 5,000 萬不管做不做都拿不回來，唯一該問的是「從今天起的增量現金流 NPV 是否為正」。行為版本是損失趨避（W23）加上承諾升級——不想讓已投入的損失「定案」，於是加碼爛案。':
+    ' take part in the decision: the NT$50 million can\'t be recovered whether you go ahead or not, and the only question is "from today on, is the incremental cash flow NPV positive?" The behavioral version is loss aversion (W23) plus escalation of commitment — not wanting to make the sunk loss "final", so you pile more money into a bad project.',
   '投資人怎麼從公開資訊「事後查核」一家公司的資本預算紀律？':
     'How can an investor "check after the fact" a company\'s capital budgeting discipline from public information?',
   '→ 三個線索：①大型資本支出後 2–3 年的':

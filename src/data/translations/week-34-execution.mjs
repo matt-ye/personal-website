@@ -261,8 +261,8 @@ export const MAP = {
     'Build execution discipline into the paper portfolio',
   '任務 A｜執行紀錄升級（20 分鐘）':
     'Task A | Upgrade the execution log (20 minutes)',
-  '交易記錄表加三欄：決策價｜成交均價｜IS%（IS ＝ (成交均價 − 決策價) ÷ 決策價 ＋ 費率）。回填至今所有交易；之後每筆必填':
-    'Add three columns to the trade log: decision price | average fill price | IS% (IS = (average fill price − decision price) ÷ decision price + fee rate). Backfill every trade to date; fill it in for every trade from now on',
+  '交易記錄表加五欄：決策價｜成交均價｜成交比例｜放棄價｜IS%（IS ＝ 成交比例 × [方向 × (成交均價 − 決策價) ÷ 決策價 ＋ 費稅率] ＋ 未成交比例 × 方向 × (放棄價 − 決策價) ÷ 決策價；買進方向 ＝ +1、賣出 ＝ −1，賣出的費稅含證交稅）。回填至今所有交易；之後每筆必填':
+    'Add five columns to the trade log: decision price | average fill price | fill ratio | abandon price | IS% (IS = fill ratio × [side × (average fill price − decision price) ÷ decision price + fee and tax rate] + unfilled ratio × side × (abandon price − decision price) ÷ decision price; side = +1 for a buy, −1 for a sell; sell-side costs include securities transaction tax). Backfill every trade to date; fill it in for every trade from now on',
   '任務 B｜市場衝擊評估（20 分鐘）':
     'Task B | Market impact assessment (20 minutes)',
   '對流動性最差的持股：查日均量，假設部位放大 10 倍後要一天出清——是 ADV 的幾 %？該拆幾天？寫兩行：「這檔的實際部位上限大約是＿＿，因為＿＿」':

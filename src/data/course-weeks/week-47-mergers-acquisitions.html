@@ -123,7 +123,7 @@
     <li><strong>換股收購</strong>：把風險分給賣方股東一起扛——常暗示買方認為<strong>自家股票貴</strong>（用貴的紙買東西划算；W43 增資訊號的親戚）</li>
   </ul>
   <p>實證與此一致：現金併購的買方，長期表現優於換股併購的買方。</p>
-  <p><strong>EPS 增厚的陷阱（本週最重要的防身術）</strong>：高本益比公司換股買低本益比公司，EPS <strong>必然</strong>增厚。A（本益比 20、淨利 100、股數 100、股價 20）換股買 B（本益比 10、淨利 50、市值 500）：發新股 500 ÷ 20 ＝ 25 股 → 合併 EPS ＝ 150 ÷ 125 ＝ <strong>1.20（+20%）</strong>。<strong>零綜效也會發生</strong>，純粹是「用 20 倍的紙買 10 倍的獲利」的算術——W40「不是極大化 EPS」、W44 庫藏股魔術的三度重演。</p>
+  <p><strong>EPS 增厚的陷阱（本週最重要的防身術）</strong>：換股併購時，只要含溢價後付出的本益比仍低於買方本益比，EPS <strong>必然</strong>增厚。A（本益比 20、淨利 100、股數 100、股價 20）換股買 B（本益比 10、淨利 50、市值 500）：發新股 500 ÷ 20 ＝ 25 股 → 合併 EPS ＝ 150 ÷ 125 ＝ <strong>1.20（+20%）</strong>。<strong>零綜效也會發生</strong>，純粹是「用 20 倍的紙買 10 倍的獲利」的算術——W40「不是極大化 EPS」、W44 庫藏股魔術的三度重演。</p>
   </div>
 
   <div class="lab">
@@ -287,11 +287,12 @@
     document.getElementById("s-ns").textContent = ns.toFixed(1);
     var e = document.getElementById("s-eps"); e.textContent = eps.toFixed(3); e.className = "sv " + (eps > 1.0005 ? "pos" : eps < 0.9995 ? "neg" : "");
     var v = document.getElementById("s-val"); v.textContent = val === 0 ? "0" : sg(val, 0); v.className = "sv " + (val < 0 ? "neg" : "");
+    var px = (pb * (1 + pr)).toFixed(1);
     var d = (eps - 1) * 100, n = document.getElementById("enote");
-    if (eps > 1.0005 && val < 0) n.innerHTML = "<b>EPS 增厚 " + d.toFixed(1) + "%，買方股東卻損失 " + Math.abs(val).toFixed(0) + "。</b>多付的溢價直接送給賣方，但因為 A 的本益比比較高，EPS 照樣上升——拿 EPS 增厚當併購理由的簡報，最該被追問的就是這一頁。";
-    else if (eps > 1.0005) n.innerHTML = "<b>EPS 增厚 " + d.toFixed(1) + "%，價值一分沒變。</b>零綜效、零溢價，只因為用 " + pa + " 倍的紙買了 " + pb + " 倍的獲利。增厚或稀釋，只反映兩邊本益比的相對高低。";
-    else if (eps < 0.9995) n.innerHTML = "<b>EPS 稀釋 " + Math.abs(d).toFixed(1) + "%</b>——因為目標的本益比比買方高。稀釋也不代表毀值：判準永遠是價值方程式，不是 EPS。";
-    else n.innerHTML = "<b>兩邊本益比相同：EPS 不變。</b>";
+    if (eps > 1.0005 && val < 0) n.innerHTML = "<b>EPS 增厚 " + d.toFixed(1) + "%，買方股東卻損失 " + Math.abs(val).toFixed(0) + "。</b>多付的溢價直接送給賣方，但因為含溢價後付出的本益比（" + px + " 倍）仍低於 A，EPS 照樣上升——拿 EPS 增厚當併購理由的簡報，最該被追問的就是這一頁。";
+    else if (eps > 1.0005) n.innerHTML = "<b>EPS 增厚 " + d.toFixed(1) + "%，價值一分沒變。</b>零綜效、零溢價，只因為用 " + pa + " 倍的紙買了 " + pb + " 倍的獲利。增厚或稀釋，只反映付出的本益比與買方本益比的相對高低。";
+    else if (eps < 0.9995) n.innerHTML = "<b>EPS 稀釋 " + Math.abs(d).toFixed(1) + "%</b>——因為含溢價後付出的本益比（" + px + " 倍）高於買方的 " + pa + " 倍。稀釋也不代表毀值：判準永遠是價值方程式，不是 EPS。";
+    else n.innerHTML = "<b>含溢價後付出的本益比和買方相同：EPS 不變。</b>";
   }
   [eA, eB, eP].forEach(function(x){ x.addEventListener("input", runE); });
   document.getElementById("epre").addEventListener("click", function(e){

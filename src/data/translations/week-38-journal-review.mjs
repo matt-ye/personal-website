@@ -47,8 +47,8 @@ export const MAP = {
     'Block ① / Notes · about 2 hours',
   '1. Resulting：用結果評價決策的謬誤':
     '1. Resulting: the fallacy of judging decisions by their outcomes',
-  '職業撲克冠軍 Annie Duke（《高勝算決策》）最重要的貢獻，是給這個謬誤起了名字——':
-    'Poker champion Annie Duke ("Thinking in Bets") made her most important contribution by giving this fallacy a name — ',
+  '職業撲克冠軍 Annie Duke（《高勝算決策》）讓撲克圈對這個謬誤的叫法廣為人知——':
+    'Poker champion Annie Duke ("Thinking in Bets") popularized the name poker players give this fallacy — ',
   '酒駕平安到家，不代表酒駕是對的；繫了安全帶還是出車禍，不代表繫安全帶是錯的。':
     'Driving drunk and getting home safely does not make driving drunk right; wearing a seat belt and still crashing does not make wearing a seat belt wrong.',
   '投資是':
