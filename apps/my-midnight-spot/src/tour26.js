@@ -34,14 +34,14 @@ function beam(b, a, end, width, color) {
   for (let i = 0; i < 4; i++) b.face(l[i], l[(i + 1) % 4], r[(i + 1) % 4], r[i], color)
 }
 
-function horizon(scene, batch, id, extended) {
+function horizon(scene, batch, id, extended, flat) {
   const hills = batch()
   for (let layer = 0; layer < 3; layer++) {
     const radius = extended ? 1790 - layer * 100 : 690 - layer * 120
     function point(i) {
       const a = (i * Math.PI) / 110
       const y =
-        (id === 'sunmoon' ? 105 : 48) *
+        (id === 'sunmoon' ? 105 : flat ? 19 : 48) *
         (1.4 - layer * 0.4) *
         (0.7 +
           0.35 * Math.sin(7 * a + layer) +
@@ -58,7 +58,9 @@ function horizon(scene, batch, id, extended) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false,v31=false) {
+export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false,v31=false,v32=false,v33=false) {
+  const south=id==='npm'&&!legacy&&!v33?await import('./npm34.js'):null
+  const eda=id==='eda'&&!legacy&&!v32?await import('./eda33.js'):null
   const dream=id==='dream'&&!legacy&&!v31?await import('./dream32.js'):null
   const quay=id==='dadaocheng'&&!legacy&&!v29?await import('./dadao30.js'):null
   const lake=id==='sunmoon'&&!legacy&&!v28?await import('./lake29.js'):null
@@ -114,6 +116,20 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     buildings: [],
     parks: [],
     banks: [],
+  }
+  if(id==='npm'&&!legacy){
+    views.arch34=['至美橋','Zhimei Bridge',[46,12,54],[3,9,51]]
+    views.dance34=['湖心水舞','Fountains',[55,9,126],[42,11,56]]
+    views.ink34=['墨韻樓','Ink gallery',[-75,15,35],[-33,10,-6]]
+    views.lake34=['至善湖','Zhishan Lake',[50,14,127],[10,20,4]]
+    if(south)await south.prepare(data)
+  }
+  if(id==='eda'&&!legacy){
+    views.lawn33=['大草坪','Great lawn',[62,56,188],[48,52,-39]]
+    views.park33=['希臘山城','Greek village',[336,25,55],[297,0,-15]]
+    views.troy33=['特洛依城堡','Troy',[376,32,44],[426,0,-38]]
+    views.mall33=['購物廣場','Outlet',[149,63,142],[105,14,16]]
+    if(eda)await eda.prepare(data)
   }
   if(quay)data.v30=v30
   const mapped=lake??quay
@@ -171,11 +187,11 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   }
   function create(scene, data, mobile, map, batch) {
     const sky = nightSky(scene, map, lake?7000:quay?2950:data.extended ? 2100 : 1100)
-    if(!lake) horizon(scene, batch, id, data.extended||quay)
+    if(!lake&&!eda) horizon(scene, batch, id, data.extended||quay, !!south)
     const model = new T.Group()
     scene.add(model)
-    const kit = { scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
-    const animate = mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
+    const kit = { data, resort:eda?.resort, scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
+    const animate = south?south.build(kit):mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
     const staticMesh = model.children.find((child) => child.userData.contact)
     data.outline = mapped?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
@@ -184,7 +200,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
       if (!obj.userData.showTrim && obj.material?.color) materials.add(obj.material)
     })
     const tones = [...materials].map((m) => [m, m.color.clone()])
-    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.surface??data.lake)
+    const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.surface??data.lake,!!south)
     function update(time, light, duration, clock, on, t, lit) {
       sky(clock, on, data.sky)
       if(mapped) {
@@ -234,7 +250,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
-    const detail = !!(mapped&&['dihua','traffic31','night31','boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+    const detail = !!(mapped&&['dihua','traffic31','night31','boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['arch34','dance34','ink34','lake34','lawn33','park33','troy33','mall33','harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
       data.view,
     )
     const start = camera.position.clone()
@@ -283,7 +299,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   return {
     poster,
     views,
-    score: dream?.dreamScore??mapped?.score??harbor?.score ?? score,
+    score: south?.score??eda?.score??dream?.dreamScore??mapped?.score??harbor?.score ?? score,
     create,
     shot,
     cruise,
@@ -292,12 +308,12 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
       mapped?.chapters??harbor?.chapters ??
       chapters.map(([time, a, b], i) => [
         time,
-        ...({
+        ...(south?south.labels[i]:eda?eda.labels[i]:({
           0: [zh, en],
           1: ['逐光', 'Chase'],
           4: ['雙星環', 'Twin halos'],
           8: [zh + '終章', en + ' finale'],
-        }[i] ?? [a, b]),
+        }[i] ?? [a, b])),
       ]),
   }
 }

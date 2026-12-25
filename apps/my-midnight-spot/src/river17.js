@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // A mirrored camera records only the low-resolution river image. Reproject
 // world positions into that camera so roll, drone views and stills stay aligned.
-export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
+export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake,south=false) {
   const points=r=>r.map(([x,z])=>new T.Vector2(x,-z))
   const shape=lake&&new T.Shape(points(lake.lake))
   if(shape)shape.holes=lake.islands.map(r=>new T.Path(points(r)))
@@ -16,6 +16,7 @@ export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
   const surface = new T.Mesh(
     shape?new T.ShapeGeometry(shape):new T.PlaneGeometry(sizeWorld, sizeWorld),
     new T.ShaderMaterial({
+      defines: south ? { ZHISHAN: 1 } : {},
       uniforms: { env: { value: buffer.texture }, viewMirror: { value: view }, seconds },
       vertexShader: `varying vec3 world;
  void main(){world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
@@ -48,6 +49,12 @@ export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
   // Quieter water inside the marina keeps narrow hulls and short lamp streaks legible.
   float harbour=${bay ? '1.-smoothstep(6.,68.,length(p*vec2(1.,.59)))' : '1.-smoothstep(22.,48.,length((p-vec2(-118.,-169.))*vec2(.65,1.4)))'};
   delta*=1.-.57*harbour;
+  #ifdef ZHISHAN
+  float radial=length((p-vec2(54.,76.))*vec2(.5,1.));
+  float jetWake=sin(radial*2.7-t*4.)*(1.-smoothstep(3.,25.,radial));
+  delta*=vec2(.35,.48);
+  delta.y+=.003*jetWake;
+  #endif
   uv+=delta*${lake?'vec2(.35,.78)':'1.'};
   vec3 c=texture2D(env,uv).rgb;
   vec3 bleed=texture2D(env,uv+vec2(0,.012)).rgb+texture2D(env,uv-vec2(0,.012)).rgb;
@@ -59,6 +66,12 @@ export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
   light+=shimmer*(.045+.14*harbour)*(.3+ripple);
   ${lake?'light=light*vec3(.47,.59,.71)/(1.+1.25*light)+shimmer*(.055+.17*ripple)+vec3(.001,.009,.011)*longWave;' : bay ? 'light=light*vec3(.42,.5,.57)/(1.+light*1.25)+vec3(.0,.012,.014)*harbour*(.25+.8*ripple);' : ''}
   ${lake?'float band=smoothstep(.42,.9,swell+.44); light*=.69+.69*band; dark+=vec3(.001,.007,.008)*ripple;':''}
+  #ifdef ZHISHAN
+  float glint=smoothstep(.36,.94,ripple+.28*(longWave-.5));
+  light=(.83*c+.085*bleed)*vec3(.66,.79,.95)*(.5+.45*grazing)*(.7+.52*glint);
+  light+=shimmer*(.12+.28*glint);
+  dark+=vec3(.001,.012,.019)*(.65+.35*longWave+.15*jetWake);
+  #endif
   float edge=smoothstep(.0,.04,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
   gl_FragColor=vec4(mix(dark,dark+light,edge),1.);
   #include <colorspace_fragment>
@@ -78,6 +91,11 @@ export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
       elapsed += dt
       if (mobile && dt > 0 && elapsed < 1 / 16) return
       elapsed = 0
+      if(south){
+        const w=eye.aspect>1?Math.round(size*16/9):size
+        const h=eye.aspect>1?size:Math.round(size*16/9)
+        if(buffer.width!==w||buffer.height!==h)buffer.setSize(w,h)
+      }
       eye.getWorldDirection(direction)
       direction.y *= -1
       up.set(0, 1, 0).applyQuaternion(eye.quaternion)
