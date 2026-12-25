@@ -284,11 +284,11 @@ export const courseWeekMeta: CourseWeekMeta[] = [
   {
     "slug": "week-24-buffett-letters",
     "title": "第 24 週：大師心法——Buffett 股東信精讀｜給家人的投資課 · Matt Ye",
-    "description": "52 週投資課第 24 週：開始讀原典——為什麼讀信不讀語錄、三遍讀法、1988 與 2008 兩封信的看點、四大原則與課程對應。附 takeaway 品檢器與四大原則對應卡。",
+    "description": "52 週投資課第 24 週：開始讀原典——為什麼讀信不讀語錄、三遍讀法、1989 與 2008 兩封信的看點、四大原則與課程對應。附 takeaway 品檢器與四大原則對應卡。",
     "ogTitle": "第 24 週：大師心法——Buffett 股東信精讀 — 給家人的投資課",
     "ogDescription": "六十年股東信免費公開，認真讀過的人極少——原典習慣是你和多數投資人的分水嶺。學會從原文萃取可操作原則。",
     "titleEn": "Week 24: Buffett's Letters | Family Investing Course · Matt Ye",
-    "descriptionEn": "Week 24 of 52: read the primary sources - why the letters and not a book of quotations, the three-pass method, and the 1988 and 2008 letters up close.",
+    "descriptionEn": "Week 24 of 52: read the primary sources - why the letters and not a book of quotations, the three-pass method, and the 1989 and 2008 letters up close.",
     "ogTitleEn": "Week 24: How the Masters Think — Reading Buffett's Shareholder Letters Closely",
     "ogDescriptionEn": "Sixty years of shareholder letters, free and public, and very few people have read them properly - the primary-source habit is the watershed between you and most investors. Learn to pull actionable principles out of the original text.",
   },
@@ -484,7 +484,7 @@ export const courseWeekMeta: CourseWeekMeta[] = [
     "title": "第 42 週：資金成本——WACC 與 CAPM 實務估算｜給家人的投資課 · Matt Ye",
     "description": "52 週投資課第 42 週：WACC 的兩種金主、CAPM 三個輸入的出處與爭議、合理區間與風險對應門檻。附 WACC 組裝台、敏感度九宮格與錯用門檻計算機。",
     "ogTitle": "第 42 週：資金成本——WACC 與 CAPM — 給家人的投資課",
-    "ogDescription": "股東的錢比銀行的錢貴，只是不寫在合約上。算出公司的跨欄高度，護城河鐵律就補完了分母。",
+    "ogDescription": "股東的錢比銀行的錢貴，只是不寫在合約上。算出公司的跨欄高度，護城河鐵律就有了比較門檻。",
     "titleEn": "Week 42: WACC and CAPM | Family Investing Course · Matt Ye",
     "descriptionEn": "Week 42 of 52: the blended price of debt and equity, where to source the risk-free rate, beta and ERP, and why WACC is a range, not a number.",
     "ogTitleEn": "Week 42: Cost of Capital — WACC and CAPM",
@@ -539,11 +539,11 @@ export const courseWeekMeta: CourseWeekMeta[] = [
     "title": "第 47 週：企業估值應用——併購｜給家人的投資課 · Matt Ye",
     "description": "52 週投資課第 47 週：併購價值方程式、綜效的打折法則、現金與換股的訊號、EPS 增厚陷阱與贏家的詛咒。附併購價值方程式與 EPS 增厚機。",
     "ogTitle": "第 47 週：企業估值應用——併購 — 給家人的投資課",
-    "ogDescription": "溢價是真金白銀，綜效是猜的。看懂為什麼多數併購讓賣方贏、買方輸，以及 EPS 增厚為什麼不代表任何事。",
+    "ogDescription": "溢價是真金白銀，綜效是猜的。看懂為什麼許多併購讓賣方贏、買方輸，以及 EPS 增厚為什麼不代表任何事。",
     "titleEn": "Week 47: Mergers and Acquisitions | Family Investing Course · Matt Ye",
     "descriptionEn": "Week 47 of 52: the deal value equation, discounting synergies, what cash versus stock signals, the EPS accretion trap and the winner's curse.",
     "ogTitleEn": "Week 47: M&A — Premiums, Synergies, Winner's Curse",
-    "ogDescriptionEn": "The premium is real money; the synergies are a guess. Why most deals make sellers win and buyers lose, and why EPS accretion proves nothing."
+    "ogDescriptionEn": "The premium is real money; the synergies are a guess. Why many deals leave sellers winning and buyers losing, and why EPS accretion proves nothing."
   },
   {
     "slug": "week-48-treasury-hedging",

@@ -35,8 +35,8 @@ export const MAP = {
     'Think back to last week\'s "sawed-off ruler" and the closet-index inspection. Was the fund you checked truly active, or an index in the closet?',
   '開始之前，先猜一題':
     'Before we start, take a guess',
-  '一位經理人十年年化贏大盤 2%。用 Fama-French 三因子一跑，最常見的結果是？':
-    'A manager has beaten the market by 2% a year, annualized, for ten years. Run through the Fama-French three-factor model, what is the most common result?',
+  '一位經理人十年年化贏大盤 2%。用 Fama-French 三因子一跑，很常見的一種結果是？':
+    'A manager has beaten the market by 2% a year, annualized, for ten years. Run through the Fama-French three-factor model, what is one very common result?',
   'α 還是 2%，真本事':
     'α is still 2% — real skill',
   'α 接近 0，超額被因子認領':
@@ -171,8 +171,8 @@ export const MAP = {
     '. Decode them in three steps: (1) Which factor is it actually buying? (2) How much more does it cost than a plain cap-weighted fund? (3) Can I hold on through its lost period?',
   '台灣視角':
     'The Taiwan angle',
-  '：高股息 ETF 熱潮是全球罕見的現象級規模。用因子眼鏡看：它給的是價值＋低波動曝險與「現金流的心理帳戶」，代價是市值型的長期總報酬期望與較高費用。不是不能買，是要知道自己買了什麼——並回到 W31：跟正確的含息基準比。':
-    ': the high-dividend ETF craze is a phenomenon of rare scale worldwide. Through the factor glasses: it gives you value + low-volatility exposure and a "mental account for cash flow", at the cost of a cap-weighted fund\'s long-run total-return expectation and higher fees. It\'s not that you can\'t buy one — you should know what you\'ve bought — and go back to W31: compare against the right dividend-inclusive benchmark.',
+  '：高股息 ETF 熱潮是全球罕見的現象級規模。用因子眼鏡看：它多半偏價值，但產業與波動特性各檔不同（有的以電子股為主），買前查持股；另外加上「現金流的心理帳戶」，代價是市值型的長期總報酬期望與較高費用。不是不能買，是要知道自己買了什麼——並回到 W31：跟正確的含息基準比。':
+    ': the high-dividend ETF craze is a phenomenon of rare scale worldwide. Through the factor glasses: most tilt toward value, but sector mix and volatility differ from fund to fund (some are mainly electronics stocks), so check the holdings before buying; on top comes a "mental account for cash flow", at the cost of a cap-weighted fund\'s long-run total-return expectation and higher fees. It\'s not that you can\'t buy one — you should know what you\'ve bought — and go back to W31: compare against the right dividend-inclusive benchmark.',
   '解碼四檔 smart beta':
     'Decoding four smart beta funds',
   '每檔產品，主要在買哪一種因子曝險？':
@@ -193,8 +193,8 @@ export const MAP = {
     '5. Common misconceptions, debunked',
   '「因子被發表就失效了。」':
     '"Once a factor is published, it stops working."',
-  '部分溢酬確實在發表後縮小（套利），但規模、價值、動能在樣本外與多國市場仍存活——縮小 ≠ 消失。倒是「新發現」的花俏因子多數是資料探勘：幾百次回測總會挖到金線。':
-    'Some premiums really did shrink after publication (arbitrage), but size, value, and momentum still survive out of sample and across many countries\' markets — shrinking ≠ disappearing. It is the fancy "newly discovered" factors that are mostly data mining: run a few hundred backtests and you\'ll always dig up some gold.',
+  '部分溢酬確實在發表後縮小（套利），但規模、價值、動能在樣本外與多國市場仍存活（其中規模因子爭議較大）——縮小 ≠ 消失。倒是「新發現」的花俏因子多數是資料探勘：幾百次回測總會挖到金線。':
+    'Some premiums really did shrink after publication (arbitrage), but size, value, and momentum still survive out of sample and across many countries\' markets (the size factor is the more disputed one) — shrinking ≠ disappearing. It is the fancy "newly discovered" factors that are mostly data mining: run a few hundred backtests and you\'ll always dig up some gold.',
   '「我信價值投資，所以買價值因子 ETF 就好。」':
     '"I believe in value investing, so I\'ll just buy a value factor ETF."',
   '因子價值（機械式便宜）≠ Graham／Buffett 價值（便宜於內在價值，W19–21）。前者買「統計上的便宜組」，後者逐家判斷「為什麼便宜、是否錯殺」——互補而非等價。':
@@ -293,8 +293,8 @@ export const MAP = {
     'Break a high-dividend ETF down in factor language — roughly what mix of exposures is it?',
   '→ 大約＝':
     '→ Roughly = ',
-  '價值傾斜＋低波動傾斜＋（台灣特色）金融與傳產超配':
-    'a value tilt + a low-volatility tilt + (a Taiwan specialty) an overweight in financials and traditional industries',
+  '多半偏價值傾斜，但產業與波動特性各檔不同（買前查持股）':
+    'mostly a value tilt, though sector mix and volatility differ from fund to fund (check the holdings before buying)',
   '，再加一層「現金流心理帳戶」的行為包裝；代價是放棄部分成長股曝險與市值型的長期總報酬期望，費用通常也較高。':
     ', plus a behavioral wrapper of the "cash-flow mental account"; the cost is giving up some growth-stock exposure and the long-run total-return expectation of cap-weighted funds, and fees are usually higher too.',
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
@@ -309,8 +309,8 @@ export const MAP = {
     '"The market has some patterns: ugly apples are cheaper than pretty ones, but they\'re often just as sweet — people who buy ugly apples over the long run get more apples for the same money. The stock market has a pattern like this too: ',
   '長期而言，便宜的、小的、最近在漲的這幾類股票，平均多賺一點':
     'over the long run, cheap stocks, small stocks, and stocks that have recently been rising earn a bit more on average',
-  '——學者花六十年證明了這件事，還因此拿了諾貝爾獎。」':
-    ' — scholars spent sixty years proving it, and even won a Nobel Prize for it."',
+  '——這是歷史資料的規律，不保證未來；Fama 因資產定價的實證研究拿了諾貝爾獎，因子模型是他的成果之一。」':
+    ' — a pattern in historical data, with no promise about the future. Fama won a Nobel Prize for his empirical work on asset pricing, and factor models are one of his results."',
   '核心觀念（但是）':
     'The core idea (the "but")',
   '「但這個『平均多賺』有個殘酷條件：':
@@ -367,8 +367,8 @@ export const MAP = {
     'Value exposure',
   '答對了——許多「傳奇選股人」被三因子一跑，超額幾乎全被規模與價值因子認領，α 縮成雜訊。他們確實賺到了，但賺的是長期持有小型價值股的風格溢酬——那個曝險今天用低費用因子 ETF 就買得到。':
     'Correct — run through the three factors, many "legendary stock pickers" see their excess return almost entirely claimed by the size and value factors, and their α shrinks to noise. They really did make money, but what they earned was the style premium from holding small-cap value stocks over the long run — and today that exposure can be bought with a low-fee factor ETF.',
-  '最常見的結果其實是 α 接近 0：超額幾乎全被規模與價值因子認領。他們確實賺到了，但賺的是長期持有小型價值股的風格溢酬——那個曝險今天用低費用因子 ETF 就買得到。下面的拆帳台讓你親手看。':
-    'The most common result is actually α close to 0: the excess return is almost entirely claimed by the size and value factors. They really did make money, but what they earned was the style premium from holding small-cap value stocks over the long run — and today that exposure can be bought with a low-fee factor ETF. The attribution table below lets you see it for yourself.',
+  '很常見的一種結果其實是 α 接近 0：超額幾乎全被規模與價值因子認領。他們確實賺到了，但賺的是長期持有小型價值股的風格溢酬——那個曝險今天用低費用因子 ETF 就買得到。下面的拆帳台讓你親手看。':
+    'One very common result is actually α close to 0: the excess return is almost entirely claimed by the size and value factors. They really did make money, but what they earned was the style premium from holding small-cap value stocks over the long run — and today that exposure can be bought with a low-fee factor ETF. The attribution table below lets you see it for yourself.',
   '<b>贏大盤':
     '<b>Beat the market by',
   '%，但 α 幾乎是零。</b>超額被風格因子認領——這是可以用低費用因子 ETF 買到的曝險，不值得付主動管理費。':
@@ -383,8 +383,8 @@ export const MAP = {
     '<b>Performs about the same as its market exposure.</b> No obvious style tilt and no α — this is what an index fund should look like.',
   '台灣某高股息 ETF：挑殖利率最高、波動較低的成分股，季配息。':
     'A Taiwan high-dividend ETF: picks the highest-yielding, lower-volatility constituents and pays dividends quarterly.',
-  '高殖利率的股票通常估值偏低（價值），再加上挑低波動——是價值＋低波動的混血，外加「現金流心理帳戶」的包裝。':
-    'High-yield stocks usually have low valuations (value), and picking for low volatility on top of that makes this a hybrid of value + low volatility, plus the wrapper of a "mental account for cash flow."',
+  '高殖利率的股票通常估值偏低（價值）；這檔題目設定還另外篩低波動，所以是兩者的混血——實際的高股息 ETF 不一定如此，買前查持股。外加「現金流心理帳戶」的包裝。':
+    'High-yield stocks usually have low valuations (value); this product, as described, also screens for low volatility, so it is a hybrid of the two. Real high-dividend ETFs need not be, so check the holdings. Plus the wrapper of a "mental account for cash flow."',
   '某 ETF 每季把過去 12 個月漲最多的股票換進來。':
     'An ETF that, every quarter, swaps in the stocks that rose the most over the past 12 months.',
   '買近期贏家、賣近期輸家——教科書級的動能因子。學術上最強韌，也最常在反轉時急跌。':

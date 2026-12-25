@@ -53,8 +53,8 @@ export const MAP = {
     '(Year 0 is usually the negative investment; r = WACC)',
   '決策規則':
     'The decision rule',
-  '：NPV 大於 0 → 做（創造價值）；小於 0 → 不做；互斥案選 NPV 最大的。':
-    ': NPV above 0 → do it (it creates value); below 0 → don\'t; among mutually exclusive projects, pick the one with the largest NPV.',
+  '：NPV 大於 0 → 做（創造價值）；小於 0 → 不做；互斥案（年限相近、資金不受限時）選 NPV 最大的。':
+    ': NPV above 0 → do it (it creates value); below 0 → don\'t; among mutually exclusive projects (of similar life, with no capital constraint), pick the one with the largest NPV.',
   '完整算例｜擴廠案':
     'A full worked example | the plant expansion',
   '：投資 10 億，未來 5 年增量現金流 2.5／3.0／3.0／2.5／2.0 億，WACC 8%。逐年折現加總後，NPV ＝':
@@ -173,16 +173,16 @@ export const MAP = {
     'amount',
   '，不是報酬率的百分比（W40 目標函數）。':
     ' of value, not the percentage return (the W40 objective function).',
-  '鐵律：互斥案永遠聽 NPV 的。':
-    'Iron rule: for mutually exclusive projects, always listen to NPV.',
+  '在年限相近、資金不受限時，互斥案聽 NPV 的。':
+    'When project lives are similar and capital is not rationed, follow NPV for mutually exclusive projects.',
   '陷阱二｜多重解':
     'Trap 2 | Multiple solutions',
   '：現金流正負號變換多次（先投入 → 賺錢 → 期末大額復原成本）時，IRR 可能有兩個以上的解——挖礦、核電除役這類案子常見。':
     ': when the cash flows change sign several times (invest → earn → a big restoration cost at the end), IRR can have two or more solutions — common in projects such as mining and nuclear decommissioning.',
   '陷阱三｜再投資假設':
     'Trap 3 | The reinvestment assumption',
-  '：IRR 隱含「期中收到的現金能再以 IRR 的報酬率投資出去」。IRR 50% 的案子，中途收到的錢真找得到 50% 的去處嗎？NPV 只假設再投資於 WACC，保守而誠實。':
-    ': IRR implicitly assumes that cash received along the way can be reinvested at the IRR. For a project with a 50% IRR, can you really find a 50% home for the money received midway? NPV assumes reinvestment only at WACC — conservative and honest.',
+  '：若把 IRR 當成實際的複利報酬率，就等於假設期中收到的現金能再以 IRR 投資出去。IRR 50% 的案子，中途收到的錢真找得到 50% 的去處嗎？NPV 只假設再投資於 WACC，保守而誠實。':
+    ': if you treat IRR as the actual compound return you earn, you are assuming that cash received along the way can be reinvested at the IRR. For a project with a 50% IRR, can you really find a 50% home for the money received midway? NPV assumes reinvestment only at WACC — conservative and honest.',
   '4. 回收期法：粗糙，但有存在的理由':
     '4. Payback period: crude, but there is a reason it exists',
   '＝幾年回本。擴廠案的累計現金流在第 3.6 年跨過 10 億 → 回收期':
@@ -305,8 +305,8 @@ export const MAP = {
     'When IRR and NPV disagree on mutually exclusive projects, which do you follow? Why?',
   '聽 NPV':
     'Follow NPV',
-  '。公司的目標是極大化股東價值的「金額」，不是報酬率的「百分比」；高 IRR 的小案子創造的絕對價值，可能遠小於中 IRR 的大案子。IRR 適合當「單一案子過不過門檻」的溝通語言，不適合排序互斥案。':
-    '. The company\'s goal is to maximize the amount of shareholder value, not the percentage return; a small project with a high IRR can create far less absolute value than a big project with a middling IRR. IRR is good as the language for "does a single project clear the hurdle", not for ranking mutually exclusive projects.',
+  '。公司的目標是極大化股東價值的「金額」，不是報酬率的「百分比」；高 IRR 的小案子創造的絕對價值，可能遠小於中 IRR 的大案子。IRR 適合當「單一案子過不過門檻」的溝通語言，不適合排序互斥案。（前提是兩案年限相近、資金不受限；否則要另外調整再比。）':
+    '. The company\'s goal is to maximize the amount of shareholder value, not the percentage return; a small project with a high IRR can create far less absolute value than a big project with a middling IRR. IRR is good as the language for "does a single project clear the hurdle", not for ranking mutually exclusive projects. (This assumes the two projects have similar lives and capital is not rationed; otherwise, adjust before comparing.)',
   '「可行性研究已經花了 5,000 萬，不做太可惜」——錯在哪？':
     '"The feasibility study already cost NT$50 million, so it would be a pity not to go ahead" — what is wrong with that?',
   '→ 錯在讓':
@@ -379,10 +379,10 @@ export const MAP = {
     'Pick an answer',
   '分店投資額':
     'Branch investment',
-  '答對了——A 的 NPV 是 0.39 億，B 是 1.11 億。50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，互斥案永遠聽 NPV 的。':
-    'Correct — A\'s NPV is NT$39 million and B\'s is NT$111 million. A 50% return on NT$100 million is worth less than a 20% return on NT$1 billion. What the company wants to maximize is the amount of value, so for mutually exclusive projects always listen to NPV.',
-  '選 B。A 的 NPV 是 0.39 億，B 是 1.11 億——50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，不是報酬率的百分比：互斥案永遠聽 NPV 的。':
-    'Pick B. A\'s NPV is NT$39 million and B\'s is NT$111 million — a 50% return on NT$100 million is worth less than a 20% return on NT$1 billion. What the company wants to maximize is the amount of value, not the percentage return: for mutually exclusive projects always listen to NPV.',
+  '答對了——A 的 NPV 是 0.39 億，B 是 1.11 億。50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，年限相近、資金不受限時，互斥案聽 NPV 的。':
+    'Correct — A\'s NPV is NT$39 million and B\'s is NT$111 million. A 50% return on NT$100 million is worth less than a 20% return on NT$1 billion. What the company wants to maximize is the amount of value; with similar project lives and no capital constraint, follow NPV for mutually exclusive projects.',
+  '選 B。A 的 NPV 是 0.39 億，B 是 1.11 億——50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，不是報酬率的百分比：年限相近、資金不受限時，互斥案聽 NPV 的。':
+    'Pick B. A\'s NPV is NT$39 million and B\'s is NT$111 million — a 50% return on NT$100 million is worth less than a 20% return on NT$1 billion. What the company wants to maximize is the amount of value, not the percentage return: with similar project lives and no capital constraint, follow NPV for mutually exclusive projects.',
   '億':
     '× NT$100m',
   '回不了本':

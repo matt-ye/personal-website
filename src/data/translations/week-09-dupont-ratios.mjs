@@ -43,8 +43,8 @@ export const MAP = {
   '投資人用比率跨公司比較（Q2 comps 的前身）、操盤手用它篩選與監控（Q3）、財務長用它對董事會解釋績效（Q4）。學完本週，第 13 週 capstone 的工具就齊了。':
     'The investor uses ratios to compare companies (the forerunner of Q2 comps), the trader uses them to screen and monitor (Q3), and the CFO uses them to explain performance to the board (Q4). After this week the toolkit for the week 13 capstone is complete.',
   '開始前 10 分鐘：': 'First 10 minutes: ',
-  '回顧上週分享「三句護身咒」時對方卡住的點——還背得出來嗎（現金跟上、應收別超速、有錢還借錢的離遠點）。先用自己的話再講一次。':
-    'Look back at where your listener got stuck on last week\'s "three protective chants" — can you still recite them (cash keeps up, receivables do not outrun sales, stay away from anyone borrowing while sitting on cash)? Say them once more in your own words first.',
+  '回顧上週分享「三句護身咒」時對方卡住的點——還背得出來嗎（現金跟上、應收別超速、有錢還借錢的要問清楚）。先用自己的話再講一次。':
+    'Look back at where your listener got stuck on last week\'s "three protective chants" — can you still recite them (cash keeps up, receivables do not outrun sales, ask why when someone with cash keeps borrowing)? Say them once more in your own words first.',
 
   /* ── 開場猜題 ── */
   '開始之前，先猜一題': 'Before we start, take a guess',
@@ -117,8 +117,8 @@ export const MAP = {
   '（≤1）：留下幾成給股東？0.8 ＝ 有效稅率 20%':
     ' (≤1): what share is left for shareholders? 0.8 = a 20% effective tax rate',
   '②利息負擔': '② Interest burden',
-  '（≤1）：EBIT 被利息咬掉多少？1 ＝ 無借款；越小＝債越重':
-    ' (≤1): how much of EBIT does interest eat? 1 = no borrowing; the smaller it is, the heavier the debt',
+  '：EBIT 被利息咬掉多少？越小＝利息吃得越兇。嚴格算法 EBIT＝稅前淨利＋利息費用，②才保證 ≤1（1 ＝ 沒有利息費用）；若拿營業利益當 EBIT，業外淨利大於利息時②會大於 1':
+    ': how much of EBIT does interest eat? The smaller it is, the harder interest bites. Only the strict definition, EBIT = pre-tax income + interest expense, guarantees ② ≤ 1 (1 = no interest expense). If you use operating income as EBIT, ② goes above 1 when net non-operating income exceeds interest',
   '：就是三因子的本業版（分子換成 EBIT 更純粹）':
     ': the operating-side version of the three factors (EBIT as the numerator makes it purer)',
   '完整算例｜虛構「大樹製造」': 'Full worked example | the fictional "Bigtree Manufacturing"',
@@ -192,8 +192,8 @@ export const MAP = {
     ', not revenue — inventory is carried at cost. These two day counts are last week\'s red flags #1 and #2 made precise: ',
   '天數逐年拉長＝收錢變慢／貨賣變慢':
     'days stretching out year after year = money coming in slower, goods selling slower',
-  '，比「增速比較」更早出現訊號。':
-    ', and that signal shows up earlier than comparing growth rates does.',
+  '，比「增速比較」更直觀，也看得出幅度。':
+    ', which is more intuitive than comparing growth rates and also shows the size of the change.',
 
   /* ── 闢謠 ── */
   '6. 常見誤解闢謠': '6. Three things people get wrong',
@@ -234,8 +234,8 @@ export const MAP = {
   '台積電 vs 聯電：五因子對決': 'TSMC vs UMC: a five-factor face-off',
   '同產業、同市場、規模不同的兩家公司，是杜邦拆解最好的教材。':
     'Two companies in the same industry and the same market but at very different scale make the best teaching material for a DuPont breakdown.',
-  '從公開資訊觀測站（或財報狗輔助）取兩家最新年度：營收、EBIT（營業利益近似）、利息費用、稅前淨利、淨利、總資產、股東權益':
-    'Pull the latest year for both from MOPS (with Statementdog as a helper): revenue, EBIT (operating income is close enough), interest expense, pre-tax income, net income, total assets, shareholders\' equity',
+  '從公開資訊觀測站（或財報狗輔助）取兩家最新年度：營收、利息費用、稅前淨利、淨利、總資產、股東權益；EBIT 用「稅前淨利＋利息費用」（這時③會含業外損益，想看純本業另算營業利益率）':
+    'Pull the latest year for both from MOPS (with Statementdog as a helper): revenue, interest expense, pre-tax income, net income, total assets, shareholders\' equity; use "pre-tax income + interest expense" as EBIT (③ then includes non-operating items; compute operating margin separately if you want the core business alone)',
   '建五因子對照表（2 公司 × 5 因子 × 直接 ROE 驗算）':
     'Build the five-factor comparison table (2 companies × 5 factors, plus a direct ROE cross-check)',
   '驗算：五因子相乘要等於 淨利÷權益（誤差 &lt; 1%；不合就檢查「歸屬母公司」口徑是否一致）':
@@ -272,12 +272,18 @@ export const MAP = {
     'A company\'s ROE climbs from 12% to 18%, but its operating margin and turnover are both flat — what happened? Should you be pleased?',
   '→ ROE 上升來自': '→ The rise in ROE came from ',
   '⑤權益乘數': '⑤ the equity multiplier',
-  '（加槓桿）或①（減稅優惠）——本業（③④）沒變好；謹慎大於開心，去資產負債表查有息負債是否明顯增加。':
-    ' (more leverage) or from ① (a tax break) — the core business (③④) has not improved. Be wary rather than pleased: go to the balance sheet and check whether interest-bearing debt has jumped.',
-  '為什麼五因子的②「利息負擔」永遠 ≤ 1（正常情況下）？':
-    'Why is ② "interest burden" always ≤ 1 in the five-factor version (under normal conditions)?',
-  '→ 因為稅前淨利＝EBIT−利息（正常無大額業外時），有借款利息就有 稅前淨利 &lt; EBIT；等於 1 表示零借款（如帳上無債的公司）。':
-    '→ Because pre-tax income = EBIT − interest (when there are no large non-operating items). Any interest at all makes pre-tax income &lt; EBIT; exactly 1 means no borrowing, as in a company with no debt on the books.',
+  '①稅負':
+    '① the tax burden',
+  '（減稅）、':
+    ' (a tax cut), ',
+  '（還債、降息或業外收益）或':
+    ' (paying down debt, cheaper rates or non-operating gains) or ',
+  '（加槓桿）——本業（③④）沒變好；謹慎大於開心，檢查稅率、利息與業外，再看有息負債是否明顯增加。':
+    ' (more leverage) — the core business (③④) has not improved. Be wary rather than pleased: check the tax rate, interest and non-operating items, then whether interest-bearing debt has jumped.',
+  '為什麼用嚴格的 EBIT 時，②「利息負擔」不會超過 1？':
+    'With the strict definition of EBIT, why can ② "interest burden" not exceed 1?',
+  '→ 因為嚴格算法 EBIT＝稅前淨利＋利息費用，②＝稅前淨利÷EBIT，稅前有賺時一定 ≤ 1；等於 1 表示沒有利息費用（不代表沒有任何負債）。若用營業利益近似 EBIT，業外淨利大於利息時②就會大於 1。':
+    '→ Because under the strict definition EBIT = pre-tax income + interest expense, so ② = pre-tax income ÷ EBIT, which is at most 1 whenever pre-tax income is positive. Exactly 1 means no interest expense (not that there are no liabilities at all). If operating income stands in for EBIT, ② exceeds 1 when net non-operating income is larger than interest.',
 
   /* ── 區塊 ④ 分享 ── */
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':

@@ -51,8 +51,8 @@ export const MAP = {
     'The original setting of Gawande\'s The Checklist Manifesto is surgery and aviation: ',
   '專家失誤的主因不是無知（不知道），是疏忽（知道但在壓力下漏掉）':
     'the main cause of expert error isn\'t ignorance (not knowing) but oversight (knowing, and missing it under stress)',
-  '。手術清單讓死亡率大幅下降，機制毫不神奇——把「每次都該做的事」從記憶體搬到紙上。':
-    '. Surgical checklists cut mortality sharply, and the mechanism is not magic — they move "what should be done every time" from memory onto paper.',
+  '。手術清單在落實良好的研究中讓死亡率明顯下降，機制毫不神奇——把「每次都該做的事」從記憶體搬到紙上。':
+    '. In well-implemented studies, surgical checklists cut mortality markedly, and the mechanism is not magic — they move "what should be done every time" from memory onto paper.',
   '投資恰好是「壓力下決策」的重災區（W23：情緒高張時系統二離線）。檢查清單是把前面 35 週學的判斷力，在關鍵時刻':
     'Investing is exactly a hot spot for "decisions under stress" (W23: when emotions run high, System 2 goes offline). A checklist is a machine that, at the critical moment, ',
   '強制上線':
@@ -133,8 +133,8 @@ export const MAP = {
     ' (you tick after the work is done), not a do-list (one you follow step by step).',
   '3. 事前驗屍（premortem）：從「會不會失敗」到「已經失敗了，為什麼」':
     '3. The premortem: from "will it fail?" to "it has already failed — why?"',
-  'Gary Klein 發明、Kahneman 稱為對抗過度自信最有效的單一技術：':
-    'Invented by Gary Klein, and called by Kahneman the single most effective technique against overconfidence: ',
+  'Gary Klein 發明、Kahneman 很推崇的對抗過度自信技術：':
+    'Invented by Gary Klein, and a technique against overconfidence that Kahneman rates highly: ',
   '想像一年後這筆投資已經虧了 40%。這是既成事實。現在寫下：它是怎麼發生的？':
     'Imagine that a year from now this investment has lost 40%. It is a done deal. Now write down: how did it happen?',
   '它和「風險分析」的差別在心理開關：問「有什麼風險」時，大腦在':
@@ -231,8 +231,8 @@ export const MAP = {
     ': looking back a year later at what you "missed" and what you "dodged" is how you calibrate your judgment. Most people only review what they bought — that is sample bias',
   '情緒自評':
     'Emotion self-rating',
-  '：日後統計「情緒 8 分以上時做的決策」的品質。多數人會發現，高情緒決策有系統性偏差':
-    ': later you can tally the quality of "decisions made at emotion 8 or above." Most people find that high-emotion decisions are systematically biased',
+  '：日後統計「情緒 8 分以上時做的決策」的品質。常見的假設是高情緒決策有系統性偏差——用你自己的紀錄檢驗':
+    ': later you can tally the quality of "decisions made at emotion 8 or above." A common hypothesis is that high-emotion decisions are systematically biased — test it against your own records',
   '5. 一人投委會：三頂帽子':
     '5. A one-person investment committee: three hats',
   '帽子':
@@ -291,8 +291,8 @@ export const MAP = {
     '50 min',
   '《高勝算決策》（Annie Duke）選章':
     'Thinking in Bets (Annie Duke), selected chapters',
-  '讀「決策與結果分離」與「跟未來的自己對賭」兩章——事前驗屍的心理學基礎：好決策可能壞結果，壞決策可能好結果，只看結果會學錯東西。':
-    'Read the chapters on separating decisions from outcomes and on betting against your future self — the psychological foundation of the premortem: a good decision can have a bad result and a bad decision a good one, and judging only by results teaches you the wrong lessons.',
+  '讀談「resulting（用結果評斷決策）」與「心理時光旅行」的章節——事前驗屍的心理學基礎：好決策可能壞結果，壞決策可能好結果，只看結果會學錯東西。':
+    'Read the chapters on "resulting" (judging decisions by their outcomes) and on mental time travel — the psychological foundation of the premortem: a good decision can have a bad result and a bad decision a good one, and judging only by results teaches you the wrong lessons.',
   '30 分鐘':
     '30 min',
   '找一篇談決策流程的 memo（例如〈Dare to Be Great〉系列），萃取 3 條行為指令，併入你的原則清單 → v1.2。':
@@ -423,8 +423,8 @@ export const MAP = {
     '"Let\'s play a game for smart people: pretend that a year from now our family made a financial decision we regret terribly — ',
   '已經發生了':
     'it has already happened',
-  '。現在每人說一個『當初怎麼會沒想到』的原因。」（拿真實的家庭決策來玩：換車、裝修、某筆投資。）「先假裝失敗，反而最能避免失敗——這招叫事前驗屍，開刀房和機艙都在用。」':
-    '. Everyone takes a turn naming a reason why \'we never saw it coming.\'" (Use a real family decision: changing the car, a renovation, some investment.) "Pretending to fail first is the best way to avoid failure — the trick is called a premortem, and operating rooms and cockpits both use it."',
+  '。現在每人說一個『當初怎麼會沒想到』的原因。」（拿真實的家庭決策來玩：換車、裝修、某筆投資。）「先假裝失敗，反而最能避免失敗——清單是開刀房和機艙在用；事前驗屍是企業和投資人做決定前用的。」':
+    '. Everyone takes a turn naming a reason why \'we never saw it coming.\'" (Use a real family decision: changing the car, a renovation, some investment.) "Pretending to fail first is the best way to avoid failure — operating rooms and cockpits use checklists; a premortem is what companies and investors use before deciding."',
   '家人提出的原因記下來——這是本週完成檢核的一項。你會驚訝家人的想像力。':
     'Write down the reasons your family comes up with — this is one of the items on this week\'s completion checklist. You\'ll be surprised by your family\'s imagination.',
   '互動（48 小時規則）':

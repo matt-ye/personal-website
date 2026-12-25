@@ -229,12 +229,8 @@ export const MAP = {
     ' statistics; the readings look their prettiest on the eve of a storm (W25). The gauges tell you about "the bumps behind you" but don\'t warn of the cliff ahead — which is why you also need W37\'s stress tests (thinking forward).',
   '「控制回撤＝少賺。」':
     '"Controlling drawdown means earning less."',
-  '回本不對稱表說明：避開深坑對':
-    'The recovery-asymmetry table shows that avoiding deep holes is a plus for ',
-  '幾何報酬':
-    'geometric return',
-  '是加分。犧牲的是牛市的相對排名，換到的是複利的連續性。':
-    '. What you give up is your relative ranking in bull markets; what you get is the continuity of compounding.',
+  '可能少賺一些；換到的是撐得住、不中途下車。':
+    'You may earn a bit less; what you get in return is being able to hold on instead of bailing out partway.',
   '「VaR 蓋掉 95% 就夠了。」':
     '"Covering VaR at 95% is enough."',
   '毀掉投資人的從來是那 5%——以及 5% 裡沒說的深度。VaR 是日常儀表，極端情境要用壓測。':

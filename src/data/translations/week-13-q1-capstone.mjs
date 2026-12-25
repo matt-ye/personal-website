@@ -88,9 +88,10 @@ export const MAP = {
   'Step 1｜三表五年掃描': 'Step 1 | Five-year scan of the three statements',
   '第 0–3 分鐘（3 分）': 'Minutes 0–3 (3 min)',
   '工具：W4–7 三表地圖': 'Tool: the W4–7 map of the three statements',
-  '只看方向，不算細節：營收 5 年趨勢（成長／持平／衰退）？淨利跟上營收嗎？總資產膨脹速度 vs 營收（資產效率惡化？）？股東權益有沒有異常跳動（增資？虧損侵蝕？）':
-    'Direction only, no arithmetic: what is the five-year revenue trend (growing / flat / shrinking)? Is net income keeping up with revenue? Are total assets swelling faster than revenue (asset efficiency getting worse)? Does equity jump around oddly (a share issue? losses eating into it?)',
-  '三行「第一印象」': 'Three lines of "first impressions"',
+  '只看方向，不算細節：營收 5 年趨勢（成長／持平／衰退）？淨利跟上營收嗎？總資產膨脹速度 vs 營收（資產效率惡化？）？股東權益有沒有異常跳動（增資？虧損侵蝕？）再算兩個體質比率：流動比、有息負債／權益。':
+    'Direction only, no arithmetic: what is the five-year revenue trend (growing / flat / shrinking)? Is net income keeping up with revenue? Are total assets swelling faster than revenue (asset efficiency getting worse)? Does equity jump around oddly (a share issue? losses eating into it?) Then compute two health ratios: the current ratio and interest-bearing debt / equity.',
+  '三行「第一印象」＋兩個體質比率':
+    'Three lines of "first impressions" + two health ratios',
 
   'Step 2｜利潤率瀑布': 'Step 2 | The margin waterfall',
   '第 3–7 分鐘（4 分）': 'Minutes 3–7 (4 min)',
@@ -139,8 +140,8 @@ export const MAP = {
   '已複製 ✓': 'Copied ✓',
   '複製失敗，請手動選取': 'Copy failed — select it by hand',
   /* 全形底線 ＿ 保留：它比半形寬，貼進筆記工具時填空欄位才對得齊 */
-  '【公司】＿＿＿＿（代號＿＿＿）    【健檢日】＿＿＿＿  【用時】＿＿分\n【第一印象】（Step 1，三行）\n【三率】毛利率＿％ 營業利益率＿％ 淨利率＿％｜五年方向：↑↓→\n【杜邦】ROE＿％ ＝ 淨利率＿ × 周轉＿ × 乘數＿｜主導因子：＿＿\n【現金流】OCF/淨利＿｜FCF：正/負（原因：擴張/失血）｜組合：＿/＿/＿\n【紅旗】＿支（待查＿項）：＿＿＿＿＿＿\n【結論】通過 / 不通過 / 待釐清\n【理由】1.＿＿ 2.＿＿ 3.＿＿\n【若通過，下一步深挖】1.＿＿ 2.＿＿':
-    '[Company] ＿＿＿＿ (ticker ＿＿＿)    [Check date] ＿＿＿＿  [Time taken] ＿＿ min\n[First impression] (Step 1, three lines)\n[Margins] gross ＿% operating ＿% net ＿% | five-year direction: ↑↓→\n[DuPont] ROE ＿% = net margin ＿ × turnover ＿ × leverage ＿ | lead factor: ＿＿\n[Cash flow] OCF/net income ＿ | FCF: positive/negative (expansion or bleeding?) | pattern: ＿/＿/＿\n[Red flags] ＿ found (＿ still to check): ＿＿＿＿＿＿\n[Conclusion] pass / fail / needs clarifying\n[Reasons] 1.＿＿ 2.＿＿ 3.＿＿\n[If it passes, dig into] 1.＿＿ 2.＿＿',
+  '【公司】＿＿＿＿（代號＿＿＿）    【健檢日】＿＿＿＿  【用時】＿＿分\n【第一印象】（Step 1，三行）\n【體質】流動比＿｜有息負債／權益＿\n【三率】毛利率＿％ 營業利益率＿％ 淨利率＿％｜五年方向：↑↓→\n【杜邦】ROE＿％ ＝ 淨利率＿ × 周轉＿ × 乘數＿｜主導因子：＿＿\n【現金流】OCF/淨利＿｜FCF：正/負（原因：擴張/失血）｜組合：＿/＿/＿\n【紅旗】＿支（待查＿項）：＿＿＿＿＿＿\n【結論】通過 / 不通過 / 待釐清\n【理由】1.＿＿ 2.＿＿ 3.＿＿\n【若通過，下一步深挖】1.＿＿ 2.＿＿':
+    '[Company] ＿＿＿＿ (ticker ＿＿＿)    [Check date] ＿＿＿＿  [Time taken] ＿＿ min\n[First impression] (Step 1, three lines)\n[Health] current ratio ＿ | interest-bearing debt / equity ＿\n[Margins] gross ＿% operating ＿% net ＿% | five-year direction: ↑↓→\n[DuPont] ROE ＿% = net margin ＿ × turnover ＿ × leverage ＿ | lead factor: ＿＿\n[Cash flow] OCF/net income ＿ | FCF: positive/negative (expansion or bleeding?) | pattern: ＿/＿/＿\n[Red flags] ＿ found (＿ still to check): ＿＿＿＿＿＿\n[Conclusion] pass / fail / needs clarifying\n[Reasons] 1.＿＿ 2.＿＿ 3.＿＿\n[If it passes, dig into] 1.＿＿ 2.＿＿',
 
   /* ── 三條紀律 ── */
   流程的三條紀律: 'Three rules for the routine',
@@ -163,8 +164,8 @@ export const MAP = {
     '; 6–7 = run the routine once more; &lt; 6 = go back and shore up the week you are weakest on. The scorer is below (tick it after the exercise):',
   自評計分器: 'Self-assessment scorer',
   '六步驟全部完成、無跳步': 'All six steps done, none skipped',
-  '30 分鐘內完成（第一次放寬到 30 分）':
-    'Finished inside 30 minutes (30 is the allowance for a first run)',
+  '20 分鐘內完成（第一次放寬到 30 分）':
+    'Finished inside 20 minutes (30 is the allowance for a first run)',
   '每步有書面產出（不是只在腦中）':
     'Every step has something written down (not just held in your head)',
   '紅旗清單 10 項全查或標記待查':
@@ -287,8 +288,8 @@ export const MAP = {
     '🎓 Week 13 done — Q1 graduation! Next week opens Q2, the investor\'s quarter: asset allocation.',
   '下週預告 · Week 14：資產配置——股債現金與風險承受度':
     'Next week · Week 14: asset allocation — stocks, bonds, cash and your tolerance for risk',
-  '——🎓 Q1 畢業，下週進入 Q2 投資人季。第一課就是把鏡頭從「單一公司」拉遠到「整體資金怎麼擺」：Brinson 研究說配置解釋組合波動的九成，你要做出自己的目標配置——全年最重要的單一決定。':
-    ' — 🎓 Q1 graduation; next week starts Q2, the investor\'s quarter. The first lesson pulls the camera back from "one company" to "where all the money sits": the Brinson study says allocation explains about ninety per cent of a portfolio\'s swings, and you will set your own target allocation — the single most important decision of the year.',
+  '——🎓 Q1 畢業，下週進入 Q2 投資人季。第一課就是把鏡頭從「單一公司」拉遠到「整體資金怎麼擺」：Brinson 研究說配置解釋同一組合報酬隨時間晃動的約九成，你要做出自己的目標配置——全年最重要的單一決定。':
+    ' — 🎓 Q1 graduation; next week starts Q2, the investor\'s quarter. The first lesson pulls the camera back from "one company" to "where all the money sits": the Brinson study says allocation explains about ninety per cent of how the same portfolio\'s returns vary over time, and you will set your own target allocation — the single most important decision of the year.',
 
   /* ── 頁尾 ── */
   '本頁為個人學習教材，非投資建議。© Matt Ye':

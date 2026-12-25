@@ -3,7 +3,7 @@
 <header class="pt-head">
   <p class="pt-kicker">給家人的投資課 · Q4 財務長季 · Week 42</p>
   <h1 class="pt-title">資金成本——WACC 與 CAPM 實務估算</h1>
-  <p class="pt-lede">上週 NPV 裡那個「8%」，這週要自己算了。WACC 是公司所有投資案的<strong>跨欄高度</strong>——跨不過的案子毀滅價值。它也是 W20 DCF 折現率的正式版，以及 W22「ROIC 高於 WACC ＝ 護城河」那條鐵律的分母。</p>
+  <p class="pt-lede">上週 NPV 裡那個「8%」，這週要自己算了。WACC 是公司所有投資案的<strong>跨欄高度</strong>——跨不過的案子毀滅價值。它也是 W20 DCF 折現率的正式版，以及 W22「ROIC 長期高於 WACC → 護城河」那條鐵律的比較門檻。</p>
   <ul class="pt-tags">
     <li class="pt-tag">⏱ 預估 3–5 小時</li>
     <li class="pt-tag">前置：第 15、20、41 週</li>
@@ -142,7 +142,7 @@
   <h2>5. 跨欄高度的三個應用</h2>
   <ol>
     <li><strong>投資案門檻</strong>（W41）：NPV 的折現率、IRR 的比較基準</li>
-    <li><strong>價值創造的判官</strong>（W22）：<strong>ROIC 高於 WACC ＝ 每塊錢投入都在創造價值</strong>——護城河的財務定義，正式補完分母</li>
+    <li><strong>價值創造的判官</strong>（W22）：<strong>ROIC 長期持續高於 WACC，是護城河的財務證據</strong>——正式補完比較基準</li>
     <li><strong>DCF 折現率</strong>（W20）：你當時「先用 9%」的那個位置，現在能自己算了。回去把目標公司 DCF 的折現率換成自算的 WACC，看估值變多少</li>
   </ol>
   <p><strong>風險對應原則</strong>：不同風險的案子該用不同的門檻。用公司整體 WACC 去評「比本業風險高很多的新事業」，會系統性高估它的價值。保守作法：新事業加碼 2–3 個百分點。</p>
@@ -164,8 +164,8 @@
   <div>
   <h2>6. 常見誤解闢謠</h2>
   <div class="myth"><p class="say">「債比股便宜，多借就能壓低 WACC。」</p><p>半對：稅盾確實讓債便宜，但借越多、破產風險越高，股東與債主的要價<strong>都會被推高</strong>——WACC 不會一路往下（下週 MM 理論的正題）。</p></div>
-  <div class="myth"><p class="say">「WACC 是財務部的事，投資人不用算。」</p><p>你每次判斷「這家公司 ROIC 15% 算好嗎」，都隱含在跟 WACC 比。不會算分母，那條鐵律只是口號。</p></div>
-  <div class="myth"><p class="say">「帳上現金多，資金成本就低。」</p><p>現金不是資金來源，是資金<strong>用途</strong>；囤現金的機會成本恰恰是 WACC——股東的錢閒置在 1% 的定存裡，而股東要求 8%（W44 股利政策的核心矛盾）。</p></div>
+  <div class="myth"><p class="say">「WACC 是財務部的事，投資人不用算。」</p><p>你每次判斷「這家公司 ROIC 15% 算好嗎」，都隱含在跟 WACC 比。不會算這個門檻，那條鐵律只是口號。</p></div>
+  <div class="myth"><p class="say">「帳上現金多，資金成本就低。」</p><p>現金不是資金來源，是資金<strong>用途</strong>；囤現金的機會成本恰恰是 WACC——股東的錢閒置在 1% 的定存裡，而本週算例的股東要求約 8%（W44 股利政策的核心矛盾）。</p></div>
   </div>
 </section>
 
@@ -200,7 +200,7 @@
   <ul class="checks" data-key="w42-practice">
     <li><label><input type="checkbox"><span>計算單每個輸入有出處與日期</span></label></li>
     <li><label><input type="checkbox"><span>講義算例驗證通過（6.575%）</span></label></li>
-    <li><label><input type="checkbox"><span>ROIC vs WACC 的結論寫出（護城河鐵律補完分母）</span></label></li>
+    <li><label><input type="checkbox"><span>ROIC vs WACC 的結論寫出（護城河鐵律補完比較基準）</span></label></li>
   </ul>
   <p class="qalabel">快問快答三題（先答，再展開對答案）</p>
   <div class="qagroup">
@@ -217,7 +217,7 @@
   <h2>股東的錢更貴</h2>
   <p class="muted">講到別人聽懂，才算真的懂。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
   <div class="script"><p class="who">開場（兩種金主）</p><p>「公司要錢有兩條路：跟銀行借（付利息 2.5%），或用股東的錢。問題來了——<strong>股東的錢要付多少『利息』？</strong>」（讓家人想。常見答案：不用付吧？）</p></div>
-  <div class="script"><p class="who">核心觀念</p><p>「要付，而且<strong>更貴</strong>——只是不寫在合約上。銀行有抵押品、排前面；股東排最後、賠光認賠——風險越大，要價越高（第一週的道理）。股東的要價大概 8%：無風險的 1.5% 加上『陪你冒險』的 6.6%。所以公司真正的資金成本是兩種錢的加權——我們實習的那家公司算出來是＿%。」</p></div>
+  <div class="script"><p class="who">核心觀念</p><p>「要付，而且<strong>更貴</strong>——只是不寫在合約上。銀行有抵押品、排前面；股東排最後、賠光認賠——風險越大，要價越高（第一週的道理）。以這家假想公司來說，股東的要價大概 8%：無風險的 1.5% 加上『陪你冒險』的 6.6%。所以公司真正的資金成本是兩種錢的加權——我們實習的那家公司算出來是＿%。」</p></div>
   <div class="script"><p class="who">互動（跨欄）</p><p>「這個數字是公司的『及格線』：做任何生意賺不到這個 %，等於幫金主打白工。所以聽到公司要蓋新廠、辦併購，內行人問的第一句是：<strong>報酬跨得過資金成本嗎？</strong>」</p><p class="aside">連回護城河：「之前說 ROIC 高的是好公司——現在你知道，比較的對象就是這條線。」</p></div>
   <div class="script"><p class="who">預期反應與應對</p>
     <p class="qa"><b>「股東又沒逼公司付 8%。」</b><br>「有——用腳投票。長期賺不到要求報酬的公司，股價會跌到『便宜到值得』為止；8% 是市場的隱形合約。」</p>
@@ -256,8 +256,8 @@
     btn.classList.add("picked");
     reveal.classList.add("show");
     verdict.textContent = btn.dataset.g === "b"
-      ? "答對了——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：大約 8%，是銀行利率的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。"
-      : "要付，而且比銀行貴——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：大約 8%，是銀行利率的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。";
+      ? "答對了——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：以本週算例的假想公司為例大約 8%，是它借款利率 2.5% 的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。"
+      : "要付，而且比銀行貴——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：以本週算例的假想公司為例大約 8%，是它借款利率 2.5% 的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。";
   });
 
   function pc(v, dp){ return v.toFixed(dp === undefined ? 2 : dp) + "%"; }
@@ -297,7 +297,7 @@
     var n = document.getElementById("wnote");
     n.className = "ibox" + (spr >= 0 ? " good" : "");
     n.innerHTML = "<b>WACC " + pc(r.w) + "，合理區間 " + pc(lo) + "–" + pc(hi) + "。</b>" +
-      (spr >= 0 ? "ROIC " + pc(v.roic, 1) + " 跨過了跨欄：每投入一塊錢都在創造價值" + (v.roic < hi ? "——但 ROIC 落在 WACC 的區間內，這個結論並不穩，別說得太篤定。" : "，而且在整個區間之上，結論很穩。")
+      (spr >= 0 ? "ROIC " + pc(v.roic, 1) + " 跨過了跨欄：投入的資本整體上賺得比資金成本多" + (v.roic < hi ? "——但 ROIC 落在 WACC 的區間內，這個結論並不穩，別說得太篤定。" : "，而且在整個區間之上，結論很穩。")
         : "ROIC " + pc(v.roic, 1) + " 跨不過跨欄：帳上賺錢，經濟上卻在毀滅價值（W40 的帝國建造）。");
   }
   ids.forEach(function(k){ el[k].addEventListener("input", runW); });

@@ -73,7 +73,7 @@
 <!-- Hero：教家人的開場猜謎，先玩再學 -->
 <div class="hero" id="hero">
   <p class="eyebrow">開始之前，先猜一題</p>
-  <p class="q">每個月存 1 萬元，連續存 30 年，用年化 6% 的報酬投資——最後會有多少錢？</p>
+  <p class="q">每個月存 1 萬元，連續存 30 年，用年利率 6%、每月複利（月利 0.5%）投資——最後會有多少錢？</p>
   <div class="guessrow" id="guesses" role="group" aria-label="猜一個答案">
     <button data-g="400">大約 400 萬</button>
     <button data-g="600">大約 600 萬</button>
@@ -124,8 +124,8 @@
         <input type="range" id="in-c" min="5000" max="30000" step="1000" value="10000" aria-label="每月投入金額">
       </div>
       <div class="sl">
-        <label>年化報酬 <output id="o-r" class="num">6%</output></label>
-        <input type="range" id="in-r" min="1" max="12" step="0.5" value="6" aria-label="年化報酬率">
+        <label>年利率（月複利） <output id="o-r" class="num">6%</output></label>
+        <input type="range" id="in-r" min="1" max="12" step="0.5" value="6" aria-label="年利率（每月複利）">
       </div>
       <div class="sl">
         <label>投資年數 <output id="o-n" class="num">30 年</output></label>
@@ -172,7 +172,7 @@
   </div>
   <div class="example">
     <span class="tag">算例 3</span>
-    <p>每月存 1 萬、年化 6%（月利 0.5%）——就是開頭那題：</p>
+    <p>每月存 1 萬、年利率 6% 每月複利（月利 0.5%）——就是開頭那題：</p>
   </div>
   <div class="tablewrap">
     <table class="data">
@@ -189,7 +189,7 @@
     <span class="tag">算例 4 ／ 反向用法</span>
     <p>退休後每年想領 60 萬、領 25 年，退休金要準備多少？假設退休後資產仍有 4% 報酬：</p>
     <p><span class="fx">PV = 60萬 × (1 − 1.04<sup>−25</sup>) ÷ 0.04 = <b>937.3 萬</b></span></p>
-    <p>準備約 940 萬就夠——不需要 60萬 × 25年 = 1,500 萬，因為還沒領走的錢持續在生息。這條公式 Q4 算貸款、Q2 算穩定配息公司的價值，都會再出現。</p>
+    <p>準備約 940 萬就夠——不需要 60萬 × 25年 = 1,500 萬，因為還沒領走的錢持續在生息。</p>
   </div>
 
   <h2>5. 72 法則：心算翻倍時間</h2>
@@ -213,7 +213,7 @@
   <h2>6. 常見誤解闢謠</h2>
   <div class="myth">
     <p class="say">「年化 6% 就是每年穩穩 +6%」</p>
-    <p>年化是幾何平均，實際路徑上下劇烈波動；同樣年化，波動大的路徑讓人半途放棄的機率高得多（Q3 週 27 會學波動拖累）。</p>
+    <p>年化是幾何平均，實際路徑上下劇烈波動；同樣年化，波動大的路徑讓人半途放棄的機率高得多（Q3 週 27 會學波動拖累）。另外，本週每月投入算式裡的 6% 是「年利率、每月複利」，有效年化約 6.17%；如果把 6% 當成幾何年化，開頭那題會是約 975 萬。</p>
   </div>
   <div class="myth">
     <p class="say">「複利要靠高報酬」</p>
@@ -258,7 +258,7 @@
   <p>用 Google Sheets 或 Excel。<strong>這張表之後的課程還會再用到</strong>——它是整年課程的第一個常備工具。</p>
   <ol class="tasks">
     <li>開一張表，欄位：<span class="fx">年｜期初餘額｜當年投入｜當年利息｜期末餘額</span></li>
-    <li>參數格獨立放最上面：<span class="fx">月投入 = 10,000</span>、<span class="fx">年化報酬 = 6%</span></li>
+    <li>參數格獨立放最上面：<span class="fx">月投入 = 10,000</span>、<span class="fx">年利率 = 6%（每月複利）</span></li>
     <li>拉出 30 年（或 360 個月），公式全部引用參數格（不要寫死數字）</li>
     <li>驗證終值（見下方框）；若差距大，檢查：投入是期初還期末？月利率是否 = 6%÷12？</li>
     <li>加一欄「單利對照」（本金 + 本金×0.5%×月數），畫出兩條線的圖</li>
@@ -291,7 +291,7 @@
   <p class="muted">講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
   <div class="script">
     <p class="who">開場（就是本頁最上面那題）</p>
-    <p>「猜猜看：每個月存一萬塊，連續存 30 年，用年化 6% 的報酬投資，最後會有多少錢？」</p>
+    <p>「猜猜看：每個月存一萬塊，連續存 30 年，用年利率 6%、每月複利的方式投資，最後會有多少錢？」</p>
     <p class="aside">讓每個人喊一個數字再揭曉。多數人會猜 400–600 萬——低估複利是人類通病，猜錯正好是教學起點。</p>
   </div>
   <div class="script">
@@ -308,7 +308,7 @@
   </div>
   <div class="script">
     <p class="who">預期反應與應對</p>
-    <p class="qa"><b>「6% 哪裡來？會不會賠？」</b><br>誠實回答：這是全球股市長期歷史量級，中間會有大跌年份，這正是之後要學的。不要含糊帶過——家人的信任來自誠實。</p>
+    <p class="qa"><b>「6% 哪裡來？會不會賠？」</b><br>誠實回答：這是教學用的假設值（帳面上的名目數字，還沒扣通膨），不是保證；專欄 #1 用的 7% 是扣掉通膨後的實質報酬，兩邊口徑不同，這裡算是刻意抓得保守。中間會有大跌年份，這正是之後要學的。不要含糊帶過——家人的信任來自誠實。</p>
     <p class="qa"><b>「我現在才開始會不會太晚？」</b><br>「最好的時間是 20 年前，第二好的時間是今天。」＋展示 10 年也有 164 萬。</p>
   </div>
   <p class="muted">本腳本可搭配專欄 <a href="/writing/family-investing-01-why-invest/" style="color:var(--pine)">#1《為什麼要投資》</a>一起給家人讀。</p>

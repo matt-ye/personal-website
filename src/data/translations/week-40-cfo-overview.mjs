@@ -262,11 +262,11 @@ export const MAP = {
   '「財務長只對老闆負責。」':
     '"The CFO answers only to the boss."',
   '法律上對':
-    'Legally, he answers to ',
-  '公司與全體股東':
-    'the company and all its shareholders',
-  '負責（受託義務，W35 的公司版）。歷史上最大的財報弊案，幾乎都始於 CFO 對老闆的過度忠誠——W49 案例課的預告。':
-    ' (fiduciary duty, the corporate version of W35). Historically, almost every major accounting scandal began with a CFO\'s excessive loyalty to the boss — a preview of the W49 case lesson.',
+    'Legally, he owes ',
+  '公司':
+    'the company',
+  '負忠實與注意義務（W35 受託義務的公司版），不是只對老闆。不少重大弊案裡，CFO 沒有擋下老闆——W49 案例課的預告。':
+    ' duties of loyalty and care (the corporate version of W35\'s fiduciary duty), not just the boss. In a number of major scandals, the CFO failed to stop the boss — a preview of the W49 case lesson.',
   '區塊 ② ／ 必讀導讀 · 約 2 小時':
     'Block ② / Required reading · about 2 hours',
   '公司金融的地圖與你的實習公司':
@@ -383,8 +383,8 @@ export const MAP = {
     'What they will say, and what to answer',
   '「學這個對投資有什麼用？」':
     '"What use is learning this for investing?"',
-  '「知道好 CFO 怎麼想，就看得出哪家公司的錢被聰明地用——Buffett 說，挑公司挑的就是挑資本配置的人。」':
-    '"Knowing how a good CFO thinks lets you see which company\'s money is being used wisely — Buffett says picking a company is really picking the people who allocate its capital."',
+  '「知道好 CFO 怎麼想，就看得出哪家公司的錢被聰明地用——Buffett 很重視 CEO 的資本配置能力。」':
+    '"Knowing how a good CFO thinks lets you see which company\'s money is being used wisely — Buffett puts great weight on a CEO\'s skill at allocating capital."',
   '區塊 ⑤ ／ 完成檢核':
     'Block ⑤ / Completion checklist',
   '本週完成的定義':
@@ -433,8 +433,8 @@ export const MAP = {
     'A friend buys in for NT$200,000 and receives a 20% stake.',
   '融資決策——用權益而不是負債籌錢。代價是未來的獲利要分兩成出去（W42 的權益成本）。':
     'A financing decision — raising money with equity rather than debt. The price is that 20% of future profits must be shared out (W42\'s cost of equity).',
-  '用公司的閒錢，向一位小股東買回他持有的股份。':
-    'Uses the company\'s idle cash to buy back the shares held by one small shareholder.',
+  '上市公司實施庫藏股：用公司的閒錢，從市場買回自家股票。':
+    'A listed company runs a treasury-stock buyback: it uses idle cash to buy its own shares on the market.',
   '股利決策的另一種形式：庫藏股。把現金還給股東，只是方式不同——W44 會比較兩者。':
     'Another form of the dividend decision: the buyback (treasury stock). Cash goes back to shareholders, just by a different route — W44 compares the two.',
   '提前還清銀行借款，省下利息。':

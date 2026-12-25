@@ -120,7 +120,7 @@
 
   <h2>3. Active Share：另一把主動尺</h2>
   <p>TE 看<strong>結果</strong>的偏離，Active Share 看<strong>持股</strong>的偏離：組合持股與基準成分的不重疊比例（0% ＝ 完全複製、100% ＝ 完全不同）。</p>
-  <p><strong>櫃子裡的指數基金（closet indexer）</strong>＝ Active Share 低（如 &lt;60%）＋ TE 低，卻收 1.5% 主動管理費。它的數學宿命：報酬 ≈ 指數 − 高費用 ＝ 長期必輸（W16 的算術）；投資人付費買到的只是心理安慰。檢查方法：打開基金月報的前十大持股，跟指數前十大對照——重疊率一眼可見。</p>
+  <p><strong>櫃子裡的指數基金（closet indexer）</strong>＝ Active Share 低（如 &lt;60%）＋ TE 低，卻收 1.5% 主動管理費。它的數學宿命：報酬 ≈ 指數 − 高費用 ＝ 期望上落後、勝出機率很低（W16 的算術）；投資人付費買到的只是心理安慰。檢查方法：打開基金月報的前十大持股，跟指數前十大對照——重疊率一眼可見。</p>
   <div class="quote">核心真被動、衛星真主動——最該避開的是中間：半主動的費用、被動的成績。</div>
   </div>
 
@@ -209,7 +209,7 @@
   <ul class="checks" data-key="w31-final">
     <li><label><input type="checkbox"><span>能背出好基準三條件</span></label></li>
     <li><label><input type="checkbox"><span>模擬組合五數字（報酬／基準／超額／TE／IR）入月報模板</span></label></li>
-    <li><label><input type="checkbox"><span>能解釋 TE 與 Active Share 各量什麼、櫃子基金為何必輸</span></label></li>
+    <li><label><input type="checkbox"><span>能解釋 TE 與 Active Share 各量什麼、櫃子基金為何很難贏</span></label></li>
     <li><label><input type="checkbox"><span>分享環節完成（含息尺＋櫃子防身術），記錄卡住的點</span></label></li>
     <li><label><input type="checkbox"><span>回填 curriculum/01-overview.md 第 31 週進度欄</span></label></li>
   </ul>
@@ -278,11 +278,14 @@
                         : "<b>複製得很像，費用卻偏高。</b>同樣的指數暴露，市面上通常有更便宜的版本。";
     } else if (as < 60 && te < 2) {
       kind = fee >= 0.8 ? "櫃子指數" : "增強指數";
-      note = fee >= 0.8 ? "<b>收主動的費、做被動的事。</b>持股跟指數大量重疊、偏離又小——報酬 ≈ 指數 − 費用，長期的數學宿命是輸。這是光譜上最該避開的中間地帶。"
+      note = fee >= 0.8 ? "<b>收主動的費、做被動的事。</b>持股跟指數大量重疊、偏離又小——報酬 ≈ 指數 − 費用，長期期望上落後、勝出機率很低。這是光譜上最該避開的中間地帶。"
                         : "<b>偏離小、費用也低——可以接受的增強指數。</b>它不承諾大贏，也沒收大錢。";
-    } else {
+    } else if (as >= 60) {
       kind = "真主動";
       note = "<b>大幅偏離指數——至少給了自己贏的可能。</b>但高 Active Share 只是必要條件不是充分條件：偏離的方向對不對，要看 IR 與多年的紀錄（W38）。適合放在衛星部位。";
+    } else {
+      kind = "介於中間";
+      note = "<b>訊號矛盾或介於中間。</b>Active Share 不到 60%，持股跟指數仍有大量重疊，還不能算真主動；先弄清楚它的偏離從哪裡來，再看費用值不值。";
     }
     var fv = 100 * Math.pow(1.07, 10), fvFee = 100 * Math.pow(1.07 - fee/100, 10);
     document.getElementById("s-kind").textContent = kind;

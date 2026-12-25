@@ -95,7 +95,7 @@
   </ul>
   <p>建議沿用實習公司——W40–51 的素材直接可用。兩份各 2–3 頁，<strong>先寫 A 再寫 B</strong>：當過 CFO 再當投資人，你會發現自己讀年報的眼神完全不同了。</p>
 
-  <h2>報告 A｜CFO 視角財務健檢（素材全在 Q4）</h2>
+  <h2>報告 A｜CFO 視角財務健檢（素材以 Q4 為主）</h2>
   </div>
   <div class="tablewrap">
     <table class="data">
@@ -113,7 +113,7 @@
   <div>
   <p>⑥ 是報告 A 的靈魂——寫成「若我是 CFO，明年最優先改的三件事」，每條都要有 Q4 工具的量化支撐。例：「CCC 較同業長 25 天，可釋放約 X 億——建議應收帳期紀律化。」</p>
 
-  <h2>報告 B｜投資人視角估值報告（素材全在 Q1–Q3）</h2>
+  <h2>報告 B｜投資人視角估值報告（素材以 Q1–Q3 為主）</h2>
   </div>
   <div class="tablewrap">
     <table class="data">
@@ -290,7 +290,7 @@
     if (cF.checked) parts.push("自由現金流從 50 億增加到 " + f.toFixed(1) + " 億");
     var n = document.getElementById("lvnote");
     n.className = "ibox" + (parts.length ? " good" : "");
-    n.innerHTML = parts.length ? "<b>報告 A 的建議，讓報告 B 的估值上修 " + sg(ch) + " 元。</b>" + parts.join("；") + "。" + (parts.length === 3 ? "三者一起時效果比單獨相加更大：更多的現金流，被更低的折現率放大了。" : "")
+    n.innerHTML = parts.length ? "<b>報告 A 的建議，讓報告 B 的估值上修 " + sg(ch) + " 元。</b>" + parts.join("；") + "。" + (parts.length === 3 && +rW.value > 0 && +rF.value > 0 ? "三者一起時效果比單獨相加更大：更多的現金流，被更低的折現率放大了。" : "")
       : "勾選報告 A 的建議。每一條建議，都應該能翻譯成報告 B 裡的一個數字。";
   }
   [cC, cW, cF].forEach(function(x){ x.addEventListener("change", runLv); });

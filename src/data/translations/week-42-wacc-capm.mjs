@@ -17,8 +17,8 @@ export const MAP = {
     'The "8%" in last week\'s NPV — this week you work it out yourself. WACC is the ',
   '跨欄高度':
     'height of the hurdle',
-  '——跨不過的案子毀滅價值。它也是 W20 DCF 折現率的正式版，以及 W22「ROIC 高於 WACC ＝ 護城河」那條鐵律的分母。':
-    ' every investment project in the company has to clear — projects that cannot clear it destroy value. It is also the formal version of the discount rate in W20\'s DCF, and the denominator of W22\'s iron law "ROIC above WACC = a moat".',
+  '——跨不過的案子毀滅價值。它也是 W20 DCF 折現率的正式版，以及 W22「ROIC 長期高於 WACC → 護城河」那條鐵律的比較門檻。':
+    ' every investment project in the company has to clear — projects that cannot clear it destroy value. It is also the formal version of the discount rate in W20\'s DCF, and the benchmark in W22\'s iron law "ROIC above WACC over the long run → a moat".',
   '⏱ 預估 3–5 小時':
     '⏱ About 3–5 hours',
   '前置：第 15、20、41 週':
@@ -187,10 +187,10 @@ export const MAP = {
     ' (W41): the discount rate for NPV, the benchmark for IRR',
   '價值創造的判官':
     'The judge of value creation',
-  'ROIC 高於 WACC ＝ 每塊錢投入都在創造價值':
-    'ROIC above WACC = every dollar invested creates value',
-  '——護城河的財務定義，正式補完分母':
-    ' — the financial definition of a moat, finally completing the denominator',
+  'ROIC 長期持續高於 WACC，是護城河的財務證據':
+    'ROIC persistently above WACC over the long run is the financial evidence of a moat',
+  '——正式補完比較基準':
+    ' — finally completing the yardstick',
   'DCF 折現率':
     'DCF discount rate',
   '（W20）：你當時「先用 9%」的那個位置，現在能自己算了。回去把目標公司 DCF 的折現率換成自算的 WACC，看估值變多少':
@@ -231,16 +231,16 @@ export const MAP = {
     ' — WACC does not keep falling forever (the main topic of next week\'s MM theory).',
   '「WACC 是財務部的事，投資人不用算。」':
     '"WACC is the finance department\'s business; investors don\'t need to calculate it."',
-  '你每次判斷「這家公司 ROIC 15% 算好嗎」，都隱含在跟 WACC 比。不會算分母，那條鐵律只是口號。':
-    'Every time you judge "is an ROIC of 15% good for this company?", you are implicitly comparing it with WACC. If you can\'t calculate the denominator, that iron law is just a slogan.',
+  '你每次判斷「這家公司 ROIC 15% 算好嗎」，都隱含在跟 WACC 比。不會算這個門檻，那條鐵律只是口號。':
+    'Every time you judge "is an ROIC of 15% good for this company?", you are implicitly comparing it with WACC. If you can\'t calculate that hurdle, the iron law is just a slogan.',
   '「帳上現金多，資金成本就低。」':
     '"If the books show lots of cash, the cost of capital is low."',
   '現金不是資金來源，是資金':
     'Cash is not a source of funds, it is a ',
   '用途':
     'use',
-  '；囤現金的機會成本恰恰是 WACC——股東的錢閒置在 1% 的定存裡，而股東要求 8%（W44 股利政策的核心矛盾）。':
-    ' of funds; the opportunity cost of hoarding cash is exactly WACC — shareholders\' money sits idle in a 1% deposit while shareholders demand 8% (the core tension in W44\'s dividend policy).',
+  '；囤現金的機會成本恰恰是 WACC——股東的錢閒置在 1% 的定存裡，而本週算例的股東要求約 8%（W44 股利政策的核心矛盾）。':
+    ' of funds; the opportunity cost of hoarding cash is exactly WACC — shareholders\' money sits idle in a 1% deposit while the shareholders in this week\'s example demand about 8% (the core tension in W44\'s dividend policy).',
   '區塊 ② ／ 必讀導讀 · 約 2 小時':
     'Block ② / Required reading · about 2 hours',
   '找到每個輸入的出處':
@@ -307,8 +307,8 @@ export const MAP = {
     'Every input on the worksheet has a source and a date',
   '講義算例驗證通過（6.575%）':
     'The lecture\'s worked example is verified (6.575%)',
-  'ROIC vs WACC 的結論寫出（護城河鐵律補完分母）':
-    'The ROIC vs WACC conclusion is written (completing the denominator of the moat iron law)',
+  'ROIC vs WACC 的結論寫出（護城河鐵律補完比較基準）':
+    'The ROIC vs WACC conclusion is written (completing the yardstick of the moat iron law)',
   '快問快答三題（先答，再展開對答案）':
     'Three quick questions (answer first, then open the answer)',
   '為什麼 WACC 的權重用市值，不用帳面值？':
@@ -355,8 +355,8 @@ export const MAP = {
     '"You do pay, and it is ',
   '更貴':
     'more expensive',
-  '——只是不寫在合約上。銀行有抵押品、排前面；股東排最後、賠光認賠——風險越大，要價越高（第一週的道理）。股東的要價大概 8%：無風險的 1.5% 加上『陪你冒險』的 6.6%。所以公司真正的資金成本是兩種錢的加權——我們實習的那家公司算出來是＿%。」':
-    ' — it\'s just not written in a contract. The bank has collateral and ranks first; shareholders rank last and take the loss if it all goes wrong — the bigger the risk, the higher the asking price (the logic of Week 1). Shareholders ask for roughly 8%: the risk-free 1.5% plus 6.6% for \'keeping you company in the risk\'. So the company\'s true cost of capital is the weighted average of the two kinds of money — for the company we are studying it works out to ____%."',
+  '——只是不寫在合約上。銀行有抵押品、排前面；股東排最後、賠光認賠——風險越大，要價越高（第一週的道理）。以這家假想公司來說，股東的要價大概 8%：無風險的 1.5% 加上『陪你冒險』的 6.6%。所以公司真正的資金成本是兩種錢的加權——我們實習的那家公司算出來是＿%。」':
+    ' — it\'s just not written in a contract. The bank has collateral and ranks first; shareholders rank last and take the loss if it all goes wrong — the bigger the risk, the higher the asking price (the logic of Week 1). For this hypothetical company, shareholders ask for roughly 8%: the risk-free 1.5% plus 6.6% for \'keeping you company in the risk\'. So the company\'s true cost of capital is the weighted average of the two kinds of money — for the company we are studying it works out to ____%."',
   '互動（跨欄）':
     'Interactive (the hurdle)',
   '「這個數字是公司的『及格線』：做任何生意賺不到這個 %，等於幫金主打白工。所以聽到公司要蓋新廠、辦併購，內行人問的第一句是：':
@@ -405,16 +405,16 @@ export const MAP = {
     'Equity risk premium',
   '風險加碼':
     'Risk add-on',
-  '答對了——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：大約 8%，是銀行利率的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。':
-    'Correct — it\'s just not written in a contract. Shareholders rank behind lenders and take the loss if it all goes wrong, and their return isn\'t guaranteed either, so their asking price is higher: about 8%, more than three times the bank\'s rate. A company that can\'t earn that number over the long run sees its share price fall until it is cheap enough to be worth it.',
-  '要付，而且比銀行貴——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：大約 8%，是銀行利率的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。':
-    'It pays, and it costs more than the bank — it\'s just not written in a contract. Shareholders rank behind lenders and take the loss if it all goes wrong, and their return isn\'t guaranteed either, so their asking price is higher: about 8%, more than three times the bank\'s rate. A company that can\'t earn that number over the long run sees its share price fall until it is cheap enough to be worth it.',
+  '答對了——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：以本週算例的假想公司為例大約 8%，是它借款利率 2.5% 的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。':
+    'Correct — it\'s just not written in a contract. Shareholders rank behind lenders and take the loss if it all goes wrong, and their return isn\'t guaranteed either, so their asking price is higher: about 8% for the hypothetical company in this week\'s example, more than three times its 2.5% borrowing rate. A company that can\'t earn that number over the long run sees its share price fall until it is cheap enough to be worth it.',
+  '要付，而且比銀行貴——只是不寫在合約上。股東排在債主後面、賠光認賠，報酬也沒保證，所以要價更高：以本週算例的假想公司為例大約 8%，是它借款利率 2.5% 的三倍多。長期賺不到這個數字的公司，股價會跌到便宜到值得為止。':
+    'It pays, and it costs more than the bank — it\'s just not written in a contract. Shareholders rank behind lenders and take the loss if it all goes wrong, and their return isn\'t guaranteed either, so their asking price is higher: about 8% for the hypothetical company in this week\'s example, more than three times its 2.5% borrowing rate. A company that can\'t earn that number over the long run sees its share price fall until it is cheap enough to be worth it.',
   '億':
     '× NT$100m',
   '，合理區間':
     ', reasonable range',
-  '跨過了跨欄：每投入一塊錢都在創造價值':
-    'clears the hurdle: every dollar invested is creating value',
+  '跨過了跨欄：投入的資本整體上賺得比資金成本多':
+    'clears the hurdle: the invested capital as a whole earns more than it costs',
   '——但 ROIC 落在 WACC 的區間內，這個結論並不穩，別說得太篤定。':
     ' — but ROIC sits inside WACC\'s range, so this conclusion is not robust; don\'t be too sure of it.',
   '，而且在整個區間之上，結論很穩。':

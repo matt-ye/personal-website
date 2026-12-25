@@ -130,8 +130,8 @@ export const MAP = {
     'The further out a cash flow sits, the more the exponent in the discount rate magnifies it.',
   '這個敏感度的正式度量叫存續期間（duration），粗略記法：「利率變 1%，價格反向變幾 %」。':
     ' The formal measure of that sensitivity is duration; the rough version is "if rates move 1%, how many percent does the price move the other way?"',
-  '這解釋了 2022 年的慘案：美國暴力升息，「安全」的長天期公債基金跌了兩成——':
-    'That explains the wreckage of 2022: the US hiked violently and "safe" long-dated government bond funds fell twenty percent — ',
+  '這解釋了 2022 年的慘案：美國暴力升息，「安全」的長天期公債基金跌了約三成——':
+    'That explains the wreckage of 2022: the US hiked violently and "safe" long-dated government bond funds fell about thirty percent — ',
   '「安全」指的是違約風險低，不是價格不會跌':
     '"safe" means the default risk is low, not that the price cannot fall',
 
@@ -149,15 +149,15 @@ export const MAP = {
     '<b>Normal (upward sloping)</b>: long yields &gt; short yields. The longer you lock your money away, the more compensation you want. It reflects an ordinary outlook — and it is what the curve looks like most of the time.',
   '<b>平坦</b>：長短期利率差不多。市場預期未來央行會降息（成長趨緩），是正常與倒掛之間的過渡狀態。':
     '<b>Flat</b>: long and short rates are about the same. The market expects the central bank to cut later (growth slowing); it is the transition between normal and inverted.',
-  '<b>倒掛（右下斜）</b>：短期 &gt; 長期。市場強烈預期衰退將至、央行將被迫降息——歷史上多次領先衰退 12–18 個月，但時點不精確。':
-    '<b>Inverted (downward sloping)</b>: short &gt; long. The market strongly expects a recession and forced rate cuts — historically it has led recessions by 12–18 months, though the timing is imprecise.',
+  '<b>倒掛（右下斜）</b>：短期 &gt; 長期。市場強烈預期衰退將至、央行將被迫降息——歷史上多次領先衰退 12–18 個月，但時點不精確，也會失靈（2022–2024 那次之後，到 2026 年底還沒等到衰退）。':
+    '<b>Inverted (downward sloping)</b>: short &gt; long. The market strongly expects a recession and forced rate cuts — historically it has led recessions by 12–18 months, though the timing is imprecise and it can fail (after the 2022–2024 inversion no recession had arrived by the end of 2026).',
   '看曲線最快的地方：FRED 代碼': 'The fastest place to look: the FRED series ',
   '（10 年減 2 年利差，一條線就看得到倒掛與否）。':
     ' (the 10-year minus 2-year spread — one line shows you whether it is inverted). ',
   '歷史上美國 10 年期減 2 年期利差倒掛，多次領先衰退 12–18 個月':
     'a US 10-year-minus-2-year inversion has led recessions by 12–18 months on several occasions in history',
-  '——是有效的領先指標，但時點不精確，也曾拉長延遲。':
-    ' — a useful leading indicator, but the timing is imprecise and the lag has sometimes stretched out.',
+  '——是常用的領先指標，但時點不精確，也曾拉長延遲，而且會失靈：2022–2024 那次長達兩年多的倒掛，到 2026 年底還沒等到衰退。':
+    ' — a widely used leading indicator, but the timing is imprecise, the lag has sometimes stretched out, and it can fail: after the 2022–2024 inversion, which lasted more than two years, no recession had arrived by the end of 2026.',
 
   /* ── 利率與股票 ── */
   '5. 利率與股票：地心引力的三條路': '5. Rates and stocks: three paths for gravity',
@@ -213,8 +213,8 @@ export const MAP = {
     'How it connects: the column tells the transmission story; this week adds the bond math and how to read the curve.',
   '45 分': '45 min',
   'FRED：10Y−2Y 利差（T10Y2Y）↗': 'FRED: the 10Y−2Y spread (T10Y2Y) ↗',
-  '看 40 年圖：找出每次跌破 0（倒掛）之後，灰色衰退帶出現的時間差。親眼驗證「倒掛領先衰退」，同時看到延遲有多不規則。':
-    'Look at the 40-year chart: each time it drops below 0 (inversion), find the gap before the grey recession band shows up. See for yourself that inversion leads recession — and how irregular the lag is.',
+  '看 40 年圖：找出每次跌破 0（倒掛）之後，灰色衰退帶出現的時間差。看看「倒掛領先衰退」成不成立、延遲有多不規則（2022–2024 那次之後，到 2026 年底還沒出現灰色衰退帶）。':
+    'Look at the 40-year chart: each time it drops below 0 (inversion), find the gap before the grey recession band shows up. See for yourself whether inversion really leads recession, and how irregular the lag is (after the 2022–2024 episode no grey band had appeared by the end of 2026).',
   '20 分': '20 min',
   '三型態的標準定義。': 'The standard definitions of the three shapes.',
   選讀: 'Optional',
@@ -235,8 +235,8 @@ export const MAP = {
   '（10 年期公債殖利率）': ' (the 10-year government bond yield)',
   再加: 'Then add ',
   '（S&amp;P 500，右軸）': ' (S&amp;P 500, right axis)',
-  '時間拉到近 10–20 年，觀察三時期：2015–18 緩升息、2020 急降息、2022 暴力升息':
-    'Set the window to the last 10–20 years and look at three periods: the slow hikes of 2015–18, the emergency cuts of 2020, and the violent hikes of 2022',
+  '時間拉到近 10 年，觀察三時期：2017–18 緩升息、2020 急降息、2022 暴力升息':
+    'Set the window to the last 10 years and look at three periods: the slow hikes of 2017–18, the emergency cuts of 2020, and the violent hikes of 2022',
   '寫 200 字觀察：政策利率動的時候，長率跟了嗎？股市怎麼反應？有沒有「升息但股市漲」的段落？':
     'Write 200 words: when the policy rate moved, did long rates follow? How did stocks react? Are there stretches where rates rose and stocks rose too?',
   '任務 B｜手算債券（15 分鐘）': 'Task B | Price a bond by hand (15 minutes)',
@@ -294,8 +294,8 @@ export const MAP = {
   預期反應與應對: 'What they will say, and what to answer',
   '「那利率高就把股票全賣掉買定存？」':
     '"So if rates are high, should we sell all the stocks and buy time deposits?"',
-  '定存 5% 聽起來甜，但通常出現在通膨 6–8% 的時候（連回上週：看實質報酬）。':
-    'A 5% deposit sounds sweet, but it usually shows up when inflation is running 6–8% (back to last week: look at the real return).',
+  '定存利率很高的時候，常常通膨也不低，要看扣掉通膨後剩多少（連回上週：看實質報酬）。':
+    'When deposit rates are very high, inflation is often high too, so look at what is left after inflation (back to last week: look at the real return).',
   '「新聞說倒掛要衰退了，怕」':
     '"The news says the inversion means a recession is coming. That scares me."',
   '「這是氣象台說『今年颱風可能比較多』，該做的是檢查門窗（配置與預備金），不是把房子賣了。」':

@@ -50,16 +50,13 @@ export const MAP = {
 
   /* ── 開場猜題 ── */
   '開始之前，先猜一題': 'Before we start, take a guess',
-  '一個 100% 債券的組合（波動 6%），加入一成「更危險」的股票（波動 18%）——整體波動會怎樣？':
-    'A 100% bond portfolio (volatility 6%) takes on one part in ten of "more dangerous" stocks (volatility 18%) — what happens to overall volatility?',
+  '一個 100% 債券的組合（波動 6%），加入一成「更危險」的股票（波動 18%），假設兩者漲跌互不相關（ρ＝0）——整體波動會怎樣？': 'A 100% bond portfolio (volatility 6%) takes on one part in ten of "more dangerous" stocks (volatility 18%). Assume the two move independently of each other (ρ = 0) — what happens to overall volatility?',
   '猜一個答案': 'Pick an answer',
   '升高一點': 'Rises a little',
   '幾乎不變': 'Barely changes',
   '反而下降': 'Actually falls',
-  '答對了——直覺上加「更危險」的東西該更危險，但只要兩者不同步（ρ 夠低），波動從 6% 降到約 5.69%、期望報酬還從 3% 升到 3.4%。這就是本週的主角：分散，唯一的免費午餐。':
-    'Correct — intuition says that adding something "more dangerous" must make the whole thing more dangerous, but as long as the two do not move in step (ρ low enough), volatility falls from 6% to about 5.69% while the expected return rises from 3% to 3.4%. That is this week\'s lead actor: diversification, the only free lunch there is.',
-  '直覺的答案——但只要股債走不同的路（相關性夠低），波動反而從 6% 降到約 5.69%、期望報酬還從 3% 升到 3.4%。加一點「危險資產」讓整體更安全——這就是本週的主角：分散，唯一的免費午餐。':
-    'The intuitive answer — but as long as stocks and bonds walk different roads (correlation low enough), volatility actually falls from 6% to about 5.69% while the expected return rises from 3% to 3.4%. A little of the "dangerous asset" makes the whole thing safer — which is this week\'s lead actor: diversification, the only free lunch there is.',
+  '答對了——直覺上加「更危險」的東西該更危險，但以 ρ＝0（兩者各走各的）計算，波動從 6% 降到約 5.69%、期望報酬還從 3% 升到 3.4%。這就是本週的主角：分散，唯一的免費午餐。': 'Correct — intuition says that adding something "more dangerous" must make the whole thing more dangerous, but with ρ = 0 (each going its own way), volatility falls from 6% to about 5.69% while the expected return rises from 3% to 3.4%. That is this week\'s lead actor: diversification, the only free lunch there is.',
+  '直覺的答案——但若股債各走各的（ρ＝0），波動反而從 6% 降到約 5.69%、期望報酬還從 3% 升到 3.4%。加一點「危險資產」讓整體更安全——這就是本週的主角：分散，唯一的免費午餐。': 'The intuitive answer — but if stocks and bonds each go their own way (ρ = 0), volatility actually falls from 6% to about 5.69% while the expected return rises from 3% to 3.4%. A little of the "dangerous asset" makes the whole thing safer — which is this week\'s lead actor: diversification, the only free lunch there is.',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -69,8 +66,7 @@ export const MAP = {
   '期望報酬 E(r)': 'expected return E(r)',
   '（平均賺多少）與': ' (how much it earns on average) and ',
   '標準差 σ': 'standard deviation σ',
-  '（波動多大）。本週沿用上週的量級：':
-    " (how much it swings). This week reuses last week's magnitudes:",
+  '（波動多大）。本週用這組示意量級（股票同上週；債券改用 3%，上週模擬器用 4%）：': ' (how much it swings). This week uses these illustrative magnitudes (equities as last week; bonds changed to 3%, where last week\'s simulator used 4%):',
   '股票：E ＝ 7%、σ ＝ 18%': 'Stocks: E = 7%, σ = 18%',
   '債券：E ＝ 3%、σ ＝ 6%': 'Bonds: E = 3%, σ = 6%',
   'σ 的直覺：報酬大約 2/3 的年份落在「平均 ± 1σ」內——股票即 −11% ～ +25%，這就是「正常的一年也可能是負的」的數學表達。':
@@ -147,8 +143,7 @@ export const MAP = {
     ': the set of portfolios with the highest return for a given level of risk. Three things to read off it:',
   '前緣': 'Portfolios ',
   '下方': 'below',
-  '的組合都是輸家（同風險、較低報酬）——「全債券」通常就在前緣下方（第 3 節的原因）':
-    ' the frontier are all losers (same risk, lower return) — "all bonds" usually sits below the frontier, for the reason in section 3',
+  '的組合都是輸家（同風險、較低報酬）——ρ 夠低時，「全債券」就落在前緣下方（第 3 節的原因）': ' the frontier are all losers (same risk, lower return) — when ρ is low enough, "all bonds" falls below the frontier, for the reason in section 3',
   '前緣上': 'On the frontier there is ',
   '沒有唯一最佳點': 'no single best point',
   '——選哪個點由你的風險承受度決定（接回 W14 的三要素）':
@@ -194,21 +189,18 @@ export const MAP = {
   '%</b>——下降得很快，每加一檔都有感。':
     '%</b> — falling fast, and every extra holding still makes a difference.',
   '%</b>——距離 16% 的地板只剩': '%</b> — only',
-  'pt。15–20 檔不同產業已消除大部分非系統性風險。':
-    'pt above the 16% floor. Fifteen to twenty holdings across different industries already remove most unsystematic risk.',
+  'pt。在這個示意模型下，15–20 檔不同產業已消除大部分非系統性風險。': 'pt above the 16% floor. In this illustrative model, 15–20 holdings across different industries already remove most unsystematic risk.',
   '%</b>——曲線已經躺平：再加檔數幾乎不再降，剩下的是分散消不掉的系統性風險（它才是長期報酬的來源）。':
     '%</b> — the curve has flattened: adding more names barely lowers it now, and what remains is the systematic risk diversification cannot touch (which is exactly what long-run returns pay for).',
-  '量級示意模型：市場層波動 16%、個股獨有波動 25%，等權重、獨有風險互相獨立（σ² = 16² + 25²/N）。實務結論：15–20 檔不同產業已消除大部分非系統性風險——這是 W18 倉位管理與「ETF 一次到位」的理論根據。':
-    'An order-of-magnitude model: market-level volatility 16%, single-stock idiosyncratic volatility 25%, equal weights, idiosyncratic risks independent of one another (σ² = 16² + 25²/N). The practical conclusion: 15–20 holdings across different industries already remove most unsystematic risk — this is the theoretical basis for position sizing in W18 and for "one ETF and you are done".',
+  '量級示意模型：市場層波動 16%、個股獨有波動 25%，等權重、獨有風險互相獨立（σ² = 16² + 25²/N）。在這個示意模型下，15–20 檔不同產業已消除大部分非系統性風險——這是 W18 倉位管理與「ETF 一次到位」的理論根據。': 'An order-of-magnitude model: market-level volatility 16%, single-stock idiosyncratic volatility 25%, equal weights, idiosyncratic risks independent of one another (σ² = 16² + 25²/N). In this illustrative model, 15–20 holdings across different industries already remove most unsystematic risk — this is the theoretical basis for position sizing in W18 and for "one ETF and you are done".',
 
   /* ── 侷限 ── */
   '6. MPT 的三個侷限（誠實面對）': '6. Three limits of MPT (faced honestly)',
   '輸入是歷史，未來會變': 'the inputs are history, and the future moves',
   '：E、σ、ρ 全是回頭看的估計；尤其 ρ——':
     ': E, σ and ρ are all backward-looking estimates, and ρ above all — ',
-  '危機時相關性趨近 1': 'in a crisis correlations head towards 1',
-  '（2008、2020 各資產齊跌），減震器在最需要時最弱（Q3 週 37 主題）':
-    ' (in 2008 and 2020 everything fell together), so the shock absorber is weakest exactly when you need it most (the subject of Q3, week 37)',
+  '危機時風險資產彼此的相關性升高': 'in a crisis, correlations among risk assets rise',
+  '（2008 股票、信用債齊跌），分散效果在最需要時打折；公債有時撐得住（2008），有時不行（2022）（Q3 週 37 主題）': ' (in 2008 equities and credit fell together), so diversification is discounted exactly when you need it most; government bonds sometimes hold up (2008) and sometimes do not (2022) (the subject of Q3, week 37)',
   'σ 不等於風險的全部': 'σ is not the whole of risk',
   '：把「漲很多」和「跌很多」同等計為波動；Marks 的批評（W25）：真正的風險是本金永久損失':
     ': it scores "up a lot" and "down a lot" as equally volatile. Marks\' objection (W25): the real risk is the permanent loss of capital',
@@ -230,10 +222,9 @@ export const MAP = {
   '學術版推導（Lecture: Portfolio Theory）；目標是看懂每個符號，不需背證明。':
     'The academic derivation (Lecture: Portfolio Theory). The goal is to follow every symbol, not to memorise the proof.',
   '20 分': '20 min',
-  '選讀導論與結論——讀原典開頭那句精神：投資人該關心的是':
-    "Read the introduction and the conclusion — the spirit of the original's opening line is that what an investor should care about is the ",
-  '組合整體': 'portfolio as a whole',
-  '，不是單一證券。': ', not any individual security.',
+  '選讀導論與結論——讀開頭幾段：為什麼只追求': 'Read the introduction and the conclusion — start with the opening paragraphs: why aiming only for the ',
+  '期望報酬最大': 'highest expected return',
+  '，無法解釋分散投資。': ' cannot explain diversification.',
   '15 分': '15 min',
   '看圖補直覺——和上面的繪圖器對照。':
     'Charts to top up the intuition — read them against the plotter above.',
@@ -292,8 +283,7 @@ export const MAP = {
     'In 2008 "stock and bond diversification" helped, while "50 different stocks" did not — explain it with the two layers of risk.',
   '→ 50 檔台股消除的是': '→ Fifty Taiwanese stocks remove ',
   '（個別公司），但 2008 是': ' (individual companies), but 2008 was ',
-  '（整個市場）——只有跨資產類別（股 vs 債）的分散碰得到系統性層次；而且即使如此，危機中 ρ 上升也會讓效果打折。':
-    ' (the whole market) — only diversification across asset classes (stocks vs bonds) reaches the systematic layer, and even then a rising ρ during the crisis takes some of the benefit back.',
+  '（整個市場）——只有跨資產類別（股 vs 債）的分散碰得到系統性層次；但這不保證有效：2022 年股債就一起跌。': ' (the whole market) — only diversification across asset classes (stocks vs bonds) reaches the systematic layer; but that is not guaranteed to work: in 2022 stocks and bonds fell together.',
 
   /* ── 區塊 ④ 分享 ── */
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
@@ -311,8 +301,7 @@ export const MAP = {
   '「這就是分散的祕密：': '"This is the secret of diversification: ',
   '不是選更多股票，是選走不同路的資產':
     'it is not about picking more stocks, it is about picking assets that walk different roads',
-  '。數學上還有個神奇結果——全部買最安全的債券，再加一成股票，整體反而':
-    '. And the maths has a small miracle in store: buy nothing but the safest bonds, add one part in ten of stocks, and the whole thing actually gets ',
+  '。數學上還有個神奇結果——當股債不太一起動的時候，全部買最安全的債券，再加一成股票，整體反而': '. And the maths has a small miracle in store: when stocks and bonds do not move much together, buy nothing but the safest bonds, add one part in ten of stocks, and the whole thing actually gets ',
   '更穩': 'steadier',
   '，因為它們常常一個跌時另一個沒跌。」':
     ', because very often when one of them falls the other does not."',
@@ -325,8 +314,7 @@ export const MAP = {
   '「50 檔台股在海嘯來時一起跌——分散要跨『會不會一起跌』的界線（資產類別、國家），不是湊數量。」':
     '"Fifty Taiwanese stocks all fall together when the tsunami arrives. Diversifying means crossing the line of \'do these fall together?\' — asset classes, countries — not making up the numbers."',
   '「聽起來分散就無敵了？」': '"So diversification makes you invincible?"',
-  '誠實講侷限：「真正的大風暴裡大家會一起跌（2008）；分散讓你跌得淺、活得下來，不是不會跌。」':
-    'Be honest about the limits: "in a real storm everything falls together (2008). Diversification means you fall less far and live through it, not that you do not fall."',
+  '誠實講侷限：「真正的大風暴裡很多資產會一起跌（2008）；分散讓你跌得淺、活得下來，不是不會跌。」': 'Be honest about the limits: "in a real storm many assets fall together (2008). Diversification means you fall less far and live through it, not that you do not fall."',
 
   /* ── 區塊 ⑤ 檢核 ── */
   '區塊 ⑤ ／ 完成檢核': 'Block ⑤ / Completion checklist',
@@ -349,4 +337,5 @@ export const MAP = {
   /* ── 頁尾 ── */
   '本頁為個人學習教材，非投資建議。© Matt Ye':
     'Personal study material, not investment advice. © Matt Ye',
+  '<b>這一點沒有免費午餐：</b>波動就等於加權平均。只持有一種資產就沒有分散可言，把權重拉到中間看看。': '<b>No free lunch at this point:</b> volatility simply equals the weighted average. Holding only one asset means there is nothing to diversify — drag the weight towards the middle and see.',
 };

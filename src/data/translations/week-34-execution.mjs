@@ -201,7 +201,7 @@ export const MAP = {
     'Default to limit orders',
   '——市價單只在「流動性極佳＋急迫性真實」時用':
     ' — use market orders only when liquidity is excellent and the urgency is real',
-  '避開開盤前 15 分鐘':
+  '避開開盤後前 15 分鐘':
     'Avoid the first 15 minutes after the open',
   '——集合競價後的價格發現期，價差最寬、波動最大；也避開收盤前試撮的雜訊':
     ' — it\'s the price-discovery period after the opening auction, when spreads are widest and volatility is highest; also avoid the noise of the indicative matching before the close',
@@ -295,10 +295,10 @@ export const MAP = {
     '. The purpose of rebalancing is risk control, so the urgency is real; bidding low to save a 0.2% spread and not getting filled leaves the portfolio exposed to the wrong allocation for days — penny wise, pound foolish. Save the spread-saving patience for non-urgent new positions.',
   '你的 IS 長期平均 +0.8%——對「年周轉次數」的含義是什麼？':
     'Your IS averages +0.8% over the long run — what does that imply for "annual turnover"?',
-  '→ IS 是每次交易都要付的隱性過路費：0.8% × 年周轉 5 次 ＝':
-    '→ IS is a hidden toll you pay on every trade: 0.8% × 5 turnovers a year = ',
-  '4%／年':
-    '4% per year',
+  '→ IS 是每次交易都要付的隱性過路費：整個組合一年換手 5 回（每回一賣一買），0.8% × 2 × 5 ＝':
+    '→ IS is a hidden toll you pay on every trade: if the whole portfolio turns over 5 times a year (a sell and a buy each time), 0.8% × 2 × 5 = ',
+  '8%／年':
+    '8% per year',
   '，直接疊在 W10 顯性成本上。高 IS 的人更付不起高周轉；降低周轉是對「執行不佳」最有效的補償。':
     ', stacked right on top of W10\'s explicit costs. People with a high IS can least afford high turnover; cutting turnover is the most effective compensation for poor execution.',
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
@@ -327,8 +327,8 @@ export const MAP = {
     'Interaction (the family version of execution discipline)',
   '「我們家買賣的三條鐵律，你幫我記住：①':
     '"Three iron rules for our family\'s trading — help me remember them: ① ',
-  '永遠用限價':
-    'always use limit orders',
+  '平常用限價':
+    'normally use limit orders',
   '（先講好價格）②':
     ' (agree the price first) ② ',
   '不在開盤那一刻搶':

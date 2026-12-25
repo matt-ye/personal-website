@@ -88,7 +88,7 @@
   <div>
   <h2>1. NPV：把 W20 的 DCF 對準單一案子</h2>
   <div class="quote">NPV ＝ Σ 第 t 年現金流 ÷（1 ＋ r）<sup>t</sup>　（第 0 年通常是負的投資額；r ＝ WACC）</div>
-  <p><strong>決策規則</strong>：NPV 大於 0 → 做（創造價值）；小於 0 → 不做；互斥案選 NPV 最大的。</p>
+  <p><strong>決策規則</strong>：NPV 大於 0 → 做（創造價值）；小於 0 → 不做；互斥案（年限相近、資金不受限時）選 NPV 最大的。</p>
   <p><strong>完整算例｜擴廠案</strong>：投資 10 億，未來 5 年增量現金流 2.5／3.0／3.0／2.5／2.0 億，WACC 8%。逐年折現加總後，NPV ＝ <strong>+0.467 億</strong> → 該做。這案子在還清 8% 的資金成本之後，還替股東多創造了 4,670 萬的今日價值。</p>
   </div>
 
@@ -148,9 +148,9 @@
     </table>
   </div>
   <div>
-  <p>IRR 說選 A、NPV 說選 B——<strong>選 B</strong>。公司的目標是極大化價值的<strong>金額</strong>，不是報酬率的百分比（W40 目標函數）。<strong>鐵律：互斥案永遠聽 NPV 的。</strong></p>
+  <p>IRR 說選 A、NPV 說選 B——<strong>選 B</strong>。公司的目標是極大化價值的<strong>金額</strong>，不是報酬率的百分比（W40 目標函數）。<strong>在年限相近、資金不受限時，互斥案聽 NPV 的。</strong></p>
   <p><strong>陷阱二｜多重解</strong>：現金流正負號變換多次（先投入 → 賺錢 → 期末大額復原成本）時，IRR 可能有兩個以上的解——挖礦、核電除役這類案子常見。</p>
-  <p><strong>陷阱三｜再投資假設</strong>：IRR 隱含「期中收到的現金能再以 IRR 的報酬率投資出去」。IRR 50% 的案子，中途收到的錢真找得到 50% 的去處嗎？NPV 只假設再投資於 WACC，保守而誠實。</p>
+  <p><strong>陷阱三｜再投資假設</strong>：若把 IRR 當成實際的複利報酬率，就等於假設期中收到的現金能再以 IRR 投資出去。IRR 50% 的案子，中途收到的錢真找得到 50% 的去處嗎？NPV 只假設再投資於 WACC，保守而誠實。</p>
 
   <h2>4. 回收期法：粗糙，但有存在的理由</h2>
   <p><strong>回收期</strong>＝幾年回本。擴廠案的累計現金流在第 3.6 年跨過 10 億 → 回收期 <strong>3.6 年</strong>。缺陷明顯：不折現，也不管回收後的現金流（砍掉第 5 年的 2 億，回收期不變）。但它回答另一個問題：<strong>「錢卡多久」</strong>。流動性緊、環境變化快的公司，用它當 NPV 的輔助門檻（例：NPV 大於 0 且回收期短於 4 年）合情合理。</p>
@@ -206,7 +206,7 @@
   </ul>
   <p class="qalabel">快問快答三題（先答，再展開對答案）</p>
   <div class="qagroup">
-    <details class="bonus"><summary><b>Q1</b> 互斥案 IRR 與 NPV 打架時聽誰的？為什麼？</summary><div class="ans"><p>→ <strong>聽 NPV</strong>。公司的目標是極大化股東價值的「金額」，不是報酬率的「百分比」；高 IRR 的小案子創造的絕對價值，可能遠小於中 IRR 的大案子。IRR 適合當「單一案子過不過門檻」的溝通語言，不適合排序互斥案。</p></div></details>
+    <details class="bonus"><summary><b>Q1</b> 互斥案 IRR 與 NPV 打架時聽誰的？為什麼？</summary><div class="ans"><p>→ <strong>聽 NPV</strong>。公司的目標是極大化股東價值的「金額」，不是報酬率的「百分比」；高 IRR 的小案子創造的絕對價值，可能遠小於中 IRR 的大案子。IRR 適合當「單一案子過不過門檻」的溝通語言，不適合排序互斥案。（前提是兩案年限相近、資金不受限；否則要另外調整再比。）</p></div></details>
     <details class="bonus"><summary><b>Q2</b> 「可行性研究已經花了 5,000 萬，不做太可惜」——錯在哪？</summary><div class="ans"><p>→ 錯在讓<strong>沉沒成本</strong>參與決策：那 5,000 萬不管做不做都拿不回來，唯一該問的是「從今天起的增量現金流 NPV 是否為正」。行為版本是損失趨避（W23）加上承諾升級——不想讓已投入的損失「定案」，於是加碼爛案。</p></div></details>
     <details class="bonus"><summary><b>Q3</b> 投資人怎麼從公開資訊「事後查核」一家公司的資本預算紀律？</summary><div class="ans"><p>→ 三個線索：①大型資本支出後 2–3 年的 <strong>ROIC 軌跡</strong>（上升＝投資有理，持續下滑＝擴產毀值）；②資本支出／折舊比與營收成長的對照（狂投資但營收不動＝錢進了無底洞）；③管理層溝通的語言（有沒有回收率或年限的量化承諾，事後有沒有追蹤交代）。</p></div></details>
   </div>
@@ -257,8 +257,8 @@
     btn.classList.add("picked");
     reveal.classList.add("show");
     verdict.textContent = btn.dataset.g === "b"
-      ? "答對了——A 的 NPV 是 0.39 億，B 是 1.11 億。50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，互斥案永遠聽 NPV 的。"
-      : "選 B。A 的 NPV 是 0.39 億，B 是 1.11 億——50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，不是報酬率的百分比：互斥案永遠聽 NPV 的。";
+      ? "答對了——A 的 NPV 是 0.39 億，B 是 1.11 億。50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，年限相近、資金不受限時，互斥案聽 NPV 的。"
+      : "選 B。A 的 NPV 是 0.39 億，B 是 1.11 億——50% 的報酬率乘在 1 億上，不如 20% 乘在 10 億上。公司要極大化的是價值的金額，不是報酬率的百分比：年限相近、資金不受限時，互斥案聽 NPV 的。";
   });
 
   function sg(v, dp){ return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(dp); }

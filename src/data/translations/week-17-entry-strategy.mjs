@@ -37,8 +37,7 @@ export const MAP = {
   '第 14 週': 'Week 14',
   '52 週 · 第 17 週': '52 weeks · Week 17',
   '本週在三個角色中的定位：': 'Where this week sits across the three roles: ',
-  '專欄 #10 的深化版。操盤手部署資金（Q3）、財務長調度現金（Q4）都會回到這個決策框架。':
-    'this is column #10 taken deeper. The trader deploying capital (Q3) and the CFO scheduling cash (Q4) both come back to this same decision framework.',
+  '預定專欄 #10 的深化版。操盤手部署資金（Q3）、財務長調度現金（Q4）都會回到這個決策框架。': 'this is the planned column #10 taken deeper. The trader deploying capital (Q3) and the CFO scheduling cash (Q4) both come back to this same decision framework.',
   '開始前 10 分鐘：': 'First 10 minutes: ',
   '回顧 W16 家庭基金體檢的發現——加權費率算出來了嗎、高費率部位「處理或保留」的決定寫了嗎。':
     'go back over what the W16 family fund audit turned up — did you work out the weighted fee, and did you write down the keep-or-clear decision on the expensive holdings?',
@@ -51,10 +50,8 @@ export const MAP = {
   '分批——比較安全': 'Spreading it out — safer',
   '一次全投——約三次裡贏兩次': 'All at once — wins about two times out of three',
   '差不多五五波': 'Roughly a coin flip',
-  '答對了——Vanguard 的經典回測顯示，約 2/3 的歷史區間一次投入勝出，因為市場長期向上、錢越早到位越早複利。但「比較常贏」不等於「該無腦選它」——本週講清楚分批到底在買什麼。':
-    'Correct — Vanguard\'s well-known backtest shows that investing all at once came out ahead in about two-thirds of historical periods, because markets rise over the long run and money that arrives earlier starts compounding earlier. But "wins more often" is not the same as "always pick it" — this week is about what spreading it out actually buys you.',
-  '多數人的直覺——但 Vanguard 的經典回測顯示，約 2/3 的歷史區間是「一次全投」勝出，因為市場長期向上、錢越早到位越早複利。分批買到的其實不是安全，是另一樣東西——本週講清楚它是什麼、什麼時候值得買。':
-    'That is most people\'s instinct — but Vanguard\'s well-known backtest shows that going all in came out ahead in about two-thirds of historical periods, because markets rise over the long run and money that arrives earlier starts compounding earlier. What spreading it out buys is not safety; it is something else, and this week explains what that is and when it is worth paying for.',
+  '答對了——Vanguard 的經典回測顯示，約 2/3 的歷史區間一次投入勝出（分 12 個月的比較出自 2012 年版），因為市場長期向上、錢越早到位越早複利。但「比較常贏」不等於「該無腦選它」——本週講清楚分批到底在買什麼。': 'Correct — Vanguard\'s well-known backtest shows that investing all at once came out ahead in about two-thirds of historical periods (the 12-month comparison is from the 2012 edition), because markets rise over the long run and money that arrives earlier starts compounding earlier. But "wins more often" is not the same as "always pick it" — this week is about what spreading it out actually buys you.',
+  '多數人的直覺——但 Vanguard 的經典回測顯示，約 2/3 的歷史區間是「一次全投」勝出（分 12 個月的比較出自 2012 年版），因為市場長期向上、錢越早到位越早複利。分批買到的其實不是安全，是另一樣東西——本週講清楚它是什麼、什麼時候值得買。': 'That is most people\'s instinct — but Vanguard\'s well-known backtest shows that going all in came out ahead in about two-thirds of historical periods (the 12-month comparison is from the 2012 edition), because markets rise over the long run and money that arrives earlier starts compounding earlier. What spreading it out buys is not safety; it is something else, and this week explains what that is and when it is worth paying for.',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -81,12 +78,9 @@ export const MAP = {
   /* ── 數據結論 ── */
   '2. 數據結論：LSI 期望值較高，但代價是後悔風險':
     '2. What the data says: LSI has the higher expected value, and the price is regret risk',
-  'Vanguard 的經典研究回測數十年、多市場：':
-    'Vanguard\'s well-known study backtested decades of data across several markets: ',
-  '約 2/3 的歷史區間，一次投入（LSI）的最終結果優於 12 個月分批（DCA）':
-    'in roughly two-thirds of historical periods, investing the lump sum at once (LSI) ended up ahead of spreading it over 12 months (DCA)',
-  '。原因很單純——市場長期向上（W1 複利、W12 循環），錢越早到位、越早開始複利；分批等於「平均而言持有較多現金」，而現金的期望報酬最低。':
-    '. The reason is simple: markets rise over the long run (W1 compounding, W12 cycles), so money that arrives earlier starts compounding earlier. Spreading it out means holding more cash on average, and cash has the lowest expected return of anything you can hold.',
+  'Vanguard 回測數十年、多市場的研究：': 'Vanguard\'s study backtested decades of data across several markets: ',
+  '約 2/3 的歷史區間，一次投入（LSI）的最終結果優於分批（DCA）': 'in roughly two-thirds of historical periods, investing the lump sum at once (LSI) ended up ahead of spreading it out (DCA)',
+  '。2023 年版比的是分 3 個月投入（勝率約 68%）；分 12 個月的比較出自 2012 年的舊版。原因很單純——市場長期向上（W1 複利、W12 循環），錢越早到位、越早開始複利；分批等於「平均而言持有較多現金」，而現金的期望報酬最低。': '. The 2023 edition compares against spreading over 3 months (about a 68% win rate); the 12-month comparison comes from the older 2012 edition. The reason is simple: markets rise over the long run (W1 compounding, W12 cycles), so money that arrives earlier starts compounding earlier. Spreading it out means holding more cash on average, and cash has the lowest expected return of anything you can hold.',
   '用三條自製路徑看清楚（120 萬；DCA ＝ 每月 10 萬 × 12 個月）——':
     'Three made-up paths make it visible (NT$1.2M; DCA = NT$100,000 a month × 12 months) — ',
   '點三個情境，看誰贏、為什麼': 'click through the three scenarios and see who wins, and why',
@@ -110,22 +104,19 @@ export const MAP = {
   'DCA 分 12 個月 · 期末': 'DCA over 12 months · final value (NT$10k)',
   '132.4 萬': '132.4',
   '萬': '',
-  '教學示意路徑（非真實行情）：LSI 期初以 100 全數買入；DCA 每月 10 萬買在當月價格、未投入部分以現金持有（不計息），各月價值皆以當月價格計。順便觀察：DCA 那條線前期比較平——現金墊著跌不深，這就是「行為保險」的長相。練習任務 A 的驗證點：情境 B 應得 LSI≈126 萬、DCA≈136.8 萬。':
-    'Illustrative paths, not real market data. LSI buys the whole amount at a price of 100 on day one; DCA buys NT$100,000 at each month\'s price and holds the rest in cash (earning nothing), with every month valued at that month\'s price. Notice in passing how flat the DCA line is early on — the cash cushion keeps the drop shallow, and that is what behavioural insurance looks like. Check figures for exercise A: scenario B should give LSI ≈ NT$1.26M and DCA ≈ NT$1.368M.',
+  '教學示意路徑（非真實行情，12 個月是本頁示意的分批期間）：LSI 期初以 100 全數買入；DCA 每月 10 萬買在當月價格、未投入部分以現金持有（不計息），各月價值皆以當月價格計。順便觀察：DCA 那條線前期比較平——現金墊著跌不深，這就是「行為保險」的長相。練習任務 A 的驗證點：情境 B 應得 LSI≈126 萬、DCA≈136.8 萬。': 'Illustrative paths, not real market data; 12 months is this page\'s illustrative spreading period. LSI buys the whole amount at a price of 100 on day one; DCA buys NT$100,000 at each month\'s price and holds the rest in cash (earning nothing), with every month valued at that month\'s price. Notice in passing how flat the DCA line is early on — the cash cushion keeps the drop shallow, and that is what behavioural insurance looks like. Check figures for exercise A: scenario B should give LSI ≈ NT$1.26M and DCA ≈ NT$1.368M.',
   'A 穩步上漲（100→122）': 'A Steady climb (100→122)',
   '<b>LSI 贏：</b>早到位吃滿整段漲幅；DCA 每個月都買在更高的價格，平均成本被一路墊高。':
     '<b>LSI wins:</b> arriving early captures the whole rise, while DCA buys at a higher price every single month and its average cost gets pushed up all the way.',
   'B 先跌後回（100→80→105）': 'B Falls, then recovers (100→80→105)',
-  '<b>DCA 贏：</b>前半段的下跌讓每筆 10 萬買到更多股數——低點的便宜貨在回升時放大戰果。這是 DCA 唯一的勝利劇本：進場後先跌、之後才漲。':
-    '<b>DCA wins:</b> the fall in the first half lets each NT$100,000 buy more units, and those cheap units magnify the gain on the way back up. This is DCA\'s only winning script: the market drops after you start, and only then rises.',
+  '<b>DCA 贏：</b>前半段的下跌讓每筆 10 萬買到更多股數——低點的便宜貨在回升時放大戰果。沒漲回來也一樣：只要分批買到的平均價低於期初價，DCA 就贏過一次投入（一路跌時兩邊都虧，DCA 虧得少）。': '<b>DCA wins:</b> the fall in the first half lets each NT$100,000 buy more units, and those cheap units magnify the gain on the way back up. It need not come back: as long as the average price you paid is below the starting price, DCA beats going in at once (in a straight fall both lose, DCA loses less).',
   'C 先漲後跌回起點（100→120→100）': 'C Rises, then falls back to the start (100→120→100)',
   '<b>LSI 贏（雖然只是打平）：</b>價格繞一圈回到原點，LSI 不賺不賠；DCA 卻有大半資金買在 104–120 的半山腰——震盪盤中分批反而是追高。':
     '<b>LSI wins (though only by breaking even):</b> the price goes round in a circle and comes back to where it started, so LSI neither gains nor loses; but most of DCA\'s money went in halfway up the hill, between 104 and 120. In a choppy market, spreading it out is chasing the price.',
   '關鍵洞察': 'The key insight',
-  'DCA 只在「進場後': 'DCA only wins on paths where the market ',
-  '先跌、之後才漲': 'falls first and rises only later',
-  '」的路徑贏（情境 B）。因為市場上漲的月份多於下跌，這種路徑是少數——這就是「2/3 LSI 勝」的來源。DCA':
-    ' after you enter (scenario B). Because more months rise than fall, that path is the minority — which is exactly where the two-thirds LSI win rate comes from. DCA is',
+  'DCA 在「': 'DCA wins on paths where the ',
+  '進場後下跌': 'market falls after you enter',
+  '」的路徑贏，之後不一定要漲回來（情境 B 是跌後回升的例子）。因為市場長期向上，這種起點較少——這就是「2/3 LSI 勝」的來源。DCA': ', whether or not it later recovers (scenario B is an example of falling and then recovering). Because markets rise over the long run, such a starting point is the less common one — which is where the two-thirds LSI win rate comes from. DCA is',
   '不是': 'not',
   '穩賺的保守策略；情境 C 顯示它在震盪盤反而可能追高。':
     ' a safe-by-default conservative strategy; scenario C shows it can end up chasing prices in a choppy market.',
@@ -153,14 +144,14 @@ export const MAP = {
   '三問決策器': 'The three-question decider',
   'Q1 這筆錢佔你總投資資產的比重大嗎？':
     'Q1 Is this sum large relative to your total investment assets?',
-  '小（如 &lt;10%）': 'Small (say &lt;10%)',
-  '大（如一次讓部位翻倍）': 'Large (it would roughly double your position)',
+  '小（約 10% 以下）': 'Small (about 10% or less)',
+  '大（超過 10%，例如讓部位翻倍）': 'Large (over 10%, e.g. it would double your position)',
   'Q2 你的風險承受（W14 心理那項）誠實地說如何？':
     'Q2 Honestly, how is your risk tolerance (the psychological one from W14)?',
   '穩健，能接受帳面大跌': 'Steady — I can live with a big paper loss',
   '容易恐慌，會半夜看盤': 'I panic easily and check prices at 3am',
   'Q3 是否有估值極端訊號？': 'Q3 Are there extreme valuation signals?',
-  '（W12 市場溫度）': '(market temperature, W12)',
+  '（參考 W12 的景氣循環；W25 會做市場溫度計）': '(see the business cycle in W12; W25 builds a market thermometer)',
   '沒有特別訊號': 'Nothing unusual',
   '市場明顯過熱': 'The market is clearly overheated',
   '先回答 Q1。': 'Answer Q1 first.',
@@ -205,8 +196,7 @@ export const MAP = {
   '持續型 DCA 的原點；本週補上整筆分批的完整數據與行為框架。':
     'The origin of ongoing DCA; this week adds the full data and the behavioural framing for phasing in a lump sum.',
   '45 分': '45 min',
-  '本週主文；重點看「2/3 勝率」與「平均超額幅度」兩張圖，把數字抄進筆記。':
-    'The main text this week. Focus on the two charts — the two-thirds win rate and the average size of the outperformance — and copy the numbers into your notes.',
+  '本週主文；重點看一次投入的勝率與超額幅度，把數字抄進筆記（這版比的是分 3 個月，不是 12 個月）。': 'The main text this week. Focus on the lump-sum win rate and the size of the outperformance, and copy the numbers into your notes (this edition compares against 3 months, not 12).',
   '20 分': '20 min',
   '社群對 LSI vs DCA 的實務共識。':
     'The community\'s practical consensus on LSI versus DCA.',
@@ -258,8 +248,7 @@ export const MAP = {
   'DCA 在哪一種市場路徑會輸得最難看？':
     ' On which kind of market path does DCA lose most badly?',
   '一路上漲': 'A market that rises all the way',
-  '的市場（情境 A／C 類）——DCA 每個月都買在更高的價格，等於持續追高，最後平均成本高於一次到位。':
-    ' (the scenario A and C shapes) — DCA buys at a higher price every month, chasing all the way up, and ends with an average cost above going in at once.',
+  '的市場（情境 A 類；C 的前半段也是）——DCA 每個月都買在更高的價格，等於持續追高，最後平均成本高於一次到位。': ' (the scenario A shape, and the first half of C) — DCA buys at a higher price every month, chasing all the way up, and ends with an average cost above going in at once.',
   '持續型 DCA 需要做「LSI vs DCA」的決策嗎？':
     ' Does ongoing DCA need an LSI-versus-DCA decision at all?',
   '不需要': 'No',

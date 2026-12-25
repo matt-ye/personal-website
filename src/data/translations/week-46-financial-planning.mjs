@@ -333,8 +333,8 @@ export const MAP = {
     'Fill in the Week 46 progress column of curriculum/01-overview.md',
   '下週預告 · Week 47：併購':
     'Next week · Week 47: Mergers and acquisitions',
-  '——為什麼多數併購毀滅買方價值？溢價、綜效與「贏家的詛咒」。':
-    ' — why do most acquisitions destroy value for the buyer? Premiums, synergies and the "winner\'s curse."',
+  '——為什麼許多併購沒替買方股東創造價值？溢價、綜效與「贏家的詛咒」。':
+    ' — why do so many acquisitions fail to create value for the buyer\'s shareholders? Premiums, synergies and the "winner\'s curse."',
   "本頁為個人學習教材，非投資建議。 © Matt Ye":
     "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':

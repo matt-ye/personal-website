@@ -77,8 +77,8 @@ export const MAP = {
     ' a year. The payout ratio is the tap between growth and giving back — this formula locks "how much to pay out" and "how fast to grow" together.',
   '果樹模擬器：發還是留':
     'Fruit tree simulator: pay out or keep?',
-  '公司淨值 100，每年賺 ROE。留下的錢以 ROE 再投資；發出來的股利，股東自己再投資只賺得到 WACC（市場要求報酬）。10 年後，股東總財富＝公司淨值＋累積的股利。':
-    'The company\'s book value is 100, and it earns ROE every year. Money kept is reinvested at ROE; dividends paid out can only earn WACC (the market\'s required return) when shareholders reinvest them themselves. After 10 years, total shareholder wealth = the company\'s book value + accumulated dividends.',
+  '公司淨值 100，每年賺 ROE。留下的錢以 ROE 再投資；發出來的股利，股東自己再投資只賺得到股東要求報酬（權益成本）。10 年後，股東總財富＝公司淨值＋累積的股利（以帳面值簡化，市場給的價格可能高於或低於淨值）。ROIC 對 WACC、ROE 對權益成本：這台模擬器看的是股東這一層，所以用後者。':
+    'The company\'s book value is 100, and it earns ROE every year. Money kept is reinvested at ROE; dividends paid out can only earn the shareholders\' required return (cost of equity) when they reinvest them themselves. After 10 years, total shareholder wealth = the company\'s book value + accumulated dividends (a book-value simplification; the market price may be above or below book). ROIC goes with WACC and ROE with the cost of equity: this simulator looks at the shareholder level, so it uses the latter.',
   'ROE 15%・配發 60%':
     'ROE 15% · payout 60%',
   'ROE 15%・全部留下':
@@ -89,8 +89,8 @@ export const MAP = {
     'ROE 5% · pay everything out',
   'ROE（留下的錢賺多少）':
     'ROE (what the retained money earns)',
-  'WACC（股東自己能賺多少）':
-    'WACC (what shareholders can earn themselves)',
+  '股東要求報酬（權益成本）':
+    'Required return (cost of equity)',
   '配發率':
     'Payout ratio',
   '股利稅率':
@@ -125,8 +125,8 @@ export const MAP = {
     ': dividends are taxed at a different time and rate than capital gains. In Taiwan, dividends can be added to ordinary income or taxed separately at 28%, plus the supplementary health insurance premium; gains on securities trading are currently exempt — ',
   '留在公司內複利 vs 發出來被課一刀':
     'compounding inside the company vs being cut by the taxman when paid out',
-  '，稅務上常是留者勝（W50 詳算；上面模擬器的稅率滑桿可以先試）':
-    ', and on tax grounds keeping often wins (W50 works it out in detail; try the tax-rate slider in the simulator above first)',
+  '，對高所得者常是留者勝；股利稅率低的人可能相反（W50 詳算；上面模擬器的稅率滑桿可以先試）':
+    ', and on tax grounds keeping often wins for high-income investors; for those on a low dividend tax rate it may be the opposite (W50 works it out in detail; try the tax-rate slider in the simulator above first)',
   '訊號':
     'Signal',
   '：管理層用股利「說話」。調升股利＝對未來現金流的公開承諾，不敢輕易調回，否則市場重懲——所以股利政策黏性極強，「穩定股利」本身成為品質訊號':
@@ -203,12 +203,12 @@ export const MAP = {
     'A buyback creates value only when the share price is below intrinsic value',
   'Buffett 的兩條件':
     'Buffett\'s two conditions',
-  '（1984、2011 年致股東信）：買回只該在①公司留有充足營運資金後、②':
-    ' (from his 1984 and 2011 shareholder letters): buy back shares only after (1) the company has kept enough working capital and (2) ',
+  '（2011 年致股東信；1984 年信已有雛形）：買回只該在①公司留有充足營運資金後、②':
+    ' (from his 2011 shareholder letter; the 1984 letter already had the outline): buy back shares only after (1) the company has kept enough working capital and (2) ',
   '股價顯著低於保守估計的內在價值':
     'the share price is well below a conservative estimate of intrinsic value',
-  '時進行。實證的殘酷對照：企業整體的買回時機紀錄很差——牛市高點大買（現金多、股價貴）、熊市低點停手（現金緊、股價便宜），與價值原則完全相反。':
-    '. The empirical contrast is harsh: companies as a whole have a poor record on buyback timing — buying heavily at bull-market highs (lots of cash, expensive shares) and stopping at bear-market lows (tight cash, cheap shares), the exact opposite of the value principle. ',
+  '時進行。實證的對照：企業整體的買回金額傾向在多頭時放大（現金多、股價也貴），空頭時常縮手——未必照著「便宜才買回」的原則走。':
+    '. The empirical contrast: total buyback spending tends to swell in bull markets (lots of cash, expensive shares) and often shrinks in bear markets — not necessarily following the "buy back only when cheap" principle. ',
   '一家公司的買回紀錄對照其後股價，是檢驗管理層資本配置紀律的照妖鏡':
     'A company\'s buyback record set against the share price that followed is the truth-teller for testing management\'s capital allocation discipline',
   '（W41 事後查核的姊妹篇）。':
@@ -265,8 +265,8 @@ export const MAP = {
     '30 min',
   'Buffett 談庫藏股：1984 與 2011 年致股東信':
     'Buffett on buybacks: the 1984 and 2011 shareholder letters',
-  '在信中搜「repurchase」，讀原典裡的兩條件。':
-    'Search the letters for "repurchase" and read the two conditions in the original.',
+  '在信中搜「repurchase」：2011 年信講明兩條件，1984 年信已有雛形。':
+    'Search the letters for "repurchase": the 2011 letter spells out the two conditions, and the 1984 letter already has the outline.',
   'Berkshire 股東信 ↗':
     'Berkshire shareholder letters ↗',
   '實習公司近 10 年股利史':
@@ -297,8 +297,8 @@ export const MAP = {
     'Work out the EPS magic by hand (100 ÷ 90 = 1.111) and the sustainable growth rate (15% × 0.4 = 6%)',
   '怎麼知道做對了：':
     'How to know you got it right: ',
-  '果樹模擬器預設（ROE 15%、WACC 8%、配發 60%）：成長率 6.0%、股東總財富 344.7；按「全部留下」變 404.6——ROE 高於 WACC 時，留越多越富。按「ROE 5%・全部留下」只有 162.9，「全部發掉」是 172.4——ROE 低於 WACC 時，發出來反而比較好。庫藏股照妖鏡：三個價位的新 EPS 都上升（1.143／1.111／1.071），但每股內在價值分別是 10.29／10.00／9.64。':
-    'With the fruit tree simulator\'s defaults (ROE 15%, WACC 8%, payout 60%): growth rate 6.0%, total shareholder wealth 344.7; press "keep everything" and it becomes 404.6 — when ROE is above WACC, the more you keep the richer you are. Press "ROE 5% · keep everything" and it\'s only 162.9, while "pay everything out" gives 172.4 — when ROE is below WACC, paying out is actually better. Buyback truth-teller: the new EPS rises at all three prices (1.143 / 1.111 / 1.071), but intrinsic value per share is 10.29 / 10.00 / 9.64 respectively.',
+  '果樹模擬器預設（ROE 15%、股東要求報酬 8%、配發 60%）：成長率 6.0%、股東總財富 344.7；按「全部留下」變 404.6——ROE 高於股東要求報酬時，留越多越富。按「ROE 5%・全部留下」只有 162.9，「全部發掉」是 172.4——ROE 低於股東要求報酬時，發出來反而比較好。庫藏股照妖鏡：三個價位的新 EPS 都上升（1.143／1.111／1.071），但每股內在價值分別是 10.29／10.00／9.64。':
+    'With the fruit tree simulator\'s defaults (ROE 15%, required return 8%, payout 60%): growth rate 6.0%, total shareholder wealth 344.7; press "keep everything" and it becomes 404.6 — when ROE is above the shareholders\' required return, the more you keep the richer you are. Press "ROE 5% · keep everything" and it\'s only 162.9, while "pay everything out" gives 172.4 — when ROE is below the required return, paying out is actually better. Buyback truth-teller: the new EPS rises at all three prices (1.143 / 1.111 / 1.071), but intrinsic value per share is 10.29 / 10.00 / 9.64 respectively.',
   '十年體檢表完成，三問有答案':
     'Finished the 10-year health-check table; the three questions have answers',
   'EPS 魔術與成長率公式手算通過':
@@ -397,24 +397,24 @@ export const MAP = {
     'Correct — the money it keeps earns 20%+ a year, which shareholders would find very hard to match on their own. A big jump in the payout ratio means management admits it "can\'t find enough good opportunities," a sign that the growth phase is over.',
   '其實該緊張：它留下的錢每年賺 20% 以上，發給股東，股東自己很難賺到這個數字。大幅提高配發率，等於管理層承認「找不到夠多好機會了」，是成長期結束的訊號。':
     'You should actually be nervous: the money it keeps earns 20%+ a year, which shareholders would find very hard to match on their own. A big jump in the payout ratio means management admits it "can\'t find enough good opportunities," a sign that the growth phase is over.',
-  '% 高於 WACC':
-    '% is above WACC',
+  '% 高於權益成本':
+    '% is above the cost of equity',
   '%：土地肥沃，留越多越富。</b>全部留下是':
     '%: the soil is fertile, so the more you keep the richer you get.</b> Keeping everything gives',
   '，全部發掉只有':
     ', while paying everything out gives only',
   '。高 ROE 公司高配發，是把會長大的種子吃掉了。':
     '. A high-ROE company with a high payout is eating the seeds that would have grown.',
-  '% 低於 WACC':
-    '% is below WACC',
+  '% 低於權益成本':
+    '% is below the cost of equity',
   '%：土地貧瘠，發出來比較好。</b>全部留下只有':
     '%: the soil is poor, so paying out is better.</b> Keeping everything gives only',
   '，全部發掉是':
     ', while paying everything out gives',
   '——留著的錢賺不到股東自己能賺的，硬留就是在毀滅價值。':
     ' — the retained money can\'t earn what shareholders could earn themselves, and forcing it to stay just destroys value.',
-  '<b>ROE 等於 WACC：發或留幾乎沒差。</b>這就是 MM 股利無關論的世界——直到稅出現。':
-    '<b>ROE equals WACC: paying out or keeping makes almost no difference.</b> This is the world of MM\'s dividend irrelevance — until taxes show up.',
+  '<b>ROE 等於權益成本：發或留幾乎沒差。</b>這就是 MM 股利無關論的世界——直到稅出現。':
+    '<b>ROE equals the cost of equity: paying out or keeping makes almost no difference.</b> This is the world of MM\'s dividend irrelevance — until taxes show up.',
   '<br>股利稅':
     '<br>A dividend tax of',
   '% 讓發出來的每一塊錢先被課一刀——稅讓天平往「留下」偏。':
@@ -439,12 +439,12 @@ export const MAP = {
     '✓ The three big decisions are complete — next week we move into the CFO\'s day-to-day: working capital.',
   '<b>股利稅讓結果翻轉：留下反而較好。</b>ROE':
     '<b>The dividend tax flips the result: keeping is actually better.</b> ROE ',
-  '% 沒有高於 WACC':
-    '% is not above WACC ',
+  '% 沒有高於權益成本':
+    '% is not above the cost of equity ',
   '%，但扣稅之後，全部留下是':
     '%, but after tax, keeping everything gives ',
-  '<b>全部留下和全部發掉幾乎打平。</b>股利稅剛好抵掉了 ROE 與 WACC 的差距。':
-    '<b>Keeping everything and paying everything out come out almost even.</b> The dividend tax just offsets the gap between ROE and WACC.',
+  '<b>全部留下和全部發掉幾乎打平。</b>股利稅剛好抵掉了 ROE 與權益成本的差距。':
+    '<b>Keeping everything and paying everything out come out almost even.</b> The dividend tax just offsets the gap between ROE and the cost of equity.',
   '不過在這組數字下，還不足以翻轉結果。':
     ' With these numbers, though, it is not enough to flip the result.',
 };

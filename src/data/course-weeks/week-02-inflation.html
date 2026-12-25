@@ -147,10 +147,11 @@
   <div class="calc" id="calc">
     <h3>雙雪球賽跑</h3>
     <p class="muted" style="margin:.2rem 0 0">延續上週的計算機：每月投入 1 萬元，這次加入通膨——看「帳面數字」與「真實購買力」的差距怎麼拉開。</p>
+    <p class="muted" style="margin:.2rem 0 0">名目終值按月複利（年利率 6% 的有效年化約 6.17%），實質購買力再按年通膨折減；下方的實質報酬率直接拿年利率代入費雪，會略低一點。</p>
     <div class="sliders">
       <div class="sl">
-        <label>名目年化報酬 <output id="o-r" class="num">6%</output></label>
-        <input type="range" id="in-r" min="0" max="12" step="0.5" value="6" aria-label="名目年化報酬率">
+        <label>名目年利率 <output id="o-r" class="num">6%</output></label>
+        <input type="range" id="in-r" min="0" max="12" step="0.5" value="6" aria-label="名目年利率（每月複利）">
       </div>
       <div class="sl">
         <label>年通膨率 <output id="o-p" class="num">2%</output></label>

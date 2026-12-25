@@ -125,6 +125,7 @@
     <div class="tmpl-head"><b>一頁健檢報告</b><button id="copytmpl">複製模板</button></div>
     <pre id="tmpltext">【公司】＿＿＿＿（代號＿＿＿）    【健檢日】＿＿＿＿  【用時】＿＿分
 【第一印象】（Step 1，三行）
+【體質】流動比＿｜有息負債／權益＿
 【三率】毛利率＿％ 營業利益率＿％ 淨利率＿％｜五年方向：↑↓→
 【杜邦】ROE＿％ ＝ 淨利率＿ × 周轉＿ × 乘數＿｜主導因子：＿＿
 【現金流】OCF/淨利＿｜FCF：正/負（原因：擴張/失血）｜組合：＿/＿/＿
@@ -149,7 +150,7 @@
     <h3>自評計分器</h3>
     <ul id="rubriclist">
       <li><label><input type="checkbox"><span>六步驟全部完成、無跳步</span><span class="pts">+2</span></label></li>
-      <li><label><input type="checkbox"><span>30 分鐘內完成（第一次放寬到 30 分）</span><span class="pts">+2</span></label></li>
+      <li><label><input type="checkbox"><span>20 分鐘內完成（第一次放寬到 30 分）</span><span class="pts">+2</span></label></li>
       <li><label><input type="checkbox"><span>每步有書面產出（不是只在腦中）</span><span class="pts">+2</span></label></li>
       <li><label><input type="checkbox"><span>紅旗清單 10 項全查或標記待查</span><span class="pts">+2</span></label></li>
       <li><label><input type="checkbox"><span>結論有三個具體理由（引用數字，非印象）</span><span class="pts">+2</span></label></li>
@@ -263,7 +264,7 @@
   <p id="checkdone" aria-live="polite"></p>
   </div>
   <div class="pt-callout crs-next">
-    <b>下週預告 · Week 14：資產配置——股債現金與風險承受度</b>——🎓 Q1 畢業，下週進入 Q2 投資人季。第一課就是把鏡頭從「單一公司」拉遠到「整體資金怎麼擺」：Brinson 研究說配置解釋組合波動的九成，你要做出自己的目標配置——全年最重要的單一決定。
+    <b>下週預告 · Week 14：資產配置——股債現金與風險承受度</b>——🎓 Q1 畢業，下週進入 Q2 投資人季。第一課就是把鏡頭從「單一公司」拉遠到「整體資金怎麼擺」：Brinson 研究說配置解釋同一組合報酬隨時間晃動的約九成，你要做出自己的目標配置——全年最重要的單一決定。
   </div>
 </section>
 <p class="pt-disclaimer">本頁為個人學習教材，非投資建議。© Matt Ye</p>
@@ -288,8 +289,8 @@
   /* ---------- 六步驟流程導覽 ---------- */
   var STEPS = [
     { name:"Step 1｜三表五年掃描", min:"第 0–3 分鐘（3 分）", tool:null, toolLabel:"工具：W4–7 三表地圖",
-      what:"只看方向，不算細節：營收 5 年趨勢（成長／持平／衰退）？淨利跟上營收嗎？總資產膨脹速度 vs 營收（資產效率惡化？）？股東權益有沒有異常跳動（增資？虧損侵蝕？）",
-      out:"三行「第一印象」" },
+      what:"只看方向，不算細節：營收 5 年趨勢（成長／持平／衰退）？淨利跟上營收嗎？總資產膨脹速度 vs 營收（資產效率惡化？）？股東權益有沒有異常跳動（增資？虧損侵蝕？）再算兩個體質比率：流動比、有息負債／權益。",
+      out:"三行「第一印象」＋兩個體質比率" },
     { name:"Step 2｜利潤率瀑布", min:"第 3–7 分鐘（4 分）", tool:"/projects/family-investing-course/week-05-income-statement/", toolLabel:"工具：W5",
       what:"算最新年度三率（毛利率／營業利益率／淨利率）＋與 5 年前對照。三率同向上＝體質變好；毛利率守住但營業利益率掉＝費用問題；淨利率獨強＝查業外。",
       out:"三率表＋一句歸因" },

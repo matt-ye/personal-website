@@ -77,7 +77,7 @@ export const MAP = {
 
   '1. 倉位管理：單一標的該放多少':
     '1. Position sizing: how much goes into any one holding',
-  'W15 已給出理論答案的一半：': 'W15 already gave half the theoretical answer: ',
+  'W15 已給出理論答案的一半：在示意模型下，': 'W15 already gave half the theoretical answer: in its illustrative model, ',
   '15–20 檔': '15–20 holdings',
   '不同產業的股票能消除大部分非系統性風險。倉位管理是把它變成規則：':
     ' spread across different industries removes most unsystematic risk. Position sizing turns that into rules:',
@@ -188,8 +188,7 @@ export const MAP = {
     'check once a year (calendar) but only trade when the deviation passes the threshold',
   '（省 W10 的過路費）。': ' (saving the tolls from W10).',
   '成本意識': 'Cost awareness',
-  '：再平衡會產生交易成本與（台股賣出）證交稅、可能的資本利得稅（Q4 週 50）。優先用「新資金流入」補低配的那一邊（買入不觸發賣出稅費），能減少再平衡的摩擦。':
-    ': rebalancing brings trading costs, securities transaction tax on Taiwan sales, and possibly capital gains tax (Q4, week 50). Topping up the underweight side with new money first — buying does not trigger the selling charges — cuts the friction down.',
+  '：再平衡會產生交易成本與（台股賣出）證交稅、可能的資本利得稅（Q4 週 50）。優先用「新資金流入」補低配的那一邊（買入不觸發賣出稅費），能減少再平衡的摩擦。台灣掛牌的被動式債券 ETF 證交稅停徵已在 2026 年 12 月三讀延長到 2036 年底。': ': rebalancing brings trading costs, securities transaction tax on Taiwan sales, and possibly capital gains tax (Q4, week 50). Topping up the underweight side with new money first — buying does not trigger the selling charges — cuts the friction down. In December 2026 the legislature passed an extension of the transaction-tax exemption for passive bond ETFs listed in Taiwan, to the end of 2036.',
 
   /* ── IPS ── */
   '4. 把一切固化：投資政策聲明書（IPS）':
@@ -281,8 +280,7 @@ export const MAP = {
   '買了台積電、聯發科、聯電、日月光、瑞昱五檔，算充分分散嗎？':
     'You hold TSMC, MediaTek, UMC, ASE and Realtek — five stocks. Is that properly diversified?',
   '不算': 'No',
-  '——五檔全是半導體，共享同一產業風險（W15 的系統性／產業風險），景氣下行或產業逆風時會一起跌；分散要跨產業甚至跨資產類別，不是湊檔數。':
-    ' — all five are semiconductors and share one industry risk (the systematic and industry risk from W15). In a downturn, or an industry headwind, they fall together. Diversification means spreading across industries and even across asset classes, not counting up names.',
+  '——五檔全是半導體，共享同一產業風險（W15 的非系統性風險，本來可以靠跨產業分散掉），景氣下行或產業逆風時會一起跌；分散要跨產業甚至跨資產類別，不是湊檔數。': ' — all five are semiconductors and share one industry risk (W15\'s unsystematic risk, which spreading across industries could have removed). In a downturn, or an industry headwind, they fall together. Diversification means spreading across industries and even across asset classes, not counting up names.',
 
   /* ── 區塊 ④ 分享 ── */
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
@@ -297,8 +295,7 @@ export const MAP = {
   '「這就叫再平衡。蘋果（股票）長太快，代表園子悄悄變得比我們當初打算的更『賭』。修枝不是因為蘋果不好，是為了讓整片園子的風險，永遠是我們當初同意的樣子。而且它強迫我們做一件反人性的事——':
     '"That is rebalancing. The apples (stocks) grew too fast, which means the orchard has quietly become more of a gamble than we planned. We prune not because the apples are bad, but so the risk of the whole orchard stays what we agreed to. And it forces us into something that feels wrong — ',
   '把漲多的賣一點、去買跌的': 'selling a bit of what went up to buy what went down',
-  '，這正好是賺錢的方向。」':
-    ' — which happens to be the direction that makes money."',
+  '。這不是為了多賺，是讓風險回到原本講好的樣子。」': '. This is not about earning more; it is about bringing the risk back to what we agreed."',
   '互動（IPS 的意義）': 'Interaction (what the IPS is for)',
   '「我寫了一張『家庭投資規則卡』（秀 IPS）。為什麼要白紙黑字？因為市場大跌那天，我會很想把股票全賣掉——這張卡是':
     '"I have written a family investing rule card (show them the IPS). Why put it in black and white? Because on the day the market falls hard, I will badly want to sell every share we own — and this card is ',

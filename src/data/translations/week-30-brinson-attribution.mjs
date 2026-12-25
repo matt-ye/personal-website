@@ -429,10 +429,10 @@ export const MAP = {
     '"90% of your return level comes from asset allocation; stock picking barely matters."',
   '最常見的誤用。原研究量的是波動的來源，不是報酬的高低；兩個同配置的組合，最終財富仍可因選股與成本差很多。':
     'The most common misuse. The original study measured the source of volatility, not the level of returns; two portfolios with the same allocation can still end up with very different wealth because of stock picking and costs.',
-  '「配置是地基——先決定股債比，再談其他。」':
-    '"Allocation is the foundation — decide the stock/bond mix first, then talk about everything else."',
-  '這是合理的引申（W14 也是這樣用的）：配置決定你組合的風險樣貌，先把地基打對。注意它與「報酬九成來自配置」是兩回事——前者講風險形狀，後者是誤用。':
-    'This is a reasonable extension (W14 uses it this way too): allocation determines your portfolio\'s risk profile, so get the foundation right first. Note that it is a different thing from "ninety percent of returns come from allocation" — the former is about the shape of risk, the latter is the misuse.',
+  '「這個 90% 講的是同一檔基金隨時間的波動，不是不同基金之間最終報酬的差距。」':
+    '"This 90% is about one fund\'s variability over time, not the gap in final returns between different funds."',
+  '原研究分析的是各退休基金自身的報酬時間序列；不同基金之間的報酬差距是另一個問題，這個 90% 回答不了。':
+    'The original study analyzed each pension fund\'s own return series over time; the return gap between different funds is a separate question that this 90% cannot answer.',
   '第':
     'Question',
   '題':

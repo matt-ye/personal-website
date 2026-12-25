@@ -190,13 +190,13 @@ export const MAP = {
   '買回底部': 'Buy back at the bottom',
   '兩次都對': 'Right both times',
   '<b>兩次都對的機率只剩': '<b>The odds of getting both right drop to just',
-  '%</b>——比丟硬幣還差，而且每次進出還要付第 10 週的過路費。這就是「擇時要雙重正確」的門檻。':
-    '%</b> — worse than a coin flip, and every trip in and out still pays the tolls from Week 10. That is the bar that "you have to be right twice" sets.',
+  '%</b>——連一半都不到，而且每次進出還要付第 10 週的過路費。這就是「擇時要雙重正確」的門檻。':
+    '%</b> — less than half, and every trip in and out still pays the tolls from Week 10. That is the bar that "you have to be right twice" sets.',
   '就算單次高達': 'Even if a single call is as good as',
-  '%（多數專業者達不到），兩次連對也只有 <b>':
-    '% (which most professionals never reach), being right twice in a row is still only <b>',
-  '%</b>——再扣掉過路費與情緒成本，優勢所剩無幾。':
-    '%</b> — and once you subtract the tolls and the emotional cost, there is almost no edge left.',
+  '%（這種勝率現實中很難長期做到），兩次連對也只有 <b>':
+    '% (a hit rate that is very hard to sustain in real life), being right twice in a row is still only <b>',
+  '%</b>——還沒扣掉過路費與情緒成本。':
+    '%</b> — before you even subtract the tolls and the emotional cost.',
   '結論的精確表述': 'The conclusion, stated precisely',
   '不是「循環知識無用」，而是——':
     'It is not that knowing the cycle is useless. It is that ',
@@ -208,8 +208,8 @@ export const MAP = {
   /* ── 闢謠 ── */
   '5. 常見誤解闢謠': '5. Three things people get wrong',
   '「這次不一樣」': '"This time is different"',
-  '四個字被 Templeton 稱為投資中最昂貴的話；循環的':
-    'Templeton called those four words the most expensive in investing. The ',
+  '這句話常被引述為 Templeton 眼中投資裡最昂貴的一句話；循環的':
+    'This line is often quoted as what Templeton saw as the most expensive words in investing. The ',
   '驅動': 'driver',
   '每次不同，人性（貪婪→恐慌）的循環從未缺席。':
     ' changes every cycle, but the cycle of human nature — greed → panic — has never once been absent.',
@@ -317,8 +317,8 @@ export const MAP = {
   '。2020 年 3 月新聞最恐怖的時候，就是股市的最低點——因為股價買的是『明年』，不是『今天』。所以等『新聞變好才買』的人，永遠買在比較貴的地方。」':
     '. March 2020, when the news was at its most frightening, was the market\'s lowest point — because a share price buys \'next year\', not \'today\'. So anyone who waits for the news to get better always ends up buying somewhere more expensive."',
   '互動：擲硬幣': 'Interaction: flip a coin',
-  '「假設你猜頂部有六成把握、猜底部也有六成——連續猜對兩次的機率是多少？」（36%——比丟硬幣還差。可以打開上面的計算器拉給對方看。）「所以我們家的策略不是猜，是':
-    '"Say you are 60% sure you can call the top, and 60% sure you can call the bottom — what are the odds of getting both right in a row?" (36% — worse than a coin flip. Open the calculator above and drag it for them.) "So the strategy in this family is not to guess, it is ',
+  '「假設你猜頂部有六成把握、猜底部也有六成——連續猜對兩次的機率是多少？」（36%——就算單次有六成把握，兩次全對只剩 36%，多數時候至少錯一次。可以打開上面的計算器拉給對方看。）「所以我們家的策略不是猜，是':
+    '"Say you are 60% sure you can call the top, and 60% sure you can call the bottom — what are the odds of getting both right in a row?" (36% — even with 60% confidence on each call, you get both right only 36% of the time; most of the time you miss at least one. Open the calculator above and drag it for them.) "So the strategy in this family is not to guess, it is ',
   '留在場上＋壞天氣不逃': 'stay in the market, and do not run when the weather turns',
   '收尾（連回全季）': 'Closing (tying the whole quarter together)',
   '「這 12 週我們學了：錢會長大（複利）、也會縮水（通膨）、有地心引力（利率）、公司有三張報表、經濟有四季。下次我會拿一家真的公司，20 分鐘做一次完整健檢給你看。」':

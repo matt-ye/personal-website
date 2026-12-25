@@ -92,8 +92,8 @@ export const MAP = {
   '——優勢能撐多久？（Morningstar 的粗略標準：wide ≈ 20 年+、narrow ≈ 10 年）判斷依據不是故事，是':
     " — how long can the advantage hold? (Morningstar's rough standard: wide ≈ 20 years or more, narrow ≈ 10 years.) You judge it on evidence rather than on a story, and the evidence is ",
   '財務證據': 'in the financials',
-  '：ROIC 高於 WACC 的幅度與年數（W9＋Q4 W42）。':
-    ': how far ROIC sits above WACC, and for how many years (W9 plus Q4 W42).',
+  '：ROIC 高於 WACC 的幅度與年數（算法見本週練習；WACC 到 Q4 W42 細講）。':
+    ': how far ROIC sits above WACC, and for how many years (the calculation is in this week\'s practice; WACC is covered properly in Q4, W42).',
   '趨勢': 'Trend',
   '——變寬還是變窄？這比「現在有沒有」更值錢，看三個訊號：':
     ' — widening or narrowing? This is worth more than knowing whether it has one today. Look at three signals:',
@@ -211,8 +211,8 @@ export const MAP = {
   '<b>爛戰場（': '<b>Bad terrain (',
   '/25）：</b>再強的公司在這種地形也難賺——五力全開的產業，高獲利很難撐過均值回歸。DCF 的 g 與優勢期都該從嚴，或者直接跳過。':
     '/25):</b> even a strong company struggles to make money on terrain like this. In an industry where all five forces are firing, high profits rarely survive mean reversion. Be strict with both g and the advantage period in your DCF — or simply skip the company.',
-  '五力與護城河的關係：護城河本質上就是「讓五力對你失效的結構」——轉換成本壓制④、成本優勢嚇阻②、網路效應削弱①③。台灣視角：晶圓代工（②極高門檻、但④大客戶集中）、手搖飲（②幾乎無門檻→靠品牌撐①）、超商（①雙寡頭默契、⑤對供應商強勢）。':
-    'How the two fit together: a moat is essentially a structure that stops the five forces working on you — switching costs suppress ④, cost advantage deters ②, network effects weaken ① and ③. From a Taiwan perspective: wafer foundries (② very high barriers, but ④ highly concentrated customers), bubble tea chains (② almost no barrier at all, so the brand has to hold off ①), convenience stores (① a comfortable duopoly, ⑤ a strong hand over suppliers).',
+  '五力與護城河的關係：護城河本質上就是「讓五力對你失效的結構」——轉換成本壓制④、成本優勢嚇阻②、網路效應削弱①③。台灣視角：晶圓代工（②極高門檻、但④大客戶集中）、手搖飲（②幾乎無門檻→靠品牌撐①）、超商（①雙寡頭、價格戰少、⑤對供應商強勢）。':
+    'How the two fit together: a moat is essentially a structure that stops the five forces working on you — switching costs suppress ④, cost advantage deters ②, network effects weaken ① and ③. From a Taiwan perspective: wafer foundries (② very high barriers, but ④ highly concentrated customers), bubble tea chains (② almost no barrier at all, so the brand has to hold off ①), convenience stores (① a duopoly with little price war, ⑤ a strong hand over suppliers).',
 
   /* ── 一頁質化分析模板 ── */
   '5. 質化分析的輸出格式（一頁）':
@@ -255,9 +255,10 @@ export const MAP = {
   '五來源＋台積電案例，本週在其上加寬度與趨勢。':
     'The five sources plus the TSMC case; this week adds width and trend on top of them.',
   '選讀': 'Optional',
-  'Buffett 1995 年信 ↗': "Buffett's 1995 letter ↗",
-  '談 See\'s Candies 定價權的段落（搜 "See\'s"）——定價權作為護城河試金石的原始出處。':
-    'The passage on See\'s Candies and pricing power (search for "See\'s") — the original source for pricing power as the test of a moat.',
+  'Buffett 1991 年信 ↗':
+    'Buffett\'s 1991 letter ↗',
+  '回顧 See\'s Candies 二十年的段落（搜 "Candy Store"）——其中寫到買下時看中的是尚未發揮的定價權。':
+    'The passage looking back on twenty years of See\'s Candies (search for "Candy Store") — it says that what they saw when they bought was untapped pricing power.',
 
   /* ── 區塊 ③ 練習 ── */
   '區塊 ③ ／ 練習 · 約 1 小時': 'Block ③ / Exercise · about 1 hour',
@@ -269,8 +270,8 @@ export const MAP = {
   '：逐力給 1–5 分，每力寫一句證據（從年報「市場概況」章、產業新聞找）——上面的雷達可以先草擬':
     ': give each force 1–5 and write one line of evidence for it (from the "market overview" section of the annual report, or from industry news) — the radar above is a good place to draft it',
   '護城河三問': 'Three questions about the moat',
-  '：來源是五種中的哪種（可複選但要排序）？寬度的財務證據（拉 W9 的 ROIC 數據，對照估計的資金成本 ~8–10%）？趨勢三訊號各判一次？':
-    ': which of the five sources is it (more than one is allowed, but rank them)? What is the financial evidence for its width (pull the ROIC data from W9 and compare it against an estimated cost of capital of ~8–10%)? And what is your verdict on each of the three trend signals?',
+  '：來源是五種中的哪種（可複選但要排序）？寬度的財務證據（用年報算近 5 年 ROIC＝營業利益×(1−稅率)÷(股東權益＋有息負債−現金)，對照估計的資金成本 ~8–10%）？趨勢三訊號各判一次？':
+    ': which of the five sources is it (more than one is allowed, but rank them)? What is the financial evidence for its width (work out ROIC for the last 5 years from the annual reports — operating profit × (1 − tax rate) ÷ (shareholders\' equity + interest-bearing debt − cash) — and compare it against an estimated cost of capital of ~8–10%)? And what is your verdict on each of the three trend signals?',
   '回填估值': 'Feed it back into the valuation',
   '：這份質化分析支持你 W20 用的成長假設嗎？需要下修 g 或縮短優勢期嗎？（若需要，回去改 DCF——這就是質化與量化的迴圈）':
     ': does this qualitative analysis support the growth assumption you used in W20? Do you need to cut g, or shorten the advantage period? (If so, go back and change the DCF — that loop between the qualitative and the quantitative is the whole point)',
@@ -293,8 +294,8 @@ export const MAP = {
   '為什麼「定價權」是護城河最好的單一試金石？':
     'Why is pricing power the single best test of a moat?',
   '→ 因為定價權': '→ Because pricing power ',
-  '直接檢驗了所有五力的合力':
-    'tests all five forces at once, as one combined effect',
+  '直接檢驗了多數五力的合力':
+    'tests most of the five forces at once, as one combined effect',
   '：敢漲價且客戶不跑，代表競爭者無法趁機搶客（①②）、替代品不夠好（③）、客戶離不開（④）——一個行為驗證了整個結構；且它直接反映在毛利率上（W5），可用財報驗證。':
     ': raising prices without losing customers means rivals cannot poach them (① and ②), substitutes are not good enough (③), and customers cannot leave (④) — one behaviour verifies the entire structure. And because it shows up directly in the gross margin (W5), the financial statements can confirm it.',
   '一家 ROIC 25% 的公司，DCF 卻只敢給 g=2%——什麼質化判斷會導致這個組合？':
@@ -322,8 +323,8 @@ export const MAP = {
   '好賺的生意會把競爭者吸過來，直到大家都不好賺':
     'a profitable business pulls competitors in until nobody is making a profit',
   '核心觀念': 'The core idea',
-  '「所以真正值錢的公司，不是『現在很賺』的，是『別人搶不走』的。搶不走靠什麼？護城河——像城堡外面那圈水。」（用家人熟的例子：全聯的成本優勢、健保卡綁定的系統轉換成本、LINE 的網路效應。）':
-    '"So the companies really worth owning are not the ones making money right now, they are the ones nobody can take it away from. What stops them? A moat — the ring of water around a castle." (Use examples they already know: PX Mart\'s cost advantage, the switching cost of systems tied to the NHI card, LINE\'s network effect.)',
+  '「所以真正值錢的公司，不是『現在很賺』的，是『別人搶不走』的。搶不走靠什麼？護城河——像城堡外面那圈水。」（用家人熟的例子：全聯的成本優勢、手機生態系的轉換成本、LINE 的網路效應。）':
+    '"So the companies really worth owning are not the ones making money right now, they are the ones nobody can take it away from. What stops them? A moat — the ring of water around a castle." (Use examples they already know: PX Mart\'s cost advantage, the switching cost of a phone ecosystem, LINE\'s network effect.)',
   '互動（試金石遊戲）': 'Interaction (the litmus-test game)',
   '「檢驗一家店有沒有護城河，問一個問題就夠：':
     '"To test whether a shop has a moat, one question is enough: ',

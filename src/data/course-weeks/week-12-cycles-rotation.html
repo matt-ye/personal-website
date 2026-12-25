@@ -156,7 +156,7 @@
   </div>
 
   <h2>5. 常見誤解闢謠</h2>
-  <div class="myth"><p class="say">「這次不一樣」</p><p>四個字被 Templeton 稱為投資中最昂貴的話；循環的<strong>驅動</strong>每次不同，人性（貪婪→恐慌）的循環從未缺席。</p></div>
+  <div class="myth"><p class="say">「這次不一樣」</p><p>這句話常被引述為 Templeton 眼中投資裡最昂貴的一句話；循環的<strong>驅動</strong>每次不同，人性（貪婪→恐慌）的循環從未缺席。</p></div>
   <div class="myth"><p class="say">「等回檔再買」</p><p>最常見的隱形擇時；回檔真來時，理由（壞消息）會讓你想等「更低」。解法是機械化（定期定額、再平衡），Q2 詳談。</p></div>
   <div class="myth"><p class="say">「輪動圖顯示衰退期買債券穩賺」</p><p>2022 就是反例：通膨型趨緩中股債齊跌，「股債蹺蹺板」不是物理定律。</p></div>
   </div>
@@ -249,7 +249,7 @@
   </div>
   <div class="script">
     <p class="who">互動：擲硬幣</p>
-    <p>「假設你猜頂部有六成把握、猜底部也有六成——連續猜對兩次的機率是多少？」（36%——比丟硬幣還差。可以打開上面的計算器拉給對方看。）「所以我們家的策略不是猜，是<strong>留在場上＋壞天氣不逃</strong>。」</p>
+    <p>「假設你猜頂部有六成把握、猜底部也有六成——連續猜對兩次的機率是多少？」（36%——就算單次有六成把握，兩次全對只剩 36%，多數時候至少錯一次。可以打開上面的計算器拉給對方看。）「所以我們家的策略不是猜，是<strong>留在場上＋壞天氣不逃</strong>。」</p>
   </div>
   <div class="script">
     <p class="who">收尾（連回全季）</p>
@@ -339,9 +339,9 @@
     document.getElementById("s3").textContent = both.toFixed(0) + "%";
     var v = document.getElementById("cverdict");
     if (both < 50){
-      v.innerHTML = "<b>兩次都對的機率只剩 " + both.toFixed(0) + "%</b>——比丟硬幣還差，而且每次進出還要付第 10 週的過路費。這就是「擇時要雙重正確」的門檻。";
+      v.innerHTML = "<b>兩次都對的機率只剩 " + both.toFixed(0) + "%</b>——連一半都不到，而且每次進出還要付第 10 週的過路費。這就是「擇時要雙重正確」的門檻。";
     } else {
-      v.innerHTML = "就算單次高達 " + p + "%（多數專業者達不到），兩次連對也只有 <b>" + both.toFixed(0) + "%</b>——再扣掉過路費與情緒成本，優勢所剩無幾。";
+      v.innerHTML = "就算單次高達 " + p + "%（這種勝率現實中很難長期做到），兩次連對也只有 <b>" + both.toFixed(0) + "%</b>——還沒扣掉過路費與情緒成本。";
     }
   }
   inP.addEventListener("input", calc);

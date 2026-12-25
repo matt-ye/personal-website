@@ -96,10 +96,10 @@
 
   <div class="lab">
     <h3>果樹模擬器：發還是留</h3>
-    <p class="muted">公司淨值 100，每年賺 ROE。留下的錢以 ROE 再投資；發出來的股利，股東自己再投資只賺得到 WACC（市場要求報酬）。10 年後，股東總財富＝公司淨值＋累積的股利。</p>
+    <p class="muted">公司淨值 100，每年賺 ROE。留下的錢以 ROE 再投資；發出來的股利，股東自己再投資只賺得到股東要求報酬（權益成本）。10 年後，股東總財富＝公司淨值＋累積的股利（以帳面值簡化，市場給的價格可能高於或低於淨值）。ROIC 對 WACC、ROE 對權益成本：這台模擬器看的是股東這一層，所以用後者。</p>
     <div class="presets" id="frpre"><button data-r="15" data-p="60">ROE 15%・配發 60%</button><button data-r="15" data-p="0">ROE 15%・全部留下</button><button data-r="5" data-p="0">ROE 5%・全部留下</button><button data-r="5" data-p="100">ROE 5%・全部發掉</button></div>
     <div class="ctl"><label>ROE（留下的錢賺多少） <output id="o-r">15%</output></label><input type="range" id="in-r" min="2" max="30" step="1" value="15" aria-label="ROE"></div>
-    <div class="ctl"><label>WACC（股東自己能賺多少） <output id="o-w">8%</output></label><input type="range" id="in-w" min="4" max="12" step="1" value="8" aria-label="WACC"></div>
+    <div class="ctl"><label>股東要求報酬（權益成本） <output id="o-w">8%</output></label><input type="range" id="in-w" min="4" max="12" step="1" value="8" aria-label="股東要求報酬（權益成本）"></div>
     <div class="ctl"><label>配發率 <output id="o-p">60%</output></label><input type="range" id="in-p" min="0" max="100" step="10" value="60" aria-label="配發率"></div>
     <div class="ctl"><label>股利稅率 <output id="o-tx">0%</output></label><input type="range" id="in-tx" min="0" max="40" step="1" value="0" aria-label="股利稅率"></div>
     <div class="stats">
@@ -115,7 +115,7 @@
   <h2>2. MM 又來了：股利無關論與三個現實偏離</h2>
   <p>MM 的孿生定理：完美市場中，<strong>股利政策也不影響公司價值</strong>。發 2 元股利，除息日股價掉 2 元（W10 學過的除息機制），股東總財富不變——只是左口袋（股價）換右口袋（現金）。但現實有三個偏離：</p>
   <ol>
-    <li><strong>稅</strong>：股利的課稅時點與稅率不同於資本利得。台灣的股利可併入所得或分離課稅 28%，還有二代健保補充保費；證券交易所得目前停徵——<strong>留在公司內複利 vs 發出來被課一刀</strong>，稅務上常是留者勝（W50 詳算；上面模擬器的稅率滑桿可以先試）</li>
+    <li><strong>稅</strong>：股利的課稅時點與稅率不同於資本利得。台灣的股利可併入所得或分離課稅 28%，還有二代健保補充保費；證券交易所得目前停徵——<strong>留在公司內複利 vs 發出來被課一刀</strong>，對高所得者常是留者勝；股利稅率低的人可能相反（W50 詳算；上面模擬器的稅率滑桿可以先試）</li>
     <li><strong>訊號</strong>：管理層用股利「說話」。調升股利＝對未來現金流的公開承諾，不敢輕易調回，否則市場重懲——所以股利政策黏性極強，「穩定股利」本身成為品質訊號</li>
     <li><strong>客群效應</strong>：退休族偏好現金流、成長型投資人偏好再投資。公司的政策會吸引對應的股東群，<strong>改變政策等於換股東</strong>，成本高昂</li>
   </ol>
@@ -149,7 +149,7 @@
     </table>
   </div>
   <div>
-  <p><strong>Buffett 的兩條件</strong>（1984、2011 年致股東信）：買回只該在①公司留有充足營運資金後、②<strong>股價顯著低於保守估計的內在價值</strong>時進行。實證的殘酷對照：企業整體的買回時機紀錄很差——牛市高點大買（現金多、股價貴）、熊市低點停手（現金緊、股價便宜），與價值原則完全相反。<strong>一家公司的買回紀錄對照其後股價，是檢驗管理層資本配置紀律的照妖鏡</strong>（W41 事後查核的姊妹篇）。</p>
+  <p><strong>Buffett 的兩條件</strong>（2011 年致股東信；1984 年信已有雛形）：買回只該在①公司留有充足營運資金後、②<strong>股價顯著低於保守估計的內在價值</strong>時進行。實證的對照：企業整體的買回金額傾向在多頭時放大（現金多、股價也貴），空頭時常縮手——未必照著「便宜才買回」的原則走。<strong>一家公司的買回紀錄對照其後股價，是檢驗管理層資本配置紀律的照妖鏡</strong>（W41 事後查核的姊妹篇）。</p>
 
   <h2>4. 台灣的高配息文化：兩面讀</h2>
   <p>台灣上市公司的平均配發率長期偏高，成因包括：稅制歷史（兩稅合一時代的遺產）、散戶對「現金流」的偏好（心理帳戶——股利感覺是「收入」，賣股感覺是「動老本」，儘管財務上等價），以及高股息 ETF 的巨大需求回頭形塑公司行為。</p>
@@ -170,7 +170,7 @@
   <div>
   <h2>原典與你的實習公司</h2>
   <div class="readitem"><div class="t">50 分鐘</div><div class="body"><b>《Principles of Corporate Finance》股利政策章</b><p>MM 無關論與現實偏離的正式版。</p></div></div>
-  <div class="readitem"><div class="t">30 分鐘</div><div class="body"><b>Buffett 談庫藏股：1984 與 2011 年致股東信</b><p>在信中搜「repurchase」，讀原典裡的兩條件。<a class="srclink" href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">Berkshire 股東信 ↗</a></p></div></div>
+  <div class="readitem"><div class="t">30 分鐘</div><div class="body"><b>Buffett 談庫藏股：1984 與 2011 年致股東信</b><p>在信中搜「repurchase」：2011 年信講明兩條件，1984 年信已有雛形。<a class="srclink" href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">Berkshire 股東信 ↗</a></p></div></div>
   <div class="readitem"><div class="t">30 分鐘</div><div class="body"><b>實習公司近 10 年股利史</b><p>從 Goodinfo 抓 EPS、每股股利、配發率、除息後填息天數——本週練習的原料。<a class="srclink" href="https://goodinfo.tw/tw/index.asp" target="_blank" rel="noopener">Goodinfo ↗</a></p></div></div>
   <div class="readitem"><div class="t">選讀</div><div class="body"><b>綠角談高股息迷思的文章一篇</b><p>對照第 4 節的兩面讀。</p></div></div>
   </div>
@@ -186,7 +186,7 @@
     <li>若有庫藏股紀錄：對照買回年份的股價位置——管理層買在便宜還是貴？</li>
     <li>手算 EPS 魔術（100 ÷ 90 ＝ 1.111）與可持續成長率（15% × 0.4 ＝ 6%）</li>
   </ol>
-  <div class="verify"><b>怎麼知道做對了：</b>果樹模擬器預設（ROE 15%、WACC 8%、配發 60%）：成長率 6.0%、股東總財富 344.7；按「全部留下」變 404.6——ROE 高於 WACC 時，留越多越富。按「ROE 5%・全部留下」只有 162.9，「全部發掉」是 172.4——ROE 低於 WACC 時，發出來反而比較好。庫藏股照妖鏡：三個價位的新 EPS 都上升（1.143／1.111／1.071），但每股內在價值分別是 10.29／10.00／9.64。</div>
+  <div class="verify"><b>怎麼知道做對了：</b>果樹模擬器預設（ROE 15%、股東要求報酬 8%、配發 60%）：成長率 6.0%、股東總財富 344.7；按「全部留下」變 404.6——ROE 高於股東要求報酬時，留越多越富。按「ROE 5%・全部留下」只有 162.9，「全部發掉」是 172.4——ROE 低於股東要求報酬時，發出來反而比較好。庫藏股照妖鏡：三個價位的新 EPS 都上升（1.143／1.111／1.071），但每股內在價值分別是 10.29／10.00／9.64。</div>
   <ul class="checks" data-key="w44-practice">
     <li><label><input type="checkbox"><span>十年體檢表完成，三問有答案</span></label></li>
     <li><label><input type="checkbox"><span>EPS 魔術與成長率公式手算通過</span></label></li>
@@ -269,11 +269,11 @@
     document.getElementById("s-t").textContent = r.T.toFixed(1);
     var n = document.getElementById("frnote");
     var diff = keep.T - pay.T;
-    if (diff > 0.05 && roe > w) n.innerHTML = "<b>ROE " + iR.value + "% 高於 WACC " + iW.value + "%：土地肥沃，留越多越富。</b>全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。高 ROE 公司高配發，是把會長大的種子吃掉了。";
-    else if (diff > 0.05) n.innerHTML = "<b>股利稅讓結果翻轉：留下反而較好。</b>ROE " + iR.value + "% 沒有高於 WACC " + iW.value + "%，但扣稅之後，全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。";
-    else if (diff < -0.05) n.innerHTML = "<b>ROE " + iR.value + "% 低於 WACC " + iW.value + "%：土地貧瘠，發出來比較好。</b>全部留下只有 " + keep.T.toFixed(1) + "，全部發掉是 " + pay.T.toFixed(1) + "——留著的錢賺不到股東自己能賺的，硬留就是在毀滅價值。";
-    else if (roe === w) n.innerHTML = "<b>ROE 等於 WACC：發或留幾乎沒差。</b>這就是 MM 股利無關論的世界——直到稅出現。";
-    else n.innerHTML = "<b>全部留下和全部發掉幾乎打平。</b>股利稅剛好抵掉了 ROE 與 WACC 的差距。";
+    if (diff > 0.05 && roe > w) n.innerHTML = "<b>ROE " + iR.value + "% 高於權益成本 " + iW.value + "%：土地肥沃，留越多越富。</b>全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。高 ROE 公司高配發，是把會長大的種子吃掉了。";
+    else if (diff > 0.05) n.innerHTML = "<b>股利稅讓結果翻轉：留下反而較好。</b>ROE " + iR.value + "% 沒有高於權益成本 " + iW.value + "%，但扣稅之後，全部留下是 " + keep.T.toFixed(1) + "，全部發掉只有 " + pay.T.toFixed(1) + "。";
+    else if (diff < -0.05) n.innerHTML = "<b>ROE " + iR.value + "% 低於權益成本 " + iW.value + "%：土地貧瘠，發出來比較好。</b>全部留下只有 " + keep.T.toFixed(1) + "，全部發掉是 " + pay.T.toFixed(1) + "——留著的錢賺不到股東自己能賺的，硬留就是在毀滅價值。";
+    else if (roe === w) n.innerHTML = "<b>ROE 等於權益成本：發或留幾乎沒差。</b>這就是 MM 股利無關論的世界——直到稅出現。";
+    else n.innerHTML = "<b>全部留下和全部發掉幾乎打平。</b>股利稅剛好抵掉了 ROE 與權益成本的差距。";
     if (tax > 0) n.innerHTML += "<br>股利稅 " + iX.value + "% 讓發出來的每一塊錢先被課一刀——稅讓天平往「留下」偏。" + (diff < -0.05 ? "不過在這組數字下，還不足以翻轉結果。" : "");
   }
   [iR, iW, iP, iX].forEach(function(e){ e.addEventListener("input", runF); });

@@ -128,8 +128,10 @@ export const MAP = {
   雙雪球賽跑: 'Two snowballs racing',
   '延續上週的計算機：每月投入 1 萬元，這次加入通膨——看「帳面數字」與「真實購買力」的差距怎麼拉開。':
     "Picking up last week's calculator: NT$10,000 a month, with inflation added this time. Watch the gap open up between the number on paper and what it actually buys.",
-  名目年化報酬: 'Nominal annual return',
-  名目年化報酬率: 'Nominal annual return',
+  名目年利率: 'Nominal annual rate',
+  '名目年利率（每月複利）': 'Nominal annual rate, compounded monthly',
+  '名目終值按月複利（年利率 6% 的有效年化約 6.17%），實質購買力再按年通膨折減；下方的實質報酬率直接拿年利率代入費雪，會略低一點。':
+    'The nominal value compounds monthly (a 6% annual rate is about 6.17% effective a year) and purchasing power is then discounted by annual inflation; the real return shown below plugs the annual rate straight into Fisher, so it comes out slightly lower.',
   投資年數: 'Years invested',
   '30 年': '30 years',
   '名目終值（帳面數字）': 'Nominal value (the paper number)',

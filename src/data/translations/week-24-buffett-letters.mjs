@@ -64,10 +64,10 @@ export const MAP = {
   '大多數認真的投資人都讀過': 'Most serious investors have',
   '大概一半': 'About half',
   '極少數': 'Very few',
-  '答對了——免費公開六十年，認真讀過原文的人仍是極少數，多數人只讀語錄和二手詮釋。這正是機會：原典習慣是你和多數投資人的分水嶺——讀二手的人判斷永遠慢一手，還被詮釋者的偏誤污染（W23 的確認偏誤）。':
-    'Correct — free and public for sixty years, and still only a handful of people have read the originals properly. Most read quotations and second-hand interpretation. That is exactly the opportunity: the habit of going to the primary source is the line between you and most investors. Anyone reading second-hand is always a step behind, and carries the interpreter\'s biases as well (the confirmation bias from W23).',
-  '比想像少得多——免費公開六十年，認真讀過原文的人仍是極少數，多數人只讀語錄和二手詮釋。這正是機會：原典習慣是你和多數投資人的分水嶺——讀二手的人判斷永遠慢一手，還被詮釋者的偏誤污染（W23 的確認偏誤）。':
-    'Far fewer than you would think — free and public for sixty years, and still only a handful have read the originals properly. Most read quotations and second-hand interpretation. That is exactly the opportunity: the habit of going to the primary source is the line between you and most investors. Anyone reading second-hand is always a step behind, and carries the interpreter\'s biases as well (the confirmation bias from W23).',
+  '沒有可靠的調查數字可以判對錯；我的觀察是認真讀過原文的人不多，很多人只讀語錄和二手詮釋。這正是機會：原典習慣是你和多數投資人的分水嶺——讀二手的人判斷容易慢一手，還被詮釋者的偏誤污染（W23 的確認偏誤）。':
+    'There is no reliable survey figure to mark this right or wrong; my observation is that not many people have read the originals properly, and plenty read only quotations and second-hand interpretation. That is exactly the opportunity: the habit of going to the primary source is the line between you and most investors. Anyone reading second-hand is easily a step behind, and carries the interpreter\'s biases as well (the confirmation bias from W23).',
+  '沒有可靠的調查數字可以判對錯；我的觀察是認真讀過原文的人比想像少，很多人只讀語錄和二手詮釋。這正是機會：原典習慣是你和多數投資人的分水嶺——讀二手的人判斷容易慢一手，還被詮釋者的偏誤污染（W23 的確認偏誤）。':
+    'There is no reliable survey figure to mark this right or wrong; my observation is that fewer people have read the originals properly than you would think, and plenty read only quotations and second-hand interpretation. That is exactly the opportunity: the habit of going to the primary source is the line between you and most investors. Anyone reading second-hand is easily a step behind, and carries the interpreter\'s biases as well (the confirmation bias from W23).',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -82,8 +82,8 @@ export const MAP = {
   '認錯紀錄': 'a record of the mistakes he admits',
   '（語錄從不收錄認錯）': ' (quotation books never include the mistakes)',
   '建立資訊食物鏈的位置': 'It puts you higher up the information food chain',
-  '——讀二手詮釋的人，判斷永遠慢一手、且被詮釋者的偏誤污染（W23 ③）。原典習慣是你和多數投資人的分水嶺':
-    ' — anyone reading second-hand interpretation is always a step behind, and picks up the interpreter\'s biases along the way (W23 ③). The habit of reading primary sources is the watershed between you and most investors',
+  '——讀二手詮釋的人，判斷容易慢一手、且被詮釋者的偏誤污染（W23 ③）。原典習慣是你和多數投資人的分水嶺':
+    ' — anyone reading second-hand interpretation is easily a step behind, and picks up the interpreter\'s biases along the way (W23 ③). The habit of reading primary sources is the watershed between you and most investors',
 
   /* ── 三遍讀法 ── */
   '2. 精讀方法：三遍讀法': '2. How to read closely: the three-pass method',
@@ -111,8 +111,8 @@ export const MAP = {
     'A reflection, not an instruction — no trigger, no action. When you are anxious in the middle of a trading day, this sentence does nothing for you.',
   '「估值時，先假設自己十年不能賣出，再決定買不買。」':
     '"When valuing a business, first assume I cannot sell for ten years, then decide whether to buy."',
-  '合格——觸發條件（做估值時）＋具體動作（用十年不能賣的前提檢驗）。這是 1988 年信持有哲學的可操作版。':
-    'Passes — a trigger (when you are valuing something) plus a concrete action (test it under a ten-year lock-up). This is the actionable version of the holding philosophy in the 1988 letter.',
+  '合格——觸發條件（做估值時）＋具體動作（用十年不能賣的前提檢驗）。這是 1996 年信持有哲學的可操作版。':
+    'Passes — a trigger (when you are valuing something) plus a concrete action (test it under a ten-year lock-up). This is the actionable version of the holding philosophy in the 1996 letter.',
   '「別人恐懼我貪婪。」': '"Be greedy when others are fearful."',
   '口號——聽起來像指令，但「恐懼」沒有客觀觸發標準、「貪婪」沒有具體動作。可操作版是 W18 的再平衡規則：偏離 ±5pp 時機械化買入低配那邊。':
     'A slogan — it sounds like an instruction, but "fearful" has no objective trigger and "greedy" has no concrete action. The actionable version is the rebalancing rule from W18: when a weight drifts ±5pp, mechanically buy the underweighted side.',
@@ -140,22 +140,22 @@ export const MAP = {
   '4. 本週的兩封信與看點': '4. This week\'s two letters, and what to watch for',
   '建議組合，可依興趣替換其他年份，方法不變。皆在官網免費取得——1977 年起全文公開。':
     'A suggested pairing; swap in other years if they interest you more, the method does not change. Both are free on the official site, which carries the full text from 1977 onwards.',
-  '信一：1988 年信（買入可口可樂的邏輯）':
-    'Letter one: 1988 (the logic behind buying Coca-Cola)',
+  '信一：1989 年信（回頭講買入可口可樂的邏輯）':
+    'Letter one: 1989 (looking back on the logic of buying Coca-Cola)',
   '看點：': 'What to watch for: ',
   '史上最著名的「寬護城河＋合理價格」實戰。注意他怎麼描述可口可樂的':
     "the most famous wide-moat-at-a-fair-price case ever executed. Notice how he describes Coca-Cola's ",
-  '定價權與全球分銷': 'pricing power and global distribution',
-  '（W22 的護城河三維）、為什麼願意付「看起來不便宜」的 P/E（W19「便宜有理由」的反面：':
-    ' (the three moat dimensions from W22), and why he was willing to pay a P/E that did not look cheap — the flip side of "cheap for a reason" in W19: ',
-  '貴得有理由': 'expensive for a reason',
+  '消費者吸引力、經營者與海外成長':
+    'consumer appeal, management and overseas growth',
+  '（W22 的護城河），以及同一封信檢討早年錯誤時說的：以合理價格買好公司，遠勝過以好價格買普通公司（W19「便宜有理由」的反面）。':
+    ' (the moat from W22), and what the same letter says when reviewing his early mistakes: buying a good company at a fair price beats buying a fair company at a good price (the flip side of "cheap for a reason" in W19).',
   '對照課程：': 'Course cross-reference: ',
-  'W22 質化 → W21「模糊的正確」——他從不出示精確 DCF，但對價值區間有強判斷。同場加映："we expect to hold these securities for a long time" 的持有哲學＝W1 複利＋W10 低周轉的合體。':
-    'W22 qualitative analysis → being roughly right, from W21. He never shows a precise DCF, yet he holds a strong view on the range of value. Bonus feature: the holding philosophy behind "we expect to hold these securities for a long time" is W1 compounding and W10 low turnover fused into one.',
+  'W22 質化 → W21「模糊的正確」——他從不出示精確 DCF，但對價值區間有強判斷。同場加映：1988 年信寫到買進時的 "we expect to hold these securities for a long time"——這個持有哲學＝W1 複利＋W10 低周轉的合體。':
+    'W22 qualitative analysis → being roughly right, from W21. He never shows a precise DCF, yet he holds a strong view on the range of value. Bonus feature: the 1988 letter, written at the time of the purchase, says "we expect to hold these securities for a long time" — that holding philosophy is W1 compounding and W10 low turnover fused into one.',
   '信二：2008 年信（金融海嘯中的原則）':
     'Letter two: 2008 (principles inside the financial crisis)',
-  '系統崩潰時他寫了什麼、做了什麼（高盛與 GE 的特別股交易）；他怎麼區分「價格波動」與「本金永久損失」（W15 侷限、W21 市場先生）；以及他公開承認的錯誤（ConocoPhillips 追高油價——':
-    'what he wrote and what he did while the system was breaking (the preferred-stock deals with Goldman Sachs and GE); how he separates price volatility from permanent loss of capital (the limits in W15, Mr. Market in W21); and the mistake he owned up to in public (ConocoPhillips, chasing oil prices up — ',
+  '系統崩潰時他寫了什麼、做了什麼（高盛與 GE 的特別股交易）；他怎麼看待持股市價大跌——"Price is what you pay; value is what you get"（W15 侷限、W21 市場先生）；以及他公開承認的錯誤（ConocoPhillips 追高油價——':
+    'what he wrote and what he did while the system was breaking (the preferred-stock deals with Goldman Sachs and GE); how he views a sharp fall in the market value of his holdings — "Price is what you pay; value is what you get" (the limits in W15, Mr. Market in W21); and the mistake he owned up to in public (ConocoPhillips, chasing oil prices up — ',
   '大師也會犯 W23 的近因效應': 'even the master falls for the recency effect from W23',
   '，看他怎麼處理）。': ', and watch how he handles it).',
   'W12 循環與恐慌、W23 全部偏誤的反面示範。':
@@ -202,8 +202,8 @@ export const MAP = {
   '思想的演變': 'how the thinking evolved',
   '，不是任一時點的教條': ', not for dogma frozen at any one moment',
   '規模差異': 'The difference in scale',
-  '：他現在的資金量只能買巨型公司；你的小資金反而是優勢（選擇多）——別照抄他的持股清單，抄他的':
-    ': the sums he runs now can only go into giant companies. Your small capital is an advantage rather than a handicap, because you have far more to choose from. Do not copy his holdings list; copy his ',
+  '：波克夏的資金量大到只能買巨型公司；你的小資金反而是優勢（選擇多）——別照抄他的持股清單，抄他的':
+    ': the sums Berkshire has to deploy are so large that they can only go into giant companies. Your small capital is an advantage rather than a handicap, because you have far more to choose from. Do not copy his holdings list; copy his ',
   '流程': 'process',
 
   /* ── 闢謠 ── */
@@ -226,8 +226,8 @@ export const MAP = {
   'Buffett「地心引力」原文（Fortune, 1999/11）↗': 'Buffett on gravity, the original (Fortune, 1999/11) ↗',
   '；W3 就是這句話的展開。': '; W3 is that idea worked out in full.',
   '「照他的話做就會富有」': '"Do what he says and you will get rich"',
-  '他的話免費公開六十年，多數讀者仍然追漲殺跌——因為缺的從來不是知識，是 W23 的制度化紀律。':
-    'His words have been free and public for sixty years, and most readers still buy high and sell low — because what was missing was never the knowledge. It is the institutionalised discipline of W23.',
+  '他的話免費公開了幾十年，很多讀者仍然追漲殺跌——因為缺的從來不是知識，是 W23 的制度化紀律。':
+    'His words have been free and public for decades, and many readers still buy high and sell low — because what was missing was never the knowledge. It is the institutionalised discipline of W23.',
 
   /* ── 區塊 ② 導讀 ── */
   '區塊 ② ／ 必讀導讀 · 約 2 小時，與講義穿插':
@@ -242,7 +242,8 @@ export const MAP = {
   '1997 年信 ↗': 'the 1997 letter ↗',
   '主時數': 'Main hours',
   'Berkshire 股東信官網 ↗': 'The Berkshire shareholder letters site ↗',
-  '1988 年信 ↗': 'the 1988 letter ↗',
+  '1989 年信 ↗':
+    'the 1989 letter ↗',
   '2008 年信（PDF）↗': 'the 2008 letter (PDF) ↗',
   '用三遍讀法各走一次——這就是本週的主要時數。':
     'Run the three-pass method over each of them — this is where most of the week goes.',
@@ -311,15 +312,15 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。':
     'You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). The script below is written for family, but works just as well on friends and colleagues.',
   '開場（一封信的重量）': 'Opening (the weight of one letter)',
-  '「全世界最會投資的人，每年寫一封信給股東，寫了六十年，全部免費公開在網路上。猜猜看認真讀過的人多不多？」（極少。）「今天我講兩個裡面的故事。」':
-    '"The best investor in the world has written one letter a year to his shareholders for sixty years, and every one of them is free online. Guess how many people have actually read them properly." (Very few.) "Today I am going to tell you two of the stories inside."',
+  '「全世界最會投資的人，寫給股東的信寫了約六十年（2025 年度起改由接班的 CEO Greg Abel 執筆），全部免費公開在網路上。猜猜看認真讀過的人多不多？」（我沒看過調查數字，但感覺不多。）「今天我講兩個裡面的故事。」':
+    '"The best investor in the world wrote to his shareholders for about sixty years (from the 2025 report onwards the letter is written by his successor as CEO, Greg Abel), and it is all free online. Guess how many people have actually read them properly." (I have seen no survey figure, but my sense is not many.) "Today I am going to tell you two of the stories inside."',
   '故事一（可樂與排隊哲學）': 'Story one (Coke, and the philosophy of the queue)',
-  '「1988 年他花巨資買可口可樂。他的理由不是內線、不是線圖，是一個你也懂的觀察：':
-    '"In 1988 he spent an enormous sum buying Coca-Cola. His reason was not inside information and it was not a chart — it was an observation you would understand just as well: ',
-  '全世界的人明天還是會喝可樂，而且漲價照喝':
-    'people all over the world will still drink Coke tomorrow, and they will keep drinking it even after a price rise',
-  '（上上週的定價權！）。好投資的理由，通常簡單到可以講給家人聽——講不出來的，八成有問題。」':
-    ' (pricing power, from two weeks ago!). The reason behind a good investment is usually simple enough to explain to your family — and if you cannot explain it, something is probably wrong."',
+  '「1988 年他開始花巨資買可口可樂。隔年他在信裡回顧，理由不是內線、不是線圖，是你也懂的觀察：':
+    '"In 1988 he began spending an enormous sum on Coca-Cola. Looking back in his letter the following year, the reason was not inside information and it was not a chart — it was something you would understand just as well: ',
+  '消費者非常喜歡這個產品，新經營者把公司重新聚焦，海外銷量快速成長':
+    'consumers really liked the product, new management had refocused the company, and overseas sales were growing fast',
+  '（上上週的護城河！）。好投資的理由，通常簡單到可以講給家人聽——講不出來的，八成有問題。」':
+    ' (that is a moat, from two weeks ago!). The reason behind a good investment is usually simple enough to explain to your family — and if you cannot explain it, something is probably wrong."',
   '故事二（2008 年的反向）': 'Story two (going the other way in 2008)',
   '「2008 年全世界恐慌逃命時，他公開寫文章說『我正在買美國股票』。不是他不怕，是他':
     '"In 2008, while the whole world was panicking and running for the exit, he published an article saying he had been buying American stocks. It was not that he felt no fear — it was that he ',
@@ -332,8 +333,8 @@ export const MAP = {
   '預期反應與應對': 'What they will say, and what to answer',
   '「那直接買他的公司（波克夏）不就好了？」':
     '"Why not just buy his company, Berkshire, and be done with it?"',
-  '「這是一個合理選項之一！但他自己說了：他之後的波克夏不會再有過去的報酬率——規模太大了。學流程比抄答案耐用。」':
-    '"That is one perfectly reasonable option! But he has said it himself: Berkshire from here will not repeat the returns it made in the past, because it is simply too big now. Learning the process wears better than copying the answer."',
+  '「這是一個合理選項之一！但他自己說了：波克夏規模太大了，往後不可能像過去那樣驚人地成長；2025 年底他也交棒給 Greg Abel 了。學流程比抄答案耐用。」':
+    '"That is one perfectly reasonable option! But he has said it himself: Berkshire is now so big that it cannot grow as spectacularly as it once did; and at the end of 2025 he handed over to Greg Abel. Learning the process wears better than copying the answer."',
 
   /* ── 區塊 ⑤ 檢核 ── */
   '區塊 ⑤ ／ 完成檢核': 'Block ⑤ / Completion checklist',

@@ -259,13 +259,13 @@
       {ok: Math.abs(at - ex) < 0.005, t: "歸因勾稽：配置 ＋ 選股 ＋ 交互 ＝ " + sg(at) + "%，超額 ＝ " + sg(ex) + "%" + (Math.abs(at - ex) < 0.005 ? "" : "——差 " + Math.abs(at - ex).toFixed(2) + " 個百分點，回頭查歸因表")},
       {ok: Math.abs(ws - 100) < 0.01, t: "權重加總 ＝ " + ws + "%" + (Math.abs(ws - 100) < 0.01 ? "" : "——快照表必須是 100%")},
       {ok: Math.abs(dev) <= 5, t: "股票偏離 IPS 目標 " + sg(dev, 0) + " 個百分點" + (Math.abs(dev) <= 5 ? "（再平衡帶 ±5 內）" : "——超出 ±5 再平衡帶，報告要寫是否已再平衡")},
-      {ok: f.mdd >= f.tol, t: "最大回撤 " + f.mdd + "%，IPS 容忍 " + f.tol + "%" + (f.mdd >= f.tol ? "" : "——已超過容忍值，這是第一頁的壞消息")}
+      {ok: Math.abs(f.mdd) <= Math.abs(f.tol), t: "最大回撤 " + f.mdd + "%，IPS 容忍 " + f.tol + "%" + (Math.abs(f.mdd) <= Math.abs(f.tol) ? "" : "——已超過容忍值，這是第一頁的壞消息")}
     ];
     document.getElementById("chk").innerHTML = items.map(function(it){
       return "<li><span class=\"" + (it.ok ? "ok\">✓" : "ng\">✗") + "</span> " + esc(it.t) + "</li>";
     }).join("");
     var bad = items.filter(function(it){ return !it.ok; });
-    var risk = f.mdd < f.tol ? "最大回撤 " + f.mdd + "% 已超過 IPS 容忍值 " + f.tol + "%" : "最大回撤 " + f.mdd + "%，在 IPS 容忍值 " + f.tol + "% 之內";
+    var risk = Math.abs(f.mdd) > Math.abs(f.tol) ? "最大回撤 " + f.mdd + "% 已超過 IPS 容忍值 " + f.tol + "%" : "最大回撤 " + f.mdd + "%，在 IPS 容忍值 " + f.tol + "% 之內";
     var s = "<b>一段話摘要：</b>本月組合 " + sg(f.r) + "%（基準 " + sg(f.b) + "%），" + (ex >= 0 ? "超額 " : "落後 ") + Math.abs(ex).toFixed(2) + " 個百分點，主因" + esc(f.why || "＿＿") + "。風險狀態：" + risk + "；月 95% VaR 約 " + f["var"] + " 萬。下月關注：" + esc(f.next || "＿＿") + "。";
     if (bad.length) s += "<br><span class=\"muted\">⚠ 還有 " + bad.length + " 項勾稽沒過——數字對不起來的月報，摘要寫得再好也不能發。</span>";
     document.getElementById("sum").innerHTML = s;

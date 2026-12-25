@@ -97,8 +97,8 @@ export const MAP = {
     ' — tell bad news at the same speed and at the same length as good news; ',
   '可預期性':
     'Predictability',
-  '——市場最恨驚嚇，不恨壞消息本身（W11 的預期機制）；':
-    ' — the market hates surprises, not bad news itself (the expectations mechanism of W11); ',
+  '——市場會反映壞消息，但對「意外＋遮掩」罰得更重（W11 的預期機制）；':
+    ' — the market does price in bad news, but punishes "surprise plus concealment" harder (the expectations mechanism of W11); ',
   '不擠牙膏':
     'No drip-feeding',
   '——壞消息一次講完，分次擠的公司，市場會學會「每次都先假設還有更糟的」。':
@@ -201,8 +201,8 @@ export const MAP = {
     ': the numbers you say out loud will be remembered and replayed — the tracker above is what it looks like when you are replayed. Better to promise less',
   '壞消息的處理':
     'Handling bad news',
-  '：提早、完整、附行動方案。市場懲罰的是「失去可預期性」，不是壞消息':
-    ': early, complete, with an action plan. The market punishes "losing predictability," not the bad news itself',
+  '：提早、完整、附行動方案。市場會反映壞消息，但對「意外＋遮掩」罰得更重':
+    ': early, complete, with an action plan. The market does price in bad news, but punishes "surprise plus concealment" harder',
   '同一套話對所有人':
     'The same script for everyone',
   '：選擇性揭露是法律紅線；「先跟大股東講」是台灣治理案的常見引爆點（W49）':
@@ -315,8 +315,8 @@ export const MAP = {
     '→ The market prices ',
   '不確定性':
     'uncertainty',
-  '（W21：折現率吃風險）。擠牙膏式的壞消息讓市場無法確定「還有多少沒講」，每次補充揭露都重啟懷疑，估值折價持續擴大；一次講完＋行動方案＝不確定性見底，市場可以重新定價。':
-    ' (W21: the discount rate absorbs risk). Drip-fed bad news leaves the market unable to tell "how much is still unsaid," every follow-up disclosure restarts the doubt, and the valuation discount keeps widening; telling it all at once + an action plan = uncertainty hits bottom, and the market can reprice.',
+  '（W42：風險越高，折現率越高）。擠牙膏式的壞消息讓市場無法確定「還有多少沒講」，每次補充揭露都重啟懷疑，估值折價持續擴大；一次講完＋行動方案＝不確定性見底，市場可以重新定價。':
+    ' (W42: the higher the risk, the higher the discount rate). Drip-fed bad news leaves the market unable to tell "how much is still unsaid," every follow-up disclosure restarts the doubt, and the valuation discount keeps widening; telling it all at once + an action plan = uncertainty hits bottom, and the market can reprice.',
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
     'Block ④ / Teach it · the Feynman technique · about 30 minutes',
   '公司的家長會':
@@ -407,8 +407,8 @@ export const MAP = {
     ' How much is "strong"? How do you measure "irreplaceable"? Two adjectives, zero numbers.',
   '「前三大客戶佔營收比重由 62% 降至 54%，新客戶貢獻約 8 個百分點。」':
     '"The top three customers\' share of revenue fell from 62% to 54%, with new customers contributing about 8 percentage points."',
-  '直接回應了集中度風險（W8），而且數字前後勾稽得起來。':
-    ' It responds directly to concentration risk (W8), and the numbers reconcile with each other.',
+  '直接回應了集中度風險（W8），而且給了可以事後核對的數字。':
+    ' It responds directly to concentration risk (W8), and it gives numbers you can check afterward.',
   '「這個問題涉及商業機密，我們會在適當的時機向市場說明。」':
     '"That question involves trade secrets, and we will explain to the market at the appropriate time."',
   '這是迴避。有時合理，但要記下來：分析師若重複追問同一題，下一季很可能變成新聞。':

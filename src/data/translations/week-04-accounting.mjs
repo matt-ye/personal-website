@@ -47,26 +47,26 @@ export const MAP = {
 
   /* ── 開場猜題 ── */
   '開始之前，先猜一題': 'Before we start, take a guess',
-  '飲料店第一個月：老闆出 50 萬、買了 20 萬設備、賒 5 萬原料、賣了 8 萬、付 2 萬房租。這個月':
-    'Month one at a drinks shop: the owner puts in NT$500,000, buys NT$200,000 of equipment, takes NT$50,000 of ingredients on credit, sells NT$80,000 and pays NT$20,000 of rent. Did the shop ',
+  '飲料店第一個月：老闆先投入 50 萬開店；之後這個月買了 20 萬設備、賒 5 萬原料、賣了 8 萬（用掉其中 3 萬原料）、付 2 萬房租，設備提折舊 3,333。這個月':
+    'Month one at a drinks shop: the owner puts in NT$500,000 to open it. That month the shop buys NT$200,000 of equipment, takes NT$50,000 of ingredients on credit, sells NT$80,000 (using up NT$30,000 of those ingredients), pays NT$20,000 of rent and books NT$3,333 of depreciation. Did the shop ',
   賺還是賠: 'make money or lose money',
   '？月底': '? And at the end of the month, ',
-  現金是變多還變少: 'did cash go up or down',
+  '現金比投入的 50 萬多還是少': 'is there more or less cash than the NT$500,000 put in',
   猜一個答案: 'Pick an answer',
-  '賺錢，現金變多': 'Profit, and more cash',
-  '賺錢，但現金變少': 'Profit, but less cash',
-  '賠錢，現金變少': 'A loss, and less cash',
-  '賠錢，但現金變多': 'A loss, but more cash',
+  '賺錢，現金比投入的多': 'Profit, and more cash than put in',
+  '賺錢，但現金比投入的少': 'Profit, but less cash than put in',
+  '賠錢，現金比投入的少': 'A loss, and less cash than put in',
+  '賠錢，但現金比投入的多': 'A loss, but more cash than put in',
   '本月淨利（賺不賺）': 'Net profit this month (did we make money?)',
   '收入 8 萬 − 成本 3 萬 − 房租 2 萬 − 折舊 3,333':
     'Sales 80,000 − cost 30,000 − rent 20,000 − depreciation 3,333',
-  '現金變動（現金多不多）': 'Change in cash (do we have more cash?)',
-  '50 萬 → 36 萬，因為買了 20 萬設備':
-    'NT$500,000 → NT$360,000, because we bought NT$200,000 of equipment',
-  '答對了——這正是本週最重要的一課。帳面賺 26,667，現金卻少了 14 萬（錢變成了設備）。「賺不賺」和「現金多不多」是兩本帳。':
-    'Correct — and this is the most important lesson of the week. On paper we made 26,667, yet cash fell by NT$140,000 (the money turned into equipment). "Did we make money" and "do we have cash" are two separate sets of books.',
-  '答案是「賺錢，但現金變少」：帳面賺 26,667，現金卻從 50 萬掉到 36 萬——因為 20 萬變成了設備。「賺不賺」和「現金多不多」是兩本完全不同的帳，這就是本週的核心。':
-    'The answer is "profit, but less cash": on paper we made 26,667, yet cash dropped from NT$500,000 to NT$360,000 — because NT$200,000 turned into equipment. "Did we make money" and "do we have cash" are two completely different sets of books, and that is the heart of this week.',
+  '現金 vs 投入的 50 萬': 'Cash vs the NT$500,000 put in',
+  '只剩 36 萬，因為買了 20 萬設備':
+    'Only NT$360,000 left, because we bought NT$200,000 of equipment',
+  '答對了——這正是本週最重要的一課。帳面賺 26,667，現金卻比投入的 50 萬少 14 萬（錢變成了設備）。「賺不賺」和「現金多不多」是兩本帳。':
+    'Correct — and this is the most important lesson of the week. On paper we made 26,667, yet cash is NT$140,000 short of the NT$500,000 put in (the money turned into equipment). "Did we make money" and "do we have cash" are two separate sets of books.',
+  '答案是「賺錢，但現金比投入的少」：帳面賺 26,667，現金卻只剩 36 萬，比投入的 50 萬少——因為 20 萬變成了設備。「賺不賺」和「現金多不多」是兩本完全不同的帳，這就是本週的核心。':
+    'The answer is "profit, but less cash than put in": on paper we made 26,667, yet only NT$360,000 is left, less than the NT$500,000 put in — because NT$200,000 turned into equipment. "Did we make money" and "do we have cash" are two completely different sets of books, and that is the heart of this week.',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -168,15 +168,15 @@ export const MAP = {
   '淨利 ＋26,667': 'net profit was +26,667',
   '，自動流入權益的保留盈餘（這正是財報三表勾稽的第一條線，你剛剛親手記出來了）。但':
     ', and it flows straight into retained earnings under equity (that is the first line tying the three statements together, and you just posted it by hand). But ',
-  '現金卻從 50 萬變 36 萬，減少 14 萬':
-    'cash went from NT$500,000 to NT$360,000, down NT$140,000',
+  '現金卻只剩 36 萬，比投入的 50 萬少 14 萬':
+    'only NT$360,000 of cash is left, NT$140,000 less than the NT$500,000 put in',
   '——因為買了設備 20 萬。': ' — because we bought NT$200,000 of equipment.',
   本週最重要的一句話: 'The one sentence that matters most this week',
   賺錢: 'making a profit',
   '」和「': ' and ',
   現金變多: 'having more cash',
-  '」是兩件事。同一個月，飲料店淨利 +26,667、現金 −140,000——這就是為什麼上市公司要交':
-    ' are two different things. In the same month the drinks shop had net profit of +26,667 and a cash change of −140,000 — which is why listed companies have to file ',
+  '」是兩件事。同一個月，飲料店淨利 +26,667、現金比投入的少 140,000——這就是為什麼上市公司要交':
+    ' are two different things. In the same month the drinks shop had net profit of +26,667 and 140,000 less cash than was put in — which is why listed companies have to file ',
   三張: 'three',
   '報表（第 7 週會用現金流量表把這件事講完整）。':
     ' statements (week 7 finishes the story with the cash flow statement).',
@@ -222,8 +222,8 @@ export const MAP = {
     'Not at all. Debit and credit are just names for the left and right columns; "Dr Cash" means cash ',
   增加: 'increases',
   '「有賺錢＝有現金」': '"If it is profitable, it has cash"',
-  '飲料店淨利 +26,667、現金 −140,000，同一個月。':
-    'The drinks shop: net profit +26,667 and cash −140,000, in the very same month.',
+  '飲料店淨利 +26,667、現金比投入的少 140,000，同一個月。':
+    'The drinks shop: net profit +26,667 and cash 140,000 short of what was put in, in the very same month.',
   '「會計是給會計師學的」': '"Accounting is for accountants"',
   '看不懂分錄邏輯的人讀財報，就像看不懂音符的人讀樂譜，只能看別人的二手評論。':
     'Reading financial statements without understanding journal entries is like reading a score without knowing the notes — all you can do is take somebody else\'s word for it.',
@@ -295,11 +295,11 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。':
     'You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). The script below is written for family, but works just as well on friends and colleagues.',
   '開場（說故事）': 'Opening (tell the story)',
-  '「我們來開一家虛擬飲料店。我出 50 萬，第一個月：買了 20 萬設備、賒了 5 萬原料、賣了 8 萬、付了 2 萬房租。你覺得這個月是賺還是賠？」（可以直接打開上面的記帳台，一筆一筆點給對方看。）':
-    '"Let\'s open an imaginary drinks shop. I put in NT$500,000. In the first month we bought NT$200,000 of equipment, took NT$50,000 of ingredients on credit, sold NT$80,000 and paid NT$20,000 of rent. Do you think we made money or lost money?" (You can open the ledger above and click through it with them, one entry at a time.)',
+  '「我們來開一家虛擬飲料店。我先投入 50 萬開店，第一個月：買了 20 萬設備、賒了 5 萬原料、賣了 8 萬（用掉 3 萬原料）、付了 2 萬房租，設備提折舊 3,333。你覺得這個月是賺還是賠？」（可以直接打開上面的記帳台，一筆一筆點給對方看。）':
+    '"Let\'s open an imaginary drinks shop. I put in NT$500,000 to open it. In the first month we bought NT$200,000 of equipment, took NT$50,000 of ingredients on credit, sold NT$80,000 (using up NT$30,000 of ingredients), paid NT$20,000 of rent and booked NT$3,333 of depreciation. Do you think we made money or lost money?" (You can open the ledger above and click through it with them, one entry at a time.)',
   第一個驚訝: 'The first surprise',
-  '「帳面上賺了 26,667。但現金從 50 萬變 36 萬——少了 14 萬。賺錢的店現金卻變少，因為錢變成了設備。':
-    '"On paper we made 26,667. But cash went from NT$500,000 to NT$360,000 — down NT$140,000. A shop that made money ended up with less cash, because the money turned into equipment. ',
+  '「帳面上賺了 26,667。但現金只剩 36 萬——比投入的 50 萬少 14 萬。賺錢的店手上現金卻比投進去的少，因為錢變成了設備。':
+    '"On paper we made 26,667. But only NT$360,000 of cash is left — NT$140,000 less than the NT$500,000 put in. A shop that made money ended up with less cash than went into it, because the money turned into equipment. ',
   '『賺不賺』和『現金多不多』是兩本帳':
     "'Did we make money' and 'do we have cash' are two separate sets of books",
   '，這就是為什麼上市公司要交三張報表。」':

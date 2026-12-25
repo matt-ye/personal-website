@@ -95,7 +95,7 @@
     </table>
   </div>
   <div>
-  <p>判讀：A ＞ C ＞ B——<strong>C 報酬最高但不是最高明</strong>：它多賺的 4 個百分點是用加倍的顛簸換的，效率反而輸 A。用 W15 的話說：因為 A 的 Sharpe 較高，你可以放大 A 的部位調到 C 的報酬、卻承受更低風險——這就是「效率」的意義。</p>
+  <p>判讀：A ＞ C ＞ B——<strong>C 報酬最高但不是最高明</strong>：它多賺的 4 個百分點是用加倍的顛簸換的，效率反而輸 A。用 W15 的話說：因為 A 的 Sharpe 較高，理論上、且能用接近無風險利率借款時，你可以放大 A 的部位調到 C 的報酬、卻承受更低風險——這就是「效率」的意義。</p>
   <p><strong>量級感</strong>：長期而言 &gt;0.5 已屬不錯、&gt;1 很優秀、宣稱長期 &gt;2 的要高度警戒（見第 5 節）。</p>
   </div>
 
@@ -257,7 +257,7 @@
   <div class="qagroup">
     <details class="bonus">
       <summary><b>Q1</b> C 基金報酬 12% 遠勝 A 的 8%，為什麼 Sharpe 反而說 A 較好？這個結論對誰沒用？</summary>
-      <div class="ans"><p>→ 因為 A 的<strong>單位風險報酬</strong>較高——想要 12% 的人可以持有 A 並適度放大部位，比直接持有 C 更有效率。<strong>對誰沒用</strong>：不能用槓桿、且必須達到 12% 報酬目標的人，可能仍得選 C——比率是效率指標，不能代替目標設定（W14 的風險需求）。</p></div>
+      <div class="ans"><p>→ 因為 A 的<strong>單位風險報酬</strong>較高——理論上、且能用接近無風險利率借款時，想要 12% 的人可以持有 A 並適度放大部位，比直接持有 C 更有效率。<strong>對誰沒用</strong>：不能用槓桿、且必須達到 12% 報酬目標的人，可能仍得選 C——比率是效率指標，不能代替目標設定（W14 的風險需求）。</p></div>
     </details>
     <details class="bonus">
       <summary><b>Q2</b> 一檔基金 Sortino 遠高於 Sharpe，說明什麼？</summary>
@@ -355,7 +355,7 @@
       v.innerHTML = "<b>效率打平。</b>Sharpe 相同時，理論上可以用部位大小把兩者調成同樣的報酬與風險——差異要再看 Sortino（波動的形狀）與費用。";
     } else {
       var w = sh1 > sh2 ? "甲" : "乙", l = sh1 > sh2 ? "乙" : "甲";
-      v.innerHTML = "<b>" + w + "比較高明。</b>不是因為賺得多，是<strong>每承擔一單位波動換到的超額報酬</strong>比較多。想要更高報酬的人，放大 " + w + " 的部位比直接持有 " + l + " 更有效率——這就是「效率」勝過「絕對報酬」的意義。";
+      v.innerHTML = "<b>" + w + "比較高明。</b>不是因為賺得多，是<strong>每承擔一單位波動換到的超額報酬</strong>比較多。理論上、且能用接近無風險利率借款時，想要更高報酬的人放大 " + w + " 的部位比直接持有 " + l + " 更有效率——這就是「效率」勝過「絕對報酬」的意義。";
     }
   }
   ins.forEach(function(el){ el.addEventListener("input", runDuel); });

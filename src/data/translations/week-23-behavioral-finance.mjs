@@ -69,8 +69,8 @@ export const MAP = {
     '1. Why clever people lose money too: two systems',
   'Kahneman 的框架：大腦有': "Kahneman's framework: the brain runs ",
   '系統一': 'System 1',
-  '（快、直覺、省力——處理 95% 的日常）與':
-    ' (fast, intuitive, cheap to run — it handles 95% of daily life) and ',
+  '（快、直覺、省力——處理日常多數判斷）與':
+    ' (fast, intuitive, cheap to run — it handles most everyday judgements) and ',
   '系統二': 'System 2',
   '（慢、費力、講邏輯）。演化把系統一調校成適合叢林求生：怕損失、跟隨群體、找模式、要立刻行動。':
     ' (slow, effortful, logical). Evolution tuned System 1 for staying alive in the jungle: fear losses, follow the group, look for patterns, act now.',
@@ -220,8 +220,8 @@ export const MAP = {
     'Knowledge is not immunity. A bias fires when emotion runs high, and in that moment you will not feel biased at all. The remedy is a system, not introspection.',
   '「行為財務＝別人不理性，我可以套利」':
     '"Behavioural finance means everyone else is irrational and I can arbitrage them"',
-  '第一課永遠是照鏡子；市場的不理性能維持得比你的資金久（凱因斯）。':
-    'The first lesson is always to look in the mirror. The market can stay irrational longer than your money can last (Keynes).',
+  '第一課永遠是照鏡子；市場的不理性能維持得比你的資金久（常被歸給凱因斯的一句話）。':
+    'The first lesson is always to look in the mirror. The market can stay irrational longer than your money can last (a line often attributed to Keynes).',
   '「紀律＝壓抑情緒」': '"Discipline means suppressing your emotions"',
   '情緒不可能消除；紀律是':
     'You cannot get rid of emotion. Discipline is ',

@@ -67,8 +67,8 @@ export const MAP = {
     ': a large contract on an index at 38,000 points (the range around December 2026) has a notional value of NT$7,600,000; if margin is about NT$760,000, that is 10x leverage — the index moves 1%, your margin moves 10%. This is the whole source of "futures are dangerous": it\'s not the product that\'s dangerous, it\'s ',
   '槓桿沒被尊重':
     'leverage that isn\'t respected',
-  '。避險用法恰恰相反：持有 760 萬現股、放空一口大台 → 淨曝險歸零（鎖住價值，代價是也放棄上漲）。':
-    '. Hedging uses them the opposite way: hold NT$7,600,000 of stock and short one large contract → net exposure goes to zero (you lock in the value, at the price of giving up the upside too).',
+  '。避險用法恰恰相反：持有 760 萬現股、放空一口大台 → 若持股與指數完全一致、忽略基差與成本，淨曝險歸零（鎖住價值，代價是也放棄上漲）。':
+    '. Hedging uses them the opposite way: hold NT$7,600,000 of stock and short one large contract → if the holdings match the index exactly and you ignore basis and costs, net exposure goes to zero (you lock in the value, at the price of giving up the upside too).',
   '槓桿顯微鏡：一口大台':
     'Leverage microscope: one large contract',
   '每點 200 元。拉指數點位、保證金比例與指數漲跌，看同一口合約對「保證金」造成多大的晃動——以及有現股對沖時的淨結果。':
@@ -283,8 +283,8 @@ export const MAP = {
     ': offsetting the risk of a real position you hold is hedging; creating a directional exposure when you hold no position is speculation. Same contract — the only difference is your balance sheet.',
   '為什麼「買方要三個全對、賣方只要不全對」？':
     'Why does "the buyer has to be right on all three, while the seller only needs the three not to all happen"?',
-  '→ 買方損益＝方向 × 幅度 − 時間價值衰減：方向錯、幅度不夠、或時間拖太久，任一個都讓權利金歸零；賣方收下權利金後，只要「三個全對」不發生就落袋。結構性的勝率不對稱——但賣方的尾部虧損無上限，':
-    '→ Buyer\'s P&L = direction × size − time-value decay: wrong direction, not enough size, or too long a wait — any one of them sends the premium to zero. Once the seller has collected the premium, they pocket it as long as "all three right" doesn\'t happen. A structural asymmetry in win rate — but the seller\'s tail loss is unlimited: ',
+  '→ 買方損益＝方向 × 幅度 − 時間價值衰減：方向錯、幅度不夠、或時間拖太久，任一個都可能讓買方虧錢；賣方收下權利金後，只要「三個全對」不發生就落袋。結構性的勝率不對稱——但賣買權的虧損無上限、賣賣權的虧損也可能很大，':
+    '→ Buyer\'s P&L = direction × size − time-value decay: wrong direction, not enough size, or too long a wait — any one of them can leave the buyer with a loss. Once the seller has collected the premium, they pocket it as long as "all three right" doesn\'t happen. A structural asymmetry in win rate — but the loss from selling calls is unlimited, and the loss from selling puts can also be very large: ',
   '勝率高 ≠ 期望值高':
     'a high win rate does not mean a high expected value',
   '你的組合在什麼「特定情境」下值得買 put？':
@@ -383,8 +383,8 @@ export const MAP = {
     ' If the same contract is used to hedge an equal value of stock, the stock',
   '、期貨':
     ', the futures',
-  '，淨變動是零——這才是避險。':
-    ', so the net change is zero — that is hedging.',
+  '，淨變動是零（假設持股與指數完全一致、忽略基差與成本）——這才是避險。':
+    ', so the net change is zero (assuming the holdings match the index exactly, ignoring basis and costs) — that is hedging.',
   '<b>地板＝履約價 − 權利金 ＝':
     '<b>Floor = strike − premium =',
   '股價跌破履約價，保險開始理賠——再怎麼跌都鎖在地板。':

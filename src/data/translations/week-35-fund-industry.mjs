@@ -63,8 +63,8 @@ export const MAP = {
     ', separately from the fund house',
   '散戶可買；公開說明書強制揭露':
     'Retail investors can buy; prospectus disclosure is mandatory',
-  '在交易所買賣、實物申贖機制使市價貼近淨值':
-    'Traded on an exchange; the in-kind creation and redemption mechanism keeps the market price close to net asset value',
+  '在交易所買賣、申購買回機制（實物或現金）使市價貼近淨值':
+    'Traded on an exchange; the creation and redemption mechanism (in kind or in cash) keeps the market price close to net asset value',
   '同上；盤中即時交易（W16 的載具）':
     'Same as above; trades in real time during the day (the vehicle in W16)',
   '私募／對沖基金':
@@ -119,8 +119,8 @@ export const MAP = {
     ' (no more performance fees until net asset value gets back to its previous high). A 2-and-20 without these two mechanisms deserves double the suspicion.',
   '台灣公募股票基金的典型帳單':
     'A typical bill for a Taiwan public equity fund',
-  '：經理費約 1.5%／年 ＋ 保管費約 0.15% ＋ 藏在淨值裡的周轉交易成本 ＋ 申購手續費——全部加總常見 2% 上下／年。對照 W16 的侵蝕表：30 年吃掉三分之一終值的那一列。':
-    ': management fee of about 1.5% a year + custody fee of about 0.15% + turnover trading costs hidden in the net asset value + the sales charge on purchase — added up, around 2% a year is common. Compare it with the erosion table in W16: the row where 30 years eats a third of the final value.',
+  '：經理費約 1.5%／年 ＋ 保管費約 0.15% ＋ 藏在淨值裡的周轉交易成本 ＋ 申購手續費——全部加總常見 2% 上下／年。對照 W16 的侵蝕表：光 1.5% 就讓 30 年終值少掉三分之一，2% 超過四成。':
+    ': management fee of about 1.5% a year + custody fee of about 0.15% + turnover trading costs hidden in the net asset value + the sales charge on purchase — added up, around 2% a year is common. Compare it with the erosion table in W16: 1.5% alone leaves you a third short after 30 years; 2% takes more than 40%.',
   '2／20 解剖台':
     '2-and-20 anatomy lab',
   '拉毛報酬與費率結構，看投資人實拿多少、費用吃掉毛報酬的幾成。':
@@ -155,12 +155,12 @@ export const MAP = {
     ' you pay on purchase → the bank / distributor; the ',
   '經理費':
     'management fee',
-  '→ 投信 → 其中一大塊以':
-    ' you pay every year → the fund house → a large share of it is rebated to the distributor, year after year, under one name: ',
+  '→ 投信 → 其中一部分以':
+    ' you pay every year → the fund house → part of it is paid on to the distributor, year after year, under one name: ',
   '尾隨佣金':
     'Trailing commission',
-  '持續回扣給通路。三個結構性歪斜：':
-    '. Three structural tilts:',
+  '持續分給通路（通路報酬，比率可向銷售機構查）。三個結構性歪斜：':
+    ' (distributor pay; you can ask the seller for the rate). Three structural tilts:',
   '——通路每年從你付的經理費裡分成，所以有動機推薦高經理費的基金，並':
     ' — the distributor takes a cut of the management fee you pay every year, so it has an incentive to recommend funds with high management fees and to ',
   '勸你轉換':
@@ -177,8 +177,8 @@ export const MAP = {
     ' — pressure from annual rankings → herding, chasing styles, hugging the index (the root of the incentives behind W31\'s closet funds)',
   '受託義務':
     'Fiduciary duty',
-  '的意義：法律上經理人須把受益人利益放第一——但通路端的「適合性義務」標準低得多（推薦「適合」的，不必是「最好」的）。':
-    ' is what matters here: legally the manager must put the beneficiary\'s interest first — but the distributor\'s "suitability duty" is a much lower standard (recommending something "suitable" doesn\'t have to be the "best").',
+  '的意義：法律上經理人須把受益人利益放第一——但在美國的區分裡，通路端的「適合性義務」標準低得多（推薦「適合」的，不必是「最好」的）；台灣法律另要求金融服務業盡善良管理人注意義務（具信託、委託性質者並負忠實義務），只是抽佣誘因仍在。':
+    ' is what matters here: legally the manager must put the beneficiary\'s interest first — but in the US framing the distributor\'s "suitability duty" is a much lower standard (recommending something "suitable" doesn\'t have to be the "best"). Taiwan law also requires financial firms to act with the care of a good administrator (plus a duty of loyalty where the service is trust- or mandate-like), but the commission incentive remains.',
   '知道對面的義務等級，就知道該打幾折聽。':
     'Know the level of duty on the other side, and you will know how much of the advice to discount.',
   '費差的 20 年帳單':
@@ -249,8 +249,8 @@ export const MAP = {
     'A large fund house has resources, but whether any single fund is good depends on its strategy, fees, and manager — use the tools from W16 and W31 as usual.',
   '「私募／對沖基金是有錢人的好東西。」':
     '"Private funds and hedge funds are good things for rich people."',
-  '平均而言扣費後未勝公募指數。門檻篩選的是「你的錢」不是「它的能力」——高費、低透明、鎖定期，需要的盡職調查遠超散戶能力。':
-    'On average they don\'t beat public index funds after fees. The minimum investment screens for "your money," not "its ability" — high fees, low transparency, and lock-up periods demand due diligence far beyond a retail investor\'s capability.',
+  '募得到有錢人的錢，不代表扣費後贏得過指數。門檻篩選的是「你的錢」不是「它的能力」——高費、低透明、鎖定期，需要的盡職調查遠超散戶能力。':
+    'Being able to raise rich people\'s money doesn\'t mean beating an index after fees. The minimum investment screens for "your money," not "its ability" — high fees, low transparency, and lock-up periods demand due diligence far beyond a retail investor\'s capability.',
   '區塊 ② ／ 必讀導讀 · 約 2 小時':
     'Block ② / Required reading · about 2 hours',
   '主菜：精讀一份真實的公開說明書':
@@ -331,8 +331,8 @@ export const MAP = {
     'You only really understand it once someone else does. The script below is written for family, but works just as well on friends and colleagues.',
   '開場（解謎時刻）':
     'Opening (the reveal)',
-  '「之前留了一個問題：銀行理專推薦基金，他的薪水誰付？」（畫管線圖：你付的手續費 → 銀行；你每年付的經理費 → 投信 → 每年回扣一塊給銀行。）「所以答案是：':
-    '"I left you a question earlier: when a bank wealth adviser recommends a fund, who pays his salary?" (Draw the pipeline: the sales charge you pay → the bank; the management fee you pay every year → the fund house → a slice rebated to the bank every year.) "So the answer is: ',
+  '「之前留了一個問題：銀行理專推薦基金，他的薪水誰付？」（畫管線圖：你付的手續費 → 銀行；你每年付的經理費 → 投信 → 每年分一塊給銀行。）「所以答案是：':
+    '"I left you a question earlier: when a bank wealth adviser recommends a fund, who pays his salary?" (Draw the pipeline: the sales charge you pay → the bank; the management fee you pay every year → the fund house → a slice passed to the bank every year.) "So the answer is: ',
   '你付的，而且是每年持續付':
     'you pay it, and you pay it every year',
   '——這就是為什麼他隔一陣子就打來勸你『換一檔更好的』：換一次，手續費再收一次。」':
@@ -347,8 +347,8 @@ export const MAP = {
     ', in %?" (Not just the sales charge.) ② "Compared with just buying 0050 or a global ETF, how many times more expensive is it, and what is the reason it costs more?" ③ "Where is my money held — in ',
   '誰名下、誰保管':
     'whose name, and under whose custody',
-  '聽不到「保管銀行」四個字就離開——這一問同時能擋掉九成假投資詐騙。':
-    'If you don\'t hear the words "custodian bank," walk away — this one question also blocks 90% of fake investment scams.',
+  '聽到「保管銀行」四個字不代表安全——要自己向保管銀行或投信的官方管道查證。':
+    'Hearing the words "custodian bank" doesn\'t mean it\'s safe — verify it yourself through the official channels of the custodian bank or the fund house.',
   '互動（實戰）':
     'Interaction (in practice)',
   '拿出任務 A 拆解的那檔基金：「我們家這檔，每年總成本＿%，同樣內容的 ETF 只要＿%——20 年差＿萬。」自家數字永遠最有說服力。':
@@ -385,10 +385,10 @@ export const MAP = {
     "Personal study material, not investment advice. © Matt Ye",
   '猜一個答案':
     'Pick a guess',
-  '答對了——你付的申購手續費進通路，你每年付的經理費有一大塊以尾隨佣金持續回扣給通路。所以他有動機推高費的基金、勸你轉換：換一次，手續費再收一次。':
-    'Correct — the sales charge you pay goes to the distributor, and a big chunk of the management fee you pay every year is rebated to the distributor as a trailing commission. So he has an incentive to push high-fee funds and urge you to switch: every switch, the sales charge is collected again.',
-  '表面上是，但錢的源頭是你：你付的申購手續費進通路，你每年付的經理費有一大塊以尾隨佣金持續回扣給通路。所以他有動機推高費的基金、勸你轉換——換一次，手續費再收一次。':
-    'On the surface, yes, but the source of the money is you: the sales charge you pay goes to the distributor, and a big chunk of the management fee you pay every year is rebated to the distributor as a trailing commission. So he has an incentive to push high-fee funds and urge you to switch — every switch, the sales charge is collected again.',
+  '答對了——你付的申購手續費進通路，你每年付的經理費有一部分以尾隨佣金持續分給通路。所以他有動機推高費的基金、勸你轉換：換一次，手續費再收一次。':
+    'Correct — the sales charge you pay goes to the distributor, and part of the management fee you pay every year is passed on to the distributor as a trailing commission. So he has an incentive to push high-fee funds and urge you to switch: every switch, the sales charge is collected again.',
+  '表面上是，但錢的源頭是你：你付的申購手續費進通路，你每年付的經理費有一部分以尾隨佣金持續分給通路。所以他有動機推高費的基金、勸你轉換——換一次，手續費再收一次。':
+    'On the surface, yes, but the source of the money is you: the sales charge you pay goes to the distributor, and part of the management fee you pay every year is passed on to the distributor as a trailing commission. So he has an incentive to push high-fee funds and urge you to switch — every switch, the sales charge is collected again.',
   '<b>虧損年，管理費照收。</b>市場給你':
     '<b>In a losing year, the management fee is still charged.</b> The market gave you',
   '，你拿到':

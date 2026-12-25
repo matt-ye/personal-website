@@ -46,16 +46,18 @@ export const MAP = {
   '國發會每月幫台灣經濟亮一個燈：':
     "Every month the National Development Council lights a lamp for Taiwan's economy: ",
   '藍燈＝景氣最差、紅燈＝景氣最熱': 'blue = conditions at their worst, red = conditions at their hottest',
-  '。歷史上，在哪種燈號買股票，長期報酬通常比較好？':
-    '. Historically, buying stocks under which light has tended to give the better long-run return?',
+  '。在哪種燈號買股票、抱一年，歷史上的平均報酬比較高？':
+    '. Buy stocks under which light and hold for a year: which has had the higher average return historically?',
   '紅燈（景氣正好）': 'Red (things are good)',
   '綠燈（穩穩的）': 'Green (nice and steady)',
   '藍燈（景氣最差）': 'Blue (things are worst)',
   '猜一個答案': 'Pick an answer',
-  '答對了——而且這很反直覺。藍燈代表景氣最差、新聞最悲觀，但也代表價格最便宜；紅燈人人樂觀，價格早就漲上去了。「便宜在壞消息裡」——前提是有紀律和閒錢，這正是整套課程在練的。':
-    'Correct — and it is deeply counter-intuitive. A blue light means conditions at their worst and the news at its gloomiest, but it also means prices at their cheapest; under a red light everyone is optimistic and prices ran up long ago. The cheap prices come wrapped in bad news — provided you have the discipline and the spare cash, which is exactly what this whole course is training.',
-  '直覺的答案——但歷史經驗相反：藍燈（景氣最差）區間買進的長期報酬通常更好。因為藍燈時新聞最悲觀、價格最便宜；紅燈時人人樂觀、價格早已反映。「便宜在壞消息裡」——前提是紀律和閒錢。':
-    'The intuitive answer — but history says the opposite: buying during the blue-light stretches (conditions at their worst) has usually paid better over the long run. Under a blue light the news is gloomiest and prices cheapest; under a red light everyone is optimistic and the price already reflects it. The cheap prices come wrapped in bad news — provided you have the discipline and the spare cash.',
+  '跟這份回測一致。':
+    'That matches the backtest. ',
+  '跟常聽到的「藍燈買、紅燈賣」不一樣。':
+    'That differs from the common saying "buy on blue, sell on red". ',
+  '鉅亨買基金統計台股：紅燈時進場、持有一年，平均約 42%；藍燈約 22%；綠燈約 4%。這只是一年期的過去統計，不保證未來；抱三年、五年哪個燈號較好，我們沒查到可靠資料。燈號描述的是現在的景氣，別拿它當進場鈴。':
+    'Anue Fund\'s study of Taiwan stocks: buying under a red light and holding one year averaged about 42%; blue about 22%; green about 4%. These are past one-year results only and guarantee nothing; we found no reliable figures on which light does better over three or five years. The light describes current conditions, so do not treat it as a buy signal.',
 
   /* ── 區塊 ① 講義 ── */
   '區塊 ① ／ 講義 · 約 2 小時': 'Block ① / Notes · about 2 hours',
@@ -89,8 +91,8 @@ export const MAP = {
   '2. 六個核心指標的判讀卡': '2. Six core indicators, one card each',
   '經濟的總成績單。看': "The economy's overall report card. Watch ",
   '年增率的趨勢': 'the trend in the year-on-year rate',
-  '（連兩季負成長＝技術性衰退的慣用定義）。台灣 GDP 高度綁出口，全球景氣的 beta 很大。':
-    " (two negative quarters in a row is the working definition of a technical recession). Taiwan's GDP is tightly bound to exports, so its beta to the global cycle is large.",
+  '（常說的「技術性衰退」看的是經季節調整的季增率連兩季為負，不是年增率）。台灣 GDP 高度綁出口，全球景氣的 beta 很大。':
+    ' (the usual "technical recession" test is two straight quarters of negative seasonally adjusted quarter-on-quarter growth, not year-on-year). Taiwan\'s GDP is tightly bound to exports, so its beta to the global cycle is large.',
   '第 2 週學過編製；重點是它跟央行的連動：CPI 高於目標越多越久 → 升息壓力越大 → 第 3 週的整條傳導鏈啟動。':
     'Week 2 covered how it is compiled; what matters here is its link to the central bank. The further and longer CPI runs above target, the more pressure to raise rates, and the whole transmission chain from week 3 fires up. ',
   '看 CPI 不是看物價，是看央行的下一步。':
@@ -115,8 +117,14 @@ export const MAP = {
   '（經濟部，領先出口 2–3 個月）＝台灣經濟的體溫計；':
     " (Ministry of Economic Affairs; leads exports by 2–3 months) is Taiwan's thermometer. The ",
   '景氣對策信號': 'business-cycle Monitoring Indicator',
-  '（國發會）9–45 分的燈號系統——歷史經驗上「藍燈區間」常是長期投資人的貪婪時刻（前提：敢在壞消息裡執行）。':
-    ' (National Development Council) is a 9–45 point light system, and historically the blue-light stretches have been the long-term investor\'s moment to be greedy — provided you dare to act while the news is bad.',
+  '領先＋綜合':
+    'Leading + composite',
+  '（國發會）9–45 分的燈號系統——反映當前景氣的綜合判斷，不是領先指標。常聽到「藍燈買、紅燈賣」，但':
+    ' (National Development Council) is a 9–45 point light system — a composite reading of current conditions, not a leading indicator. "Buy on blue, sell on red" is a common saying, but ',
+  '一份台股一年期回測 ↗':
+    'a backtest of one-year returns on Taiwan stocks ↗',
+  '是紅燈進場的平均報酬高於藍燈，別當成定律。':
+    ' found higher average returns entering on red than on blue, so do not treat it as a law.',
 
   /* ── 央行與預期 ── */
   '3. 央行怎麼用這些數字': '3. How the central bank uses these numbers',
@@ -144,7 +152,8 @@ export const MAP = {
   '與預期的差': 'gap versus expectations',
   '，不是絕對值。先按兩個經典情境。':
     ', never the absolute level. Try the two classic scenarios first.',
-  '通膨 8.2%，市場卻大漲？': 'Inflation at 8.2% and the market rallies?',
+  '通膨 7.7%，市場卻大漲？':
+    'Inflation at 7.7% and the market rallies?',
   '通膨才 3.1%，市場卻下跌？': 'Inflation only 3.1% and the market falls?',
   '市場預期 CPI 年增率': 'Expected CPI, year on year',
   '市場預期 CPI': 'Expected CPI',
@@ -160,8 +169,8 @@ export const MAP = {
     'pp → the market marks up its rate-hike (or delayed-cut) expectations → expected discount rates rise and valuations get squeezed. Note that even a low absolute number points the reaction this way, so long as it came in hotter than expected.',
   '涼爽驚奇：股債大概率上漲': 'Cool surprise: stocks and bonds most likely rise',
   '實際比預期涼': 'Cooler than expected by',
-  'pp → 市場下調升息預期 → 折現率預期下降、估值鬆一口氣。就算絕對值很高（例如 8.2%），只要比預期低，也是「利多」。':
-    'pp → the market marks down its rate-hike expectations → expected discount rates fall and valuations breathe out. Even a high absolute number (8.2%, say) counts as good news so long as it came in below expectations.',
+  'pp → 市場下調升息預期 → 折現率預期下降、估值鬆一口氣。就算絕對值很高（例如 7.7%），只要比預期低，也是「利多」。':
+    'pp → the market marks down its rate-hike expectations → expected discount rates fall and valuations breathe out. Even a high absolute number (7.7%, say) counts as good news so long as it came in below expectations.',
   '「大概率」不是保證——同日還有其他數據、財報與市場情緒。這台機器教的是機制，不是預測。':
     '"Most likely" is not a guarantee — the same day carries other data, earnings and mood. This machine teaches the mechanism, not the forecast.',
 
@@ -290,18 +299,18 @@ export const MAP = {
   '打開國發會景氣燈號頁面：「政府每個月幫台灣經濟打一個分數、亮一個燈——紅燈是發燒、藍燈是著涼、綠燈剛剛好。你猜現在亮什麼燈？」（看實際燈號、講當前定位。）':
     'Open the NDC light-signal page: "every month the government scores Taiwan\'s economy and lights a lamp — red means a fever, blue means a chill, green is just right. Guess which one is lit now?" (Look at the actual light and talk through where we are.)',
   '核心比喻：氣象台': 'The core metaphor: a weather station',
-  '「總經指標是氣象預報，不是命運。氣象台說可能有颱風（藍燈、倒掛），我們做的是':
-    '"Macro indicators are a weather forecast, not fate. When the station says a typhoon may be coming (a blue light, an inverted curve), what we do is ',
+  '「總經指標是氣象預報，不是命運。氣象台說可能有颱風（例如倒掛），我們做的是':
+    '"Macro indicators are a weather forecast, not fate. When the station says a typhoon may be coming (an inverted curve, say), what we do is ',
   '檢查門窗': 'check the doors and windows',
-  '（預備金、配置），不是把房子賣掉逃難；說天氣很好（紅燈），反而要小心大家都出門了、風景區在最擠的時候（估值最貴）。」':
-    ' (emergency fund, allocation) — not sell the house and run. And when the forecast is lovely (a red light), that is when to be careful: everyone is out, and the scenic spots are at their most crowded, which is to say valuations are at their most expensive."',
+  '（預備金、配置），不是把房子賣掉逃難；說天氣很好（紅燈），也別因此借錢加碼——燈號說的是現在，不保證接下來。」':
+    ' (emergency fund, allocation) — not sell the house and run. And a lovely forecast (a red light) is no reason to borrow and pile in: the light describes today and promises nothing about what comes next."',
   '互動：反直覺時刻': 'Interaction: the counter-intuitive moment',
   '「猜猜看：歷史上台灣亮': '"Guess: historically in Taiwan, buying stocks while the ',
   '藍燈': 'blue light',
   '（景氣最差）的時候買股票，跟亮': ' was on (conditions at their worst) versus while the ',
   '紅燈': 'red light',
-  '（景氣最好）的時候買，長期哪個賺比較多？」——引導出「便宜在壞消息裡」，並誠實補充：這需要紀律和閒錢，正是我們家在學的東西。':
-    ' was on (conditions at their best) — which made more over the long run?" Steer them to "the cheap prices come wrapped in bad news", and add honestly that it takes discipline and spare cash, which is exactly what our family is here to learn.',
+  '（景氣最好）的時候買，抱一年下來哪個平均賺比較多？」——多數人會猜藍燈，但上面那份回測是紅燈較高（約 42% 比 22%），更長期間沒查到可靠比較。引導出：燈號不是進場鈴，紀律和閒錢比猜時機重要。':
+    ' was on (conditions at their best), and held a year — which made more on average?" Most people guess blue, but the backtest above had red higher (about 42% vs 22%), and we found no reliable comparison over longer periods. Steer them to: the light is not a buy signal; discipline and spare cash matter more than guessing the timing.',
   '預期反應與應對': 'What they will say, and what to answer',
   '「新聞說 GDP 很好，可以買股票嗎？」': '"The news says GDP is strong — should I buy stocks?"',
   '「GDP 說的是現在，股價說的是未來——而且大家都看得到的好消息，通常已經變成價格了。」':

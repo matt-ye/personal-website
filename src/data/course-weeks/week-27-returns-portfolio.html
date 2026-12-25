@@ -124,8 +124,8 @@
   </ol>
   <p><strong>TWR（時間加權報酬）</strong>把每段報酬相乘、不理會資金進出：2.0 × 0.9 − 1 ＝ <strong>+80%</strong>。<br>
   <strong>MWR（金額加權報酬，即 IRR）</strong>把每筆錢按在場時間加權：解 10(1+r)² + 90(1+r) ＝ 99，得 <strong>−0.91%／期</strong>。</p>
-  <div class="quote">同一段歷史，+80% 對上負報酬——兩個都沒算錯。TWR 回答「這個策略表現如何」，MWR 回答「你的錢實際長了多少」。差距＝你的擇時行為的成本。</div>
-  <p><strong>用法鐵律</strong>：評估策略、比較基金、對照基準 → 看 TWR；評估自己的錢包與行為 → 看 MWR。多數散戶的 MWR 顯著低於所持基金的 TWR（追高殺低的實證）——這個差距正是 W17 機械化入場與 W23 對策工程要消滅的東西。</p>
+  <div class="quote">同一段歷史，+80%（兩期累積）對上 −0.91%（每期）——兩個都沒算錯；換成同一基準比，是 TWR +34.16%／期對 MWR −0.91%／期。TWR 回答「這個策略表現如何」，MWR 回答「你的錢實際長了多少」。差距＝你的擇時行為的成本。</div>
+  <p><strong>用法鐵律</strong>：評估策略、比較基金、對照基準 → 看 TWR；評估自己的錢包與行為 → 看 MWR。研究（如 Morningstar 對美國基金的年度研究《Mind the Gap》）常發現，投資人實得的資金加權報酬低於基金公布的報酬——這個差距正是 W17 機械化入場與 W23 對策工程要消滅的東西。</p>
   </div>
 
   <!-- 互動 2：TWR/MWR 實驗台 -->
@@ -157,7 +157,7 @@
     <div class="stats">
       <div class="stat"><p class="sl">期末市值</p><p class="sv" id="s-fv">—</p><p class="sh" id="s-inv">總投入 —</p></div>
       <div class="stat"><p class="sl">實際損益</p><p class="sv" id="s-pnl">—</p><p class="sh">錢包的真相</p></div>
-      <div class="stat"><p class="sl">TWR</p><p class="sv" id="s-twr">—</p><p class="sh">策略的成績</p></div>
+      <div class="stat"><p class="sl">TWR（兩期累積）</p><p class="sv" id="s-twr">—</p><p class="sh">策略的成績</p></div>
       <div class="stat"><p class="sl">MWR（每期）</p><p class="sv" id="s-mwr">—</p><p class="sh">你的錢的成績</p></div>
     </div>
     <div class="labverdict" id="labverdict">調整參數看判讀。</div>
@@ -171,7 +171,7 @@
       <thead><tr><th>必答</th><th>為什麼</th></tr></thead>
       <tbody>
         <tr><td class="f">期間？</td><td>起訖日是哪天——起點選在低點的「三年翻倍」是話術</td></tr>
-        <tr><td class="f">含息否？</td><td>含股利再投入（total return）還是純價格？台股殖利率 3–4%，十年下來差距巨大</td></tr>
+        <tr><td class="f">含息否？</td><td>含股利再投入（total return）還是純價格？台股殖利率約 2–4%（隨指數水位變動），十年下來差距巨大</td></tr>
         <tr><td class="f">幣別？</td><td>海外資產用台幣還是原幣計？（W14 的匯率課題）</td></tr>
       </tbody>
     </table>
@@ -224,7 +224,7 @@
   <div class="readitem">
     <div class="t">40 分鐘 · 選讀</div>
     <div class="body"><b>《Investments》（Bodie, Kane &amp; Marcus）報酬衡量章節</b>
-      <p>學術版。重點是理解 <strong>GIPS（全球投資績效標準）為什麼規定基金必須報 TWR</strong>——答案跟「經理人控制得了什麼」有關，快問快答 Q1 會考。<a class="srclink" href="https://www.gipsstandards.org/" target="_blank" rel="noopener">GIPS 官網 ↗</a></p>
+      <p>學術版。重點是理解 <strong>GIPS（全球投資績效標準，自願遵循）為什麼原則上要求用 TWR</strong>——答案跟「經理人控制得了什麼」有關，快問快答 Q1 會考。<a class="srclink" href="https://www.gipsstandards.org/" target="_blank" rel="noopener">GIPS 官網 ↗</a></p>
     </div>
   </div>
   <div class="readitem">
@@ -257,7 +257,7 @@
   </ol>
 
   <div class="verify">
-    <b>怎麼知道做對了：</b>你的手算與實驗台一致：講義算例 TWR +80%、MWR −0.91%／期；加碼移到期 2 後，TWR 不動、MWR 翻成 +34.16%／期——同一個策略，時機讓 MWR 從負翻到大正，這就是兩個指標分開的意義。
+    <b>怎麼知道做對了：</b>你的手算與實驗台一致：講義算例 TWR +80%、MWR −0.91%／期；加碼移到期 2 後，TWR 不動、MWR 翻成 +34.16%／期（複合兩期就是 +80%）——同一個策略，時機讓 MWR 從負翻到大正，這就是兩個指標分開的意義。
   </div>
 
   <ul class="checks" data-key="w27-practice">
@@ -269,8 +269,8 @@
   <p class="qalabel">快問快答三題（先答，再展開對答案）</p>
   <div class="qagroup">
     <details class="bonus">
-      <summary><b>Q1</b> 為什麼基金業被規定用 TWR 揭露績效？</summary>
-      <div class="ans"><p>→ 因為基金經理人<strong>無法控制投資人何時申購贖回</strong>——資金進出的時機是客戶的行為。TWR 剔除資金流的影響，才能公平衡量經理人本身的操作能力。這正是 GIPS 的核心規定。</p></div>
+      <summary><b>Q1</b> 為什麼基金績效揭露原則上用 TWR？</summary>
+      <div class="ans"><p>→ 因為基金經理人<strong>無法控制投資人何時申購贖回</strong>——資金進出的時機是客戶的行為。TWR 剔除資金流的影響，才能公平衡量經理人本身的操作能力。這也是 GIPS（自願性標準）原則上要求用 TWR 的理由。</p></div>
     </details>
     <details class="bonus">
       <summary><b>Q2</b> 你的 MWR 長期低於所持標的的 TWR——診斷是什麼？處方在哪幾週？</summary>
@@ -323,7 +323,6 @@
     <li><label><input type="checkbox"><span>能用算例說明 TWR 與 MWR 各回答什麼問題</span></label></li>
     <li><label><input type="checkbox"><span>模擬組合上線——Q3 載具就位</span></label></li>
     <li><label><input type="checkbox"><span>分享環節完成（家人或朋友皆可），記錄卡住的點</span></label></li>
-    <li><label><input type="checkbox"><span>回填 curriculum/01-overview.md 第 27 週進度欄</span></label></li>
   </ul>
   <p id="checkdone" aria-live="polite"></p>
   </div>
@@ -427,11 +426,11 @@
     if (W === 0) {
       v.innerHTML = "<b>沒有資金進出時，MWR 就是 TWR 的每期幾何平均。</b>兩個指標只有在錢進進出出時才會分家——把加碼拉上去看看。";
     } else if (gap > 0.02) {
-      v.innerHTML = "<b>策略賺、你的錢沒跟上（TWR＞MWR）。</b>大錢在高點才進場——策略的好行情被小錢享受，壞行情由大錢承擔。這就是追高的成本，也是多數散戶的常態。";
+      v.innerHTML = "<b>策略表現比你的錢好（TWR＞MWR）。</b>大錢進場後碰上比較差的那段——比較好的那段只有小錢參與到。這就是加碼時機的代價。";
     } else if (gap < -0.02) {
-      v.innerHTML = "<b>你的錢比策略還會賺（MWR＞TWR）。</b>加碼的時機踩對了——大錢避開了壞行情。注意：這在事後看得到，事前靠的多半是運氣；W17 的答案是用機制、不是用感覺。";
+      v.innerHTML = "<b>你的錢比策略還會賺（MWR＞TWR）。</b>加碼的時機踩對了——大錢避開了比較差的那段。注意：這在事後看得到，事前靠的多半是運氣；W17 的答案是用機制、不是用感覺。";
     } else {
-      v.innerHTML = "<b>兩個指標大致同步。</b>資金進出的時機沒有明顯幫倒忙也沒幫上忙——把報酬或時點改得更極端，看差距怎麼被拉開。";
+      v.innerHTML = "<b>兩個指標大致同步。</b>比的時候要同一基準：TWR 是兩期累積，MWR 是每期。資金進出的時機沒有明顯幫倒忙也沒幫上忙——把報酬或時點改得更極端，看差距怎麼被拉開。";
     }
   }
   whenrow.addEventListener("click", function(e){

@@ -86,8 +86,8 @@ export const MAP = {
   '一年後回頭讀它（W38 季度複盤、W52 年度驗收都會回來對照），你評價的':
     'Reading it back a year later — the W38 quarterly review and the W52 annual assessment both come back to it — what you judge is ',
   '不是賺賠': 'not whether you made or lost money',
-  '，是「當時的推理成不成立」。這正是 W23 講的 resulting——用結果評價決策，是投資最常見的認知錯誤之一。賺錢的爛決策和賠錢的好決策都存在，只有寫下來的推理能讓你分辨。':
-    ', but whether the reasoning held up. This is exactly the "resulting" from W23 — judging a decision by its outcome, one of the most common cognitive errors in investing. Bad decisions that made money and good decisions that lost money both exist, and only reasoning written down at the time lets you tell them apart.',
+  '，是「當時的推理成不成立」。這正是 W23 預告、W38 會細講的 resulting——用結果評價決策，是投資最常見的認知錯誤之一。賺錢的爛決策和賠錢的好決策都存在，只有寫下來的推理能讓你分辨。':
+    ', but whether the reasoning held up. This is exactly the "resulting" that W23 previews and W38 covers in detail — judging a decision by its outcome, one of the most common cognitive errors in investing. Bad decisions that made money and good decisions that lost money both exist, and only reasoning written down at the time lets you tell them apart.',
   '寫不出來，就是還沒想清楚。一句話說不明白的論點，通常是自己也不確定的論點。':
     'If you cannot write it, you have not thought it through. An argument you cannot state in one sentence is usually one you are not sure of yourself.',
 
@@ -200,8 +200,8 @@ export const MAP = {
   '為什麼不能用價格？因為價格下跌本身':
     'Why not price? Because a falling price, in itself, is ',
   '不是論點錯誤的證據': 'not evidence that your argument is wrong',
-  '。它可能只是市場先生在鬧脾氣——而市場先生鬧脾氣的時候，正是你該買更多的時候，不是認錯的時候。用價格當觸發條件，等於把裁判權交給你原本要利用的那個情緒。':
-    '. It may just be Mr Market throwing a tantrum — and when Mr Market throws a tantrum, that is when you should be buying more, not when you should be conceding. Using price as your trigger hands the whistle to the very emotion you set out to exploit.',
+  '。它可能只是市場先生在鬧脾氣——若重新檢查後論點仍成立，這反而可能是在 W18 上限內加碼的時機，不是認錯的時候。用價格當觸發條件，等於把裁判權交給你原本要利用的那個情緒。':
+    '. It may just be Mr Market throwing a tantrum — if the thesis still holds after you re-check it, this may instead be a moment to add (within the W18 cap), not to concede. Using price as your trigger hands the whistle to the very emotion you set out to exploit.',
   '同場要寫「': 'While you are there, write an "',
   '加碼條件': 'add-more condition',
   '」：什麼證據出現時值得加碼（在 W18 上限內）。這一條的作用是防止你在下跌時的加碼是':
@@ -239,8 +239,8 @@ export const MAP = {
   '<br><span style=\\"font-size:.85em;color:var(--ink-3)\\">（六題結束——想再練一次就點「再玩一次」）</span>':
     '<br><span style="font-size:.85em;color:var(--ink-3)">(that is all six — tap "Play again" for another run)</span>',
   '股價從我的成本價下跌 20%': 'The share price falls 20% below what I paid',
-  '純價格。價格下跌不是論點錯誤的證據——可能只是市場先生鬧脾氣，而那正是該考慮加碼的時候。用它認錯，等於把裁判權交給你原本要利用的情緒。':
-    'Pure price. A falling price is not evidence that the argument is wrong — it may just be Mr Market in a mood, and that is exactly when you should be thinking about adding. Using it to concede hands the whistle to the very emotion you meant to exploit.',
+  '純價格。價格下跌不是論點錯誤的證據——可能只是市場先生鬧脾氣，而若論點經檢查仍成立（且未超過 W18 上限），那反而是該考慮加碼的時候。用它認錯，等於把裁判權交給你原本要利用的情緒。':
+    'Pure price. A falling price is not evidence that the argument is wrong — it may just be Mr Market in a mood, and if the thesis still holds on review (and you are not over the W18 cap), that is when you should consider adding. Using it to concede hands the whistle to the very emotion you meant to exploit.',
   '毛利率連續兩季低於 32%': 'Gross margin below 32% for two consecutive quarters',
   '可驗證（打開財報五分鐘就能判定）、非價格、而且針對這家公司的核心假設。「連續兩季」這個限定也很好——避免單季雜訊誤觸發。':
     'Checkable — open the financials and you can settle it in five minutes — not price-based, and aimed straight at this company\'s core assumption. The "two consecutive quarters" qualifier is a nice touch too: it stops one noisy quarter from tripping the trigger.',
@@ -333,8 +333,8 @@ export const MAP = {
     '"For valuation I wrote a target price of NT$185."',
   '單點目標價是': 'A single-point target price is ',
   '假精確': 'false precision',
-  '。DCF 對假設極度敏感（W20 的 r−g 分母），給區間才誠實：「合理區間 150–210，我的買價上限 135（含 30% 邊際）。」買價上限比目標價有用得多——它是':
-    '. A DCF is wildly sensitive to its assumptions (the r − g denominator from W20), and only a range is honest: "fair range 150–210, my buy-price ceiling is 135, with a 30% margin." A ceiling is far more useful than a target — it is ',
+  '。DCF 對假設極度敏感（W20 的 r−g 分母），給區間才誠實：「合理區間 150–210，我的買價上限 105（保守值取下緣 150，含 30% 邊際）。」買價上限比目標價有用得多——它是':
+    '. A DCF is wildly sensitive to its assumptions (the r − g denominator from W20), and only a range is honest: "fair range 150–210, my buy-price ceiling is 105 (conservative value at the low end, 150, with a 30% margin)." A ceiling is far more useful than a target — it is ',
   '可執行的紀律': 'a piece of discipline you can actually act on',
   '「觸發條件我寫：如果基本面轉壞就賣。」':
     '"For the trigger I wrote: sell if the fundamentals deteriorate."',
@@ -375,12 +375,13 @@ export const MAP = {
   '選讀': 'Optional',
   '大師對單一投資的完整論證，當作文體範本':
     "A master's full argument for a single investment, as a model for the form",
-  'Buffett 1988 年關於可口可樂的段落是經典範例：商業模式、護城河、價格、以及他為什麼願意重壓。注意他':
-    "Buffett's 1988 passage on Coca-Cola is the classic example: business model, moat, price, and why he was willing to bet heavily. Notice ",
+  'Buffett 1989 年信回顧買進可口可樂的段落是很好的範例：品牌吸引力、經營者與海外成長。注意他':
+    'The passage in Buffett\'s 1989 letter looking back on buying Coca-Cola is a good example: brand appeal, management and overseas growth. Notice ',
   '用多少篇幅講生意、多少篇幅講數字':
     'how much space he gives the business and how much he gives the numbers',
   '——比例可能跟你想的不一樣。': ' — the ratio may not be what you expect.',
-  '1988 年股東信 ↗': 'the 1988 shareholder letter ↗',
+  '1989 年股東信 ↗':
+    'the 1989 shareholder letter ↗',
 
   /* ── 區塊 ③ 練習 ── */
   '區塊 ③ ／ 練習 · 約 2.5 小時': 'Block ③ / Exercise · about 2.5 hours',
@@ -432,8 +433,8 @@ export const MAP = {
   '為什麼「跌 20% 就停損」對長期投資人是壞的觸發條件？':
     'Why is "cut it at −20%" a bad trigger for a long-term investor?',
   '→ 因為價格下跌': '→ Because a falling price is ',
-  '。它可能只是市場先生鬧脾氣——而那正是你該考慮加碼的時候。用價格當認錯依據，等於把裁判權交給你原本要利用的情緒。好的觸發條件應該問「我當初的':
-    '. It may just be Mr Market in a mood — and that is precisely when you should be thinking about adding. Using price as the basis for conceding hands the whistle to the very emotion you meant to exploit. A good trigger asks whether the original ',
+  '。它可能只是市場先生鬧脾氣——而若論點經檢查仍成立（且未超過 W18 上限），那反而是該考慮加碼的時候。用價格當認錯依據，等於把裁判權交給你原本要利用的情緒。好的觸發條件應該問「我當初的':
+    '. It may just be Mr Market in a mood — and if the thesis still holds on review (and you are not over the W18 cap), that is when you should consider adding. Using price as the basis for conceding hands the whistle to the very emotion you meant to exploit. A good trigger asks whether the original ',
   '推理': 'reasoning',
   '被推翻了嗎」，例如毛利率連兩季低於某個水準、最大客戶流失，這些才是論點的地基。':
     ' has been overturned — gross margin below some level for two quarters running, say, or the largest customer walking away. Those are the foundations the argument stands on.',
@@ -450,8 +451,8 @@ export const MAP = {
     'The conclusion is "skip it, do not buy". Has the thesis failed?',
   '→ 完全不算，而且可以拿滿分。「以此價格不買」是專業分析最常見的結論之一。Rubric 評的是':
     '→ Not at all, and it can score full marks. "Not at this price" is one of the most common conclusions in professional analysis. What the rubric scores is ',
-  '不是有沒有下單。真正的失敗是：分析完得出「不該買」卻還是買了（W23 的沉沒成本＋確認偏誤），或是寫不出買價上限所以永遠在等。':
-    ', not whether an order was placed. The real failure is analysing your way to "do not buy" and buying anyway (sunk cost plus confirmation bias, W23), or never managing to write a buy-price ceiling and therefore waiting forever.',
+  '不是有沒有下單。真正的失敗是：分析完得出「不該買」卻還是買了（W23 的確認偏誤＋羊群效應），或是寫不出買價上限所以永遠在等。':
+    ', not whether an order was placed. The real failure is analysing your way to "do not buy" and buying anyway (confirmation bias plus herding, W23), or never managing to write a buy-price ceiling and therefore waiting forever.',
 
   /* ── 區塊 ④ 分享 ── */
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':

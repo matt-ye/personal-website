@@ -195,8 +195,8 @@ export const MAP = {
   '單旗不定罪、兩旗加倍查、三旗直接走':
     'one flag is no conviction, two flags means double-check, three flags means leave',
   /* 雷達題庫（script 內的字串字面值） */
-  '營收年增 30%，應收帳款連續兩年年增 80%，集中在三家海外客戶':
-    'Revenue up 30% a year; receivables up 80% a year two years running, concentrated in three overseas customers',
+  '營收年增 30%，應收帳款連續兩年年增 80%，集中在三家疑似與公司有關係的海外客戶':
+    'Revenue up 30% a year; receivables up 80% a year two years running, concentrated in three overseas customers that appear to be connected to the company',
   '紅旗 #1＋#9 的組合——塞貨或假銷貨的典型形狀，博達出事前就是這樣。就算有正當理由（放帳搶市佔），集中在少數海外客戶也必須查。':
     'Red flags #1 and #9 together — the classic shape of channel stuffing or fake sales, and exactly how Procomp Informatics looked before it blew up. Even with a legitimate explanation (loose terms to win share), concentration in a few overseas customers has to be checked.',
   '食品廠在中秋節前兩個月存貨大增 50%，往年同期也有同樣型態，旺季後消化':
@@ -217,8 +217,8 @@ export const MAP = {
     'Last week\'s lesson — non-interest-bearing liabilities are a by-product of operating, with suppliers and customers lending to you for free. Split the debt ratio into interest-bearing and not before drawing a conclusion.',
   '帳上現金 80 億，同時發行 30 億可轉債，公告說「充實營運資金」':
     'NT$8 billion of cash on the books, and a NT$3 billion convertible bond issued alongside it, announced as "strengthening working capital"',
-  '紅旗 #10——現金若真實且自由，何必付成本借錢？可能被質押、限制用途、在海外拿不回，或根本存疑。博達的第一支旗。':
-    'Red flag #10 — if the cash is real and unrestricted, why pay to borrow? It may be pledged, restricted in use, stuck overseas, or simply doubtful. This was the first flag Procomp Informatics flew.',
+  '紅旗 #10——要問清楚為什麼有錢還付成本借。可能有正當理由（低利可轉債、境外資金配置、備援流動性），也可能是現金被質押、限制用途、在海外拿不回，或根本存疑。博達的第一支旗。':
+    'Red flag #10 — ask why a company with cash is paying to borrow. There can be legitimate reasons (a cheap convertible bond, keeping funds placed overseas, backup liquidity), or the cash may be pledged, restricted in use, stuck overseas, or simply doubtful. This was the first flag Procomp Informatics flew.',
   '會計師出具「保留意見」，公司解釋是「與會計師對某項認列時點看法不同」':
     'The auditor issues a "qualified opinion", and the company explains it as "a difference of view with the auditor over the timing of one item"',
   '紅旗 #6——查核意見是最低門檻，連專業把關者都不敢背書就是大事。「看法不同」的輕描淡寫更要警惕。':
@@ -337,18 +337,20 @@ export const MAP = {
   '不正當': 'Illegitimate',
   '：季底塞貨給經銷商虛增營收，貨其實沒賣到終端。':
     ': stuffing distributors at quarter-end to inflate revenue, when the goods never reached an end customer.',
-  '為什麼「帳上現金很多＋大量借款」矛盾？':
-    'Why is "lots of cash on the books plus heavy borrowing" a contradiction?',
-  '→ 現金若真實且自由，先還借款省利息才合理；':
-    '→ If the cash is real and unrestricted, the sensible move is to repay the debt and save the interest. ',
-  '不還': 'Not repaying',
-  '代表現金可能被質押／限制用途／在海外拿不回，或根本不存在——資金成本上的矛盾就是可疑點。':
-    ' means the cash may be pledged, restricted in use, unreachable overseas, or simply not there — the contradiction in funding costs is the suspicious part.',
+  '為什麼「帳上現金很多＋大量借款」值得追問？':
+    'Why is "lots of cash on the books plus heavy borrowing" worth questioning?',
+  '→ 現金若真實且自由，先還借款省利息通常比較合理。不還可能有正當理由（低利可轉債、境外資金配置、保留備援流動性），也可能是現金被質押／限制用途／在海外拿不回，或根本不存在——':
+    '→ If the cash is real and unrestricted, repaying the debt and saving the interest usually makes more sense. Not repaying can have legitimate reasons (a cheap convertible bond, funds placed overseas, keeping backup liquidity), or the cash may be pledged, restricted, unreachable overseas, or simply not there — ',
+  '先問清楚理由':
+    'ask for the reason first',
+  '，單一紅旗不定罪。':
+    '. One red flag does not convict.',
   '勾稽三條線中，哪一條最難被同時造假？為什麼？':
     'Of the three tie-out lines, which is hardest to fake alongside the others? Why?',
-  '線 3（期末現金）最難': 'Line 3, closing cash, is the hardest',
-  '——現金餘額有銀行對帳單與函證把關，要造假需要外部共謀（博達正是買通了這關才撐了幾年，也因此一被戳破就全盤崩潰）；相較之下應收與存貨的「估計」空間大得多。':
-    ' — the cash balance is guarded by bank statements and confirmations, so faking it takes collusion from outside (Procomp Informatics got past exactly this gate, which is how it lasted years, and why the whole thing collapsed the moment it was punctured). Receivables and inventory, by contrast, leave far more room for estimates.',
+  '線 3（期末現金）較難':
+    'Line 3, closing cash, is the harder one',
+  '——現金餘額有銀行對帳單與函證把關，要造假得先過銀行這一關；但博達案顯示仍可能：帳上現金有受限、不實的部分，事前沒被擋下，所以「較難」不等於「做不到」。相較之下應收與存貨的「估計」空間大得多。':
+    ' — the cash balance is guarded by bank statements and confirmations, so faking it means getting past the bank first. The Procomp case shows it can still happen: part of the cash on the books was restricted or not real, and nothing stopped it in advance. "Harder" is not "impossible". Receivables and inventory, by contrast, leave far more room for estimates.',
 
   /* ── 區塊 ④ 分享 ── */
   '區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘':
@@ -357,8 +359,8 @@ export const MAP = {
   '講到別人聽懂，才算真的懂——這是檢驗學習最快的方法（費曼學習法）。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。':
     'You only understand it once someone else does — the fastest way to test your own learning (the Feynman technique). The script below is written for family, but works just as well on friends and colleagues.',
   '開場（說故事）': 'Opening (tell a story)',
-  '「今天講一個台灣的真實故事：一家公司帳上有 63 億現金，股票是熱門科技股——某天突然宣布倒閉，錢全是假的。它叫博達，2004 年。」':
-    '"Here is a true story from Taiwan. A company had NT$6.3 billion of cash on its books and a hot tech stock — then one day it announced it was going under, and the money turned out to be fake. It was called Procomp Informatics. 2004."',
+  '「今天講一個台灣的真實故事：一家公司帳上有 63 億現金，股票是熱門科技股——某天突然聲請重整，帳上的錢根本拿不出來。它叫博達，2004 年。」':
+    '"Here is a true story from Taiwan. A company had NT$6.3 billion of cash on its books and a hot tech stock — then one day it suddenly filed for court reorganization, and the money on the books could not be produced. It was called Procomp Informatics. 2004."',
   '核心比喻：相親的三份資料':
     'The core metaphor: three documents on a blind date',
   '「公司給你看三張報表，就像相親對象給你看三份資料：成績單（會賺錢）、健檢報告（有家底）、銀行流水（真有現金）。':
@@ -377,8 +379,8 @@ export const MAP = {
     'Profit should come with cash attached (OCF keeping up with net profit)',
   '別人欠的錢漲得比生意快，小心（應收 vs 營收）':
     'Be careful when what people owe grows faster than the business does (receivables vs revenue)',
-  '說有很多現金卻一直借錢的，離遠一點':
-    'Keep your distance from anyone who says they have plenty of cash and keeps borrowing anyway',
+  '說有很多現金卻一直借錢的，要問清楚為什麼':
+    'When someone says they have plenty of cash but keeps borrowing, ask why',
   '預期反應與應對': 'What they will say, and what to answer',
   '「那還敢投資嗎，都是騙子？」':
     '"Who would dare invest, then? Are they all crooks?"',
