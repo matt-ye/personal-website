@@ -58,7 +58,8 @@ function horizon(scene, batch, id, extended) {
   scene.add(hills.mesh())
 }
 
-export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false) {
+export async function destination(id, legacy = false, v27 = false,v28=false,v29=false,v30=false,v31=false) {
+  const dream=id==='dream'&&!legacy&&!v31?await import('./dream32.js'):null
   const quay=id==='dadaocheng'&&!legacy&&!v29?await import('./dadao30.js'):null
   const lake=id==='sunmoon'&&!legacy&&!v28?await import('./lake29.js'):null
   const love = id === 'love' && !legacy
@@ -123,6 +124,9 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     data.region = await import('./region28.js')
     await data.region.prepare(data, views)
   } else if (id === 'dream') {
+    data.dream32=!!dream
+    if(!legacy) views.whale32=['時代大道','Times Boulevard',[-59,22,-119],[0,22,-15]]
+    if(!legacy) views.cab32=['座艙','Gondolas',[20,41,22],[2,39,0]]
     data.region = await import('./region28.js')
     await data.region.prepare(data, views)
   }
@@ -170,14 +174,14 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     if(!lake) horizon(scene, batch, id, data.extended||quay)
     const model = new T.Group()
     scene.add(model)
-    const kit = { scene: model, batch, mobile, beam, mapped: !!data.region }
+    const kit = { scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
     const animate = mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
     const staticMesh = model.children.find((child) => child.userData.contact)
     data.outline = mapped?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()
     model.traverse((obj) => {
-      if (obj.material?.color) materials.add(obj.material)
+      if (!obj.userData.showTrim && obj.material?.color) materials.add(obj.material)
     })
     const tones = [...materials].map((m) => [m, m.color.clone()])
     const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.surface??data.lake)
@@ -188,7 +192,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
         data.illumination.update(data.lakeTrace)
       }
       else scene.fog.density *= data.extended ? 0.59 : 0.78
-      if (!harbor) animate?.(clock)
+      if (!harbor) animate?.(clock,t,lit)
       for (const [m, tint] of tones)
         m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + (mapped ? 0 : light * 0.55))
       if (harbor) animate(clock, light, lit)
@@ -279,7 +283,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   return {
     poster,
     views,
-    score: mapped?.score??harbor?.score ?? score,
+    score: dream?.dreamScore??mapped?.score??harbor?.score ?? score,
     create,
     shot,
     cruise,

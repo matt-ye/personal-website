@@ -31,7 +31,7 @@ export async function start($, en, fallback, place = 'taipei') {
   const penghu = place === 'penghu'
   const tour = !['taipei','tamsui','penghu'].includes(place)
   const river = tour || penghu || place === 'tamsui'
-  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30')) : penghu
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30'),params.has('v31')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
@@ -86,7 +86,7 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + id).hidden = !Object.hasOwn(coast.views, id)
     for (const [id, view] of Object.entries(coast.views)) {
       $('#' + id).textContent = view[en ? 1 : 0]
-      if (['night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
+      if (['whale32','cab32','night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
     }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'

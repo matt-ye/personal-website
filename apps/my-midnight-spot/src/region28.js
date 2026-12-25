@@ -40,6 +40,7 @@ export async function prepare(data, views) {
       pier28: ['登船廊', 'Boarding deck', [-310, 24, 385], [-239, 15, 412]],
     })
   }
+  if(data.dream32)data.dream=await read('./dream32.json')
   const project = (p) => p.map(([x, z]) => [5 * x, 5 * z])
   data.banks.push(...(geo.land ?? []).map((p) => [project(p)]))
   data.parks.push(...geo.parks.map(project))

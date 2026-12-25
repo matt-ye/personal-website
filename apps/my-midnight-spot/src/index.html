@@ -707,7 +707,7 @@
           ><button hidden id="formation"></button><button hidden id="north"></button
           ><button hidden id="south"></button><button hidden id="ferry"></button
           ><button hidden id="marina"></button><button hidden id="mangrove"></button
-          ><button hidden id="boulevard"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
+          ><button hidden id="boulevard"></button><button hidden id="whale32"></button><button hidden id="cab32"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
@@ -946,6 +946,24 @@
       info.innerHTML='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a download href="kaohsiung27.json">Kaohsiung / Overpass</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>'
       $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
       $('#otherSources').after(info)
+    }
+    if(scene==='dream'&&!query.has('v26')){
+      const previous=new URLSearchParams(query)
+      const old=query.has('v31')
+      if(old)previous.delete('v31')
+      else previous.set('v31','1')
+      const swap=document.createElement('a')
+      swap.id='compare27'
+      swap.href='?'+previous
+      swap.textContent=old?(en?'See V32 ↗':'觀看 V32 ↗'):(en?'Compare V31 ↗':'對照 V31 ↗')
+      $('#exhibit').replaceWith(swap)
+      $('section small').textContent=old?'DREAM / 31':'DREAM / 32'
+      if(!old){
+        const a=document.createElement('a')
+        a.href='dream32.json'
+        a.textContent=' · OSM Dream Mall / ODbL 1.0'
+        $('#otherSources').after(a)
+      }
     }
     const quay=scene==='dadaocheng'&&!query.has('v29')&&!query.has('v26')
     if(scene==='dadaocheng'){
