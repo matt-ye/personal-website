@@ -24,36 +24,35 @@ const loc = Astro.currentLocale;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const LINE_URL = 'https://line.me/ti/p/or2AYzFUSq';
 
+/* 照時長由短到長排。noteZh／noteEn 是收費說明：預設不顯示，選了該服務才出現（CSS :has）。 */
 const services = [
+  {
+    id: 'intake', minutes: 15,
+    zh: '需求盤點', en: 'Needs review',
+    descZh: '想找我諮詢、安排課程或做專案，先從這裡開始。我了解你的狀況後，告訴你適合哪一種服務。',
+    descEn: 'Thinking about consulting, a talk or workshop, or a project? Start here. I learn about your situation and tell you which service fits.',
+    noteZh: '（前 15 分鐘免費。之後若要繼續深談，以諮詢計費，每小時 NT$4,000，先付款後進行。）',
+    noteEn: '(The first 15 minutes are free. If we continue beyond that, it is billed as consulting at NT$4,000 per hour, paid in advance.)',
+  },
   {
     id: 'coffee', minutes: 30,
     zh: 'Coffee chat', en: 'Coffee chat',
-    descZh: '想認識彼此、聊聊職涯、研究或簡報上的問題。',
-    descEn: 'Get to know each other, or talk through a question about careers, research or presenting.',
-  },
-  {
-    id: 'collab', minutes: 60,
-    zh: '合作洽詢', en: 'Collaboration inquiry',
-    descZh: '演講、工作坊、教練或專案合作，先把需求談清楚。',
-    descEn: 'Talks, workshops, coaching or a joint project: let us scope what you need.',
-  },
-  {
-    id: 'talk', minutes: 30,
-    zh: '演講／工作坊邀約', en: 'Talk or workshop invitation',
-    descZh: '討論主題、對象、日期與形式。',
-    descEn: 'Topic, audience, date and format.',
+    descZh: '輕鬆認識彼此，聊聊自己，也聊聊最近在做的事。',
+    descEn: 'A relaxed chat to get to know each other and what we have each been working on.',
   },
   {
     id: 'research', minutes: 30,
     zh: '研究交流', en: 'Research exchange',
-    descZh: '失智症、職能治療、AI 應用等研究討論。',
-    descEn: 'Dementia, occupational therapy, applied AI and related research.',
+    descZh: '失智症與認知評估、人體動作分析、AI 應用。',
+    descEn: 'Dementia and cognitive assessment, human movement analysis, applied AI.',
   },
   {
     id: 'mentoring', minutes: 30,
     zh: '職涯／求學諮詢', en: 'Career & study advice',
     descZh: '職能治療、讀博、跨領域轉換。',
     descEn: 'Occupational therapy, doing a PhD, moving across fields.',
+    noteZh: '（視內容而定，部分情況會收費，我會在確認預約時先告訴你。）',
+    noteEn: '(Depending on the topic, a fee may apply. I will tell you when I confirm the booking.)',
   },
 ];
 // 不放進上面的服務卡片，另外做成服務選項下方的紅色按鈕（仍是同一組 radio）
@@ -62,8 +61,8 @@ const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
 <BaseLayout
   title={isEn ? 'Book a conversation' : '預約會談'}
   description={isEn
-    ? 'Book a call with Matt Ye: coffee chat, collaboration, talk invitation, research exchange or career advice. Once I confirm, you get a Google Meet invite.'
-    : '預約與葉淨維 Matt Ye 線上會談：Coffee chat、合作洽詢、演講邀約、研究交流、職涯與求學諮詢。我確認後會寄出含 Google Meet 連結的日曆邀請。'}
+    ? 'Book a call with Matt Ye: needs review, coffee chat, research exchange or career advice. Once I confirm, you get a Google Meet invite.'
+    : '預約與葉淨維 Matt Ye 線上會談：需求盤點、Coffee chat、研究交流、職涯與求學諮詢。我確認後會寄出含 Google Meet 連結的日曆邀請。'}
   lang={isEn ? 'en' : 'zh-TW'}
 >
   <h1 class="bk-title"><T zh="預約會談" en="Book a conversation" /></h1>
@@ -101,6 +100,7 @@ const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
                 <span class="bk-svc-min"><T zh={`${s.minutes} 分鐘`} en={`${s.minutes} min`} /></span>
               </span>
               <span class="bk-svc-desc"><T zh={s.descZh} en={s.descEn} /></span>
+              {s.noteZh && <span class="bk-svc-note"><T zh={s.noteZh} en={s.noteEn} /></span>}
             </label>
           ))}
           <label class="bk-bni">
@@ -246,7 +246,10 @@ const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
       }),
     );
     // /booking/?service=bni 之類的連結直接預選
-    const pre = radios.find((r) => r.value === new URLSearchParams(location.search).get('service'));
+    // 舊連結的 collab／talk 已併入需求盤點
+    const asked = new URLSearchParams(location.search).get('service');
+    const wanted = asked === 'collab' || asked === 'talk' ? 'intake' : asked;
+    const pre = radios.find((r) => r.value === wanted);
     if (pre) {
       pre.checked = true;
       pre.dispatchEvent(new Event('change'));
@@ -534,6 +537,8 @@ const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
   .bk-svc-name { font-weight: 600; }
   .bk-svc-min { margin-left: 0.5rem; font-weight: 400; font-size: var(--fs-small); color: var(--color-text-muted); }
   .bk-svc-desc { grid-column: 2; font-size: var(--fs-small); color: var(--color-text-muted); }
+  .bk-svc-note { grid-column: 2; font-size: var(--fs-small); display: none; }
+  .bk-svc:has(input:checked) .bk-svc-note { display: block; }
 
   /* BNI 品牌紅：#CF2030 配白字對比 5.4:1；深淺色模式同色（按鈕自帶底色，兩種背景上都看得清楚） */
   .bk-bni {

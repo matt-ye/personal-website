@@ -18,7 +18,7 @@ const booking = (service: string) => `${localeHref('/booking/', Astro.currentLoc
 
 const groups = [
   {
-    id: 'consulting', service: 'collab',
+    id: 'consulting', service: 'intake',
     zh: '諮詢', en: 'Consulting',
     leadZh: '先談清楚你的狀況，再決定要不要往下做。',
     leadEn: 'We get clear on your situation first, then decide whether to go further.',
@@ -51,7 +51,7 @@ const groups = [
     ],
   },
   {
-    id: 'courses', service: 'talk',
+    id: 'courses', service: 'intake',
     zh: '課程', en: 'Talks & workshops',
     leadZh: '到你的單位授課。人數超過 30 人、外縣市場次或需要客製教材時，另行報價。',
     leadEn: 'Delivered at your organisation. Groups over 30, sessions outside Taipei and custom materials are quoted separately.',
@@ -84,7 +84,7 @@ const groups = [
     ],
   },
   {
-    id: 'projects', service: 'collab',
+    id: 'projects', service: 'intake',
     zh: '專案開發', en: 'Project development',
     leadZh: '範圍、交付項目與修改次數都會寫進報價單，超出範圍的部分另行報價。',
     leadEn: 'Scope, deliverables and the number of revision rounds are written into the quote. Work beyond that scope is quoted separately.',
