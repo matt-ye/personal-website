@@ -1,0 +1,97 @@
+---
+import TemplateShell from '../../../layouts/TemplateShell.astro';
+import VisitDiagram from '../../../components/VisitDiagram.astro';
+import chinese from '../../../data/static-pages/writing__winter-visit.html?raw';
+import english from '../../../data/translations/winter-visit.en.html?raw';
+import { localeHref } from '../../../lib/i18n';
+import { projectShareImage } from '../../../data/projects';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+
+const isEn = Astro.currentLocale === 'en';
+// Only the Chinese source is watched by the Threads draft workflow.
+const parts = (isEn ? english : chinese).split(/<!-- diagram:(tree|build|plan) -->/);
+if (parts.filter((_, i) => i % 2).join(',') !== 'tree,build,plan') {
+  throw new Error('Winter Visit requires a project tree, workflow and proposal');
+}
+// 片段開頭的 <header class="pt-head"> 放在 article 外面，標題區的間距才會跟其他版型頁一致
+const headEnd = parts[0].indexOf('</header>') + '</header>'.length;
+if (headEnd < '</header>'.length) throw new Error('Winter Visit fragment must start with <header class="pt-head">');
+const head = parts[0].slice(0, headEnd);
+parts[0] = parts[0].slice(headEnd);
+const title = isEn ? 'A Winter Visit · 3D NFC Card with Codex' : '冬夜來信｜用 Codex 和 Three.js 做一張 NFC 互動名片';
+const description = isEn
+  ? 'At a Codex workshop in Taipei, I set out to make an NFC Christmas gift. I ended up building an interactive 3D business card with OpenAI Codex and Three.js.'
+  : 'Codex Community Events 台北工作坊心得。從 NFC 聖誕禮物到用 AI 做 3D 互動網頁，這篇 OpenAI Codex 實作案例帶你走進狐狸的家。';
+// 分享圖用專案 OG 圖（1200×630）；內文的明信片圖在 HTML 片段裡，不受影響
+const ogImage = projectShareImage('winter-visit', isEn);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const lang = isEn ? 'en' : 'zh-TW';
+---
+<TemplateShell title={title} description={description} ogType="article" image={ogImage.src} imageAlt={ogImage.alt} header={false} breadcrumbs={[
+  { label: isEn ? 'Home' : '首頁', href: localeHref('/', Astro.currentLocale) },
+  { label: 'Writing', href: localeHref('/writing/', Astro.currentLocale) },
+  { label: isEn ? 'A Winter Visit' : '冬夜來信' },
+]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title, description, url, mainEntityOfPage: url, inLanguage: lang,
+    image: new URL(ogImage.src, Astro.site).href,
+    author: { '@id': 'https://mattye.dev/#person' },
+    datePublished: '2026-12-13', dateModified: '2026-12-14',
+  })} />
+  <Fragment set:html={head} />
+  <article class="visit">
+    {parts.map((part, index) => index % 2 === 0
+      ? <Fragment set:html={part} />
+      : part === 'tree' ? <VisitDiagram name="tree" zh="捕夢網明信片和電子名片的開發過程。電子名片保留了 2D 與 3D 兩個版本。" en="Project tree. I reused the postcard and kept both the flat card and the 3D visit." />
+      : part === 'build' ? <VisitDiagram name="build" zh="開發流程。先畫出動線，整合場景後在手機尺寸下反覆驗證。" en="Development workflow, from mapping the visit to testing it on a small screen." />
+      : <VisitDiagram name="plan" zh="最初的提案記錄了當時預想的功能。最後做了哪些取捨，可以往下對照定稿。" en="The initial plan, translated from Chinese. Compare the proposed features with the final screens below." />
+    )}
+  </article>
+</TemplateShell>
+
+<style is:global>
+  .visit .pt-info { margin: 1.5rem 0; }
+  .visit .pt-info-row { grid-template-columns: 8em 1fr; }
+  @media (max-width: 480px) { .visit .pt-info-row { grid-template-columns: 1fr; } }
+  .visit dd { margin:0; }
+  .visit .contents { margin:1.5rem 0; background:var(--color-surface); padding:.8rem 1rem; border-radius:var(--radius-sm); }
+  .visit summary { cursor:pointer; font-weight:650; }
+  .visit ol, .visit ul { padding-left:1.35rem; margin: 0 0 .9rem; }
+  .visit h3 { font-size: 1.25rem; line-height: 1.4; margin: 1.6rem 0 .6rem; }
+  .visit section { scroll-margin-top:8rem; }
+  .visit { overflow-wrap: anywhere; line-height: 1.85; }
+  .visit .note { font-size: .92rem; color: var(--color-text-muted); line-height: 1.55; margin-top: .6rem; }
+  .visit > figure { position: relative; margin: 1.5rem 0 0; overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 1.29; }
+  .visit > figure img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; }
+  .visit > figure figcaption { position: absolute; bottom: 5%; left: 6%; width: 78%; color: #183e36; font: 600 clamp(1.06rem, 3.3vw, 1.55rem)/1.4 Georgia, "Songti TC", serif; text-wrap: balance; }
+  .visit section { margin-top: 2rem; }
+  .visit h2 { font-size: 1.5rem; line-height: 1.4; margin-bottom: .7rem; }
+  .visit p { margin: 0 0 .9rem; }
+  .visit blockquote { margin: 1.4rem 0; color: var(--color-accent); font-size: 1.22rem; font-weight: 600; }
+  .visit .visit-link { display: inline-flex; align-items: center; gap: .65rem; padding: .6rem 1.2rem; margin-top: .5rem; background: var(--color-accent); color: var(--color-accent-fg); border-radius: var(--radius-sm); font-weight: 650; text-decoration: none; }
+  .visit .visit-link:hover { background: var(--color-accent-hover); }
+  .visit .event-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  @media (max-width: 540px) { .visit .event-pair { grid-template-columns: 1fr; } }
+  .visit .event-media { margin: 1.6rem auto; max-width: 40rem; }
+  .visit .event-media :is(img, video) { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+  .visit .event-media figcaption { margin-top: .55rem; font-size: .9rem; line-height: 1.6; }
+  .visit .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+  .visit .stages figure { margin: 0; }
+  .visit .stages a { display: block; }
+  .visit .stages img, .visit .ending img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--color-border); }
+  .visit .stages figcaption { margin-top: .6rem; line-height: 1.5; font-size: .94rem; }
+  .visit .ending { border-top: 1px solid var(--color-border); padding-top: 2rem; display: grid; grid-template-columns: 25% 1fr; gap: 2rem; align-items: center; }
+  @media (max-width: 520px) {
+    .visit .stages { gap: .5rem; }
+    .visit .ending { display: block; }
+    .visit .ending img { float: right; width: 30%; margin: 0 0 .5rem 1rem; }
+    .visit .visit-link { clear: both; }
+    .visit > figure { aspect-ratio: 1.1; }
+    .visit > figure figcaption { width: 82%; bottom: 9%; }
+  }
+</style>

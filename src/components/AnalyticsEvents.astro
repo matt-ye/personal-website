@@ -4,6 +4,7 @@
 //   click_github  — 點擊任何 github.com 外連
 //   click_project — 點擊專案展示站連結（PROJECT_HOSTS 對照表，優先於 github.com 規則）
 //   click_contact — 點擊 mailto / linkedin / instagram
+//   click_linktree — 點擊 links.mattye.dev（頁尾「連結」、關於頁「所有連結」）
 //   read_complete — /writing/[slug] 捲動達 90%，每次瀏覽只送一次
 ---
 <script>
@@ -14,6 +15,7 @@
   const PROJECT_HOSTS: Array<{ host: string; path?: string; project: string }> = [
     { host: 'telaaurealab.com', project: 'dreamcatcher' },
     { host: 'brain-exposome.mattye.dev', project: 'brain-exposome' },
+    { host: 'opengsa.mattye.dev', project: 'opengsa' },
   ];
 
   // capture phase：其他 script 的 stopPropagation 不會吃掉點擊
@@ -33,7 +35,9 @@
     const proj = PROJECT_HOSTS.find(
       (p) => url.hostname === p.host && (!p.path || url.pathname.startsWith(p.path))
     );
-    if (proj) {
+    if (url.hostname === 'links.mattye.dev') {
+      track('click_linktree', { page });
+    } else if (proj) {
       track('click_project', { project: proj.project, link_url: url.href, page });
     } else if (url.hostname === 'github.com' || url.hostname.endsWith('.github.com')) {
       track('click_github', { link_url: url.href, page });

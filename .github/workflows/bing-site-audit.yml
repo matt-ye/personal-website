@@ -1,0 +1,39 @@
+# Bing Webmaster Tools 帳戶健檢：帳戶內每個網站的驗證狀態、sitemap、配額，
+# 並補提交「網站有宣告、BWT 沒收到」的 sitemap。結果看 job summary 的表格。
+#
+# 金鑰是帳戶層級的，所以這支會涵蓋帳戶裡所有網站（不只 mattye.dev）。
+# 每月 1 日自動跑一次當作例行巡檢；sitemap 已存在時不會重複提交。
+#
+# ⚠ 不要在這裡印出含金鑰的網址，也不要印 GetUserSites 回的驗證碼
+#   （細節見 scripts/bing-site-audit.mjs 檔頭）。
+name: Bing site audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 只檢查、不提交 sitemap
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'scripts/bing-site-audit.mjs'
+      - '.github/workflows/bing-site-audit.yml'
+  schedule:
+    - cron: '17 3 1 * *' # 每月 1 日 11:17 台北
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 健檢並補提交 sitemap
+        env:
+          BING_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: node scripts/bing-site-audit.mjs ${{ inputs.dry_run && '--dry-run' || '' }}

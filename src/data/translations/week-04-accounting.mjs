@@ -28,16 +28,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  單元導航: 'Section navigation',
-  切換深淺主題: 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q1 共同地基 · Week 04':
     'Family Investing Course · Q1 Common Ground · Week 04',
@@ -352,9 +342,6 @@ export const MAP = {
     ' — you now hold all four tools from weeks 1–4: the compounding sheet, the Fisher equation, bond discounting, and the rules of debit and credit. From next week we read the three statements closely, starting with the income statement, and break the drinks shop\'s "how much did we make" into gross profit, operating profit and net profit.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：利率與殖利率曲線': 'Last week: interest rates and the yield curve',
-  專欄文章: 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

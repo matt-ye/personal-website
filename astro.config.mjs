@@ -1,10 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { cpSync, readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
 import { join, relative, sep, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { htmlToMarkdown } from './scripts/lib/html-to-markdown.mjs';
+import { scanTwins, locateInSource } from './scripts/lib/check-placeholders.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const SITE = 'https://mattye.dev';
@@ -26,8 +27,6 @@ function autoLinkWeekRefs() {
   const COURSE = 'projects/family-investing-course';
   // 點連結會與原本的互動行為衝突、或本來就不該動的容器
   const SKIP = new Set(['script', 'style', 'title', 'a', 'summary', 'button', 'label']);
-  const WREF_CSS =
-    'a.wref{color:var(--pine);text-decoration:none}a.wref:hover{text-decoration:underline}';
 
   return {
     name: 'auto-link-week-refs',
@@ -115,13 +114,7 @@ function autoLinkWeekRefs() {
             }).join('');
 
             if (pageLinks > 0) {
-              // 連結樣式跟頁面的 a.srclink 一致；規則附掛在頁面既有 <style> 尾端
-              // （第一個 </style> 是內容片段自帶的頁面專屬樣式，中英文頁結構相同）。
-              // 先檢查再插入，重跑同一份 dist 也不會重複。
-              const styled = out.includes(WREF_CSS)
-                ? out
-                : out.replace('</style>', WREF_CSS + '</style>');
-              writeFileSync(file, styled);
+              writeFileSync(file, out);
               pages++;
               links += pageLinks;
             }
@@ -280,7 +273,12 @@ function injectArticleDates(dateByUrl) {
             const html = readFileSync(p, 'utf8');
             /* 只補「有 Article 型 JSON-LD 但沒有 datePublished」的頁 */
             if (!/"@type"\s*:\s*"(Article|BlogPosting|NewsArticle|TechArticle)"/.test(html)) continue;
-            if (/"datePublished"/.test(html)) continue;
+            /* 只看 Article 那一段 JSON-LD：BaseLayout 的 WebSite 節點也有 datePublished（網站上線日），
+               整頁搜尋會把「文章沒有發佈日」誤判成已經有了（#342 遷到 TemplateShell 的頁就踩到） */
+            const articleLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+              .map((m) => m[1])
+              .find((ld) => /"@type"\s*:\s*"(Article|BlogPosting|NewsArticle|TechArticle)"/.test(ld));
+            if (!articleLd || /"datePublished"/.test(articleLd)) continue;
 
             const url = `${SITE}/${relative(root, p).split(sep).slice(0, -1).join('/')}/`;
             /* i18n 頁對查同一筆日期：/en/x/ 與 /x/ 是同一篇文章的兩個語言版本，
@@ -290,10 +288,10 @@ function injectArticleDates(dateByUrl) {
             if (!date) { noDate++; continue; }
 
             /* 插在 @type 後面，維持 JSON 合法 */
-            const out = html.replace(
+            const out = html.replace(articleLd, articleLd.replace(
               /("@type"\s*:\s*"(?:Article|BlogPosting|NewsArticle|TechArticle)")/,
               `$1,"datePublished":"${new Date(`${date}T00:00:00+08:00`).toISOString()}"`
-            );
+            ));
             if (out !== html) { writeFileSync(p, out); filled++; }
           }
         };
@@ -625,6 +623,38 @@ function verifyIconFonts() {
   };
 }
 
+/*
+ * 未填文字（#342）：「0.x 個百分點」「TODO：」「（需作者補充」這類寫稿佔位字串
+ * 出現在要發佈的頁面就讓 build 失敗。規則與為什麼掃 markdown 分身，見
+ * scripts/lib/check-placeholders.mjs；改規則後跑 `node scripts/lib/check-placeholders.mjs` 自我檢查。
+ * 必須排在 emitMarkdownTwins 之後——掃的就是它的產出。
+ */
+function verifyNoPlaceholders() {
+  return {
+    name: 'verify-no-placeholders',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const { files, hits } = scanTwins(root);
+        /* 0 個檔案代表分身沒產出或換了位置——這時「沒有命中」不代表內容乾淨 */
+        if (!files) throw new Error('verify-no-placeholders：dist/md 沒有任何分身可掃，請確認 emitMarkdownTwins 仍在且排在前面');
+        if (hits.length) {
+          const lines = hits.map((h) => {
+            const src = locateInSource(__dirname, h.match);
+            const where = src.length ? src.slice(0, 3).join('、') : `dist/${h.file}:${h.line}（原始檔找不到同一字串，可能來自 Google Sheet）`;
+            return `${where}　[${h.rule}]「${h.match}」\n      ${h.text}`;
+          });
+          throw new Error(
+            `發現 ${hits.length} 處未填的文字，不能發佈：\n  ${lines.join('\n  ')}\n` +
+              '  → 補上實際內容，或刪掉這句。教學舉例要提到 TODO，請放進 `程式碼` 格式',
+          );
+        }
+        logger.info(`placeholders verified: ${files} markdown twin(s), none unfilled`);
+      },
+    },
+  };
+}
+
 function verifyI18nPrerendered() {
   return {
     name: 'verify-i18n-prerendered',
@@ -868,7 +898,11 @@ function injectModalSources() {
             items.map((x) => `<li><a href="${x.href}" target="_blank" rel="noopener noreferrer">${x.label}</a></li>`).join('') +
             `</ul></section>`;
 
-          writeFileSync(file, html.slice(0, closeMain) + section + html.slice(closeMain), 'utf8');
+          /* 套站台版型（TemplateShell）的頁，</main> 前已經是版型欄寬之外；改插在「延伸閱讀」之前，
+             才會留在內容欄裡。沒有延伸閱讀的頁照舊插在 </main> 前。 */
+          const related = html.indexOf('<section class="pt-related"');
+          const at = related !== -1 && related < closeMain ? related : closeMain;
+          writeFileSync(file, html.slice(0, at) + section + html.slice(at), 'utf8');
           injectedPages++;
           injectedLinks += items.length;
         }
@@ -979,6 +1013,32 @@ function emitMarkdownTwins() {
   };
 }
 
+/*
+ * 檔名是 x.html.astro 的頁，產物攤平成單一檔案。
+ *
+ * Astro 的目錄格式會把它寫成 x.html/index.html；那一頁原本是 public/ 的靜態檔，
+ * 網址就是 /…/x.html（工作坊發出去的連結），所以搬回同名的單一檔案。
+ * 排在其他改寫外掛之前：它們只掃 index.html，原本就不處理這種檔案。
+ */
+function flattenHtmlRoutes() {
+  return {
+    name: 'flatten-html-routes',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        for (const rel of readdirSync(root, { recursive: true })) {
+          if (!/\.html[\\/]index\.html$/.test(rel)) continue;
+          const folder = dirname(join(root, rel));
+          const html = readFileSync(join(root, rel));
+          rmSync(folder, { recursive: true });
+          writeFileSync(folder, html);
+          logger.info(`flattened ${rel}`);
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE,
   output: 'static',
@@ -999,13 +1059,50 @@ export default defineConfig({
   integrations: [
     sitemap({
       // keep unlinked prototype/lab pages out of the sitemap (also noindex'd)
-      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard'),
+      // /templates/ 是版型審閱頁（#342），noindex，不進 sitemap
+      // /services/ 是服務與報價頁，noindex，不進 sitemap
+      filter: (page) => !page.includes('/projects/globe-lab') && !page.includes('/dashboard') && !page.includes('/templates/') && !page.includes('/agent-skills/workshop') && !page.includes('/services/'),
       serialize(item) {
         const d = lastmodByUrl.get(item.url);
         if (d) item.lastmod = new Date(`${d}T00:00:00+08:00`).toISOString();
         return item;
       },
     }),
+    {
+      name: 'midnight-assets',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const target = join(fileURLToPath(dir), 'projects/my-midnight-spot');
+          const app = join(__dirname, 'apps/my-midnight-spot/src');
+          const english = join(fileURLToPath(dir), 'en/projects/my-midnight-spot');
+          for (const f of readdirSync(app)) {
+            if (f !== 'index.html') cpSync(join(app, f), join(target, f));
+          }
+          const three = join(__dirname, 'node_modules/three');
+          const vendor = join(target, 'vendor');
+          mkdirSync(vendor, { recursive: true });
+          for (const f of ['three.core.js', 'three.module.js'])
+            cpSync(join(three, 'build', f), join(vendor, f));
+          cpSync(join(three, 'examples/jsm/controls/OrbitControls.js'), join(vendor, 'OrbitControls.js'));
+          cpSync(join(three, 'LICENSE'), join(vendor, 'three-license.txt'));
+          cpSync(target, english, {recursive: true, filter: src => src !== join(target, 'index.html')});
+          // Local standalone previews use relative links. The site checks root-relative hrefs.
+          for (const folder of [target, english]) {
+            for (const file of ['index.html', 'tower.html']) {
+              const path = join(folder, file);
+              const base = new URL('/' + relative(fileURLToPath(dir), path).split(sep).join('/'), SITE);
+              const html = readFileSync(path, 'utf8').replace(/(<a\b[^>]*?\bhref=")([^"]+)"/gi, (match, prefix, href) => {
+                if (/^(?:[a-z]+:|\/|#)/i.test(href)) return match;
+                const url = new URL(href, base);
+                return prefix + url.pathname.replace(/\/index\.html$/, '/') + url.search + url.hash + '"';
+              });
+              writeFileSync(path, html);
+            }
+          }
+        },
+      },
+    },
+    flattenHtmlRoutes(),
     autoLinkWeekRefs(),
     /* 這兩個都在 astro:build:done 改寫 dist 的 HTML。
        datePublished 用的是與 sitemap lastmod 同一份日期資料（src/data/*.ts 的 date），
@@ -1023,5 +1120,6 @@ export default defineConfig({
     verifyNotFoundPage(),
     verifyIconFonts(),
     verifyI18nPrerendered(),
+    verifyNoPlaceholders(),
   ],
 });

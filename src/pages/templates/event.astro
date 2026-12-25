@@ -1,0 +1,63 @@
+---
+// 審閱用樣板頁（#342）：noindex，不進 sitemap／RSS／導覽／llms.txt／頁面指紋清單。
+// 示範內容節錄自 src/data/static-pages/projects__one-more-step__futures-thinking-yc.html
+// （頁首、活動資訊、第一節）。「收穫」三點是把原文第一、二、四節的論點縮寫成一句，沒有加入原文以外的內容。
+import TemplateShell from '../../layouts/TemplateShell.astro';
+import EventBody from '../../components/page-templates/EventBody.astro';
+import ReviewNote from '../../components/page-templates/ReviewNote.astro';
+---
+<TemplateShell
+  title="AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題"
+  description="整理我在推測設計工作坊學到的整套結構化工具，做成可套用的通用模板，並接回 Y Combinator 的選題思考。"
+  kicker="One More Step · 工作坊紀錄"
+  date="2026-12-07"
+  lede="當 UI 與軟體開發的門檻快速歸零，真正難的是想清楚「未來缺什麼、今天該做什麼」。整理我在推測設計工作坊學到的整套結構化工具，做成可套用的通用模板，並接回 Y Combinator 的選題思考。"
+  tags={['前瞻設計', '設計思考', 'YC 創業選題', 'Speculative Futures']}
+  breadcrumbs={[
+    { label: '首頁', href: '/' },
+    { label: '專案', href: '/projects/' },
+    { label: 'One More Step', href: '/projects/one-more-step/' },
+    { label: 'AI 時代的前瞻設計思考' },
+  ]}
+  related={[
+    { title: '四位評審教我的事——職能治療師在商業競賽決賽現場的筆記', href: '/projects/one-more-step/atcc-judges/' },
+    { title: '冬夜來信｜從 NFC 工作坊的 2D 名片到 3D 拜訪', href: '/writing/winter-visit/' },
+    { title: 'AW#32 創投現場：19 家新創與下一個創業風向', href: '/projects/one-more-step/aw32/' },
+  ]}
+  ads="preview"
+  noindex
+  ogType="article"
+>
+  <ReviewNote slot="notice"
+    fit="參加活動、比賽、工作坊、演講後的紀錄，以及做完一個專案的回顧：有時間地點、有照片、有「我學到什麼」。"
+    notFit="沒有特定場合的觀點文（用「文章」）；要讀者照順序學的教材（用「教材」）。"
+    appliesTo="冬夜來信（winter-visit）、futures-thinking-yc、atcc-judges、aw32 創投現場、daniels-talk 職涯四公式、agent-talking-to-doing 課後回顧。"
+  />
+
+  <EventBody
+    info={[
+      { label: '工作坊名稱', value: '#2026 週末未來 Future Weekend — AI & 工作未來參與式工作坊' },
+      { label: '主辦單位', value: 'Speculative Futures Taipei × IxDF Taipei' },
+      { label: '講者與引導', value: 'Phil Balagtas · Ricky Yu · Lydia Lu' },
+      { label: '日期與地點', value: '2026 年 12 月 6 日（週日）14:00–18:00｜臺北 Day 1 CoWorking（國父紀念館站）' },
+    ]}
+    photo={{
+      src: '/projects/one-more-step/futures-thinking-yc/01-workshop-group.webp',
+      width: 1440, height: 842,
+      alt: '2026 年 12 月 6 日 Speculative Futures Taipei × IxDF Taipei「AI & 工作未來」參與式工作坊全體合照',
+      caption: '工作坊全體參與者與講師大合照：前排舉著 Speculative Futures Taipei 與 IxDF 標誌（Day 1 CoWorking，2026-12-06）。',
+      credit: 'Photo credit：主辦單位 IxDF Taipei × Speculative Futures Taipei',
+    }}
+  >
+    <h2>當做出網頁與 App 變得極度容易，我為什麼跑去上這場課？</h2>
+    <p>參加這場工作坊之前，我一直從設計的角度在思考一個問題：在 AI 開發能力爆發性成長的時代，做出一個網頁、一支 App 或完整的使用者介面（UI）已經變得非常容易；但真正牽動人與服務如何互動的<strong>使用者體驗（UX）</strong>，以及「到底做什麼才真正有價值、值得投入時間」，卻還沒有被大家好好想過。</p>
+    <p>那段時間我剛好也在思考創業選題與接下來該往哪裡投入。走進由 <a href="https://www.speculativefutures.design/taipei">Speculative Futures Taipei</a> 與 <a href="https://ixdf.org/local-group/asia/taiwan/taipei">IxDF Taipei</a> 主辦的工作坊，跟著創辦倡議者 Phil Balagtas 與分會主理人 Ricky Yu 及 Lydia Lu 走完四個小時的參與式演練後，我有個很深的體會：這套前瞻設計（Futures / Speculative Design）的方法並不是什麼我完全沒想過的新道理，而是它用文獻和清楚的步驟，把我原本零散放在腦袋裡的思考習慣<strong>結構化</strong>下來——讓我自己看懂原來我平常就是這樣想事情的，也終於有一套共通語言，能清楚地把這些思考過程跟別人溝通。</p>
+    <p>（樣板節錄到此。原文接著是八節：未來思考 vs. 設計思考、未來錐、情境矩陣、未來輪、未來頭條、長照實作、What if 黃金圈、參考文獻。）</p>
+
+    <ol slot="takeaways">
+      <li>設計思考是「先發散、再收斂」；未來思考把時間尺拉到三至十年持續發散，最後用回溯（Backcasting）接回今天要做的最小實驗。</li>
+      <li>未來錐用 Possible／Plausible／Probable／Preferable 四層，把從「現在」展開的所有未來分支框起來。</li>
+      <li>未來輪把「假設已經成真」的一句情境寫在正中央，強制往外推演三圈，讓思考從直覺的第一階走到第二、三階的連鎖反應。</li>
+    </ol>
+  </EventBody>
+</TemplateShell>

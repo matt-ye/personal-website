@@ -27,6 +27,27 @@ export interface OmsDoc {
 
 export const oneMoreStep: OmsDoc[] = [
   {
+    slug: 'winter-visit',
+    title: '冬夜來信｜從 NFC 工作坊的 2D 名片到 3D 拜訪',
+    titleEn: 'A Winter Visit · From a 2D Card to a 3D Walk',
+    description: '週三讀書會和週末工作坊都要做聖誕專案，我就一起做了。到了現場，剩下的時間拿來做什麼？我讓名片上的狐狸搬進小屋，也整理了三個適合第一次用 AI 開發的點子。',
+    descriptionEn: 'I made one Christmas project for two events. With an afternoon to spare, I moved the fox on my card into a 3D cabin. Here are three ways to start your own AI project.',
+    tags: ['Codex', 'NFC', 'Three.js'],
+    date: '2026-12-13',
+    url: '/writing/winter-visit/',
+  },
+  {
+    slug: 'futures-thinking-yc',
+    title: 'AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題',
+    titleEn: 'Futures Design Thinking & YC Startup Ideas',
+    description: '參與 Speculative Futures Taipei × IxDF 工作坊實作心得與通用模板：未來錐 PPPP、三維兩兩配對情境矩陣、未來輪快思轉慢想、公民議會三色表決、長照基金原型與 Paul Graham 選題橋接。',
+    descriptionEn:
+      'Field notes and reusable templates from the Speculative Futures Taipei × IxDF Taipei workshop: Futures Cone, a 3-driver interactive 2×2 matrix, Futures Wheel (fast to slow thinking), Citizens’ Assembly voting, a hands-on eldercare fund prototype, and Paul Graham’s startup-idea lens.',
+    tags: ['前瞻設計', '設計思考', 'YC', '創業', '工作坊'],
+    date: '2026-12-07',
+    url: '/projects/one-more-step/futures-thinking-yc/',
+  },
+  {
     slug: 'symbolic-reminder',
     title: '我的格言符號象徵',
     titleEn: 'Symbolic Representation — Personal Maxims',
@@ -134,5 +155,17 @@ export const oneMoreStep: OmsDoc[] = [
     tags: ['職涯', 'Soft Skills', '領導力'],
     date: '2026-06-07',
     url: '/projects/one-more-step/daniels-talk/',
+  },
+  {
+    slug: 'agent-talking-to-doing',
+    /* 2026-12-16 從投影片頁改成課後回顧，投影片搬到 agent-talking-to-doing/slides/。
+       日期跟著改成回顧上線日；投影片原本的 2026-11-30 留在 staticPageMeta（slides/ 的 datePublished）。 */
+    title: '從Chat走到開發：這堂Agent課為什麼這樣設計',
+    titleEn: 'From Chat to Building: Designing My Agent Class',
+    description: '臺大職能治療學系AI系列講座第五場的課後回顧。我怎麼設計這一小時、課後發現自己把門檻想低了，還有哪些東西可以直接拿去用。',
+    descriptionEn: 'After my talk in NTU Occupational Therapy’s AI series: how I planned the hour, where I set the bar too low, and what you can use right away.',
+    tags: ['AI Agent', 'Coding Agent', '文獻回顧', '課程設計'],
+    date: '2026-12-16',
+    url: '/projects/one-more-step/agent-talking-to-doing/',
   },
 ];

@@ -31,6 +31,8 @@ const blog = defineCollection({
        系列時會靜默失效，而且沒有任何訊號。明確欄位配合 YMYL_SERIES 的建置期
        守衛（見下），漏標會讓 build 直接失敗。 */
     ymyl: z.boolean().optional().default(false),
+    /* 版型：不填就是「文章」；evidence＝「資料與證據」（#342），內文的頁籤改用 EvidenceBody 的寫法 */
+    template: z.enum(['evidence']).optional(),
   }),
 });
 

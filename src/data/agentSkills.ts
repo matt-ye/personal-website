@@ -43,7 +43,7 @@ export const agentSkills: AgentSkill[] = [
     repoUrl: 'https://github.com/matt-ye/yaeo',
     tags: ['SEO 檢核', 'AI 可見度'],
     tagsEn: ['SEO Audit', 'AI Visibility'],
-    links: [],
+    links: [{ label: '設計理由', labelEn: 'Why it works this way', url: '/writing/seo-rules-with-sources/' }],
   },
   {
     slug: 'toutour',

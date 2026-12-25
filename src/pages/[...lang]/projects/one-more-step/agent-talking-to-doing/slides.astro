@@ -1,0 +1,37 @@
+---
+/*
+ * 「讓你的 Agent 從會說到會做」40 頁投影片（HTML 版播放器＋逐頁文字）。
+ *
+ * 2026-12-16 從 /projects/one-more-step/agent-talking-to-doing/ 搬到這裡，原網址改成課後回顧。
+ * 內容片段與 meta 都沒換：片段仍是 static-pages/projects__one-more-step__agent-talking-to-doing.html
+ * （由 Second Brain 的 slides/build_html.py 產生，不要手改），meta 只改了網址與標題。
+ *
+ * 和 public/ 底下的 slides/ 圖片資料夾共用同一個路徑：這頁輸出成 slides/index.html，
+ * 圖片是 slides/s01.webp…，兩者並存。播放器讀圖用的是絕對路徑（片段裡的 D.base），搬家不影響。
+ *
+ * 只有中文：片段沒有英文版。英文回顧頁會註明投影片是中文。
+ */
+import StaticPageLayout from '../../../../../layouts/StaticPageLayout.astro';
+import StaticPageContent from '../../../../../components/StaticPageContent.astro';
+import { staticPageMeta } from '../../../../../data/staticPageMeta';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }];
+}
+
+const meta = staticPageMeta.find((m) => m.key === 'projects__one-more-step__agent-talking-to-doing');
+if (!meta) throw new Error('slides：staticPageMeta 找不到 agent-talking-to-doing');
+---
+
+<StaticPageLayout meta={meta}>
+  <nav class="otd-back" aria-label="課後回顧">
+    <a href="/projects/one-more-step/agent-talking-to-doing/">← 課後回顧《從Chat走到開發：這堂Agent課為什麼這樣設計》</a>
+  </nav>
+  <StaticPageContent pageKey={meta.key} />
+</StaticPageLayout>
+
+<style is:global>
+  /* 片段的頁面是深色底（#111418），這條連結跟著片段 .otd-intro 的寬度與配色 */
+  .otd-back { max-width: 860px; margin: 0 auto; padding: 20px 20px 0; font-size: 15px; line-height: 1.6; }
+  .otd-back a { color: #3ccb8a; }
+</style>

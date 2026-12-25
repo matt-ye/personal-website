@@ -27,16 +27,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  單元導航: 'Section navigation',
-  切換深淺主題: 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q1 共同地基 · Week 02':
     'Family Investing Course · Q1 Common Ground · Week 02',
@@ -355,9 +345,6 @@ export const MAP = {
     " — inflation's twin. You will learn that the interest rate is the price of money, how central banks use it to fight inflation, and why bond prices fall when rates rise.",
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：複利與時間價值': 'Previous week: compounding and the time value of money',
-  專欄文章: 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

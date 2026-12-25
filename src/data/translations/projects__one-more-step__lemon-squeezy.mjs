@@ -23,11 +23,7 @@ export const MAP = {
   '🔄 訂閱制': '🔄 Subscriptions',
 
   /* ── 導覽 ── */
-  '創作者經濟': 'Creator Economy',
-  '數位產品大全': 'Digital Products',
-  '開設商店': 'Open a Store',
   '開始賺錢': 'Start Earning',
-  '行動清單': 'Action List',
 
   /* ── 創作者經濟 ── */
   '創作者經濟（Creator Economy）': 'The Creator Economy',

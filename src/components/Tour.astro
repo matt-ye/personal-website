@@ -10,10 +10,18 @@
  * - 主題完全走站上的 CSS 變數，深/淺色自動跟隨，不另外定義顏色。
  * - 雙語沿用 <html data-lang> 與 langchange 事件，導覽中途切語言會即時重寫文案。
  * - DOM 由 JS 動態建立，Astro 的 scoped style 不會加上 hash 屬性，故用 is:global。
+ * - 不自動彈出（#342 決定 7）。沒看過導覽的訪客，「?」旁會出現一個小提示
+ *   「看看網站導覽」加 beacon；按提示或「?」開始，按 × 關掉。關掉或看過一次
+ *   （完成或略過）就寫入 tour_seen，之後不再出現。localStorage 不能用時一律不顯示提示。
  */
+import T from './T.astro';
 const isEn = Astro.currentLocale === 'en';
 ---
 
+<div class="tt-nudge" id="tour-nudge" hidden>
+  <button type="button" class="tt-nudge-go" id="tour-nudge-go"><T zh="看看網站導覽" en="Take a quick tour" /></button>
+  <button type="button" class="tt-nudge-x" id="tour-nudge-x" aria-label={isEn ? 'Dismiss' : '關閉提示'}><span aria-hidden="true">×</span></button>
+</div>
 <button type="button" id="tour-open" class="tt-help" aria-label={isEn ? "Site tour" : "網站導覽 / Site tour"}>
   <span aria-hidden="true">?</span>
 </button>
@@ -37,8 +45,81 @@ const isEn = Astro.currentLocale === 'en';
     box-shadow: var(--card-shadow-hover);
     transition: color 0.15s, border-color 0.15s, transform 0.15s;
   }
-  .tt-help:hover { color: var(--color-accent); border-color: var(--color-accent); transform: translateY(-2px); }
+  .tt-help:hover { color: var(--color-accent); border-color: var(--color-accent); }
   .tt-help:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  /* beacon：提示顯示期間，「?」外圈慢慢擴散的一圈光暈。只用 transform／opacity，不影響排版 */
+  .tt-help.tt-beacon { color: var(--color-accent); border-color: var(--color-accent); }
+  .tt-help.tt-beacon::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+    opacity: 0;
+    pointer-events: none;
+    animation: tt-beacon 2.4s ease-out infinite;
+  }
+  @keyframes tt-beacon {
+    0%   { transform: scale(1);   opacity: 0.55; }
+    70%  { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* 提示泡泡：與「?」同一列、貼在左邊，只占右下角一小塊，不往上疊到內容 */
+  .tt-nudge {
+    position: fixed;
+    right: 72px;
+    bottom: 22px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    max-width: calc(100vw - 96px);
+    background: var(--color-bg);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--card-shadow-hover);
+    font-size: var(--fs-small);
+    animation: tt-nudge-in 0.3s ease-out;
+  }
+  .tt-nudge[hidden] { display: none; }
+  /* 指向「?」的小尾巴 */
+  .tt-nudge::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-accent);
+    border-right: 1px solid var(--color-accent);
+    transform: rotate(45deg);
+  }
+  .tt-nudge button {
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .tt-nudge-go {
+    color: var(--color-text);
+    font-weight: 600;
+    padding: 0 0.25rem 0 0.9rem;
+    white-space: nowrap;
+  }
+  .tt-nudge-go:hover { color: var(--color-accent); }
+  .tt-nudge-x {
+    color: var(--color-text-muted);
+    padding: 0 0.75rem 0 0.5rem;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .tt-nudge-x:hover { color: var(--color-text); }
+  .tt-nudge button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; border-radius: var(--radius-pill); }
+  @keyframes tt-nudge-in { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
 
   /* blocker：吃掉導覽期間的所有點擊，避免頁面狀態漂移 */
   .tt-block {
@@ -118,15 +199,18 @@ const isEn = Astro.currentLocale === 'en';
   .tt-btn-primary {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: #fff;
+    color: var(--color-accent-fg);
     margin-left: auto;
   }
-  .tt-btn-primary:hover { color: #fff; filter: brightness(1.08); }
+  .tt-btn-primary:hover { color: var(--color-accent-fg); filter: brightness(1.08); }
   .tt-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   .tt-skip { font-size: 0.76rem; padding: 0.4rem 0.5rem; border-color: transparent; }
 
   @media (prefers-reduced-motion: reduce) {
     .tt-spot, .tt-card { transition: none !important; }
+    /* 不閃動：beacon 改成靜態的一圈，提示直接出現 */
+    .tt-help.tt-beacon::after { animation: none; opacity: 0.5; transform: scale(1.2); }
+    .tt-nudge { animation: none; }
   }
 </style>
 
@@ -433,25 +517,52 @@ const isEn = Astro.currentLocale === 'en';
   function end(how: 'done' | 'skip') {
     if (!live) return;
     teardown();
-    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    markSeen();
     track(how === 'done' ? 'tour_done' : 'tour_skip', { step: idx + 1, total: steps.length });
     (document.getElementById('tour-open') as HTMLElement | null)?.focus();
   }
 
-  document.getElementById('tour-open')?.addEventListener('click', () => start());
+  /* ── 提示泡泡 ── */
+  const helpBtn = document.getElementById('tour-open');
+  const nudge = document.getElementById('tour-nudge');
 
-  /* 首訪自動開場；帶著 query/hash 進來的（分享連結、錨點）不打擾 */
-  function maybeAuto() {
+  function hideNudge() {
+    if (nudge) nudge.hidden = true;
+    helpBtn?.classList.remove('tt-beacon');
+  }
+
+  /* 關掉提示與看過導覽共用同一個鍵：兩種情況都是「不用再提醒了」 */
+  function markSeen() {
+    hideNudge();
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+
+  function maybeNudge() {
     let seen = '1';
+    /* 無痕模式或封鎖 storage 時讀取會丟錯：當成看過，不顯示（否則每頁都會冒出來、也關不掉） */
     try { seen = localStorage.getItem(KEY) || ''; } catch (e) { seen = '1'; }
-    if (seen) return;
-    if (location.search || location.hash) return;
-    setTimeout(start, 900);
+    if (seen || !nudge) return;
+    nudge.hidden = false;
+    helpBtn?.classList.add('tt-beacon');
+    /* 手機上泡泡會壓到捲過來的內容：一開始捲動就收起泡泡（不算關掉），只留「?」的 beacon */
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      window.addEventListener('scroll', () => { nudge.hidden = true; }, { once: true, passive: true });
+    }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', maybeAuto);
-  } else {
-    maybeAuto();
+  /* 英文路由的 aria-label 在 build 期就是英文；中文路由切成英文時跟著換 */
+  function nudgeLabels() {
+    document.getElementById('tour-nudge-x')?.setAttribute('aria-label', lang() === 'en' ? 'Dismiss' : '關閉提示');
   }
+  window.addEventListener('langchange', nudgeLabels);
+  nudgeLabels();
+
+  helpBtn?.addEventListener('click', () => { hideNudge(); start(); });
+  document.getElementById('tour-nudge-go')?.addEventListener('click', () => { hideNudge(); start(); });
+  document.getElementById('tour-nudge-x')?.addEventListener('click', () => {
+    markSeen();
+    track('tour_nudge_dismiss');
+    helpBtn?.focus();
+  });
+  maybeNudge();
 </script>

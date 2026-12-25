@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="502" viewBox="0 0 456 502" role="img" aria-labelledby="title"><title id="title">冬夜來信專案演進樹</title><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 0 8Z" fill="#456a74"/></marker></defs><g stroke="#456a74" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+<path d="M228 54 V73 H118 V91"/>
+<path d="M228 54 V73 H338 V91"/>
+<path d="M118 136 V165"/>
+<path d="M338 136 V165"/>
+<path d="M338 232 V261"/>
+<path d="M338 326 V345 H118 V363"/>
+<path d="M338 326 V363"/>
+<path d="M338 408 V428 H80 V447"/>
+<path d="M338 408 V428 H228 V447"/>
+<path d="M338 408 V428 H376 V447"/>
+</g><g font-family="Arial, Microsoft JhengHei, sans-serif" font-size="17" text-anchor="middle" fill="#103b3d">
+<g id="W"><rect x="94" y="10" width="268" height="44" fill="#e1efec" stroke="#28716c"/><text x="228" y="38">Codex 聖誕工作坊</text></g>
+<g id="G"><rect x="14" y="92" width="208" height="44" fill="#e1efec" stroke="#28716c"/><text x="118" y="120">聖誕禮物</text></g>
+<g id="Card"><rect x="234" y="92" width="208" height="44" fill="#e1efec" stroke="#28716c"/><text x="338" y="120">數位名片練習</text></g>
+<g id="Reuse"><rect x="14" y="166" width="208" height="66" fill="#e1efec" stroke="#28716c"/><text x="118" y="194">把捕夢網明信片的</text><text x="118" y="216">網址寫入 NFC 標籤</text></g>
+<g id="Ink"><rect x="234" y="166" width="208" height="66" fill="#e1efec" stroke="#28716c"/><text x="338" y="205">方格紙、鋼筆與三道題</text></g>
+<g id="Winter"><rect x="234" y="262" width="208" height="64" fill="#e1efec" stroke="#28716c"/><text x="338" y="300">冬夜插畫與雙語圈題</text></g>
+<g id="Flat"><rect x="14" y="364" width="208" height="44" fill="#e1efec" stroke="#28716c"/><text x="118" y="392">保留 2D 平面版</text></g>
+<g id="Walk"><rect x="234" y="364" width="208" height="44" fill="#e1efec" stroke="#28716c"/><text x="338" y="392">3D 冬夜來信</text></g>
+<g id="A"><rect x="10" y="448" width="140" height="44" fill="#e1efec" stroke="#28716c"/><text x="80" y="476">拆信認識我</text></g>
+<g id="B"><rect x="158" y="448" width="140" height="44" fill="#e1efec" stroke="#28716c"/><text x="228" y="476">選題走雪徑</text></g>
+<g id="C"><rect x="306" y="448" width="140" height="44" fill="#e1efec" stroke="#28716c"/><text x="376" y="476">敲門找狐狸</text></g>
+</g></svg>

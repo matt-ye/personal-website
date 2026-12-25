@@ -1,0 +1,353 @@
+---
+/*
+ * 「讓你的 Agent 從會說到會做」課後回顧（活動紀錄版型）。
+ *
+ * 這個網址原本是 40 頁投影片，2026-12-16 改成回顧文，投影片搬到 slides/ 子頁。
+ *   - 舊連結常帶 #12、#8.5 這種頁碼錨點（播放器用 location.hash 記頁），
+ *     下面 head 裡的小腳本把它們轉到 slides/ 的同一頁；沒有錨點的照常看回顧
+ *   - 日期用 2026-12-16（回顧上線日）；投影片原本的 2026-11-30 留在 slides/ 的 meta
+ *
+ * 中文定稿逐字照用；英文由作者核可後的中文翻成第一人稱，沒有加內容。
+ * 投影片只有中文，英文頁在按鈕旁註明。
+ */
+import TemplateShell from '../../../../../layouts/TemplateShell.astro';
+import EventBody from '../../../../../components/page-templates/EventBody.astro';
+import { localeHref } from '../../../../../lib/i18n';
+import { EMAIL } from '../../../../../data/contact';
+import { tagLabel } from '../../../../../lib/tagLabels';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
+}
+
+const isEn = Astro.currentLocale === 'en';
+const t = (zh: string, en: string) => (isEn ? en : zh);
+const L = (path: string) => localeHref(path, Astro.currentLocale);
+
+const SLIDES = '/projects/one-more-step/agent-talking-to-doing/slides/';
+const IMG = '/projects/one-more-step/agent-talking-to-doing/';
+const REPO = 'https://github.com/matt-ye/ot-ai-resources';
+const RADAR_ISSUES = `${REPO}/issues?q=label%3Aliterature-radar`;
+const IG = 'https://www.instagram.com/brown.yeh';
+const LINKEDIN = 'https://www.linkedin.com/in/ching-wei-ye';
+/* 官方入門頁，2026-12-16 逐一開過。中文頁有就用中文；Antigravity 沒有分語言的網址，
+   同一個網址依瀏覽器語言顯示 */
+const TUTORIAL = {
+  claude: t('https://code.claude.com/docs/zh-TW/quickstart', 'https://code.claude.com/docs/en/quickstart'),
+  codex: t('https://learn.chatgpt.com/zh-Hant/docs/codex/cli', 'https://learn.chatgpt.com/docs/codex/cli'),
+  antigravity: 'https://antigravity.google/docs/getting-started/',
+};
+const ADDY = 'https://x.com/addyosmani/status/2128026328871952420';
+
+const title = t('從Chat走到開發：這堂Agent課為什麼這樣設計', 'From Chat to Building: Designing My Agent Class');
+const lede = t(
+  '臺大職能治療學系AI系列講座第五場的課後回顧。我怎麼設計這一小時、課後發現自己把門檻想低了，還有哪些東西可以直接拿去用。',
+  'A look back at the fifth talk in the AI series at NTU’s School of Occupational Therapy: how I designed the hour, how I found afterwards that I had set the bar too low, and what you can take and use right away.',
+);
+const description = t(
+  lede,
+  'After my talk in NTU Occupational Therapy’s AI series: how I planned the hour, where I set the bar too low, and what you can use right away.',
+);
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: isEn ? 'en' : 'zh-TW',
+  author: { '@id': 'https://mattye.dev/#person' },
+  publisher: { '@id': 'https://mattye.dev/#person' },
+  datePublished: '2026-12-16',
+};
+
+const figures = {
+  s02: {
+    src: `${IMG}slides/s02.webp`, href: `${SLIDES}#2`,
+    alt: t(
+      '投影片第2頁，標題「同樣的指令『幫我追蹤中風上肢訓練的新論文』」。左欄「會說」是聊天視窗示意，回覆「找到3篇」，下方寫「下個月要再問一次」；右欄「會做」是文獻雷達自動開出的GitHub工作單截圖，下方寫「每月自己跑、自己開單」。',
+      'Slide 2 (in Chinese), titled “Same request: track new papers on upper-limb training after stroke.” Left, “Talking”: a mock chat that replies “Found 3 papers,” with “Ask again next month” below. Right, “Doing”: a GitHub ticket the literature radar opened on its own, with “Runs itself every month and opens its own tickets” below.',
+    ),
+    caption: t('同一句指令，會說和會做差在下個月還要不要再問一次。', 'Same request: the difference between talking and doing is whether you have to ask again next month.'),
+  },
+  s08: {
+    src: `${IMG}slides/s08-4.webp`, href: `${SLIDES}#8.5`,
+    alt: t(
+      '投影片第8頁「我 × Agent」，用「我知道／我不知道」和「Agent知道／Agent不知道」分成四格。開放區是寫下的規則、說明書、卡片加上Agent的一般知識，註明「Agent能照做的，只有這一格」；隱藏區是你會、但沒寫下的工作流，箭頭「寫下來」指向開放區；盲點區是專家做法Agent見過、你沒見過，箭頭「Agent查，你驗證」指向開放區；未知區是兩邊都不知道，箭頭「一起做」指向開放區。',
+      'Slide 8 (in Chinese), “Me × Agent”: four boxes split by what I know or don’t know and what the agent knows or doesn’t know. The open area holds written rules, manuals and cards plus the agent’s general knowledge, marked “the only box an agent can follow.” Arrows lead into it from the hidden area (workflows you know but never wrote down: “write it down”), the blind spot (expert practice the agent has seen and you haven’t: “the agent looks it up, you verify”) and the unknown area (“do it together”).',
+    ),
+    caption: t('把周哈里窗的「他人」換成Agent，就看得出哪些事還沒有寫下來。', 'Replace “others” in the Johari window with an agent, and you can see what has not been written down yet.'),
+  },
+  s20: {
+    src: `${IMG}slides/s20.webp`, href: `${SLIDES}#20`,
+    alt: t(
+      '投影片第20頁「整條文獻檢索流程，每一步由誰執行」。六個步驟依序是定主題（人）、寫檢索式並由人核准（LLM）、每月查Europe PMC（程式）、篩選（LLM）、開工作單（程式）、讀並決定追哪幾篇（人）。下方寫「公開repo＋免費額度內，不用另外付費」。',
+      'Slide 20 (in Chinese), “The whole literature search, and who does each step.” Six steps in order: set the topic (person), write the search query for a person to approve (LLM), search Europe PMC every month (program), screen (LLM), open a ticket (program), read and decide which papers to follow up (person). Below: “Public repo and free tiers, no extra cost.”',
+    ),
+    caption: t('整條文獻檢索流程，頭尾都由人決定。', 'The whole literature search pipeline: people make the calls at both ends.'),
+  },
+};
+
+// 用到的技術：說明都出自投影片（page＝頁碼，也是 slides/ 的錨點）與 ot-ai-resources 的 README
+const techniques = [
+  { names: [['GitHub Actions', 'https://docs.github.com/actions']], page: 18,
+    use: t('每月1號自動檢索新論文，跑完開一張工作單', 'Searches for new papers on the 1st of every month, then opens a ticket') },
+  { names: [['NVIDIA NIM', 'https://build.nvidia.com'], ['Groq', 'https://console.groq.com'], ['Cloudflare Workers AI', 'https://developers.cloudflare.com/workers-ai/']], page: 35,
+    use: t('用免費額度先篩一輪候選論文，三家互相備援', 'Do a first round of screening on their free tiers, backing each other up') },
+  { names: [['Zotero', 'https://www.zotero.org']], page: 30,
+    use: t('放文獻條目和PDF', 'Holds references and PDFs') },
+  { names: [['Obsidian', 'https://obsidian.md']], page: 31,
+    use: t('放整理好的知識卡，AI先提議，我核准才建', 'Holds the knowledge cards: the AI proposes, and a card is only made once I approve it') },
+  { names: [['Google Drive', 'https://workspace.google.com/products/drive/']], page: 30,
+    use: t('備份簡報、錄影這類原始大檔', 'Backs up large originals such as slides and recordings') },
+];
+
+const resources = [
+  { goal: t('補基礎、分清楚Chat和Agent', 'Cover the basics and tell chat apart from agents'), start: t('資源手冊', 'Resource handbook'), path: 'handbook/README.md' },
+  { goal: t('每月自動追新論文', 'Track new papers automatically every month'), start: t('文獻雷達', 'Literature radar'), path: '1-literature-radar/README.md' },
+  { goal: t('從大量論文抽出數字並查核', 'Extract and check numbers from many papers'), start: t('萃取管線', 'Extraction pipeline'), path: '2-extraction-pipeline/README.md' },
+  { goal: t('整理自己的筆記和資料', 'Organize your own notes and data'), start: t('知識庫範本（Obsidian）', 'Knowledge base template (Obsidian)'), path: '3-knowledge-base/README.md' },
+  { goal: t('查要準備哪些帳號、API和費用', 'See which accounts, APIs and costs you need'), start: t('所需資源清單', 'Resource checklist'), path: '4-resources/README.md' },
+];
+---
+<TemplateShell
+  title={title}
+  description={description}
+  kicker={t('One More Step · 課後回顧', 'One More Step · Course review')}
+  date="2026-12-16"
+  lede={lede}
+  tags={['AI Agent', 'Coding Agent', '文獻回顧', '課程設計'].map((tag) => tagLabel(tag, isEn))}
+  breadcrumbs={[
+    { label: t('首頁', 'Home'), href: L('/') },
+    { label: t('個人專案', 'Side Projects'), href: L('/projects/') },
+    { label: 'One More Step', href: L('/projects/one-more-step/') },
+    { label: t('從Chat走到開發', 'From Chat to Building') },
+  ]}
+  related={[
+    { title: t('冬夜來信｜用 Codex 和 Three.js 做一張 NFC 互動名片', 'A Winter Visit · 3D NFC Card with Codex'), href: L('/writing/winter-visit/') },
+    { title: t('AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題', 'Futures Design Thinking & YC Startup Ideas'), href: L('/projects/one-more-step/futures-thinking-yc/') },
+  ]}
+  ogType="article"
+>
+  {!isEn && (
+    /* 舊連結的頁碼錨點（#12、#8.5）轉到投影片子頁的同一頁；放在 head 裡，回顧頁還沒畫出來就轉走 */
+    <script is:inline slot="head">if(/^#\d+(\.\d+)?$/.test(location.hash))location.replace('/projects/one-more-step/agent-talking-to-doing/slides/'+location.search+location.hash)</script>
+  )}
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
+
+  <div slot="meta" class="otr-actions">
+    <a class="otr-btn otr-btn--main" href={SLIDES}>{t('看投影片', 'View the slides')}</a>
+    <a class="otr-btn" href={REPO} rel="noopener" target="_blank">{t('資源repo', 'Resource repo')}</a>
+    {isEn && <p class="otr-note">The slides are in Chinese.</p>}
+  </div>
+
+  <EventBody
+    lang={isEn ? 'en' : 'zh'}
+    info={isEn ? [
+      { label: 'Course', value: 'Take Your Agent from Talking to Doing' },
+      { label: 'Date and time', value: 'Wednesday, December 2, 2026, 12:00–13:10' },
+      { label: 'Venue', value: 'Room 431, NTU College of Public Health, with an online option' },
+      { label: 'Host', value: 'School of Occupational Therapy, NTU College of Medicine' },
+    ] : [
+      { label: '課程', value: '讓你的 Agent 從會說到會做' },
+      { label: '日期與時間', value: '2026年12月2日（三）12:00–13:10' },
+      { label: '地點', value: '臺大公衛431教室，另有線上參加' },
+      { label: '主辦', value: '臺大醫學院職能治療學系' },
+    ]}
+  >
+    {isEn ? (
+      <>
+        <h2>Why this class</h2>
+        <p>The department is bringing AI into its work, and the faculty arranged a series of sessions; mine was the fifth. The earlier ones covered basic concepts and principles of use, and most of the hands-on work happened in a chat window. When my turn came, I wanted to take everyone out of the chat and into coding agents like Claude Code, to automate projects of their own.</p>
+        <p>Take the same request, “track new papers on upper-limb training after stroke.” A chat finds you a few papers, and next month you have to ask again. Once it is a project, it runs by itself every month and opens a ticket for you when it finds something. These materials set out to fill in the stretch between the two.</p>
+      </>
+    ) : (
+      <>
+        <h2>為什麼有這堂課</h2>
+        <p>系上要導入AI，老師們安排了一系列課程，我這場是第五場。前面幾場談基本概念和使用原則，操作大多在聊天視窗裡。輪到我的時候，我想帶大家離開Chat，開始用Claude Code這類Coding Agent，把自己想做的專案自動化。</p>
+        <p>同樣是「幫我追蹤中風上肢訓練的新論文」，Chat會找幾篇給你，下個月要再問一次。做成專案之後，它每個月自己跑，有結果就開一張工作單給你。這份教材，就是想補上中間這一段。</p>
+      </>
+    )}
+    <figure class="pt-figure otr-figure">
+      <a href={figures.s02.href}><img src={figures.s02.src} alt={figures.s02.alt} width="1920" height="1080" loading="lazy" decoding="async" /></a>
+      <figcaption>{figures.s02.caption}</figcaption>
+    </figure>
+
+    {isEn ? (
+      <>
+        <h2>Start by writing down what you know</h2>
+        <p>I opened with the Johari window and asked everyone to think about things they know how to do but have never written down. An agent can only follow what sits in the written-down box. It can do as much as you know and have written down.</p>
+      </>
+    ) : (
+      <>
+        <h2>先寫下自己知道的</h2>
+        <p>我先用周哈里窗開場，請大家想想哪些事自己會做，但從來沒寫下來。因為Agent能照著做的，只有已經寫下來的那一格。你知道多少、寫下多少，它就能做多少。</p>
+      </>
+    )}
+    <figure class="pt-figure otr-figure">
+      <a href={figures.s08.href}><img src={figures.s08.src} alt={figures.s08.alt} width="1920" height="1080" loading="lazy" decoding="async" /></a>
+      <figcaption>{figures.s08.caption}</figcaption>
+    </figure>
+
+    {isEn ? (
+      <>
+        <h2>Walking through a literature review</h2>
+        <p>I chose literature review as the example. Searching for new papers, screening them, chasing full texts, pasting numbers into a spreadsheet: researchers know all of it well, so they could concentrate on watching how an agent takes over.</p>
+        <p>I broke the work into steps and marked whether a person, an LLM or a program does each one. A person sets the topic, and a person decides which papers to follow up in the end. You don’t need to write code along the way, but you do need to be able to write down what “done” looks like.</p>
+      </>
+    ) : (
+      <>
+        <h2>用文獻回顧走一遍</h2>
+        <p>例子選了文獻回顧。查新論文、篩選、追全文、把數值貼進表格，做研究的人都熟，比較能專心看Agent怎麼接手。</p>
+        <p>我把每一步拆開，標出由人、LLM還是程式來做。題目由人定，最後要追哪幾篇也由人決定。過程中不要求會寫程式，但要會寫「怎樣算完成」。</p>
+      </>
+    )}
+    <figure class="pt-figure otr-figure">
+      <a href={figures.s20.href}><img src={figures.s20.src} alt={figures.s20.alt} width="1920" height="1080" loading="lazy" decoding="async" /></a>
+      <figcaption>{figures.s20.caption}</figcaption>
+    </figure>
+
+    {isEn ? (
+      <>
+        <h2>After class, I found I had set the bar too low</h2>
+        <p>Some of the feedback surprised me. Some students had never downloaded a coding agent, and couldn’t quite tell how ChatGPT differs from Codex, Claude from Claude Code, or Gemini from Antigravity. I had prepared for the step into development, but many people were stuck before that: where to create a project, how to set up the environment, where to type the commands.</p>
+        <p>In fact a coding agent can teach you how to use it. If you don’t know how to set up a project or where to type commands, just ask it. <a href={TUTORIAL.claude}>Claude Code</a>, <a href={TUTORIAL.codex}>Codex</a> and <a href={TUTORIAL.antigravity}>Antigravity</a> all have tutorials online too. But many people may not have thought of asking, or felt that learning it would first take a lot of time and effort, so they set it aside. What I find a pity is that the time gets spent anyway, only in front of the threshold, before reaching the part where an agent can really help.</p>
+        <p>Afterwards some students applied for the free APIs collected in the course and connected them to their own projects, and some came to ask me how to use a particular part. Still, so far not many have actually built something. An hour is probably only enough to bring in one new idea; after that it takes your own time at the keyboard.</p>
+
+        <h2>If I designed it again</h2>
+        <p>I would make it a hands-on course of about four weeks, one to two hours a week, finishing one small thing each week.</p>
+        <p>I still think this threshold is one you have to cross yourself. If an instructor guides every click, you may not take away much once the class is over. So I would take it as far as a demonstration: first let everyone see what a finished project looks like, then go back over where people get stuck, and what kind of prompt and what decision each of those points needs.</p>
+        <p>After that I would let go and have everyone follow the playbook on their own: work through the prompts step by step, apply for the resources they need, and wire it all together themselves. I learned this approach from <a href={L('/writing/winter-visit/')}>Jane’s Codex workshop</a>. She spelled out clearly what to prepare beforehand, and every step came with example prompts to try.</p>
+        <p>I want to let go at this point because the learning that follows is hard for anyone else to do for you. You have to interact with the agent yourself, and gradually find and develop a way of working together that suits you.</p>
+        <p>This echoes a line: “Vibe coding is very personal, and it is hard for others to step into the middle of the process.” It came out of a conversation with <a href="https://wiskeycapital.wixsite.com/evolvingintelligence/practitioners/albert-chien" rel="noopener" target="_blank">Albert Chien</a>, a mentor of mine and the COO of <a href="https://orangeapple.co/" rel="noopener" target="_blank">Orange Apple</a>, a coding school in Taiwan. He shared his experience of guiding students there. In his view, everyone does vibe coding differently and the method that suits each person best is different too, so an instructor can’t simply tell you how it should be done. What a teacher can offer is a direction: where you start, where you are heading, and roughly what steps lie in between. How you get through those steps is something you have to work out for yourself.</p>
+        <p>Along the way you also learn things you didn’t know before, widen your own boundaries, and understand better how to work with an agent. This connects to the Johari window from earlier. Write down what you know, learn from the agent what you didn’t know, and the box that both you and the agent know slowly grows. Addy Osmani has a post called <a href={ADDY}>Your Ambition is your Agent’s Bottleneck</a>: if you only ever ask an agent to do simple things, it’s hard to find out how far it can go. As for what to build, you can start by thinking about <a href={L('/projects/one-more-step/futures-thinking-yc/')}>what you want the future to look like</a>.</p>
+
+        <h2>Things you can use right away</h2>
+        <p>The figures, templates and code from the course are in a public repo, <a href={REPO}>ot-ai-resources</a>. You don’t need to know Git: click the green Code button to download the whole thing.</p>
+      </>
+    ) : (
+      <>
+        <h2>課後才發現，我把門檻想低了</h2>
+        <p>上完課收到一些回饋，我蠻意外的。有些同學還沒下載過任何一個Coding Agent，也分不太清楚ChatGPT和Codex、Claude和Claude Code、Gemini和Antigravity差在哪裡。我準備的是怎麼跨進開發，但很多人卡在更前面：專案要從哪裡建、環境怎麼設定、指令要下在哪裡。</p>
+        <p>其實Coding Agent自己就能教你怎麼用它。不知道專案怎麼建、指令下在哪裡，直接問它就好，<a href={TUTORIAL.claude}>Claude Code</a>、<a href={TUTORIAL.codex}>Codex</a>和<a href={TUTORIAL.antigravity}>Antigravity</a>也都有線上的教學資源。但很多人可能沒想過可以這樣問，或是覺得要學會它，得先花很多時間和心力，就先放著了。我覺得比較可惜的是，時間最後還是花了，只是花在門檻前面，還沒用到Agent真正能幫上忙的地方。</p>
+        <p>後來有同學拿課程裡整理的免費API資源去申請，接到自己的專案裡，也有人來問我某個地方該怎麼用。只是到目前為止，真的做出東西的人還不多。一個小時大概只夠帶來一個新的觀念，後面還是要自己花時間操作。</p>
+
+        <h2>如果再設計一次</h2>
+        <p>我會想把它排成四週左右，每週一到兩個小時的實作課，一週只完成一件小事。</p>
+        <p>這個門檻，我還是覺得要自己跨過去。如果每一步都由講師帶著按，課上完了，學到的可能也很有限。所以我會帶到示範為止：先讓大家看到一個專案做完的樣子，再回頭講中間會卡在哪些地方，每個地方需要什麼樣的prompt、要做什麼決定。</p>
+        <p>接下來就放手，讓大家拿著playbook自己走。照著prompt一步一步做，需要的資源自己去申請，再自己把它串起來。這個做法是我從<a href={L('/writing/winter-visit/')}>Jane的Codex工作坊</a>學來的，她事前把要準備的東西交代得很清楚，每一步又都有範例提示詞可以跟著試。</p>
+        <p>會想在這裡放手，是因為後面學習的路程很難由別人代勞，應該要由自己跟Agent互動，慢慢摸索、培養出適合自己的協作方式。</p>
+        <p>這個想法呼應了一句話：「Vibe coding是很個人的事情，其他人很難介入中間的過程。」這是我和<a href="https://wiskeycapital.wixsite.com/evolvingintelligence/practitioners/albert-chien" rel="noopener" target="_blank">Albert 簡嘉寬</a>學長聊天時獲得的啟發，他在<a href="https://orangeapple.co/" rel="noopener" target="_blank">蘋果芽數位科技（橘子蘋果程式學苑）</a>擔任營運長。那次交流時，他分享了在學苑帶領學生的經驗。他認為vibe coding每個人的做法都不一樣，最適合的方法也不一樣，很難由講師或老師直接告訴你應該怎麼做。老師能提供的是一個方向，告訴你起點在哪裡、終點在哪裡，中間大致有哪些步驟。至於中間要怎麼達成，就需要靠自己摸索出來。</p>
+        <p>在摸索的過程中，也會學到更多自己本來不知道的事情，拓寬自己的邊界，也更了解要怎麼跟Agent協作。這就呼應到前面講的周哈里窗：把自己知道的寫下來，再從Agent那裡學到原本不知道的，你和Agent都知道的那一格就會慢慢變大。Addy Osmani有一篇文章叫<a href={ADDY}>Your Ambition is your Agent's Bottleneck</a>，如果一直只請Agent做很簡單的事，就很難知道它可以做到什麼程度。至於想做什麼，可以先從<a href={L('/projects/one-more-step/futures-thinking-yc/')}>自己希望未來是什麼樣子</a>開始想。</p>
+
+        <h2>可以直接拿去用的東西</h2>
+        <p>課程用到的圖、範本和程式都放在<a href={REPO}>ot-ai-resources</a>這個公開的repo，不用會Git，按綠色的Code按鈕就能下載整包。</p>
+      </>
+    )}
+
+    <table>
+      <thead>
+        <tr><th>{t('想做的事', 'What you want to do')}</th><th>{t('從這裡開始', 'Start here')}</th><th>{t('連結', 'Link')}</th></tr>
+      </thead>
+      <tbody>
+        {resources.map((r) => (
+          <tr><td>{r.goal}</td><td>{r.start}</td><td><a href={`${REPO}/blob/main/${r.path}`}>{r.path}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <figure class="pt-figure otr-figure otr-figure--shot">
+      <a href={RADAR_ISSUES}><img src={`${IMG}literature-radar-issue.webp`} width="1172" height="1574" loading="lazy" decoding="async"
+        alt={t(
+          '文獻雷達2026年11月開出的GitHub工作單，標題「文獻雷達 2026-11：3 篇候選」。內文先說明搜尋範圍是最近45天、只是候選需要人讀過，以及由哪個AI模型篩選；接著依中風上肢、中風、失智症、長者跌倒預防四個主題，列出保留的論文與期刊，被AI篩掉的收合在各主題下。',
+          'A GitHub ticket the literature radar opened in November 2026 (in Chinese), titled “Literature radar 2026-11: 3 candidates.” It notes that the search covers the last 45 days, that these are only candidates for a person to read, and which AI model did the screening. It then lists the papers kept under four topics, upper-limb stroke training, stroke, dementia and fall prevention in older adults, with the ones the AI screened out collapsed under each topic.',
+        )} /></a>
+      <figcaption>{t('文獻雷達每月自動開的工作單，點進去就能看到當月找到的論文。', 'The ticket the literature radar opens automatically every month. Click through to see the papers it found that month.')}</figcaption>
+    </figure>
+
+    {isEn ? (
+      <>
+        <p>Before you start, read the data classification in the resource handbook: patient data, student grades and unpublished research should not go into cloud AI.</p>
+        <p>If you haven’t started yet, pick one thing you repeat every week, download a coding agent, and tell it about that task. If you don’t know how to put it, ask it first.</p>
+
+        <h2>The tools behind it, and where it goes next</h2>
+        <p>On the surface this project tracks papers, but the same tools work for other topics too.</p>
+      </>
+    ) : (
+      <>
+        <p>動手之前請先看資源手冊的資料分級：病人資料、學生成績和未發表的研究，不要放進雲端AI。</p>
+        <p>還沒開始的話，可以先挑一件每週都在重複做的事，下載一個Coding Agent，把這件事講給它聽。不知道怎麼講，就先問它。</p>
+
+        <h2>用到的技術和接下來的方向</h2>
+        <p>這個專案看起來是在追論文，但背後用到的技術，換個題目也能用。</p>
+      </>
+    )}
+
+    <table>
+      <thead>
+        <tr><th>{t('技術', 'Tool')}</th><th>{t('在這個專案裡做什麼', 'What it does here')}</th><th>{t('投影片', 'Slide')}</th></tr>
+      </thead>
+      <tbody>
+        {techniques.map((r) => (
+          <tr><td>{r.names.map(([name, href], i) => <>{i > 0 && t('、', ', ')}<a href={href}>{name}</a></>)}</td><td>{r.use}</td><td class="otr-page"><a href={`${SLIDES}#${r.page}`}>{t(`第${r.page}頁`, `Slide ${r.page}`)}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    {isEn ? (
+      <>
+        <p>Obsidian, Zotero and Google Drive each look after one kind of material. A card keeps only the main point and links back to the original when something needs checking.</p>
+        <p>Next I’d like to turn this set of resources, made for occupational therapy, into a version any field can use. It will include a playbook for beginners: once an agent has read it, it can walk a person through each step, including which accounts and services to sign up for.</p>
+        <p>The existing parts will broaden too. The literature radar could become a radar for exploring information of any kind, not only papers. The extraction pipeline, besides pulling numbers out of papers, could also help write knowledge cards, design skills, or organize the prompts you use most.</p>
+        <p>I’d also like to include things I use myself: the skills I’ve collected, the core prompts I’ve refined, and how several agents can share one body of knowledge. My knowledge base has many MOCs (maps of content), each built up slowly, one at a time. How to turn your own voice and your own field into MOCs, so that an agent gradually becomes your own, is another part I want to share.</p>
+        <p>This version is still being planned. I’ll share it when it’s ready.</p>
+
+        <h2>Stuck? Come talk to me</h2>
+        <p>If you’re stuck on a step, or want to use this in your own project, feel free to email me, or find me on Instagram or LinkedIn. If your department or team would like a hands-on course of about four weeks like this one, or something more advanced, have a look at <a href={L('/speeches/')}>the talks and courses I’ve taught</a> and we can work out the design together.</p>
+      </>
+    ) : (
+      <>
+        <p>Obsidian、Zotero和Google Drive各管一種資料。卡片只留重點，需要查證時再連回原檔。</p>
+        <p>接下來我想把這份職能治療專屬的資源，整理成各個領域都能用的版本。裡面會有一份給初學者的playbook，Agent讀過以後，就能帶著人一步一步操作，包括需要註冊哪些帳號和服務。</p>
+        <p>原本的幾個部分也會跟著放寬。文獻雷達可以變成資料探索雷達，追的東西不限於論文。萃取管線除了從論文抽數字，也可以拿來寫知識卡、設計skill，或整理常用的prompt。</p>
+        <p>我也想放進自己平常在用的東西，像是收集的skill清單、調整過的核心prompt，還有多個Agent怎麼共用同一套知識。我的知識庫裡有很多MOC（主題地圖），都是一張一張慢慢建起來的。怎麼把自己的語感和專業領域整理成MOC，讓Agent越來越像自己的Agent，也是我想分享的部分。</p>
+        <p>這個版本還在規劃，準備好了再跟大家分享。</p>
+
+        <h2>卡住了，來找我聊</h2>
+        <p>如果你卡在某一步，或想把它用在自己的專案，歡迎寫信給我，也可以到IG或LinkedIn找我。系所或團隊想安排像這樣四週左右的實作課程，或更進階的內容，可以先看看我的<a href={L('/speeches/')}>演講和授課經歷</a>，再一起討論怎麼設計。</p>
+      </>
+    )}
+    <p class="otr-contact">
+      <a class="otr-btn otr-btn--main" href={`mailto:${EMAIL}`}>{t('寫信給我', 'Email me')}</a>
+      <a href={IG} rel="noopener" target="_blank">Instagram</a>
+      <a href={LINKEDIN} rel="noopener" target="_blank">LinkedIn</a>
+    </p>
+  </EventBody>
+</TemplateShell>
+
+<style>
+  .otr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+  .otr-note { flex-basis: 100%; margin: 0; font-size: var(--pt-small); color: var(--color-text-muted); }
+  .otr-btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem;
+    border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+    color: var(--color-text); font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+  }
+  .otr-btn:hover { border-color: var(--color-text-muted); text-decoration: none; }
+  .otr-btn--main { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-fg); }
+  .otr-btn--main:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-fg); }
+  .otr-page { white-space: nowrap; }
+  .otr-figure a { display: block; }
+  .otr-figure img { border: 1px solid var(--color-border); }
+  /* 截圖是直式長圖，桌面上不撐滿欄寬 */
+  .otr-figure--shot img { max-width: 30rem; }
+  /* 手機上投影片的字很小：圖撐滿螢幕寬，再小的字也多 2rem；要細看就點進投影片子頁縮放 */
+  @media (max-width: 480px) {
+    .otr-figure:not(.otr-figure--shot) { margin-inline: calc(50% - 50vw); }
+    .otr-figure:not(.otr-figure--shot) img { border-radius: 0; border-inline: 0; }
+    .otr-figure:not(.otr-figure--shot) figcaption { padding-inline: 1rem; }
+  }
+  .otr-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; }
+</style>

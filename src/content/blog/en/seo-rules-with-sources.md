@@ -1,6 +1,6 @@
 ---
-title: "Yet Another SEO Tool. The Difference: Every Rule Cites a Source"
-description: "Learning SEO, I found that almost none of the advice in circulation cites any evidence. This is the record of turning what does have sources into 59 checkable rules — and four findings that contradicted what I expected."
+title: "Yet Another SEO Tool, Except Every Rule Cites a Source"
+description: "Almost no SEO advice cites evidence. I turned the parts that do into 59 checkable rules, and found four things that contradicted what I expected."
 pubDate: 2026-08-19
 series: one-more-step
 tags: [SEO, AI 可見度, 開源工具]
@@ -14,7 +14,7 @@ What I came away with wasn't a set of techniques. It was that almost nobody stat
 
 "Adding FAQ schema lifts click-through by 30%." Numbers like that are everywhere. Trace one back and you usually land on another article citing it, and behind that a third, until the trail ends in a paragraph with no link at all. That 30% has no source.
 
-So the project turned from "learn SEO" into "write down the part that does have sources". YAEO is that write-up: 59 rules you can check one at a time, each naming the document it rests on. Either Google's own documentation, or peer-reviewed work, or an explicit label reading "practitioner consensus, weak evidence". When a rule is uncertain, label it weak rather than attach a number to it.
+So the project turned from "learn SEO" into "write down the part that does have sources". [YAEO](/en/projects/agent-skills/#yaeo) is that write-up: 59 rules you can check one at a time, each naming the document it rests on. Either Google's own documentation, or peer-reviewed work, or an explicit label reading "practitioner consensus, weak evidence". When a rule is uncertain, label it weak rather than attach a number to it.
 
 ## Four acronyms, one question
 
@@ -26,7 +26,7 @@ Hence Yet Another Engine Optimization. The name is the argument: I am not adding
 
 **AEO is about whether it can reach you at all.** A few site-level configuration files, the signage at your front door. The thing most often confused here: the bot that collects data to train a model and the bot that fetches pages when a user asks a question are two different things. Block them in one sweep and you close off being cited along with everything else.
 
-**GEO is about whether it picks you once it has you.** The 2024 paper that started this lists five things: cite sources, include statistics, quote directly, write with authority, write fluently.
+**GEO is about whether it picks you once it has you.** In [the 2024 paper that started this](https://arxiv.org/abs/2311.09735), what helped included citing sources, adding statistics, quoting directly and writing fluently. Simply sounding more authoritative brought no significant improvement.
 
 **LLMO has zero rules here.** Not an oversight. In the peer-reviewed literature nobody uses the term to mean "optimising web content" — on arXiv, LLMO is a method that *uses* a language model to optimise something, unrelated to website visibility, and a survey covering 45 studies never uses the word at all. Everything using it in the marketing sense is a vendor blog. What I cannot source, I do not turn into a rule.
 

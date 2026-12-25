@@ -9,7 +9,7 @@ draft: false
 lang: en
 ---
 
-Last time we looked at how inflation erodes purchasing power, and ended on a question: what can the government and the central bank actually do about it? The answer is **adjust interest rates**.
+[Last time](/en/writing/family-investing-02-inflation/) we looked at how inflation erodes purchasing power, and ended on a question: what can the government and the central bank actually do about it? The answer is **adjust interest rates**.
 
 This piece is about how rates work — and why global markets flinch every time the US Federal Reserve opens its mouth.
 
@@ -92,8 +92,8 @@ This one is more direct. If you've ever borrowed to buy a home or commercial pro
 
 <div class="formula">
   NT$10M mortgage, 30-year term<br>
-  At 2%: about <strong>NT$36,965</strong> a month<br>
-  At 3%: about <strong>NT$42,160</strong> a month (NT$5,000 more)<br>
+  At 2%: about <strong>NT$36,962</strong> a month<br>
+  At 3%: about <strong>NT$42,160</strong> a month (NT$5,198 more)<br>
   At 4%: about <strong class="num-danger">NT$47,742</strong> a month (NT$10,777 more)
 </div>
 
@@ -172,4 +172,4 @@ Interest rates are one of the foundations the whole financial system rests on. T
 
 Understand that chain and you'll never again be bewildered — or unduly frightened — by a "Fed raises rates" headline.
 
-Next we reach the first genuine financial instrument: **stocks**. What is a stock? What are you actually buying? And why does "buying a company" matter more than "guessing the price"?
+[Next](/en/writing/family-investing-04-what-is-stock/) we reach the first genuine financial instrument: **stocks**. What is a stock? What are you actually buying? And why does "buying a company" matter more than "guessing the price"?

@@ -198,3 +198,9 @@ https://research.tsmc.com/page/on-chip-interconnect/14.html
 # 檔案就在預設分支的根目錄，所以 blob/main/<檔名> 是有效網址。
 # 又一個「非 2xx ≠ 失效」的例子，成因與 support.google.com 那批相同。
 https://github.com/fmerian/awesome-product-hunt/blob/main/product-hunt-launch-guide.md
+
+# 2026-12-15：斗六高中官網。GitHub Actions 健檢報 404，但用真人 Chrome 開啟正常
+# （首頁顯示「國立斗六高級中學」與最新公告），本機 curl 也回 200，
+# 判斷是對方（教育網）擋 GitHub 機房 IP——與上面幾條同類，非 2xx ≠ 失效。
+# 來源：src/data/sheets/organizations.json；追蹤 issue #307。
+https://www.tlsh.ylc.edu.tw/

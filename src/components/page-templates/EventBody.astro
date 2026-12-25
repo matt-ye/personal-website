@@ -1,0 +1,61 @@
+---
+/*
+ * 版型 3｜活動／專案紀錄：活動資訊卡＋照片＋內文＋收穫。
+ * 給冬夜來信、futures-thinking-yc、atcc-judges、aw32 這類「去了一場活動、做了一個專案」的紀錄。
+ * 頁首格式以 futures-thinking-yc 為藍本：分類與日期、大標、引言、標籤（這四項在共用骨架），
+ * 接著是這裡的活動資訊卡與主照片。
+ *
+ * Slots：default＝內文；takeaways＝收穫（建議用 <ol>，三到五點）
+ */
+import { ptLabels, type PtLang } from './labels';
+
+export interface InfoRow { label: string; value: string; href?: string }
+export interface Photo {
+  src: string; alt: string; width: number; height: number;
+  caption?: string; credit?: string;
+}
+
+interface Props {
+  info: InfoRow[];
+  photo?: Photo;
+  lang?: PtLang;
+}
+const { info, photo, lang = 'zh' } = Astro.props;
+const L = ptLabels(lang);
+---
+<div class="pt-event">
+  <section class="pt-info" aria-label={L.eventInfo}>
+    <dl>
+      {info.map((r) => (
+        <div class="pt-info-row">
+          <dt>{r.label}</dt>
+          <dd>{r.href ? <a href={r.href} rel="noopener" target="_blank">{r.value}</a> : r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  {photo && (
+    <figure class="pt-figure">
+      <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+           loading="eager" decoding="async" />
+      {(photo.caption || photo.credit) && (
+        <figcaption>
+          {photo.caption}
+          {photo.credit && <span class="pt-credit">{photo.credit}</span>}
+        </figcaption>
+      )}
+    </figure>
+  )}
+
+  <article class="pt-prose">
+    <slot />
+  </article>
+
+  {Astro.slots.has('takeaways') && (
+    <section class="pt-takeaways pt-prose" aria-labelledby="pt-takeaways-h">
+      <h2 id="pt-takeaways-h">{L.takeaways}</h2>
+      <slot name="takeaways" />
+    </section>
+  )}
+</div>

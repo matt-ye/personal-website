@@ -1,0 +1,14 @@
+flowchart TD
+  Start["Choose an audience and questions"] --> Plan["Connect tools and map the visit"]
+  Plan --> Art["Art and storyboards"]
+  Plan --> Prototype["Three.js camera path"]
+  Plan --> UI["Bilingual prompts"]
+  Art --> Join["Combine letter, trail and cabin"]
+  Prototype --> Join
+  UI --> Join
+  Join --> Test{"Does the walk<br/>work on mobile?"}
+  Test -->|No| Fix["Revise the controls and route"]
+  Fix --> Join
+  Test -->|Yes| Preview["GitHub PR and preview"]
+  Preview --> Live["Review, merge and publish to Cloudflare"]
+  Live --> Sites["Sync the original NFC destination"]

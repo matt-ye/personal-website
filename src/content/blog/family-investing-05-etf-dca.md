@@ -4,12 +4,13 @@ description: 什麼是 ETF？為什麼 80% 的主動基金長期跑輸大盤？�
 pubDate: 2026-06-16
 series: family-investing
 ymyl: true
+template: evidence
 tags: [ETF, 定期定額, 指數投資, 投資心理]
 draft: false
 lang: zh
 ---
 
-上一篇說到：股票是公司所有權，但要挑對一家公司，需要深入研究財報、產業、競爭優勢……這對大多數人來說門檻太高。
+[上一篇](/writing/family-investing-04-what-is-stock/)說到：股票是公司所有權，但要挑對一家公司，需要深入研究財報、產業、競爭優勢……這對大多數人來說門檻太高。
 
 ETF 的出現，讓這件事變得不再必要。
 
@@ -242,7 +243,7 @@ VOO 和 VTI 費用率極低，台積電的 ADR 也包含在 S&P 500 內。如果
 
 ### 數據三：0050 買哪天都差不多
 
-元大投信對 0050 做回測：不論每月哪一天買進（月初、月底、高點、低點），**長期年化報酬率差距僅 0.x 個百分點**。
+《數位時代》用 0050 的歷史股價與配息回測 17 年（2009 年 10 月到 2026 年 9 月），比較每月 1 日到 28 日共 28 個扣款日：**期末資產最好與最差只差 0.61%**。縮短成 10 年，差距也只有 1.27%（配息再投入，未計手續費）。
 
 <div class="callout">
   <strong>最大的風險不是「買貴了」，是「沒有買」。</strong>
@@ -326,7 +327,7 @@ VOO 和 VTI 費用率極低，台積電的 ADR 也包含在 S&P 500 內。如果
   <strong>第三：逢低時加碼，但要靠規則不靠感覺</strong>（預先訂好加碼條件，市場恐慌時機械執行）
 </div>
 
-下一篇，我們來談**如何讀財務報表的三個核心數字**：損益表、資產負債表、現金流量表——看懂這些，你才能判斷一家公司值不值得長期持有。
+[下一篇](/writing/family-investing-06-economic-moat/)，我們來談**護城河**：什麼樣的公司值得長期持有？再下一篇才是[財務報表三表](/writing/family-investing-07-financial-statements/)。
 
 ---
 
@@ -336,3 +337,4 @@ VOO 和 VTI 費用率極低，台積電的 ADR 也包含在 S&P 500 內。如果
 *· Edleson, M.E. (2007): [Value Averaging](https://www.amazon.com/Value-Averaging-Strategy-Investment-Returns/dp/0470049774)*
 *· 聯合新聞網 (2024): [0050 逢低加碼回測，分批進場差了近 40% 報酬](https://udn.com/news/story/123006/8356292)*
 *· 旺得富 (2026): [0050 定期定額 vs 單筆 All-in 四年回測](https://wantrich.chinatimes.com/news/20260502900003-420401)*
+*· 數位時代 (2026): [0050 定期定額 17 年回測：不同扣款日的差距](https://www.bnext.com.tw/article/92908/0050-dca-best-day-stop-on-drop-backtest)*

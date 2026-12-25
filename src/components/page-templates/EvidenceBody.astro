@@ -1,0 +1,121 @@
+---
+/*
+ * 版型 4｜資料／證據：結論先行 → 頁籤切換各組資料 → 方法與來源可展開。
+ * 給研究整理與 YMYL（投資、健康）內容：讀者先拿到答案，要查證時再往下展開。
+ *
+ * 頁籤的三個要求：
+ *   1. 沒有 JavaScript 時所有面板依序全部顯示，頁籤列變成頁內跳轉連結
+ *   2. 鍵盤：←／→ 切換、Home／End 到頭尾、Tab 進入面板（WAI-ARIA tabs 模式，自動啟用）
+ *   3. 網址可指定頁籤：/…/#t-0050 直接打開那一頁籤，切換時網址同步（replaceState，不塞歷史紀錄）
+ *
+ * Slots：conclusion＝結論；每個 tabs[].id 一個同名 slot；method；sources；default＝頁籤後的補充內文
+ */
+import { ptLabels, type PtLang } from './labels';
+
+export interface Tab { id: string; label: string }
+
+interface Props {
+  tabs?: Tab[];
+  lang?: PtLang;
+  /** 面板內容自帶標題時傳 false，不再另外畫一個面板標題 */
+  titles?: boolean;
+}
+const { tabs = [], lang = 'zh', titles = true } = Astro.props;
+const L = ptLabels(lang);
+const panels = await Promise.all(tabs.map(async (t) => ({ ...t, html: await Astro.slots.render(t.id) })));
+---
+<div class="pt-evidence">
+  {Astro.slots.has('conclusion') && (
+    <section class="pt-conclusion" aria-labelledby="pt-conclusion-h">
+      <h2 id="pt-conclusion-h" class="pt-conclusion-label">{L.conclusion}</h2>
+      <div class="pt-conclusion-body"><slot name="conclusion" /></div>
+    </section>
+  )}
+
+  {panels.length > 0 && (
+    <div class="pt-tabs" data-pt-tabs>
+      <div class="pt-tablist" aria-label={L.tabs}>
+        {panels.map((p) => <a class="pt-tab" href={`#${p.id}`}>{p.label}</a>)}
+      </div>
+      {panels.map((p) => (
+        <section class="pt-tabpanel pt-prose" id={p.id}>
+          {titles && <h3 class="pt-tabpanel-title">{p.label}</h3>}
+          <Fragment set:html={p.html} />
+        </section>
+      ))}
+    </div>
+  )}
+
+  <div class="pt-prose">
+    <slot />
+  </div>
+
+  {Astro.slots.has('method') && (
+    <details class="pt-details">
+      <summary>{L.method}</summary>
+      <div class="pt-prose"><slot name="method" /></div>
+    </details>
+  )}
+  {Astro.slots.has('sources') && (
+    <details class="pt-details">
+      <summary>{L.sources}</summary>
+      <div class="pt-prose"><slot name="sources" /></div>
+    </details>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pt-tabs]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('.pt-tablist')!;
+    const tabs = [...list.querySelectorAll<HTMLAnchorElement>('.pt-tab')];
+    const panels = tabs.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    if (panels.some((p) => !p)) return;
+
+    list.setAttribute('role', 'tablist');
+    tabs.forEach((a, i) => {
+      a.setAttribute('role', 'tab');
+      a.id = `${panels[i].id}-tab`;
+      a.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', a.id);
+      panels[i].tabIndex = 0;
+    });
+
+    const select = (i: number, opts: { focus?: boolean; updateUrl?: boolean } = {}) => {
+      tabs.forEach((a, j) => {
+        const on = i === j;
+        a.setAttribute('aria-selected', String(on));
+        a.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (opts.focus) tabs[i].focus();
+      if (opts.updateUrl) history.replaceState(null, '', `#${panels[i].id}`);
+    };
+    const fromHash = () => panels.findIndex((p) => `#${p.id}` === decodeURIComponent(location.hash));
+
+    list.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('.pt-tab');
+      if (!a) return;
+      e.preventDefault();
+      select(tabs.indexOf(a), { updateUrl: true });
+    });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLAnchorElement);
+      if (i < 0) return;
+      const last = tabs.length - 1;
+      const n = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+      if (n === undefined) {
+        if (e.key === ' ') { e.preventDefault(); select(i, { updateUrl: true }); }
+        return;
+      }
+      e.preventDefault();
+      select(n, { focus: true, updateUrl: true });
+    });
+    addEventListener('hashchange', () => { const i = fromHash(); if (i >= 0) select(i); });
+
+    const start = fromHash();
+    select(start >= 0 ? start : 0);
+    root.dataset.ready = '';
+    if (start >= 0) root.scrollIntoView({ block: 'start' });
+  });
+</script>

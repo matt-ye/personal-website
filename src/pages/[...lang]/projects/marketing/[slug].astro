@@ -5,12 +5,15 @@
  * 遷移前：public/projects/marketing/<slug>/index.html，每頁自帶完整的 head。
  * 遷移後：meta 在 src/data/staticPageMeta.ts、內容在 src/data/static-pages/。
  *
- * 這個檔案只負責「哪些 slug 要產生」；head 由 StaticPageLayout 統一產生，
- * 內容由 StaticPageContent 原樣輸出。
+ * 2026-12（#342）起套「教材」版型：head、頁首頁尾與麵包屑由 TemplateShell 產生，
+ * 側邊目錄、進度與上一課／下一課由 CourseGuide 產生。單元順序看 data/marketing.ts。
  */
-import StaticPageLayout from '../../../../layouts/StaticPageLayout.astro';
-import StaticPageContent from '../../../../components/StaticPageContent.astro';
+import TemplateShell from '../../../../layouts/TemplateShell.astro';
+import CourseGuide from '../../../../components/page-templates/CourseGuide.astro';
 import { staticPageMeta } from '../../../../data/staticPageMeta';
+import { marketingUnits } from '../../../../data/marketing';
+import { localeHref } from '../../../../lib/i18n';
+import { localizeJsonLd } from '../../../../lib/staticPageJsonLd';
 
 /* key 是路徑把 / 換成 __ 的結果：projects/marketing/short-video
    → projects__marketing__short-video
@@ -39,12 +42,46 @@ export function getStaticPaths() {
 
 const { meta } = Astro.props;
 
-/* 有英文 meta 才傳 localized——傳了 StaticPageContent 才會把頁內的語言鈕
-   換成換網址、並停用 localStorage 的語言記憶。判準與 getStaticPaths 一致。 */
+/* 有英文 meta 才傳 localized——傳了 StaticPageContent 才會把站內連結換成英文版。
+   判準與 getStaticPaths 一致。 */
 const zhPath = new URL(meta.canonical).pathname;
 const localized = meta.titleEn && meta.descriptionEn ? { zhPath, enPath: `/en${zhPath}` } : undefined;
+
+const isEn = Astro.currentLocale === 'en';
+const locale = isEn ? 'en' : undefined;
+const i = marketingUnits.findIndex((u) => u.url === zhPath);
+if (i < 0) throw new Error(`marketingUnits 沒有 ${zhPath}，進度與上一課／下一課無從產生`);
+const unitTitle = (u: (typeof marketingUnits)[number]) => (isEn ? u.titleEn : u.title);
+const link = (u?: (typeof marketingUnits)[number]) => u && { title: unitTitle(u), href: localeHref(u.url!, locale) };
+const enHref = meta.canonical.replace('https://mattye.dev/', 'https://mattye.dev/en/');
+const jsonLd = isEn ? meta.jsonLd?.map((raw) => localizeJsonLd(raw, meta, enHref)) : meta.jsonLd;
 ---
 
-<StaticPageLayout meta={meta}>
-  <StaticPageContent pageKey={meta.key} localized={localized} />
-</StaticPageLayout>
+<TemplateShell
+  title={unitTitle(marketingUnits[i])}
+  documentTitle={isEn ? (meta.titleEn ?? meta.title) : meta.title}
+  ogTitle={isEn ? (meta.ogTitleEn ?? meta.ogTitle) : meta.ogTitle}
+  ogDescription={isEn ? (meta.ogDescriptionEn ?? meta.ogDescription) : meta.ogDescription}
+  header={false}
+  description={isEn ? (meta.descriptionEn ?? meta.description) : meta.description}
+  image={new URL(meta.ogImage).pathname}
+  imageAlt={isEn ? (meta.ogImageAltEn ?? meta.ogImageAlt) : meta.ogImageAlt}
+  breadcrumbs={[
+    { label: isEn ? 'Home' : '首頁', href: localeHref('/', locale) },
+    { label: isEn ? 'Side Projects' : '個人專案', href: localeHref('/projects/', locale) },
+    { label: isEn ? 'Marketing Column' : '行銷專欄', href: localeHref('/projects/marketing/', locale) },
+    { label: unitTitle(marketingUnits[i]) },
+  ]}
+  ogType="article"
+  width="wide"
+>
+  {meta.articlePublishedTime && <meta slot="head" property="article:published_time" content={meta.articlePublishedTime} />}
+  {jsonLd?.map((ld) => <script slot="head" type="application/ld+json" set:html={ld} />)}
+  <CourseGuide
+    meta={meta}
+    localized={localized}
+    unit={{ n: i + 1, total: marketingUnits.length }}
+    prev={link(marketingUnits[i - 1])}
+    next={link(marketingUnits[i + 1])}
+  />
+</TemplateShell>

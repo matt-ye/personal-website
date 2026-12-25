@@ -14,8 +14,8 @@ const loc = Astro.currentLocale;
     <div class="footer-links">
       <a href="https://github.com/matt-ye" target="_blank" rel="noopener">GitHub</a>
       {/* 「關於作者」（/about/）與下面的「關於本站」是兩件事：一個是人的資歷，
-          一個是這個網站為什麼存在。作者頁另外還有每篇文章的 byline 連過來，
-          內部連結足夠，因此不佔用主導覽的位置。 */}
+          一個是這個網站為什麼存在。/about/ 改成履歷頁後主導覽也有「關於」，
+          這裡保留是讓兩個「關於」並排、一眼分得出差別。 */}
       <a href={localeHref('/about/', loc)}><T zh="關於作者" en="About the author" /></a>
       {/* 〈為什麼建立這個網站〉先前全站只有 /writing 列表一個入口（對照
           /coaching 的 24 個），Search Console 因此判定重要性低、長期停在
@@ -24,6 +24,9 @@ const loc = Astro.currentLocale;
       {/* 這個文字連結是 /sponsor 唯一的站內入口——旁邊的金色按鈕只開 modal，
           不是連結，Google 無法沿著它發現該頁。 */}
       <a href={localeHref('/sponsor/', loc)}><T zh="贊助說明" en="Sponsorship" /></a>
+      <a href={localeHref('/booking/', loc)}><T zh="預約會談" en="Book a call" /></a>
+      <a href="https://links.mattye.dev" target="_blank" rel="noopener"><T zh="連結" en="Links" /></a>
+      <a href={localeHref('/privacy/', loc)}><T zh="隱私權政策" en="Privacy" /></a>
       <a href="/rss.xml">RSS</a>
       <Sponsor />
     </div>

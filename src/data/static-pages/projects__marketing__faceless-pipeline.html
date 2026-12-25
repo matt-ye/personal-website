@@ -1,249 +1,34 @@
 <!-- 由 scripts/extract-static-pages.mjs 從 public/ 的手刻頁轉出，內容未改動。 -->
-<style is:global>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:#f8f9fa; --card:#fff; --border:#e5e7eb; --text:#111827; --muted:#6b7280;
-      --light-text:#9ca3af; --accent:#0284c7; --accent-bg:#f0f9ff; --accent-hover:#0369a1;
-      --green:#059669; --green-bg:#d1fae5; --blue:#1d4ed8; --blue-bg:#dbeafe;
-      --orange:#d97706; --orange-bg:#fef3c7; --red:#dc2626; --red-bg:#fee2e2;
-      --sidebar-w:260px; --header-h:58px; --radius:12px; --radius-sm:8px;
-      --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
-      --shadow-md:0 4px 12px rgba(0,0,0,.08); --transition:.2s ease;
-      --font:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;
-    }
-    [data-theme="dark"] {
-      --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8;
-      --light-text:#64748b; --accent:#38bdf8; --accent-bg:#082f49; --accent-hover:#7dd3fc;
-      --green:#34d399; --green-bg:#064e3b; --blue:#60a5fa; --blue-bg:#1e3a5f;
-      --orange:#fbbf24; --orange-bg:#451a03; --red:#f87171; --red-bg:#450a0a;
-      --shadow:0 1px 3px rgba(0,0,0,.3); --shadow-md:0 4px 12px rgba(0,0,0,.4);
-    }
-    html { scroll-behavior:smooth; }
-    body { font-family:var(--font); background:var(--bg); color:var(--text); font-size:15px; line-height:1.6; }
-    #header { position:fixed; top:0; left:0; right:0; height:var(--header-h); background:var(--card);
-      border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; padding:0 20px;
-      z-index:100; box-shadow:var(--shadow); }
-    #hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--text); padding:6px; border-radius:6px; }
-    #hamburger:hover { background:var(--accent-bg); }
-    .header-title { font-weight:700; font-size:1rem; color:var(--accent); white-space:nowrap; flex-shrink:0; }
-    .header-title .week { color:var(--muted); font-weight:400; font-size:.8rem; margin-left:6px; }
-    #searchWrap { flex:1; max-width:360px; position:relative; }
-    #searchBox { width:100%; padding:7px 12px 7px 34px; border:1px solid var(--border); border-radius:20px;
-      background:var(--bg); color:var(--text); font-size:.875rem; outline:none; }
-    #searchBox:focus { border-color:var(--accent); }
-    .search-icon { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:.9rem; pointer-events:none; }
-    .header-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
-    .icon-btn { background:none; border:1px solid var(--border); border-radius:var(--radius-sm); cursor:pointer;
-      color:var(--text); padding:6px 10px; font-size:.8rem; display:flex; align-items:center; gap:4px; white-space:nowrap; }
-    .icon-btn:hover { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
-    .glossary-btn { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .glossary-btn:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:#fff; }
-    #layout { display:flex; padding-top:var(--header-h); min-height:100vh; }
-    #sidebar { width:var(--sidebar-w); flex-shrink:0; position:sticky; top:var(--header-h);
-      height:calc(100vh - var(--header-h)); overflow-y:auto; border-right:1px solid var(--border);
-      padding:16px 0; background:var(--card); }
-    .sidebar-section { padding:0 12px; margin-bottom:8px; }
-    .sidebar-label { font-size:.7rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; padding:8px 4px 4px; }
-    .nav-item { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:var(--radius-sm);
-      text-decoration:none; color:var(--text); font-size:.875rem; cursor:pointer; border:none; background:none; width:100%; text-align:left; }
-    .nav-item:hover, .nav-item.active { background:var(--accent-bg); color:var(--accent); }
-    .nav-item.active { font-weight:600; }
-    .nav-item .icon { font-size:1rem; flex-shrink:0; width:20px; text-align:center; }
-    .sidebar-divider { height:1px; background:var(--border); margin:8px 12px; }
-    #main { flex:1; padding:32px 24px 64px; max-width:900px; min-width:0; }
-    .hero { background:linear-gradient(135deg,var(--accent) 0%,#4f46e5 100%); border-radius:var(--radius);
-      padding:32px; margin-bottom:28px; color:#fff; }
-    .hero .crumb { font-size:.8rem; opacity:.85; margin-bottom:8px; }
-    .hero .crumb a { color:#fff; }
-    .hero h1 { font-size:1.6rem; font-weight:800; margin-bottom:6px; }
-    .hero p { opacity:.92; font-size:.95rem; margin-bottom:16px; }
-    .hero-goals { background:rgba(255,255,255,.15); border-radius:8px; padding:14px 16px; font-size:.875rem; }
-    .hero-goals strong { display:block; margin-bottom:6px; }
-    .topic-section { margin-bottom:28px; scroll-margin-top:76px; }
-    .topic-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
-      overflow:hidden; box-shadow:var(--shadow); }
-    .topic-header { display:flex; align-items:center; gap:12px; padding:18px 20px; cursor:pointer; user-select:none; }
-    .topic-header:hover { background:var(--accent-bg); }
-    .topic-icon { font-size:1.5rem; flex-shrink:0; }
-    .topic-title-wrap { flex:1; }
-    .topic-title { font-size:1.05rem; font-weight:700; }
-    .topic-subtitle { font-size:.8rem; color:var(--muted); margin-top:1px; }
-    .topic-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
-    .tag { font-size:.68rem; padding:2px 8px; border-radius:10px; font-weight:600; }
-    .tag-green { background:var(--green-bg); color:var(--green); }
-    .tag-blue { background:var(--blue-bg); color:var(--blue); }
-    .tag-orange { background:var(--orange-bg); color:var(--orange); }
-    .tag-red { background:var(--red-bg); color:var(--red); }
-    .tag-sky { background:var(--accent-bg); color:var(--accent); }
-    .topic-chevron { color:var(--muted); transition:transform var(--transition); font-size:1.1rem; }
-    .topic-card.open .topic-chevron { transform:rotate(180deg); }
-    .topic-body { display:none; border-top:1px solid var(--border); }
-    .topic-card.open .topic-body { display:block; }
-    .sub-section { border-bottom:1px solid var(--border); }
-    .sub-section:last-child { border-bottom:none; }
-    .sub-section summary { list-style:none; padding:12px 20px; cursor:pointer; font-weight:600; font-size:.875rem;
-      color:var(--muted); display:flex; align-items:center; gap:8px; user-select:none; }
-    .sub-section summary::-webkit-details-marker { display:none; }
-    .sub-section summary:hover, .sub-section[open] summary { color:var(--accent); }
-    .sub-section summary::after { content:'›'; margin-left:auto; transition:transform var(--transition); font-size:1.1rem; }
-    .sub-section[open] summary::after { transform:rotate(90deg); }
-    .sub-content { padding:4px 20px 16px; }
-    .sub-content p { margin-bottom:10px; font-size:.9rem; }
-    .bullet-list { list-style:none; display:flex; flex-direction:column; gap:7px; }
-    .bullet-list li { display:flex; align-items:flex-start; gap:8px; font-size:.875rem; }
-    .bullet-list li::before { content:'▸'; color:var(--accent); flex-shrink:0; margin-top:1px; font-size:.8rem; }
-    .warning-box { background:var(--orange-bg); border:1px solid var(--orange); border-radius:var(--radius-sm);
-      padding:12px 14px; display:flex; gap:10px; font-size:.875rem; margin-bottom:8px; }
-    .warning-box::before { content:'⚠️'; flex-shrink:0; }
-    .ban-box { background:var(--red-bg); border:1px solid var(--red); border-radius:var(--radius-sm);
-      padding:12px 14px; display:flex; gap:10px; font-size:.875rem; margin-bottom:8px; }
-    .ban-box::before { content:'🚫'; flex-shrink:0; }
-    .practice-box { background:var(--green-bg); border:1px solid var(--green); border-radius:var(--radius-sm);
-      padding:14px 16px; font-size:.875rem; margin-bottom:8px; }
-    .practice-box strong { color:var(--green); display:block; margin-bottom:6px; }
-    .case-box { background:var(--blue-bg); border:1px solid var(--blue); border-radius:var(--radius-sm);
-      padding:12px 14px; font-size:.85rem; margin:8px 0; }
-    .case-box strong { color:var(--blue); }
-    .case-box a { color:var(--blue); }
-    .type-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; margin:10px 0; }
-    .type-card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; }
-    .type-card h3 { font-size:.82rem; font-weight:700; color:var(--accent); margin:0 0 4px; }
-    .type-card p { font-size:.78rem; color:var(--muted); margin:0; }
-    .table-wrap { overflow-x:auto; margin:8px 0; }
-    .data-table { width:100%; border-collapse:collapse; font-size:.84rem; }
-    .data-table th { background:var(--accent-bg); color:var(--accent); font-weight:600; padding:9px 12px;
-      text-align:left; border-bottom:2px solid var(--accent); white-space:nowrap; }
-    .data-table td { padding:8px 12px; border-bottom:1px solid var(--border); }
-    .data-table tr:last-child td { border-bottom:none; }
-    .data-table tr:hover td { background:var(--accent-bg); }
-    .links-grid { display:flex; flex-direction:column; gap:6px; }
-    .link-item { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:var(--radius-sm);
-      border:1px solid var(--border); text-decoration:none; color:var(--text); font-size:.85rem; }
-    .link-item:hover { border-color:var(--accent); background:var(--accent-bg); color:var(--accent); }
-    .link-tag { font-size:.65rem; padding:1px 6px; border-radius:8px; font-weight:700; flex-shrink:0; }
-    .link-official { background:var(--green-bg); color:var(--green); }
-    .link-community { background:var(--blue-bg); color:var(--blue); }
-    .link-title { flex:1; }
-    .link-arrow { color:var(--muted); flex-shrink:0; }
-    .pipeline { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0; padding:12px;
-      background:var(--bg); border-radius:var(--radius-sm); }
-    .pipeline-step { background:var(--accent-bg); color:var(--accent); border-radius:6px; padding:6px 12px;
-      font-size:.8rem; font-weight:600; }
-    .pipeline-arrow { color:var(--muted); font-size:1.1rem; }
-    #glossaryOverlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:200; cursor:pointer; }
-    #glossaryOverlay.open { display:block; }
-    #glossaryPanel { position:fixed; top:0; right:-380px; width:380px; max-width:94vw; height:100vh;
-      background:var(--card); border-left:1px solid var(--border); z-index:201; display:flex; flex-direction:column;
-      transition:right .3s cubic-bezier(.4,0,.2,1); box-shadow:var(--shadow-md); }
-    #glossaryPanel.open { right:0; }
-    .gp-header { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
-    .gp-header h2 { font-size:1rem; font-weight:700; flex:1; }
-    .gp-close { background:none; border:none; cursor:pointer; color:var(--muted); font-size:1.2rem; padding:4px; border-radius:4px; }
-    .gp-close:hover { color:var(--text); background:var(--border); }
-    #gpSearch { padding:8px 12px; margin:12px 16px; width:calc(100% - 32px); border:1px solid var(--border);
-      border-radius:8px; background:var(--bg); color:var(--text); font-size:.875rem; outline:none; }
-    #gpSearch:focus { border-color:var(--accent); }
-    #gpList { flex:1; overflow-y:auto; padding:0 16px 16px; }
-    .gp-item { border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:8px; overflow:hidden; }
-    .gp-term { padding:10px 12px; font-weight:600; font-size:.875rem; cursor:pointer; display:flex;
-      align-items:center; justify-content:space-between; }
-    .gp-term:hover { background:var(--accent-bg); color:var(--accent); }
-    .gp-def { display:none; padding:0 12px 10px; font-size:.82rem; color:var(--muted); line-height:1.5;
-      border-top:1px solid var(--border); background:var(--bg); }
-    .gp-item.open .gp-def { display:block; }
-    .gp-def .zh { margin-bottom:4px; padding-top:8px; }
-    .gp-def .en { color:var(--light-text); font-style:italic; }
-    .hidden-by-search { display:none !important; }
-    footer { text-align:center; padding:20px; color:var(--muted); font-size:.78rem; border-top:1px solid var(--border); margin-top:20px; }
-    footer a { color:var(--accent); }
-    [data-lang="zh"] .en-only { display:none; }
-    [data-lang="en"] .zh-only { display:none; }
-    @media (max-width:768px) {
-      #hamburger { display:flex; }
-      #sidebar { position:fixed; left:-100%; top:var(--header-h); height:calc(100vh - var(--header-h));
-        z-index:50; transition:left var(--transition); box-shadow:var(--shadow-md); }
-      #sidebar.open { left:0; }
-      #main { padding:20px 16px 48px; }
-      #glossaryPanel { width:100%; }
-      .header-title .week { display:none; }
-      #searchWrap { max-width:170px; }
-    }
-  
-    /* 這兩個標題原本是 div，改成 heading 是為了讓爬蟲讀得到文件結構；
-       margin 歸零讓視覺與改動前一致（font-size/font-weight 原本就有明確設定）。 */
-    .topic-title { margin:0; }
-    .hook-card h3 { font-size:.82rem; font-weight:700; color:var(--accent); margin:0 0 4px; }
-</style>
 
-<header id="header">
-  <button id="hamburger" aria-label="Menu" onclick="toggleSidebar()">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
-  <div class="header-title">
-    <span class="zh-only">🎭 不露臉 Pipeline</span>
-    <span class="en-only">🎭 Faceless Pipeline</span>
-    <span class="week">W11-12</span>
-  </div>
-  <div id="searchWrap">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="searchBox" placeholder="搜尋… / Search…" oninput="handleSearch(this.value)">
-  </div>
-  <div class="header-actions">
-    <button class="icon-btn glossary-btn" onclick="openGlossary()">📖 <span class="zh-only">術語</span><span class="en-only">Glossary</span></button>
-    <button class="icon-btn" onclick="toggleLang()" id="langBtn">🌐 EN</button>
-    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-  </div>
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker"><span class="zh-only">行銷學習地圖 W11-12 · Q1 完結</span><span class="en-only">Marketing Roadmap W11-12 · Q1 Finale</span></p>
+  <h1 class="pt-title"><span class="zh-only">不露臉短影音 Pipeline</span><span class="en-only">The Faceless Video Pipeline</span></h1>
+  <p class="pt-lede zh-only">YouTube 前 1000 大頻道超過 40% 從不露臉。學會工具鏈與合規紅線——以及為什麼手作 process video 是你最安全的路線。</p>
+  <p class="pt-lede en-only">Over 40% of YouTube's top 1000 channels never show a face. Learn the toolchain, the compliance red lines — and why process video is your safest route.</p>
 </header>
+<!--/pt:head-->
 
-<div id="layout">
-  <nav id="sidebar">
-    <div class="sidebar-section">
-      <div class="sidebar-label">Week 11 · <span class="zh-only">工具鏈</span><span class="en-only">Toolchain</span></div>
-      <a class="nav-item" href="#overview" onclick="closeSidebar()"><span class="icon">🏠</span><span class="zh-only">單元總覽</span><span class="en-only">Overview</span></a>
-      <a class="nav-item" href="#topic-types" onclick="closeSidebar()"><span class="icon">🎬</span><span class="zh-only">五種 Faceless 類型</span><span class="en-only">5 Faceless Types</span></a>
-      <a class="nav-item" href="#topic-tts" onclick="closeSidebar()"><span class="icon">🗣️</span><span class="zh-only">AI 語音（中文選型）</span><span class="en-only">AI Voice (Chinese)</span></a>
-      <a class="nav-item" href="#topic-visuals" onclick="closeSidebar()"><span class="icon">🖼️</span><span class="zh-only">畫面來源</span><span class="en-only">Visual Sources</span></a>
-    </div>
-    <div class="sidebar-divider"></div>
-    <div class="sidebar-section">
-      <div class="sidebar-label">Week 12 · <span class="zh-only">自動化與合規</span><span class="en-only">Automation</span></div>
-      <a class="nav-item" href="#topic-automation" onclick="closeSidebar()"><span class="icon">⚙️</span><span class="zh-only">n8n 自動化管線</span><span class="en-only">n8n Automation</span></a>
-      <a class="nav-item" href="#topic-policy" onclick="closeSidebar()"><span class="icon">⚖️</span><span class="zh-only">平台 AI 政策紅線</span><span class="en-only">AI Policy Red Lines</span></a>
-      <a class="nav-item" href="#topic-process" onclick="closeSidebar()"><span class="icon">🧶</span><span class="zh-only">手作 Process Video</span><span class="en-only">Process Video</span></a>
-      <a class="nav-item" href="#topic-cases" onclick="closeSidebar()"><span class="icon">🏆</span><span class="zh-only">成功案例</span><span class="en-only">Success Cases</span></a>
-    </div>
-    <div class="sidebar-divider"></div>
-    <div class="sidebar-section">
-      <div class="sidebar-label"><span class="zh-only">附錄</span><span class="en-only">Appendix</span></div>
-      <a class="nav-item" href="#topic-budget" onclick="closeSidebar()"><span class="icon">💰</span><span class="zh-only">免費/低成本方案</span><span class="en-only">Budget Stack</span></a>
-      <a class="nav-item" href="#topic-blueprint" onclick="closeSidebar()"><span class="icon">🛠️</span><span class="zh-only">自動化工程藍圖</span><span class="en-only">Automation Blueprint</span></a>
-    </div>
-    <div class="sidebar-divider"></div>
-    <div class="sidebar-section">
-      <a class="nav-item" href="#practice" onclick="closeSidebar()"><span class="icon">✏️</span><span class="zh-only">實作練習</span><span class="en-only">Practice</span></a>
-      <button class="nav-item" onclick="openGlossary()"><span class="icon">📖</span><span class="zh-only">術語速查</span><span class="en-only">Glossary</span></button>
-    </div>
-  </nav>
+<!--pt:main-->
+<div class="guide-tools">
+<div id="searchWrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="searchBox" placeholder="搜尋… / Search…" oninput="handleSearch(this.value)">
+</div>
+<button class="icon-btn glossary-btn" onclick="openGlossary()">📖 <span class="zh-only">術語</span><span class="en-only">Glossary</span></button>
+</div>
 
-  <div id="main">
-    <section id="overview">
-      <div class="hero">
-        <div class="crumb"><a href="/projects/marketing/"><span class="zh-only">← 行銷專欄 Marketing</span><span class="en-only">← Marketing Column</span></a> <span class="zh-only">· 行銷學習地圖 W11-12 · Q1 完結</span><span class="en-only">· Marketing Roadmap W11-12 · Q1 Finale</span></div>
-        <h1><span class="zh-only">不露臉短影音 Pipeline</span><span class="en-only">The Faceless Video Pipeline</span></h1>
-        <p class="zh-only">YouTube 前 1000 大頻道超過 40% 從不露臉。學會工具鏈與合規紅線——以及為什麼手作 process video 是你最安全的路線。</p>
-        <p class="en-only">Over 40% of YouTube's top 1000 channels never show a face. Learn the toolchain, the compliance red lines — and why process video is your safest route.</p>
-        <div class="hero-goals">
+<section id="overview">
+<div class="hero-goals pt-callout">
           <strong class="zh-only">🎯 學完你能做到</strong>
           <strong class="en-only">🎯 Learning Goals</strong>
           <span class="zh-only">① 為自己選定 faceless 類型並組出「腳本→語音→畫面」工具鏈 ② 說出 YouTube/TikTok AI 政策的兩層差異（揭露 vs 變現）③ 設計一條合規的手作 process video 生產線</span>
           <span class="en-only">① Pick your faceless type and assemble a script→voice→visuals toolchain ② Explain the two policy layers (disclosure vs monetization) ③ Design a compliant process-video pipeline</span>
         </div>
-        <p style="margin-top:12px;font-size:.78rem;opacity:.8" class="zh-only">⚠️ 時效敏感（研究於 2026-07）：Sora 消費端已於 2026-04 關閉；YouTube inauthentic content 政策 2025-07-15 生效；TikTok C2PA 自動偵測 2025-01 起。</p>
-        <p style="margin-top:12px;font-size:.78rem;opacity:.8" class="en-only">⚠️ Time-sensitive (researched 2026-07): Sora consumer app closed 2026-04; YouTube's inauthentic content policy live since 2025-07-15; TikTok C2PA auto-detection since 2025-01.</p>
-      </div>
-    </section>
+        <p class="note zh-only">⚠️ 時效敏感（研究於 2026-07）：Sora 消費端已於 2026-04 關閉；YouTube inauthentic content 政策 2025-07-15 生效；TikTok C2PA 自動偵測 2025-01 起。</p>
+        <p class="note en-only">⚠️ Time-sensitive (researched 2026-07): Sora consumer app closed 2026-04; YouTube's inauthentic content policy live since 2025-07-15; TikTok C2PA auto-detection since 2025-01.</p>
+</section>
+
 
     <!-- W11: Types -->
     <section class="topic-section" id="topic-types">
@@ -381,23 +166,23 @@
             <summary>🔗 <span class="zh-only">全自動流程與現實</span><span class="en-only">The Full-Auto Flow & Reality</span></summary>
             <div class="sub-content">
               <div class="pipeline">
-                <div class="pipeline-step zh-only">選題<br><span style="font-weight:400;font-size:.7rem">Google Sheet</span></div>
-                <div class="pipeline-step en-only">Topics<br><span style="font-weight:400;font-size:.7rem">Google Sheet</span></div>
+                <div class="pipeline-step zh-only">選題<br><span style="font-weight:400;font-size:.8125rem">Google Sheet</span></div>
+                <div class="pipeline-step en-only">Topics<br><span style="font-weight:400;font-size:.8125rem">Google Sheet</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">腳本分鏡<br><span style="font-weight:400;font-size:.7rem">LLM</span></div>
-                <div class="pipeline-step en-only">Script<br><span style="font-weight:400;font-size:.7rem">LLM</span></div>
+                <div class="pipeline-step zh-only">腳本分鏡<br><span style="font-weight:400;font-size:.8125rem">LLM</span></div>
+                <div class="pipeline-step en-only">Script<br><span style="font-weight:400;font-size:.8125rem">LLM</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">生圖/生片<br><span style="font-weight:400;font-size:.7rem">Flux / Kling</span></div>
-                <div class="pipeline-step en-only">Visuals<br><span style="font-weight:400;font-size:.7rem">Flux / Kling</span></div>
+                <div class="pipeline-step zh-only">生圖/生片<br><span style="font-weight:400;font-size:.8125rem">Flux / Kling</span></div>
+                <div class="pipeline-step en-only">Visuals<br><span style="font-weight:400;font-size:.8125rem">Flux / Kling</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">配音<br><span style="font-weight:400;font-size:.7rem">ElevenLabs</span></div>
-                <div class="pipeline-step en-only">Voice<br><span style="font-weight:400;font-size:.7rem">ElevenLabs</span></div>
+                <div class="pipeline-step zh-only">配音<br><span style="font-weight:400;font-size:.8125rem">ElevenLabs</span></div>
+                <div class="pipeline-step en-only">Voice<br><span style="font-weight:400;font-size:.8125rem">ElevenLabs</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">合成<br><span style="font-weight:400;font-size:.7rem">Creatomate</span></div>
-                <div class="pipeline-step en-only">Render<br><span style="font-weight:400;font-size:.7rem">Creatomate</span></div>
+                <div class="pipeline-step zh-only">合成<br><span style="font-weight:400;font-size:.8125rem">Creatomate</span></div>
+                <div class="pipeline-step en-only">Render<br><span style="font-weight:400;font-size:.8125rem">Creatomate</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">🧑 人工終審<br><span style="font-weight:400;font-size:.7rem">必要節點</span></div>
-                <div class="pipeline-step en-only">🧑 Human Review<br><span style="font-weight:400;font-size:.7rem">mandatory</span></div>
+                <div class="pipeline-step zh-only">🧑 人工終審<br><span style="font-weight:400;font-size:.8125rem">必要節點</span></div>
+                <div class="pipeline-step en-only">🧑 Human Review<br><span style="font-weight:400;font-size:.8125rem">mandatory</span></div>
                 <div class="pipeline-arrow">→</div>
                 <div class="pipeline-step zh-only">多平台發布</div>
                 <div class="pipeline-step en-only">Publish</div>
@@ -640,17 +425,17 @@
             <summary>🏗️ <span class="zh-only">四階段演進（不要一步到位）</span><span class="en-only">Four Evolution Stages (Don't Skip)</span></summary>
             <div class="sub-content">
               <div class="pipeline">
-                <div class="pipeline-step zh-only">Stage 0<br><span style="font-weight:400;font-size:.7rem">全手動跑通</span></div>
-                <div class="pipeline-step en-only">Stage 0<br><span style="font-weight:400;font-size:.7rem">Manual end-to-end</span></div>
+                <div class="pipeline-step zh-only">Stage 0<br><span style="font-weight:400;font-size:.8125rem">全手動跑通</span></div>
+                <div class="pipeline-step en-only">Stage 0<br><span style="font-weight:400;font-size:.8125rem">Manual end-to-end</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">Stage 1<br><span style="font-weight:400;font-size:.7rem">半自動：腳本+配音</span></div>
-                <div class="pipeline-step en-only">Stage 1<br><span style="font-weight:400;font-size:.7rem">Semi: script+voice</span></div>
+                <div class="pipeline-step zh-only">Stage 1<br><span style="font-weight:400;font-size:.8125rem">半自動：腳本+配音</span></div>
+                <div class="pipeline-step en-only">Stage 1<br><span style="font-weight:400;font-size:.8125rem">Semi: script+voice</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">Stage 2<br><span style="font-weight:400;font-size:.7rem">自動合成+人工終審</span></div>
-                <div class="pipeline-step en-only">Stage 2<br><span style="font-weight:400;font-size:.7rem">Auto-render + review</span></div>
+                <div class="pipeline-step zh-only">Stage 2<br><span style="font-weight:400;font-size:.8125rem">自動合成+人工終審</span></div>
+                <div class="pipeline-step en-only">Stage 2<br><span style="font-weight:400;font-size:.8125rem">Auto-render + review</span></div>
                 <div class="pipeline-arrow">→</div>
-                <div class="pipeline-step zh-only">Stage 3<br><span style="font-weight:400;font-size:.7rem">排程發布+數據回饋</span></div>
-                <div class="pipeline-step en-only">Stage 3<br><span style="font-weight:400;font-size:.7rem">Publish + feedback loop</span></div>
+                <div class="pipeline-step zh-only">Stage 3<br><span style="font-weight:400;font-size:.8125rem">排程發布+數據回饋</span></div>
+                <div class="pipeline-step en-only">Stage 3<br><span style="font-weight:400;font-size:.8125rem">Publish + feedback loop</span></div>
               </div>
               <p class="zh-only" style="font-size:.85rem">先手動跑 10-20 支確認格式有效（W8-10 的節奏表），再自動化——<strong>自動化一條沒驗證的生產線只會更快地量產失敗</strong>。</p>
               <p class="en-only" style="font-size:.85rem">Run 10-20 videos manually first to validate the format — <strong>automating an unvalidated pipeline just mass-produces failure faster</strong>.</p>
@@ -741,23 +526,16 @@
       </div>
     </section>
 
-  </div>
-</div>
 
 <div id="glossaryOverlay" onclick="closeGlossary()"></div>
 <div id="glossaryPanel">
   <div class="gp-header"><span>📖</span>
     <h2><span class="zh-only">術語速查</span><span class="en-only">Glossary</span></h2>
-    <button class="gp-close" onclick="closeGlossary()">✕</button>
+    <button class="gp-close" aria-label="關閉 / Close" onclick="closeGlossary()">✕</button>
   </div>
   <input type="text" id="gpSearch" placeholder="搜尋術語… / Search…" oninput="filterGlossary(this.value)">
   <div id="gpList"></div>
 </div>
-
-<footer>
-  <span class="zh-only">行銷專欄 · <a href="/projects/marketing/">回到列表</a> · Matt Ye — <a href="https://mattye.dev">mattye.dev</a></span>
-  <span class="en-only">Marketing Column · <a href="/projects/marketing/">Back to list</a> · Matt Ye — <a href="https://mattye.dev">mattye.dev</a></span>
-</footer>
 
 <script>
 const GLOSSARY = [
@@ -791,7 +569,7 @@ function renderGlossary(filter) {
     const div = document.createElement('div');
     div.className = 'gp-item';
     div.innerHTML = '<div class="gp-term" onclick="this.parentElement.classList.toggle(\'open\')">' + escapeHtml(item.term) +
-      ' <span style="color:var(--muted);font-size:.8rem">›</span></div><div class="gp-def"><div class="zh">' +
+      ' <span style="color:var(--muted);font-size:.8125rem">›</span></div><div class="gp-def"><div class="zh">' +
       escapeHtml(item.zh) + '</div><div class="en">' + escapeHtml(item.en) + '</div></div>';
     list.appendChild(div);
   });
@@ -801,24 +579,6 @@ function filterGlossary(v){ renderGlossary(v); }
 function openGlossary(){ document.getElementById('glossaryOverlay').classList.add('open'); document.getElementById('glossaryPanel').classList.add('open'); renderGlossary(''); }
 function closeGlossary(){ document.getElementById('glossaryOverlay').classList.remove('open'); document.getElementById('glossaryPanel').classList.remove('open'); }
 function toggleCard(id){ document.getElementById(id).classList.toggle('open'); }
-function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
-function closeSidebar(){ if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open'); }
-function toggleTheme(){
-  const html = document.documentElement;
-  const isDark = html.dataset.theme === 'dark';
-  html.dataset.theme = isDark ? 'light' : 'dark';
-  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-  try { localStorage.setItem('oms_theme', html.dataset.theme); } catch(e) {}
-}
-function toggleLang(){
-  const html = document.documentElement;
-  const isZh = html.dataset.lang === 'zh';
-  html.dataset.lang = isZh ? 'en' : 'zh';
-  document.getElementById('langBtn').textContent = isZh ? '🌐 中' : '🌐 EN';
-  document.title = isZh ? 'The Faceless Video Pipeline | Marketing Column · Matt Ye' : '不露臉短影音 Pipeline — Faceless Video | Marketing Column · Matt Ye';
-  document.getElementById('searchBox').placeholder = isZh ? 'Search…' : '搜尋… / Search…';
-  try { localStorage.setItem('oms_lang', html.dataset.lang); } catch(e) {}
-}
 let searchTimer;
 function handleSearch(val){
   clearTimeout(searchTimer);
@@ -829,25 +589,7 @@ function handleSearch(val){
     });
   }, 200);
 }
-const navItems = document.querySelectorAll('.nav-item[href]');
-function updateActiveNav(){
-  const y = window.scrollY + 90;
-  let active = '';
-  ['overview','topic-types','topic-tts','topic-visuals','topic-automation','topic-policy','topic-process','topic-cases','topic-budget','topic-blueprint','practice'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.offsetTop <= y) active = '#' + id;
-  });
-  navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === active));
-}
-window.addEventListener('scroll', updateActiveNav, { passive:true });
-updateActiveNav();
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGlossary(); });
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-(function init(){
-  try {
-    const t = localStorage.getItem('oms_theme'), l = localStorage.getItem('oms_lang');
-    if (t) { document.documentElement.dataset.theme = t; document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙'; }
-    if (l) { document.documentElement.dataset.lang = l; document.getElementById('langBtn').textContent = l === 'en' ? '🌐 中' : '🌐 EN'; }
-  } catch(e) {}
-})();
 </script>
+<!--/pt:main-->

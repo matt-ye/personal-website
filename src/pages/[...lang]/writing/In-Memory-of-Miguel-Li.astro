@@ -17,14 +17,23 @@
  *   "Messages below are translated from the Chinese original"
  *   說明版控內那批留言的來源（見對照表的 ADDED）。
  *
+ * ── 2026-12 套「文章」版型（#342）────────────────────────────────
+ * 站台頁首頁尾、麵包屑、標題區交給 TemplateShell；片段自己的 sticky 頂欄
+ * （站名＋深淺色鈕）拿掉，區塊目錄留在內文最上方。片段的樣式改成只作用在
+ * .mg 容器內、顏色走站台變數。內容文字與 const DATA 一個字都沒動。
+ * 紀念頁的語氣：不放標籤、不放廣告位、不放延伸閱讀；專屬分享圖與圖說保留。
+ * head 的 JSON-LD（WebPage＋Person）照舊從 staticPageMeta 來。
+ *
  * ── 為什麼從 pages/writing/ 搬到 pages/[...lang]/writing/ ──────────
  * 原本這個檔案不在 [...lang] 底下，所以只產得出中文網址。
  * 英文版由 src/data/translations/ 的整頁對照表翻出（機制 C，
  * 見 StaticPageContent），語言由網址決定，與站上其他頁一致。
  */
-import StaticPageLayout from '../../../layouts/StaticPageLayout.astro';
+import TemplateShell from '../../../layouts/TemplateShell.astro';
+import ArticleBody from '../../../components/page-templates/ArticleBody.astro';
 import StaticPageContent from '../../../components/StaticPageContent.astro';
 import { staticPageMeta } from '../../../data/staticPageMeta';
+import { localizeJsonLd } from '../../../lib/staticPageJsonLd';
 
 const KEY = 'writing__In-Memory-of-Miguel-Li';
 
@@ -48,8 +57,26 @@ if (!meta) throw new Error(`staticPageMeta 裡找不到 ${KEY}`);
    （站內連結改指英文版）。判準與 getStaticPaths 一致。 */
 const zhPath = new URL(meta.canonical).pathname;
 const localized = meta.titleEn && meta.descriptionEn ? { zhPath, enPath: `/en${zhPath}` } : undefined;
+
+const isEn = Astro.currentLocale === 'en';
+const enHref = meta.canonical.replace('https://mattye.dev/', 'https://mattye.dev/en/');
+const jsonLd = isEn ? meta.jsonLd?.map((raw) => localizeJsonLd(raw, meta, enHref)) : meta.jsonLd;
 ---
 
-<StaticPageLayout meta={meta}>
-  <StaticPageContent pageKey={KEY} localized={localized} />
-</StaticPageLayout>
+<TemplateShell
+  title={isEn ? 'Remembering Miguel 李維晏' : '懷念 Miguel 李維晏老師'}
+  description={isEn ? meta.descriptionEn! : meta.description}
+  image={new URL(meta.ogImage).pathname}
+  imageAlt={isEn ? meta.ogImageAltEn ?? meta.ogImageAlt : meta.ogImageAlt}
+  breadcrumbs={[
+    { label: isEn ? 'Home' : '首頁', href: isEn ? '/en/' : '/' },
+    { label: 'Writing', href: isEn ? '/en/writing/' : '/writing/' },
+    { label: isEn ? 'Remembering Miguel 李維晏' : '懷念 Miguel 李維晏老師' },
+  ]}
+  ogType="article"
+>
+  {jsonLd?.map((ld) => <script type="application/ld+json" slot="head" set:html={ld} />)}
+  <ArticleBody>
+    <StaticPageContent pageKey={KEY} localized={localized} />
+  </ArticleBody>
+</TemplateShell>

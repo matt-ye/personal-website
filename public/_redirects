@@ -18,3 +18,9 @@
 /dreamcatcher/*                  https://telaaurealab.com/            301
 /projects/dreamcatcher           https://telaaurealab.com/            301
 /projects/dreamcatcher/*         https://telaaurealab.com/            301
+
+# Winter Visit moved to Writing. Keep existing links on NFC cards working.
+/projects/winter-visit      /writing/winter-visit/     301
+/projects/winter-visit/     /writing/winter-visit/     301
+/en/projects/winter-visit   /en/writing/winter-visit/  301
+/en/projects/winter-visit/  /en/writing/winter-visit/  301

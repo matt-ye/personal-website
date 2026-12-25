@@ -18,6 +18,21 @@
 - 改內容 / 樣式 → merge 後 Cloudflare Pages 幾秒內自動 deploy，不需要本地預覽
 - 例外：需要快速迭代 UI 時，可在桌機用本地 `npm run dev`，但要記得先 pull main
 
+### 本機正本與工作樹（2026-12-15 整理，見 #334）
+
+- **本機只有一份正本：`D:\Claude_Project_Space\personal-website`**，完整歷史、平時停在 `main`。
+  不要再 clone 第二份，也不要用 `--depth` 或 `--single-branch`——shallow clone 下
+  `git log --follow`、blame 查不到早期紀錄，`git rev-list origin/main..分支` 的數字也不可信
+- **工作樹固定放 `D:\Claude_Project_Space\_worktrees\personal-website\<type>-<slug>`**，
+  `<type>-<slug>` 對應分支名（分支 `fix/dead-links-307` → 資料夾 `fix-dead-links-307`）：
+  `git worktree add ../_worktrees/personal-website/fix-dead-links-307 -b fix/dead-links-307 origin/main`
+- 不放在與專案同層的資料夾，也不放系統暫存目錄（暫存目錄被清掉後會留下失效登記）
+- **PR 合併後即移除**：`git worktree remove <路徑>` → 刪本機分支 → `git worktree prune`。
+  Windows 上 `worktree remove` 可能因檔案被占用而只刪一半，這時手動刪掉殘留資料夾再 `prune`
+- 判斷分支能不能刪，看 PR 是否已合併＋本機 tip 是否等於遠端 tip，不看資料夾名稱
+- `scripts/_data_in/`（失智症圖層的原始資料，約 1.6GB，已 gitignore）只存在正本裡，
+  沒有備份在 GitHub。淘汰或重建正本前先把它搬走
+
 ---
 
 ## 工作流程規則
@@ -64,10 +79,27 @@
 
 ### 發佈前檢核（YAEO）
 - SEO/AEO 檢核用 owner 自己的 skill（repo：`matt-ye/yaeo`，skills/seo-aeo-audit）：
-  `node scripts/seo-check.mjs --dir ./dist --site https://mattye.dev`
+  `node ~/.claude/skills/seo-aeo-audit/scripts/seo-check.mjs --dir ./dist --site https://mattye.dev`
+  （腳本在 skill 裡，不在本 repo 的 `scripts/`；先 `npm run build` 產出 `dist/`）
 - 大改版或新頁上線前跑一次，看 error/warn（info 不用歸零，`noindex` 等是刻意設計）
-- 已知待修：25 頁課程英文版 title 超過 60 字元（L1-TITLE-LONG）。新頁的英文 title
-  控制在 60 字元內，不要再加長這個名單
+- 已知待修：英文 title 超過 60 字元（L1-TITLE-LONG）。2026-12-15 實測為 8 頁——投資課 5 篇在 #335、
+  其餘 3 頁在 #325。新頁的英文 title 控制在 60 字元內，不要再加長這個名單
+
+### 新頁上線前要做 OG 圖
+
+- **何時做**：新專案（`src/data/projects.ts` 加一筆）一定要做；專案頁、專案索引頁上線前接上。
+  一般文章頁目前沿用預設的 `/og-logo.png`，不在此列
+- **規格**：每個專案一組，產在 `public/images/projects/<slug>/`——`share.jpg`／`share-en.jpg`
+  （1200×630，主視覺＋站台藍名稱條，給 og:image）、`card.webp`（800×500，只有主視覺，給 /projects/ 圖卡）；
+  主視覺裡有中文就另出 `card-en.webp`。share 用 JPG（Facebook 文件只列 JPEG/PNG/GIF），單張盡量 100KB 內
+- **怎麼做**：`scripts/og/projects.mjs` 加一筆（畫法＋真實內容＋出處註解），`projects.ts` 用 `projectImage()`，
+  頁面以 `projectShareImage(slug, isEn)` 傳 `image`／`imageAlt` 給 BaseLayout，再跑
+  `node scripts/og/build.mjs <slug>`（要本機 Chrome 與 Noto Sans TC）
+- **放什麼**：名稱條上的專案名是唯一的說明文字；主視覺用專案真實畫面、既有主題圖，或用專案真實內容
+  畫的圖形（數字、字樣都要查得到出處）。**不放**：為了 OG 圖另外用 AI 生成的圖（專案本身既有的 AI 插畫，經 owner 同意可用，例：冬夜來信的狐狸）、人臉照片、自編數據、縮小後讀不到的小字、
+  漸層／紫色／發光／玻璃效果
+- **自查**：打開 share 與 card 逐張看——字沒被切、沒有方框缺字、繁體字形；縮到 290px 寬還認得出是哪個專案；
+  build 後確認 `dist/` 裡 og:image 指到的檔案存在
 
 ### 頁面指紋清單 `data/page-manifest.json`（跨 session 的內容變更帳本）
 
@@ -132,6 +164,23 @@ Yandex 那條仍保留在同一支 workflow 裡（`continue-on-error`，零配�
 > 另一個教訓：舊版 workflow 把 IndexNow 的 **202 當成成功**，而 202 的語意是
 > 「收到了，金鑰驗證排程中」。歷史上唯二的兩次綠勾都是 202，於是一個從未生效的
 > 整合被綠勾蓋了四天。**判定「成功」之前，先確認那個狀態碼真的代表事情做完了。**
+
+### Bing Webmaster 帳戶健檢（`.github/workflows/bing-site-audit.yml`）
+
+每月 1 日（或手動、或 PR 改到這支 workflow／`scripts/bing-site-audit.mjs` 時）列出 BWT 帳戶內
+**每個網站**的驗證狀態、已提交的 sitemap 與 URL 提交配額，並把「網站 robots.txt 有宣告、
+BWT 還沒收到」的 sitemap 補提交。結果看該次 run 的 job summary。
+
+- 金鑰是**帳戶層級**的，所以這支放在本 repo 卻會涵蓋其他專案的網站。
+- ⚠ **本 repo 是公開的，job summary 與 log 任何人都看得到**——輸出只放網站網址、sitemap、配額。
+  `GetUserSites` 回的驗證碼（`AuthenticationCode`／`DnsVerificationCode`）能用來認領網站，**不可印出**。
+- 補提交 sitemap 不耗 URL 提交配額（那是 `SubmitUrlbatch` 的額度），已存在就不重送，可重複執行。
+- `SubmitFeed` 回成功不代表收下：腳本提交後會再查一次 `GetFeeds`，沒出現就標 ⚠。
+- 手動執行可勾 `dry_run` 只檢查不提交；PR 觸發一律是真的提交。
+- ⚠ **runner 讀不到 ≠ 不存在。** 實測 2026-12-03：GitHub runner 讀各站 `robots.txt` 是 200，
+  讀 sitemap XML 卻是 **403**（Cloudflare 擋機房 IP），而 Bing 自己抓得到。所以 `robots.txt` 有宣告的
+  sitemap 即使 runner 被擋也照樣提交（表格中標 ⓘ），只有確定不存在（404／410／回的不是 XML）才跳過。
+  **不要把這道改回「runner 確認是 XML 才提交」**——那會讓真正缺 sitemap 的站永遠補不上。
 
 ### CSS
 - **不使用 Tailwind**，使用 plain CSS

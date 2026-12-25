@@ -1,0 +1,14 @@
+flowchart TD
+  Start["決定收件人與想問的問題"] --> Plan["盤點工具・畫出互動流程"]
+  Plan --> Art["冬夜插畫與拆信分鏡"]
+  Plan --> Prototype["Three.js 雪徑與運鏡"]
+  Plan --> UI["雙語介面與選題"]
+  Art --> Join["整合邀請信、雪徑、小屋"]
+  Prototype --> Join
+  UI --> Join
+  Join --> Test{"手機上能順利<br/>走完嗎？"}
+  Test -->|否| Fix["調整操作與動線"]
+  Fix --> Join
+  Test -->|通過| Preview["GitHub PR 與分支預覽"]
+  Preview --> Live["確認後合併，發布 Cloudflare"]
+  Live --> Sites["同步既有 NFC 入口"]

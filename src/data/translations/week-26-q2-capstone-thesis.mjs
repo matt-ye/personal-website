@@ -36,16 +36,6 @@ export const ADDED = [];
 export const INCOMPLETE = false;
 
 export const MAP = {
-  /* ── 頁首導覽 ── */
-  '← 課程首頁': '← Course home',
-  '① 講義': '① Notes',
-  '② 導讀': '② Reading',
-  '③ 練習': '③ Exercise',
-  '④ 分享': '④ Teach it',
-  '⑤ 檢核': '⑤ Checklist',
-  '單元導航': 'Section navigation',
-  '切換深淺主題': 'Toggle light / dark theme',
-
   /* ── 標題區 ── */
   '給家人的投資課 · Q2 投資人季 · Week 26':
     "Family Investing Course · Q2 The Investor's Quarter · Week 26",
@@ -524,10 +514,6 @@ export const MAP = {
     ' — the camera swings from "one company" to "one portfolio". You have just finished a complete judgement on a single holding; next quarter\'s questions are entirely different. What happens when these holdings sit together? How do you measure the risk? How do you attribute the performance? First job: get your paper portfolio officially live and recording.',
 
   /* ── 頁尾 ── */
-  '← 給家人的投資課': '← Family Investing Course',
-  '上一週：大師心法——Marks 備忘錄':
-    "Previous week: how the masters think — Marks's memos",
-  '專欄文章': 'Column',
-  '·\n  本頁為個人學習教材，非投資建議。© Matt Ye':
-    '·\n  Personal study material, not investment advice. © Matt Ye',
+  '本頁為個人學習教材，非投資建議。© Matt Ye':
+    'Personal study material, not investment advice. © Matt Ye',
 };

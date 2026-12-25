@@ -4,12 +4,13 @@ description: "What an ETF is, why 80% of active funds lag the index over the lon
 pubDate: 2026-06-16
 series: family-investing
 ymyl: true
+template: evidence
 tags: [ETF, 定期定額, 指數投資, 投資心理]
 draft: false
 lang: en
 ---
 
-Last time: a stock is ownership of a company — but picking the right company means digging into financial statements, industries, competitive advantages. For most people that bar is simply too high.
+[Last time](/en/writing/family-investing-04-what-is-stock/): a stock is ownership of a company — but picking the right company means digging into financial statements, industries, competitive advantages. For most people that bar is simply too high.
 
 The arrival of the ETF made all of that unnecessary.
 
@@ -242,7 +243,7 @@ Investing US$2,000 a year into the S&P 500 (2003–2022):
 
 ### Data point three: with 0050, the day barely matters
 
-Yuanta backtested 0050: whichever day of the month you buy on — the first, the last, the high, the low — **the long-run annualised return differs by only a fraction of a percentage point**.
+Business Next, a Taiwanese business magazine, backtested 0050 over 17 years (October 2009 to September 2026), comparing all 28 possible contribution days from the 1st to the 28th: **the best and worst days ended just 0.61% apart in final value**. Over 10 years the gap was still only 1.27% (dividends reinvested, fees excluded).
 
 <div class="callout">
   <strong>The biggest risk isn't "paying too much." It's "never buying."</strong>
@@ -326,7 +327,7 @@ A pragmatic starting point: **get comfortable with a Taiwanese ETF (0050 or 0062
   <strong>Three: buy more on dips, but by rule rather than by feel</strong> (set the trigger in advance and execute mechanically when the market panics)
 </div>
 
-Next: **the three core numbers in a company's financial statements** — the income statement, the balance sheet, and the cash flow statement. Reading those is what lets you judge whether a company is worth holding for the long run.
+[Next](/en/writing/family-investing-06-economic-moat/): **economic moats** — which companies are worth holding for the long run? After that come [the three financial statements](/en/writing/family-investing-07-financial-statements/).
 
 ---
 
@@ -336,3 +337,4 @@ Next: **the three core numbers in a company's financial statements** — the inc
 *· Edleson, M.E. (2007): [Value Averaging](https://www.amazon.com/Value-Averaging-Strategy-Investment-Returns/dp/0470049774)*
 *· United Daily News (2024, in Chinese): [A 0050 dip-buying backtest: staged entry differed by nearly 40% in return](https://udn.com/news/story/123006/8356292)*
 *· Wantrich / China Times (2026, in Chinese): [0050 monthly contributions vs. a lump sum: a four-year backtest](https://wantrich.chinatimes.com/news/20260502900003-420401)*
+*· Business Next (2026, in Chinese): [A 17-year 0050 backtest: does the contribution day matter?](https://www.bnext.com.tw/article/92908/0050-dca-best-day-stop-on-drop-backtest)*
