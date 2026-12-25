@@ -226,6 +226,7 @@ export const staticPageMeta: StaticPageMeta[] = [
         "label": "平台選擇",
         "labelEn": "Platforms"
       },
+      {"id": "topic-others", "label": "Medium 與其他", "labelEn": "Medium & Others"},
       {
         "id": "topic-growth",
         "label": "名單成長",
@@ -241,6 +242,7 @@ export const staticPageMeta: StaticPageMeta[] = [
         "label": "寄送設定",
         "labelEn": "Deliverability"
       },
+      {"id": "topic-rss", "label": "RSS 自動寄", "labelEn": "RSS to Email"},
       {
         "id": "topic-metrics",
         "label": "看哪些數字",

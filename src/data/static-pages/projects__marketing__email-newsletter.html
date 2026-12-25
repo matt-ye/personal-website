@@ -67,7 +67,27 @@
       </div>
     </section>
 
-    <section class="topic-section" id="topic-growth">
+    
+    <section class="topic-section" id="topic-others">
+      <div class="topic-card" id="card-others">
+        <div class="topic-header" onclick="toggleCard('card-others')">
+          <div class="topic-icon">🗂️</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">Medium 和其他常見工具</span><span class="en-only">Medium and Other Common Tools</span></h2>
+            <div class="topic-subtitle zh-only">能寄信，不等於名單是你的</div><div class="topic-subtitle en-only">Sending email is not the same as owning the list</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 16</span><span class="tag tag-blue"><span class="zh-only">補充 More</span><span class="en-only">More</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <ul class="bullet-list"><li class="zh-only"><strong>Medium</strong> 會把新文章寄給訂閱你的讀者，也能匯入名單，但 2025 年 4 月改制後的新訂閱者 email 作者匯不出來。適合拿來曝光，不適合當唯一的名單。</li><li class="en-only"><strong>Medium</strong> emails new posts to your subscribers and accepts imports, but you can’t export the addresses of people who subscribed after its April 2025 change. Good for reach, not as your only list.</li><li class="zh-only"><strong>Mailchimp</strong>：免費 250 位聯絡人、每月 500 封（每天 250 封）。<strong>Brevo</strong>：免費每天 300 封。</li><li class="en-only"><strong>Mailchimp</strong>: free for 250 contacts, 500 emails a month (250 a day). <strong>Brevo</strong>: 300 free emails a day.</li><li class="zh-only"><strong>Buttondown</strong>：前 100 位訂閱者免費，功能加購。<strong>Ghost</strong>：沒有免費方案，年繳每月 $18 起。</li><li class="en-only"><strong>Buttondown</strong>: free up to 100 subscribers, features as add-ons. <strong>Ghost</strong>: no free plan, from $18/mo billed annually.</li><li class="zh-only"><strong>台灣</strong>：電子豹（NewsLeopard）按封數計費，2,500 封 NT$1,000 起；方格子（vocus）是內容平台，適合收訂閱；我們沒查到它能寄信給你自己的名單。</li><li class="en-only"><strong>Taiwan</strong>: NewsLeopard charges per email (from NT$1,000 for 2,500); vocus is a content platform for paid subscriptions; we found no way to mail your own list with it.</li><li class="zh-only"><strong>關於「哪個最多人用」</strong>：我們找不到有量測方法的市占資料，所以這裡只說常見，不排名。</li><li class="en-only"><strong>Which is most popular?</strong> We found no market-share data with a stated method, so these are listed as common options, not ranked.</li></ul><div class="links-grid"><a class="link-item" href="https://help.medium.com/hc/en-us/articles/4405449973015-Audience-stats" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Medium 訂閱者匯出說明</span><span class="en-only">Medium: exporting subscribers</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://mailchimp.com/pricing/marketing/" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Mailchimp 定價</span><span class="en-only">Mailchimp pricing</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://buttondown.com/pricing" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Buttondown 定價</span><span class="en-only">Buttondown pricing</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://ghost.org/pricing/" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Ghost 定價</span><span class="en-only">Ghost pricing</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://newsleopard.com/newsleopard/pricing/" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">電子豹定價</span><span class="en-only">NewsLeopard pricing</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="topic-section" id="topic-growth">
       <div class="topic-card" id="card-growth">
         <div class="topic-header" onclick="toggleCard('card-growth')">
           <div class="topic-icon">🌱</div>
@@ -124,7 +144,27 @@
       </div>
     </section>
 
-    <section class="topic-section" id="topic-metrics">
+    
+    <section class="topic-section" id="topic-rss">
+      <div class="topic-card" id="card-rss">
+        <div class="topic-header" onclick="toggleCard('card-rss')">
+          <div class="topic-icon">🔁</div>
+          <div class="topic-title-wrap">
+            <h2 class="topic-title"><span class="zh-only">用 RSS 自動寄信</span><span class="en-only">Sending From Your RSS Feed</span></h2>
+            <div class="topic-subtitle zh-only">網站有 feed，新文章可以自動變成一封信</div><div class="topic-subtitle en-only">If your site has a feed, new posts can become emails</div>
+            <div class="topic-tags"><span class="tag tag-green">Week 17</span><span class="tag tag-violet"><span class="zh-only">自動化 Automation</span><span class="en-only">Automation</span></span></div>
+          </div>
+          <span class="topic-chevron">▾</span>
+        </div>
+        <div class="topic-body">
+          <div class="sub-content" style="padding-top:16px">
+            <p class="zh-only">做法：把網站的 RSS 網址（例如本站的 <code>mattye.dev/rss.xml</code>）交給寄信服務，它定期檢查，有新文章就寄出或存成草稿。</p><p class="en-only">Give a sending service your feed URL (this site’s is <code>mattye.dev/rss.xml</code>); it checks regularly and sends, or drafts, an email for new posts.</p><div class="table-wrap"><table class="data-table"><thead><tr><th class="zh-only">服務</th><th class="en-only">Service</th><th class="zh-only">需要的方案</th><th class="en-only">Plan needed</th></tr></thead><tbody><tr><td>Kit</td><td class="zh-only">Creator 以上（免費版沒有）</td><td class="en-only">Creator or higher (not on Free)</td></tr><tr><td>MailerLite</td><td class="zh-only">Comfort 以上</td><td class="en-only">Comfort or higher</td></tr><tr><td>beehiiv</td><td class="zh-only">Pro 以上</td><td class="en-only">Pro or higher</td></tr><tr><td>Buttondown</td><td class="zh-only">加購，每月 $9</td><td class="en-only">Add-on, $9/mo</td></tr><tr><td>follow.it</td><td class="zh-only">有免費版（每 6 小時檢查），但信裡有 follow.it 廣告、不附全文，也不能用自己的名義當寄件人</td><td class="en-only">Free tier (checks every 6 hours), but emails carry follow.it ads, not the full text, and not your sender name</td></tr></tbody></table></div><ul class="bullet-list"><li class="zh-only"><strong>匯入舊文不等於自動寄新文</strong>。Substack 的 RSS 匯入是一次性搬文章，我們沒查到它能自動寄一般部落格的新文。</li><li class="en-only"><strong>Importing is not auto-sending.</strong> Substack’s RSS import moves posts once; we found no way for it to auto-email new blog posts.</li><li class="zh-only"><strong>建議先存草稿</strong>（編輯建議）：補一句為什麼值得看再寄。整篇照轉、又寄得太勤，容易被退訂。</li><li class="en-only"><strong>Start with drafts</strong> (editorial): add a line on why it matters before sending. Forwarding every post untouched invites unsubscribes.</li><li class="zh-only"><strong>feed 沒有的，信裡不會有</strong>：只放摘要的 feed，寄出去的也只有摘要。有些服務或方案不附全文，先寄一封測試。</li><li class="en-only"><strong>The email can’t carry more than the feed</strong>: a summary-only feed sends summaries. Some services or plans omit full text, so send a test first.</li><li class="zh-only">退訂、告知與寄件驗證的要求，自動寄的信一樣適用。</li><li class="en-only">Unsubscribe, notice and authentication rules apply to automated emails too.</li></ul><div class="links-grid"><a class="link-item" href="https://help.kit.com/en/articles/2502636-how-to-connect-your-rss-feed-to-kit" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Kit：用 RSS 寄信</span><span class="en-only">Kit: connect your RSS feed</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://www.mailerlite.com/features/rss-to-email" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">MailerLite：RSS to email</span><span class="en-only">MailerLite: RSS to email</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://docs.buttondown.com/rss-to-email" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">Buttondown：RSS-to-email</span><span class="en-only">Buttondown: RSS-to-email</span></span><span class="link-arrow">↗</span></a><a class="link-item" href="https://follow.it/features-and-pricing" target="_blank" rel="noopener"><span class="link-tag link-official">Official</span><span class="link-title"><span class="zh-only">follow.it 功能與價格</span><span class="en-only">follow.it features and pricing</span></span><span class="link-arrow">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="topic-section" id="topic-metrics">
       <div class="topic-card" id="card-metrics">
         <div class="topic-header" onclick="toggleCard('card-metrics')">
           <div class="topic-icon">📊</div>
@@ -156,7 +196,7 @@
         </div>
         <div class="topic-body">
           <div class="sub-content" style="padding-top:16px">
-            <div class="practice-box"><strong class="zh-only">練習 1（W16）：訂閱頁與同意文字</strong><strong class="en-only">Exercise 1 (W16): Signup Page and Consent Text</strong><span class="zh-only">替 telaaurealab.com 或你自己的產品寫訂閱頁：三句承諾、一個 lead magnet、個資告知文字。選一個平台建表單，自己訂閱一次，走完確認信到退訂。</span><span class="en-only">For telaaurealab.com or your own product, write a signup page: a three-line promise, one lead magnet and a privacy notice. Build the form on one platform, subscribe yourself, and walk from confirmation to unsubscribe.</span></div><div class="practice-box"><strong class="zh-only">練習 2（W17）：寄件設定與歡迎信</strong><strong class="en-only">Exercise 2 (W17): Sender Setup and Welcome Email</strong><span class="zh-only">（需用支援自訂寄件網域的平台；Substack 不支援。）設定自有網域的 SPF、DKIM、DMARC 並驗證通過。寫歡迎信：交付 lead magnet、說明多久寄一次、問讀者一個問題。</span><span class="en-only">(Needs a platform that supports a custom sending domain; Substack doesn’t.) Set up and verify SPF, DKIM and DMARC on your domain. Write a welcome email that delivers the lead magnet, states your cadence and asks one question.</span></div><div class="practice-box"><strong class="zh-only">練習 3（W17）：第一期與紀錄表</strong><strong class="en-only">Exercise 3 (W17): First Issue and Log</strong><span class="zh-only">寄出第一期，建一張表記錄日期、主旨、寄送數、點擊、回信、退訂。寫下下一期日期。</span><span class="en-only">Send issue one. Log date, subject, recipients, clicks, replies and unsubscribes, and set the date of the next one.</span></div><p class="zh-only" style="font-size:.82rem;color:var(--muted)">📎 產業備註：手作電商用新品與製作過程；SaaS／工具用更新紀錄與使用技巧；教育類一期解一個問題；B2B 用案例，寄得少但深。</p><p class="en-only" style="font-size:.82rem;color:var(--muted)">📎 Industry notes: handmade shops send new items and process; SaaS sends changelogs and tips; education solves one problem per issue; B2B sends fewer, deeper case studies.</p>
+            <div class="practice-box"><strong class="zh-only">練習 1（W16）：訂閱頁與同意文字</strong><strong class="en-only">Exercise 1 (W16): Signup Page and Consent Text</strong><span class="zh-only">替 telaaurealab.com 或你自己的產品寫訂閱頁：三句承諾、一個 lead magnet、個資告知文字。選一個平台建表單，自己訂閱一次，走完確認信到退訂。</span><span class="en-only">For telaaurealab.com or your own product, write a signup page: a three-line promise, one lead magnet and a privacy notice. Build the form on one platform, subscribe yourself, and walk from confirmation to unsubscribe.</span></div><div class="practice-box"><strong class="zh-only">練習 2（W17）：寄件設定與歡迎信</strong><strong class="en-only">Exercise 2 (W17): Sender Setup and Welcome Email</strong><span class="zh-only">（需用支援自訂寄件網域的平台；Substack 不支援，beehiiv 要付費方案。）設定自有網域的 SPF、DKIM、DMARC 並驗證通過。寫歡迎信：交付 lead magnet、說明多久寄一次、問讀者一個問題。</span><span class="en-only">(Needs a platform that supports a custom sending domain; Substack doesn’t, and beehiiv requires a paid plan.) Set up and verify SPF, DKIM and DMARC on your domain. Write a welcome email that delivers the lead magnet, states your cadence and asks one question.</span></div><div class="practice-box"><strong class="zh-only">練習 3（W17）：第一期與紀錄表</strong><strong class="en-only">Exercise 3 (W17): First Issue and Log</strong><span class="zh-only">寄出第一期，建一張表記錄日期、主旨、寄送數、點擊、回信、退訂。寫下下一期日期。</span><span class="en-only">Send issue one. Log date, subject, recipients, clicks, replies and unsubscribes, and set the date of the next one.</span></div><p class="zh-only" style="font-size:.82rem;color:var(--muted)">📎 產業備註：手作電商用新品與製作過程；SaaS／工具用更新紀錄與使用技巧；教育類一期解一個問題；B2B 用案例，寄得少但深。</p><p class="en-only" style="font-size:.82rem;color:var(--muted)">📎 Industry notes: handmade shops send new items and process; SaaS sends changelogs and tips; education solves one problem per issue; B2B sends fewer, deeper case studies.</p>
           </div>
         </div>
       </div>
