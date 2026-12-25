@@ -17,7 +17,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
   const probe = new T.Vector3(),
     start = new T.Vector3(),
     before = new T.Vector3()
-  let roof = tradeRoof(grid),
+  let roof = data.river ? null : tradeRoof(grid),
     selected,
     contact,
     map,
@@ -70,7 +70,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     yaw = euler.y
   }
   function aim() {
-    craft.lookAt(0, 55, 0)
+    craft.lookAt(0, data.penghu ? 4 : data.river ? 21 : 55, 0)
     // Object3D looks along +Z whereas the camera points along -Z.
     pitch = -craft.rotation.x
     yaw = craft.rotation.y + Math.PI
@@ -117,8 +117,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
         hud.dataset.close = String(clearance < 1.5)
     }
     const sector = en
-      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + ' of 101'
-      : '塔' + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
+      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + (data.river ? ' of bridge' : ' of 101')
+      : (data.river ? '橋' : '塔') + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
     const text =
       phase === 'manual'
         ? sector +
@@ -143,7 +143,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       (en ? 'ALT ' : '高 ') +
       height +
       ' m  ·  ' +
-      (en ? '101 ' : '距塔 ') +
+      (data.river ? (en ? 'BR ' : '距橋 ') : en ? '101 ' : '距塔 ') +
       range +
       ' m  ·  ' +
       String(bearing).padStart(3, '0') +
@@ -427,6 +427,10 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       wake()
     },
     constrain(position) {
+      if (data.river) {
+        position.y = Math.max(position.y, 32)
+        return
+      }
       constrain ??= flightBounds(data, grid)
       constrain(position)
     },

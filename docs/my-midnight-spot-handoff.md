@@ -1,5 +1,41 @@
 # My Midnight Spot｜開發交接與示意圖
-2026-12-20 · 台北試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+2026-12-21 · 台北、淡水與澎湖試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
+
+## 第二十一版現場操作
+
+沿用下方建置步驟。開[海上花火循環](http://127.0.0.1:4178/?scene=penghu&play=1&loop=1)或[燈光秀特寫](http://127.0.0.1:4178/?scene=penghu&view=formation&play=1&loop=1)。取消「無人機燈光秀」可只看煙火，網址加 &solo 效果相同。開 [V20](http://127.0.0.1:4178/?scene=penghu&v20) 回看舊模型。兩版都可加 &view=street 或 &view=bridge，開場定格在 29.05 秒。
+
+除 V20 驗收外，另執行 node check-skyshow21.mjs。遊戲支線見[一鏡穿城](midnight-missions.md)，尚未實作。
+
+## 第二十版現場操作
+
+在 apps/my-midnight-spot 執行 npm run build 和 node preview.mjs。開 [澎湖](http://127.0.0.1:4178/?scene=penghu) 看終章，按重播從頭看。也可以直接看[自動循環](http://127.0.0.1:4178/?scene=penghu&cinema)或[追尾穿橋](http://127.0.0.1:4178/?scene=penghu&flyby&pov=chase)。用頁首三站切換，換站後需重選本機音樂。
+
+執行 node check-penghu.mjs 和 node check-penghu-score.mjs。以 Playwright CLI 在預覽站執行 run-code --filename=places-smoke.cjs，另回歸 tamsui-smoke.cjs 和 smoke.cjs。圖資重建見[馬公說明](../apps/my-midnight-spot/tools/magong20.md)。
+
+## 第十九版現場操作
+
+開 /?scene=tamsui&view=mangrove 看挖子尾，改成 boulevard 看路燈和行道樹，marina 看停泊船。按「繼續」看倒影移動。V18 的橋頭與渡輪鏡位仍在。完整比較見[開發誌](my-midnight-spot-devlog.md)。
+
+在 apps/my-midnight-spot 執行 npm run build、node check-riverlights.mjs、node check-estuary.mjs、node check-tamsui.mjs，再以 Playwright CLI 執行 tamsui-smoke.cjs。更新圖資需依 [lamps19](../apps/my-midnight-spot/tools/lamps19.md) 和 [trees19](../apps/my-midnight-spot/tools/trees19.md) 重建。下一站使用[馬公覆蓋率抽查及候選來源](midnight-lighting-vegetation.md)。
+
+## 第十八版現場操作
+
+開 /?scene=tamsui&view=north 看淡水橋頭，改成 south 看八里端，ferry 看第 29.05 秒的渡輪。按「循環播放」再「繼續」即可目視檢查渡輪與車流跨過第 32 秒。其餘操作沿用 V17。
+
+建置後跑 node check-estuary.mjs、node check-tamsui.mjs 和 tamsui-smoke.cjs。若更換 tamsui.json，必須同步重建 terrain18.json 並重核 span18.js 的四條道路索引與端點。詳見[開發誌](my-midnight-spot-devlog.md)。
+
+## 第十七版現場操作
+
+開 /?scene=tamsui 看第 29.05 秒，按「重播」從頭看。選「八里左岸」看引橋，「漁人碼頭」看情人橋。/?scene=tamsui&cinema 直接隨機循環。/?scene=tamsui&walk 進入手動橋下試飛，按 W 或推左搖桿向前。/?scene=tamsui&flyby&pov=chase 用示範曲自動跟拍。頁首切換城市時會重置播放和本機選曲。減少動態效果時改顯示各站靜態圖。
+
+在 apps/my-midnight-spot 執行 npm run build、node check-tamsui.mjs，另開 node preview.mjs。用 Playwright CLI 開啟 http://127.0.0.1:4178/ 後執行 run-code --filename=tamsui-smoke.cjs。詳見[開發誌](my-midnight-spot-devlog.md)與[參考紀錄](../apps/my-midnight-spot/tools/tamsui-film.md)。
+
+## 第十六版現場操作
+
+開 `/?glass&dark` 直接看關燈後的塔身第 7.35 秒，按「繼續」或拖曳時間軸到第 14.85、17.85 秒。開 `/?glass&skyline` 看鄰棟剪影。獨立展示可用 `/tower.html?view=2&show`。台北篇至此收尾。後續選址參見[台灣](midnight-taiwan.md)、[海外](midnight-world.md)、[共用圖資](midnight-geodata.md)。
+
+跑 node check-mirror16.mjs 驗證交點、移動視角、清場與兩種紋理尺寸，另跑 exhibit-smoke.cjs 驗證無街區展示頁。
 
 ## 第十五版現場操作
 

@@ -368,6 +368,7 @@
       gap: 18px;
     }
     .scene {
+      flex-wrap: wrap;
       border-top: 1px solid var(--line);
       padding-top: 14px;
     }
@@ -524,6 +525,44 @@
         display: none;
       }
     }
+
+    #scenes {
+      display: flex;
+      gap: 0;
+      background: #12192a;
+    }
+    #scenes a {
+      flex: 1;
+      min-height: 39px;
+      text-decoration: none;
+      padding: 8px 0;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--dim);
+      border-bottom: 2px solid transparent;
+    }
+    #scenes a[aria-current] {
+      border-color: #eab871;
+      color: #ffe1aa;
+      background: #242635;
+    }
+    #scenes a:focus-visible {
+      outline: 2px solid #ffce90;
+      outline-offset: -3px;
+    }
+    #scenes a:hover {
+      color: white;
+    }
+    @media (max-width: 800px) and (orientation: portrait) {
+      #scenes {
+        grid-row: 2;
+        margin-bottom: 6px;
+      }
+      figure {
+        width: min(26svh, 100%);
+      }
+    }
   </style>
   <main>
     <figure>
@@ -539,9 +578,13 @@
     <section>
       <header>
         <h1>私房煙火</h1>
-        <small>XINYI / 15</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
+        <small>XINYI / 21</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
         ><button id="lang">EN</button>
       </header>
+      <nav id="scenes" aria-label="場景 / Scene">
+        <a id="taipei" href="./">台北 101</a><a id="river" href="?scene=tamsui">淡水河口</a
+        ><a id="penghu" href="?scene=penghu">澎湖馬公</a>
+      </nav>
 
       <div id="controls" hidden>
         <div id="music">
@@ -602,7 +645,10 @@
           ><button id="avenue">信義路</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="mirror">倒影</button
           ><button id="bridge">空橋</button><button id="junction">路口</button
-          ><button id="reset">重設</button
+          ><button hidden id="formation"></button><button hidden id="north"></button
+          ><button hidden id="south"></button><button hidden id="ferry"></button
+          ><button hidden id="marina"></button><button hidden id="mangrove"></button
+          ><button hidden id="boulevard"></button><button id="reset">重設</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
         </nav>
         <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
@@ -613,6 +659,8 @@
             <option value="dusk">暮色</option></select
           ><label id="weather" hidden
             ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
+          ><label id="swarmSwitch" hidden
+            ><input type="checkbox" id="swarm" checked /><span>無人機燈光秀</span></label
           ><label id="lightSwitch"
             ><input type="checkbox" id="lights" checked /> <span>建築燈光</span></label
           >
@@ -667,31 +715,46 @@
           — Kevin MacLeod (incompetech.com) ·
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · excerpt / mix<br />
           <a href="https://www.openstreetmap.org/copyright">OSM</a> · Geofabrik Taiwan 2026-12-16
-          <a download href="xinyi.json">街廓資料 / Data</a> ·
-          <a download href="lanes.json">Lanes</a> / <a download href="skywalk.json">Skywalk</a> /
-          <a download href="podiums.json">Podiums</a> / <a download href="trees10.json">Trees</a> /
-          <a download href="lamps10.json">Lights</a> /
-          <a download href="heights10.json">Heights</a> ·
-          <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
-          <br />部分樓高、路寬及空橋高度與門位為估算。
-          <br />空橋參考臺北市政府工務局新建工程處《人行天橋一覽表》（2025-07-01）。
-          <br />臺北市政府工務局公園處
-          <a href="https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8"
-            >行道樹</a
+          <span id="penghuSources" hidden
+            ><a download href="magong20.json">馬公 / Magong</a> ·
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a><br /><span
+              id="estimate"
+              >部分街廓、樓高、樹木與燈位為推估。煙火為原創編排。</span
+            ></span
+          ><span id="otherSources"
+            ><a download href="lamps19.json">新北路燈 / Lamps</a> ·
+            <a download href="trees19.json">河岸植被 / Vegetation</a> ·
+            <a download href="terrain18.json">近岸地形與估算樓層 / Banks</a> ·
+            <a download href="ridges17.json">新北遠山 / Terrain</a> ·
+            <a download href="tamsui.json">淡水兩岸 / Tamsui</a> ·
+            <a download href="xinyi.json">街廓資料 / Data</a> ·
+            <a download href="lanes.json">Lanes</a> / <a download href="skywalk.json">Skywalk</a> /
+            <a download href="podiums.json">Podiums</a> /
+            <a download href="trees10.json">Trees</a> / <a download href="lamps10.json">Lights</a> /
+            <a download href="heights10.json">Heights</a> ·
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+            <br />部分樓高、路寬及空橋高度與門位為估算。
+            <br />空橋參考臺北市政府工務局新建工程處《人行天橋一覽表》（2025-07-01）。
+            <br />臺北市政府工務局公園處
+            <a href="https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8"
+              >行道樹</a
+            >
+            ·
+            <a href="https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616"
+              >路燈</a
+            >
+            <br />臺北市建築管理工程處
+            <a href="https://data.gov.tw/dataset/151936">建築執照套繪圖</a> ·
+            <a href="https://data.gov.tw/dataset/128203">歷年使用執照摘要</a>
+            <br />新北市政府 <a href="https://data.gov.tw/dataset/123962">路燈資料</a> ·
+            <a href="https://data.gov.tw/dataset/125339">行道樹資料</a
+            >。部分燈位沿路肩校正，樹位依路段統計推估。<br />地形改作自內政部地政司
+            <a href="https://data.gov.tw/dataset/178729"
+              >2026 年版全臺灣20公尺網格數值地形模型DTM資料</a
+            >。 此開放資料依政府資料開放授權條款 (Open Government Data License)
+            進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+            <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a></span
           >
-          ·
-          <a href="https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616"
-            >路燈</a
-          >
-          <br />臺北市建築管理工程處
-          <a href="https://data.gov.tw/dataset/151936">建築執照套繪圖</a> ·
-          <a href="https://data.gov.tw/dataset/128203">歷年使用執照摘要</a>
-          <br />地形改作自內政部地政司
-          <a href="https://data.gov.tw/dataset/178729"
-            >2026 年版全臺灣20公尺網格數值地形模型DTM資料</a
-          >。 此開放資料依政府資料開放授權條款 (Open Government Data License)
-          進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
-          <a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>
         </div>
       </details>
     </section>
@@ -763,17 +826,52 @@
       ])
         document.querySelectorAll(selector).forEach((el, i) => (el.textContent = text[i]))
     }
-    $('#lang').onclick = () => (location.search = en ? '' : '?en')
+    const query = new URLSearchParams(location.search)
+    const places = [
+      ['taipei', 'taipei', '台北 101', 'Taipei 101'],
+      ['tamsui', 'river', '淡水河口', 'Tamsui'],
+      ['penghu', 'penghu', '澎湖馬公', 'Penghu'],
+    ]
+    const place = places.find(([key]) => query.get('scene') === key) ?? places[0]
+    const [scene, active] = place
+    if (scene !== 'taipei') {
+      $('section small').textContent = scene === 'penghu' ? 'MAGONG / 21' : 'TAMSUI / 21'
+    }
+    if (scene === 'penghu') {
+      $('#penghuSources').hidden = false
+      $('#otherSources').hidden = true
+      $('summary').textContent = '© OpenStreetMap contributors · Magong'
+      if (en)
+        $('#estimate').textContent =
+          'Some buildings, heights, trees and lights are estimated. Original fireworks choreography.'
+    }
+    for (const [, link, zh, english] of places) {
+      const a = $('#' + link)
+      a.textContent = en ? english : zh
+      if (en) a.href = link === 'taipei' ? '?en' : a.getAttribute('href') + '&en'
+    }
+    $('#' + active).setAttribute('aria-current', 'page')
+    document.title = place[en ? 3 : 2] + ' · ' + $('h1').textContent
+    $('#lang').onclick = () => {
+      if (en) query.delete('en')
+      else query.set('en', '')
+      location.search = query.toString()
+    }
     function fallback() {
       $('#controls').hidden = true
       $('#hint').hidden = true
       $('#fallback').hidden = false
-      $('figure').innerHTML = '<img src="taipei.png" alt="台北 101 煙火 · Taipei fireworks">'
+      const poster = scene === 'penghu' && !query.has('v20') ? 'penghu21.png' : scene + '.png'
+      $('#save').href = poster
+      const still = new Image()
+      still.src = poster
+      still.alt = place[en ? 3 : 2] + (en ? ' fireworks' : '煙火')
+      $('figure').replaceChildren(still)
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) fallback()
     else
       import('./main.js')
-        .then((m) => m.start($, en, fallback))
+        .then((m) => m.start($, en, fallback, scene))
         .catch((e) => {
           console.error(e)
           fallback()
