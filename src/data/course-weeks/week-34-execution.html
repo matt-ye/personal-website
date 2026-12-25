@@ -1,0 +1,302 @@
+<!-- 照新管線手寫：只含 body 內容＋本頁樣式與互動 script，head 由 CourseWeekLayout 產生。 -->
+<!--pt:head-->
+<header class="pt-head">
+  <p class="pt-kicker">給家人的投資課 · Q3 操盤手季 · Week 34</p>
+  <h1 class="pt-title">交易執行——滑價與市場衝擊</h1>
+  <p class="pt-lede">W10 算過「明示的過路費」（手續費、稅），本週算<strong>看不見的那一半</strong>：從「決定買」到「真的買到」之間漏掉的錢。</p>
+  <ul class="pt-tags">
+    <li class="pt-tag">⏱ 預估 3–5 小時</li>
+    <li class="pt-tag">前置：第 10、27 週</li>
+    <li class="pt-tag">52 週 · 第 34 週</li>
+  </ul>
+</header>
+<!--/pt:head-->
+
+<!--pt:main-->
+<div class="crs">
+<style>
+  .crs .fx{font-family:var(--font-mono); font-variant-numeric:tabular-nums}
+  .crs button:focus-visible, .crs input:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
+  .crs .lab{margin-top:1.4rem;padding:1.3rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);}
+  .crs .lab h3{margin-top:0}
+  .crs .presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+  .crs .presets button{font:inherit;font-size:.82rem;padding:.35rem .9rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  .crs .presets button:hover{border-color:var(--pine);color:var(--pine)}
+  .crs .ctl{margin-top:.9rem}
+  .crs .ctl label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-2);font-weight:700}
+  .crs .ctl label output{color:var(--pine);font-family:var(--font-mono)}
+  .crs .ctl input[type=range]{width:100%;margin-top:.3rem;accent-color:var(--pine)}
+  .crs .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-top:1.2rem}
+  .crs .stat{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+  .crs .stat .sl{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
+  .crs .stat .sv{font-size:1.25rem;font-weight:700;font-family:var(--font-mono);margin-top:.15rem}
+  .crs .stat .sv.pos{color:var(--up)}
+  .crs .stat .sv.neg{color:var(--down)}
+  .crs .stat .sh{font-size:.75rem;color:var(--ink-3);margin-top:.1rem}
+  .crs .ibox{margin-top:1rem;padding:.85rem 1.1rem;border-radius:var(--radius);font-size:.93rem;background:var(--coin-soft);color:var(--ink-2)}
+  .crs .ibox b{color:var(--coin)}
+  .crs .ibox.good{background:var(--pine-soft)}
+  .crs .ibox.good b{color:var(--pine)}
+  .crs .tcard{margin:.9rem 0;padding:1.1rem 1.2rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);text-align:center}
+  .crs .tcard .tq{font-size:.78rem;color:var(--ink-3);font-weight:700;letter-spacing:.08em}
+  .crs .tcard .tt{font-size:1.02rem;font-weight:700;margin:.45rem 0 .1rem;line-height:1.75;text-wrap:balance}
+  .crs .tbtnrow{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .crs .tbtnrow button{font:inherit;font-size:.88rem;padding:.5rem 1rem;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .crs .tbtnrow button:hover{border-color:var(--pine);color:var(--pine)}
+  .crs .tbtnrow button:disabled{opacity:.5;cursor:default}
+  .crs #tfeed{margin-top:.9rem;padding:.9rem 1.1rem;border-radius:var(--radius);font-size:.92rem;background:var(--pine-soft);color:var(--ink-2);display:none}
+  .crs #tfeed.show{display:block}
+  .crs #tfeed b{color:var(--pine)}
+  .crs #tfeed.bad{background:var(--coin-soft)}
+  .crs #tfeed.bad b{color:var(--coin)}
+  .crs #tscore{margin-top:.8rem;font-size:.85rem;color:var(--ink-3)}
+  .crs .quote{margin:1.2rem 0;padding:1rem 1.3rem;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);font-size:1rem;font-weight:700;color:var(--ink)}
+</style>
+<div class="pt-callout">
+    <b>本週在三個角色中的定位：</b>對操盤手，執行是每天的手藝；對長期投資人，它決定「紙上策略」與「實際績效」的差距——W27 的 TWR／MWR 之外，第三個吃掉報酬的縫隙。
+  </div>
+  <div class="pt-callout">
+    <b>開始前 10 分鐘：</b>回顧上週的保單詢價——幫你的組合全年投保要多少 %？結論是什麼？
+  </div>
+
+<div class="hero" id="hero">
+  <p class="eyebrow">開始之前，先猜一題</p>
+  <p class="q">中大型的交易單，手續費稅這種「看得見的成本」，跟價差、滑價、市場衝擊這些「看不見的成本」比起來？</p>
+  <div class="guessrow" id="guesses" role="group" aria-label="猜一個答案">
+    <button data-g="a">看得見的比較多</button>
+    <button data-g="b">差不多</button>
+    <button data-g="c">看不見的常常是數倍</button>
+  </div>
+  <div id="reveal" aria-live="polite"><p id="verdict"></p></div>
+</div>
+
+<section id="lecture">
+  <p class="blocknum">區塊 ① ／ 講義 · 約 2 小時</p>
+  <div>
+  <h2>1. 交易成本的完整地圖</h2>
+  </div>
+  <div class="tablewrap">
+    <table class="data">
+      <thead><tr><th>層</th><th>成本</th><th>何時看得見</th></tr></thead>
+      <tbody>
+        <tr><td class="f">顯性</td><td>手續費、證交稅（W10）</td><td>對帳單上</td></tr>
+        <tr><td class="f">隱性一</td><td><strong>買賣價差</strong>：成交瞬間就付掉價差的一半</td><td>永遠不出現在對帳單</td></tr>
+        <tr><td class="f">隱性二</td><td><strong>滑價</strong>：從決定到成交之間的價格移動</td><td>要自己記錄才看得到</td></tr>
+        <tr><td class="f">隱性三</td><td><strong>市場衝擊</strong>：你的單本身把價格推走</td><td>單大才顯著</td></tr>
+        <tr><td class="f">隱性四</td><td><strong>機會成本</strong>：掛太低沒買到，股價飛了</td><td>最痛也最常被遺忘</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+  <p>機構的實證共識：<strong>中大型單的隱性成本常數倍於顯性成本</strong>——你在 W10 算的只是冰山露出水面的部分。</p>
+
+  <h2>2. Implementation Shortfall：把全部漏損一次算清</h2>
+  <p><strong>IS（實施短缺）</strong>＝「理想成交（決策當下的價格、全部成交、零成本）」與「實際結果」的總差距。</p>
+  <p>算例：決策時股價 100。實際執行：80% 的量分批成交在均價 100.6（手續費 0.1%），剩下 20% 掛太低沒買到，股價已走到 103 放棄追——</p>
+  <ul>
+    <li>成交部分：(100.6 − 100) ÷ 100 ＋ 0.1% ＝ <strong>0.70%</strong></li>
+    <li>未成交機會成本：20% × (103 − 100) ÷ 100 ＝ <strong>0.60%</strong></li>
+    <li><strong>總 IS ≈ 0.8 × 0.70% ＋ 0.60% ＝ 1.16%</strong></li>
+  </ul>
+  <p>一次進場就漏掉 1.16%——什麼都還沒賺，先輸給「執行」一大截。IS 的價值在於<strong>把「沒買到」也算成成本</strong>：只記滑價的人會越掛越低、越等越久，帳面「零滑價」、實際機會成本爆表。</p>
+  </div>
+
+  <div class="lab">
+    <h3>IS 計算器</h3>
+    <p class="muted">決策價固定 100。拉成交均價、費率、成交比例與放棄時的股價，看哪一塊漏得最多。</p>
+    <div class="ctl"><label>成交均價 <output id="o-fp">100.6</output></label><input type="range" id="in-fp" min="99" max="102" step="0.1" value="100.6" aria-label="成交均價"></div>
+    <div class="ctl"><label>手續費率 <output id="o-fee">0.10%</output></label><input type="range" id="in-fee" min="0" max="0.5" step="0.05" value="0.1" aria-label="手續費率"></div>
+    <div class="ctl"><label>成交比例 <output id="o-fr">80%</output></label><input type="range" id="in-fr" min="0" max="100" step="5" value="80" aria-label="成交比例"></div>
+    <div class="ctl"><label>放棄時的股價 <output id="o-ab">103</output></label><input type="range" id="in-ab" min="95" max="110" step="0.5" value="103" aria-label="放棄時的股價"></div>
+    <div class="stats">
+      <div class="stat"><p class="sl">成交部分成本</p><p class="sv" id="s-ex">—</p><p class="sh">滑價＋費用 × 成交比例</p></div>
+      <div class="stat"><p class="sl">機會成本</p><p class="sv" id="s-op">—</p><p class="sh">未成交 × 錯過的漲幅</p></div>
+      <div class="stat"><p class="sl">總 IS</p><p class="sv" id="s-is">—</p><p class="sh">這一筆漏掉的</p></div>
+    </div>
+    <div class="ibox" id="isnote">拉動滑桿。</div>
+  </div>
+
+  <div>
+  <h2>3. 市場衝擊與參與率：大單的物理學</h2>
+  <p>你的買單會消耗掛單簿的賣單（W10 的五檔）——單越大，吃穿越多檔，<strong>你自己就是漲價的原因</strong>。經驗法則（量級）：單日成交量若超過該股<strong>日均量（ADV）的 10–20%</strong>，市場衝擊開始顯著。</p>
+  <p>算例：某中型股日均量 5,000 張，你要買 1,000 張 ＝ ADV 的 20% → 用 10% 參與率拆成 <strong>2 天</strong>；若是 5,000 張的單就得拆一到兩週——<strong>流動性差的標的，部位大小天生有上限</strong>（W18 倉位的另一個約束來源）。</p>
+  <p>機構的拆單演算法只需要概念：<strong>TWAP</strong>（時間均分）、<strong>VWAP</strong>（跟著成交量的節奏買）——目標都是把腳印踩淡。個人版：大部位分 2–5 天、每天限價分筆，不求買在最低，只求不把價格自己推走。</p>
+  </div>
+
+  <div class="lab">
+    <h3>拆單規劃器</h3>
+    <p class="muted">輸入日均量與你的單量，選參與率，看要拆幾天、單日吃掉多少流動性。</p>
+    <div class="ctl"><label>日均量（ADV） <output id="o-adv">5,000 張</output></label><input type="range" id="in-adv" min="200" max="20000" step="200" value="5000" aria-label="日均量"></div>
+    <div class="ctl"><label>你的單量 <output id="o-ord">1,000 張</output></label><input type="range" id="in-ord" min="100" max="10000" step="100" value="1000" aria-label="單量"></div>
+    <div class="ctl"><label>參與率上限 <output id="o-pr">10%</output></label><input type="range" id="in-pr" min="5" max="30" step="5" value="10" aria-label="參與率"></div>
+    <div class="stats">
+      <div class="stat"><p class="sl">單量佔 ADV</p><p class="sv" id="s-pct">—</p><p class="sh">一天做完的話</p></div>
+      <div class="stat"><p class="sl">要拆幾天</p><p class="sv" id="s-days">—</p><p class="sh">每天不超過參與率</p></div>
+      <div class="stat"><p class="sl">每天下多少</p><p class="sv" id="s-daily">—</p><p class="sh">ADV × 參與率</p></div>
+    </div>
+    <div class="ibox" id="splitnote">拉動滑桿。</div>
+  </div>
+
+  <div>
+  <h2>4. 個人投資者的執行紀律（可直接抄）</h2>
+  <ol>
+    <li><strong>預設限價單</strong>——市價單只在「流動性極佳＋急迫性真實」時用</li>
+    <li><strong>避開開盤前 15 分鐘</strong>——集合競價後的價格發現期，價差最寬、波動最大；也避開收盤前試撮的雜訊</li>
+    <li><strong>限價掛哪裡</strong>——想成交就掛對手方最佳價（買掛賣一），想省價差就掛己方最佳價（買掛買一）承擔等待風險——知道自己在選哪個</li>
+    <li><strong>決策價要記下來</strong>——IS 的起點。沒有記錄就沒有改進</li>
+    <li><strong>零股與冷門股加倍小心</strong>——價差比例可能是權值股的 5–10 倍；「省手續費折扣、賠價差」是撿芝麻丟西瓜</li>
+  </ol>
+
+  <h2>5. 常見誤解闢謠</h2>
+  <div class="myth"><p class="say">「我單很小，沒有市場衝擊。」</p><p>對，但價差與滑價照收；而且小單最容易犯第四層錯（掛太低等不到）——IS 對散戶一樣成立，只是組成不同。</p></div>
+  <div class="myth"><p class="say">「限價單一定比市價單好。」</p><p>限價省價差、賠機會成本。<strong>急迫性高的交易</strong>（再平衡觸發、保險到期前）該付價差買確定性——工具對應目的，不是教條。</p></div>
+  <div class="myth"><p class="say">「執行好可以創造 alpha。」</p><p>執行是<strong>守住</strong> alpha 不是創造；它的天花板是零漏損——但對比多數人每年漏 1–2%，守住就是超額。</p></div>
+  </div>
+</section>
+
+<section id="reading">
+  <p class="blocknum">區塊 ② ／ 必讀導讀 · 約 2 小時</p>
+  <div>
+  <h2>主菜是實地觀察</h2>
+  <div class="readitem"><div class="t">40 分鐘</div><div class="body"><b>Investopedia：Slippage、Implementation Shortfall、VWAP</b><p><a class="srclink" href="https://www.investopedia.com/terms/s/slippage.asp" target="_blank" rel="noopener">Slippage ↗</a>、<a class="srclink" href="https://www.investopedia.com/terms/i/implementation-shortfall.asp" target="_blank" rel="noopener">Implementation Shortfall ↗</a>、<a class="srclink" href="https://www.investopedia.com/terms/v/vwap.asp" target="_blank" rel="noopener">VWAP ↗</a></p></div></div>
+  <div class="readitem"><div class="t">40 分鐘</div><div class="body"><b>實地觀察：開盤前後的五檔</b><p>開盤前 5 分鐘到開盤後 20 分鐘，盯一檔權值股與一檔冷門股的五檔：記錄價差 % 的變化（開盤瞬間 vs 30 分鐘後）——親眼看「避開開盤」的理由。</p></div></div>
+  <div class="readitem"><div class="t">10 分鐘</div><div class="body"><b>回顧 W10 的成本卡與五檔觀察</b><p>本週把它升級成完整的 IS 觀。</p></div></div>
+  </div>
+</section>
+
+<section id="practice">
+  <p class="blocknum">區塊 ③ ／ 練習 · 約 1 小時</p>
+  <div>
+  <h2>把執行紀律裝進模擬組合</h2>
+  <h3>任務 A｜執行紀錄升級（20 分鐘）</h3>
+  <ol class="tasks"><li>交易記錄表加三欄：決策價｜成交均價｜IS%（IS ＝ (成交均價 − 決策價) ÷ 決策價 ＋ 費率）。回填至今所有交易；之後每筆必填</li></ol>
+  <h3>任務 B｜市場衝擊評估（20 分鐘）</h3>
+  <ol class="tasks"><li>對流動性最差的持股：查日均量，假設部位放大 10 倍後要一天出清——是 ADV 的幾 %？該拆幾天？寫兩行：「這檔的實際部位上限大約是＿＿，因為＿＿」</li></ol>
+  <div class="verify"><b>怎麼知道做對了：</b>IS 計算器的預設值就是講義算例，必須出現 0.56%＋0.60%＝1.16%；拆單規劃器預設（5,000 張 ADV、1,000 張、10%）必須是 20% 與 2 天。</div>
+  <ul class="checks" data-key="w34-practice">
+    <li><label><input type="checkbox"><span>IS 欄位上線且回填完成</span></label></li>
+    <li><label><input type="checkbox"><span>市場衝擊評估完成（有 ADV 數字）</span></label></li>
+    <li><label><input type="checkbox"><span>實地觀察筆記完成（開盤 vs 盤中價差對比）</span></label></li>
+  </ul>
+  <p class="qalabel">快問快答三題（先答，再展開對答案）</p>
+  <div class="qagroup">
+    <details class="bonus"><summary><b>Q1</b> 為什麼「只記滑價、不記機會成本」的人會越掛越低？</summary><div class="ans"><p>→ 記分板有盲區：掛低價 → 沒成交 → 「零滑價」的假好成績 → 強化掛更低的行為；錯過的上漲從不進他的帳。<strong>度量什麼，就會優化什麼</strong>——IS 把兩邊都記，行為才會平衡。</p></div></details>
+    <details class="bonus"><summary><b>Q2</b> 再平衡觸發時（W18），該用限價還是積極單？</summary><div class="ans"><p>→ <strong>接近市價的積極單</strong>。再平衡的目的是風險控制，急迫性真實；為省 0.2% 價差掛低不成交，讓組合多暴露在錯誤配置下好幾天——撿芝麻丟西瓜。省價差的耐心留給非急迫的新增部位。</p></div></details>
+    <details class="bonus"><summary><b>Q3</b> 你的 IS 長期平均 +0.8%——對「年周轉次數」的含義是什麼？</summary><div class="ans"><p>→ IS 是每次交易都要付的隱性過路費：0.8% × 年周轉 5 次 ＝ <strong>4%／年</strong>，直接疊在 W10 顯性成本上。高 IS 的人更付不起高周轉；降低周轉是對「執行不佳」最有效的補償。</p></div></details>
+  </div>
+  </div>
+</section>
+
+<section id="family">
+  <p class="blocknum">區塊 ④ ／ 分享這個概念 · 費曼學習法 · 約 30 分鐘</p>
+  <div>
+  <h2>菜市場的物理學</h2>
+  <p class="muted">講到別人聽懂，才算真的懂。以下腳本以家人為對象設計，講給朋友、同事聽同樣適用。</p>
+  <div class="script"><p class="who">開場（一次買 100 斤蔥）</p><p>「你去菜市場一次要買 100 斤蔥，會發生什麼事？」（第一攤買完，第二攤看到你來就漲價。）「大戶買股票也一樣——<strong>單子太大，自己就把價格買貴了</strong>。所以真正的大戶都『假裝自己是散戶』，分很多天、小口小口買。」</p></div>
+  <div class="script"><p class="who">核心觀念（看不見的漏水）</p><p>「上次講過買賣股票的『過路費』。今天講更陰的：<strong>看不見的漏水</strong>——你想用 100 元買，實際買到 100.6；你掛 99 想省錢，結果沒買到、股票漲到 103……這些帳單上看不到的損失，加起來常常比過路費還多。」</p></div>
+  <div class="script"><p class="who">互動（家庭版執行紀律）</p><p>「我們家買賣的三條鐵律，你幫我記住：①<strong>永遠用限價</strong>（先講好價格）②<strong>不在開盤那一刻搶</strong>（人擠人最貴）③<strong>買之前先看那檔股票熱不熱絡</strong>（冷門的東西，進得去出不來）。」</p></div>
+  <div class="script"><p class="who">預期反應與應對</p>
+    <p class="qa"><b>「差 0.5% 有差嗎？」</b><br>「一次沒差，但它跟過路費一樣會複利——還記得年周轉 5 次、20 年吃掉三分之一的那張表嗎？漏水也算在裡面。」</p>
+    <p class="qa"><b>「那大戶怎麼辦？」</b><br>「機構有專門的『拆單機器人』，把大單切碎慢慢餵。我們散戶的優勢反而是船小好調頭——別浪費這個優勢去追價。」</p></div>
+  </div>
+</section>
+
+<section id="checklist">
+  <p class="blocknum">區塊 ⑤ ／ 完成檢核</p>
+  <div>
+  <h2>本週完成的定義</h2>
+  <ul class="checks" data-key="w34-final">
+    <li><label><input type="checkbox"><span>能畫出交易成本四層地圖並各舉一例</span></label></li>
+    <li><label><input type="checkbox"><span>能手算講義的 IS 算例（1.16%）</span></label></li>
+    <li><label><input type="checkbox"><span>模擬組合 IS 欄位上線＋市場衝擊評估完成</span></label></li>
+    <li><label><input type="checkbox"><span>分享環節完成（三條鐵律），記錄卡住的點</span></label></li>
+    <li><label><input type="checkbox"><span>回填 curriculum/01-overview.md 第 34 週進度欄</span></label></li>
+  </ul>
+  <p id="checkdone" aria-live="polite"></p>
+  </div>
+  <div class="pt-callout crs-next">
+    <b>下週預告 · Week 35：基金產業實務</b>——看懂基金產業的結構、費用與利益衝突：「理專的薪水誰付的」將有完整答案。
+  </div>
+</section>
+<p class="pt-disclaimer">本頁為個人學習教材，非投資建議。 © Matt Ye</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var reveal = document.getElementById("reveal"), verdict = document.getElementById("verdict");
+  document.getElementById("guesses").addEventListener("click", function(e){
+    var btn = e.target.closest("button"); if(!btn) return;
+    this.querySelectorAll("button").forEach(function(b){ b.classList.remove("picked"); });
+    btn.classList.add("picked");
+    reveal.classList.add("show");
+    verdict.textContent = btn.dataset.g === "c"
+      ? "答對了——機構的實證共識是：中大型單的隱性成本常是顯性成本的數倍。對帳單上的手續費只是冰山露出水面的部分。"
+      : "直覺如此，但機構的實證共識正好相反：中大型單的隱性成本（價差、滑價、市場衝擊、沒買到的機會成本）常是顯性成本的數倍。對帳單上的只是冰山一角。";
+  });
+
+  function pct(v, dp){ return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(dp === undefined ? 2 : dp) + "%"; }
+
+  /* IS 計算器（決策價 100） */
+  var iFp = document.getElementById("in-fp"), iFee = document.getElementById("in-fee"), iFr = document.getElementById("in-fr"), iAb = document.getElementById("in-ab");
+  function runIS(){
+    var fp = +iFp.value, fee = +iFee.value, fr = +iFr.value / 100, ab = +iAb.value;
+    document.getElementById("o-fp").textContent = fp.toFixed(1);
+    document.getElementById("o-fee").textContent = fee.toFixed(2) + "%";
+    document.getElementById("o-fr").textContent = Math.round(fr * 100) + "%";
+    document.getElementById("o-ab").textContent = ab.toFixed(1);
+    var exec = fr * ((fp - 100) + fee);
+    var opp = (1 - fr) * (ab - 100);
+    var is = exec + opp;
+    document.getElementById("s-ex").textContent = pct(exec);
+    document.getElementById("s-op").textContent = pct(opp);
+    var e = document.getElementById("s-is"); e.textContent = pct(is); e.className = "sv " + (is > 0.005 ? "neg" : is < -0.005 ? "pos" : "");
+    var n = document.getElementById("isnote");
+    if (fr < 1 && opp > exec && opp > 0) n.innerHTML = "<b>最大的漏洞是沒買到的那部分。</b>對帳單上看起來很省，實際上錯過的漲幅比滑價加費用還貴——這就是只記滑價的人會越掛越低的原因。";
+    else if (is <= 0) n.innerHTML = "<b>這一筆執行得比決策價還好。</b>可能是耐心掛單換到的，也可能只是運氣——長期平均才看得出你的執行手藝。";
+    else n.innerHTML = "<b>主要漏在成交本身（滑價＋費用）。</b>檢查是不是用了市價單、或在開盤價差最寬的時候進場。";
+  }
+  [iFp, iFee, iFr, iAb].forEach(function(el){ el.addEventListener("input", runIS); });
+  runIS();
+
+  /* 拆單規劃器 */
+  var iAdv = document.getElementById("in-adv"), iOrd = document.getElementById("in-ord"), iPr = document.getElementById("in-pr");
+  function runSplit(){
+    var adv = +iAdv.value, ord = +iOrd.value, pr = +iPr.value;
+    document.getElementById("o-adv").textContent = adv.toLocaleString() + " 張";
+    document.getElementById("o-ord").textContent = ord.toLocaleString() + " 張";
+    document.getElementById("o-pr").textContent = pr + "%";
+    var share = ord / adv * 100, daily = adv * pr / 100, days = Math.ceil(ord / daily);
+    document.getElementById("s-pct").textContent = share.toFixed(0) + "%";
+    document.getElementById("s-days").textContent = days + " 天";
+    document.getElementById("s-daily").textContent = Math.round(daily).toLocaleString() + " 張";
+    var n = document.getElementById("splitnote");
+    if (share <= 10) n.innerHTML = "<b>單量不到日均量的一成。</b>一天內分幾筆限價就能完成，市場衝擊有限。";
+    else if (days <= 5) n.innerHTML = "<b>單量佔日均量 " + share.toFixed(0) + "%——一天做完會自己推高價格。</b>拆成 " + days + " 天、每天限價分筆，把腳印踩淡。";
+    else n.innerHTML = "<b>要拆 " + days + " 天才不會壓垮流動性。</b>這代表部位相對這檔股票太大了——流動性本身就是部位上限（W18 倉位的另一個約束），進得去也要想想出不出得來。";
+  }
+  [iAdv, iOrd, iPr].forEach(function(el){ el.addEventListener("input", runSplit); });
+  runSplit();
+
+  document.querySelectorAll("ul.checks").forEach(function(ul){
+    var key = "fic-w34-" + ul.dataset.key;
+    var boxes = ul.querySelectorAll("input");
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch(e){}
+    boxes.forEach(function(b, i){ b.checked = !!saved[i]; });
+    function sync(){
+      var state = [];
+      boxes.forEach(function(b){ state.push(b.checked); });
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){}
+      if (ul.dataset.key === "w34-final") {
+        document.getElementById("checkdone").textContent = state.every(Boolean)
+          ? "✓ 漏水點都找到了——下週看基金產業的費用結構與利益衝突。" : "";
+      }
+    }
+    boxes.forEach(function(b){ b.addEventListener("change", sync); });
+    sync();
+  });
+})();
+</script>
+<!--/pt:main-->
