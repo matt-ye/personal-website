@@ -71,4 +71,13 @@ export const marketingUnits: OmsDoc[] = [
     date: '2026-12-25',
     url: '/projects/marketing/seo-aeo-geo/',
   },
+  {
+    slug: 'email-newsletter',
+    title: '電子報經營',
+    titleEn: 'Email Newsletters',
+    description: '平台選擇、名單成長、個資告知與退訂、寄送驗證與指標判讀，兩週做出訂閱頁和第一封信。行銷學習地圖 W16-17。',
+    tags: ['電子報', '名單經營', 'Email'],
+    date: '2026-12-25',
+    url: '/projects/marketing/email-newsletter/',
+  },
 ];
