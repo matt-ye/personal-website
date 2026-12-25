@@ -1,6 +1,6 @@
 ---
-title: "Economic Moats: Which Companies Are Worth Holding for the Long Run?"
-description: "Buffett's idea of the economic moat: intangible assets, switching costs, network effects, cost advantages and efficient scale — with TSMC as the worked example — and how to use structural competitive advantage to screen for companies worth holding."
+title: "Economic Moats: Which Companies to Hold Long Term"
+description: "Buffett's economic moat: intangibles, switching costs, network effects, cost advantages and efficient scale, with TSMC as the worked example."
 pubDate: 2026-06-18
 series: family-investing
 ymyl: true

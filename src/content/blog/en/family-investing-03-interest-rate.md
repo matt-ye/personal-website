@@ -1,5 +1,5 @@
 ---
-title: "Interest Rates: The Central Bank's Lever, and the Logic Under Every Investment"
+title: "Interest Rates: The Lever Under Every Investment"
 description: "Why do stocks fall when the central bank raises rates? How a policy rate travels all the way down to your mortgage, your shares and your savings."
 pubDate: 2026-06-12
 series: family-investing

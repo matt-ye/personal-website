@@ -1,6 +1,6 @@
 ---
-title: "The Three Financial Statements: Where Every Investment Number Comes From"
-description: "How the income statement, balance sheet and cash flow statement fit together: from top-line revenue and costs through to EPS, ROIC and P/E, plus a DuPont breakdown of ROE and a full glossary."
+title: "The Three Financial Statements Behind Every Number"
+description: "How the income statement, balance sheet and cash flow statement fit together, from revenue to EPS, ROIC and P/E, with a DuPont breakdown of ROE."
 pubDate: 2026-06-20
 series: family-investing
 ymyl: true

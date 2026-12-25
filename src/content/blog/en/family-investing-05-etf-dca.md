@@ -1,6 +1,6 @@
 ---
-title: "ETFs and Dollar-Cost Averaging: Let the Market Work, Let Discipline Protect You"
-description: "What an ETF is, why 80% of active funds lag the index over the long run, and why dollar-cost averaging beats waiting for the bottom — with the research and a backtest on Taiwan's 0050."
+title: "ETFs and Dollar-Cost Averaging: Discipline Pays"
+description: "What an ETF is, why most active funds lag the index long term, and why dollar-cost averaging beats waiting for the bottom, with a Taiwan 0050 backtest."
 pubDate: 2026-06-16
 series: family-investing
 ymyl: true
