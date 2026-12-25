@@ -1,6 +1,6 @@
 ---
-title: "What Is a Stock? You're Not Buying a Ticker — You're Buying Part of a Company"
-description: "Starting from why companies exist at all: limited liability, the three ways to raise capital, primary versus secondary markets, and the basic vocabulary of EPS and P/E."
+title: "What Is a Stock? Buying Part of a Company"
+description: "Why companies exist, limited liability, three ways to raise capital, primary and secondary markets, and the basics of EPS and P/E."
 pubDate: 2026-06-14
 series: family-investing
 ymyl: true

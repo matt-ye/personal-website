@@ -1,6 +1,6 @@
 ---
 title: "Four Decisions Before You Allocate a Dollar"
-description: "Four questions that come before stock picking: asset allocation, entry strategy, position sizing and rebalancing. Together they form the structure of a portfolio — and the entry point to this series on allocating capital."
+description: "Four questions that come before stock picking: asset allocation, entry strategy, position sizing and rebalancing."
 pubDate: 2026-06-22
 series: family-investing
 ymyl: true
