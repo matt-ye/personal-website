@@ -122,7 +122,7 @@ export const MAP = {
   '（國發會）9–45 分的燈號系統——反映當前景氣的綜合判斷，不是領先指標。常聽到「藍燈買、紅燈賣」，但':
     ' (National Development Council) is a 9–45 point light system — a composite reading of current conditions, not a leading indicator. "Buy on blue, sell on red" is a common saying, but ',
   '一份台股一年期回測 ↗':
-    'one one-year backtest of Taiwan stocks ↗',
+    'a backtest of one-year returns on Taiwan stocks ↗',
   '是紅燈進場的平均報酬高於藍燈，別當成定律。':
     ' found higher average returns entering on red than on blue, so do not treat it as a law.',
 
@@ -299,8 +299,8 @@ export const MAP = {
   '打開國發會景氣燈號頁面：「政府每個月幫台灣經濟打一個分數、亮一個燈——紅燈是發燒、藍燈是著涼、綠燈剛剛好。你猜現在亮什麼燈？」（看實際燈號、講當前定位。）':
     'Open the NDC light-signal page: "every month the government scores Taiwan\'s economy and lights a lamp — red means a fever, blue means a chill, green is just right. Guess which one is lit now?" (Look at the actual light and talk through where we are.)',
   '核心比喻：氣象台': 'The core metaphor: a weather station',
-  '「總經指標是氣象預報，不是命運。氣象台說可能有颱風（藍燈、倒掛），我們做的是':
-    '"Macro indicators are a weather forecast, not fate. When the station says a typhoon may be coming (a blue light, an inverted curve), what we do is ',
+  '「總經指標是氣象預報，不是命運。氣象台說可能有颱風（例如倒掛），我們做的是':
+    '"Macro indicators are a weather forecast, not fate. When the station says a typhoon may be coming (an inverted curve, say), what we do is ',
   '檢查門窗': 'check the doors and windows',
   '（預備金、配置），不是把房子賣掉逃難；說天氣很好（紅燈），也別因此借錢加碼——燈號說的是現在，不保證接下來。」':
     ' (emergency fund, allocation) — not sell the house and run. And a lovely forecast (a red light) is no reason to borrow and pile in: the light describes today and promises nothing about what comes next."',

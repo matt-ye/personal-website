@@ -383,8 +383,8 @@ export const MAP = {
     '<b>Performs about the same as its market exposure.</b> No obvious style tilt and no α — this is what an index fund should look like.',
   '台灣某高股息 ETF：挑殖利率最高、波動較低的成分股，季配息。':
     'A Taiwan high-dividend ETF: picks the highest-yielding, lower-volatility constituents and pays dividends quarterly.',
-  '高殖利率的股票通常估值偏低（價值），再加上挑低波動——是價值＋低波動的混血，外加「現金流心理帳戶」的包裝。':
-    'High-yield stocks usually have low valuations (value), and picking for low volatility on top of that makes this a hybrid of value + low volatility, plus the wrapper of a "mental account for cash flow."',
+  '高殖利率的股票通常估值偏低（價值）；這檔題目設定還另外篩低波動，所以是兩者的混血——實際的高股息 ETF 不一定如此，買前查持股。外加「現金流心理帳戶」的包裝。':
+    'High-yield stocks usually have low valuations (value); this product, as described, also screens for low volatility, so it is a hybrid of the two. Real high-dividend ETFs need not be, so check the holdings. Plus the wrapper of a "mental account for cash flow."',
   '某 ETF 每季把過去 12 個月漲最多的股票換進來。':
     'An ETF that, every quarter, swaps in the stocks that rose the most over the past 12 months.',
   '買近期贏家、賣近期輸家——教科書級的動能因子。學術上最強韌，也最常在反轉時急跌。':

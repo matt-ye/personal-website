@@ -297,8 +297,8 @@ export const MAP = {
     'Work out the EPS magic by hand (100 ÷ 90 = 1.111) and the sustainable growth rate (15% × 0.4 = 6%)',
   '怎麼知道做對了：':
     'How to know you got it right: ',
-  '果樹模擬器預設（ROE 15%、WACC 8%、配發 60%）：成長率 6.0%、股東總財富 344.7；按「全部留下」變 404.6——ROE 高於股東要求報酬時，留越多越富。按「ROE 5%・全部留下」只有 162.9，「全部發掉」是 172.4——ROE 低於股東要求報酬時，發出來反而比較好。庫藏股照妖鏡：三個價位的新 EPS 都上升（1.143／1.111／1.071），但每股內在價值分別是 10.29／10.00／9.64。':
-    'With the fruit tree simulator\'s defaults (ROE 15%, WACC 8%, payout 60%): growth rate 6.0%, total shareholder wealth 344.7; press "keep everything" and it becomes 404.6 — when ROE is above the shareholders\' required return, the more you keep the richer you are. Press "ROE 5% · keep everything" and it\'s only 162.9, while "pay everything out" gives 172.4 — when ROE is below the required return, paying out is actually better. Buyback truth-teller: the new EPS rises at all three prices (1.143 / 1.111 / 1.071), but intrinsic value per share is 10.29 / 10.00 / 9.64 respectively.',
+  '果樹模擬器預設（ROE 15%、股東要求報酬 8%、配發 60%）：成長率 6.0%、股東總財富 344.7；按「全部留下」變 404.6——ROE 高於股東要求報酬時，留越多越富。按「ROE 5%・全部留下」只有 162.9，「全部發掉」是 172.4——ROE 低於股東要求報酬時，發出來反而比較好。庫藏股照妖鏡：三個價位的新 EPS 都上升（1.143／1.111／1.071），但每股內在價值分別是 10.29／10.00／9.64。':
+    'With the fruit tree simulator\'s defaults (ROE 15%, required return 8%, payout 60%): growth rate 6.0%, total shareholder wealth 344.7; press "keep everything" and it becomes 404.6 — when ROE is above the shareholders\' required return, the more you keep the richer you are. Press "ROE 5% · keep everything" and it\'s only 162.9, while "pay everything out" gives 172.4 — when ROE is below the required return, paying out is actually better. Buyback truth-teller: the new EPS rises at all three prices (1.143 / 1.111 / 1.071), but intrinsic value per share is 10.29 / 10.00 / 9.64 respectively.',
   '十年體檢表完成，三問有答案':
     'Finished the 10-year health-check table; the three questions have answers',
   'EPS 魔術與成長率公式手算通過':
