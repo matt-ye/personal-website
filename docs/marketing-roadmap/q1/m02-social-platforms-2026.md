@@ -1,5 +1,19 @@
 # M02：社交平台 2026 生態（W3-5）
 
+## 2026-12-25 更新
+
+以下為本次查證結果，下方原文保留不動，衝突時以本清單為準。
+
+- 小紅書：內政部 2025-12-04 起的一年禁令，2026-11-30 宣布改為無限期（[TaiwanPlus](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns)）
+- Meta 廣告年齡：Advantage+ audience 開啟時不能設年齡上限（固定 65），最低年齡只能 18-25（[Meta](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience)）
+- X：廣告分潤 2026-09 由 Original Content Rewards 取代（[TechCrunch](https://techcrunch.com/2026/08/08/x-replaces-misaligned-revenue-sharing-program-with-original-content-rewards/)）
+- Threads：月活 5 億（[Meta 2026-06](https://about.fb.com/news/2026/06/meta-launching-new-features-500-million-monthly-threads-users/)）；廣告 2026-01 起全球開放；創作者分潤未確認
+- Facebook 受眾：改用 Pew 2026 年齡別數字（30-49 歲 78%、50-64 歲 71%、65+ 59%），原「88%」不符
+- Pinterest：無品牌熱門搜尋 96%（非 97%）；官方建議每週定期發，「每日 15-25、>50 傷派發」查無依據
+- YouTube：官方只說滿意度調查幫助理解滿意度，沒說權重超過觀看時長；Shorts 留存門檻官方未公布
+- Instagram：watch time／likes／sends 三訊號未公布排序；caption 連結 2026 年有 Meta Verified 測試
+- 查無依據、視為未確認：TikTok 70% 完播門檻與 200-500 測試群、LinkedIn 外連 -60% 與 65%/5%、各平台受眾百分比
+
 > 研究日期：2026-07。演算法變化極快，產出單元前**必須**驗證新鮮度。
 > 「權重百分比」類數據多為第三方逆向分析，教材中標註為「業界估計」；官方確認的訊號會特別註明。
 > 產出紀錄：2026-07-05 W3-5 → /projects/marketing/social-platforms-2026/（PR #82/#85）

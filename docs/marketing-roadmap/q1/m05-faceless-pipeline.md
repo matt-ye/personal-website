@@ -1,5 +1,21 @@
 # M05：不露臉（Faceless）短影音 Pipeline（W11-12）
 
+## 2026-12-25 更新
+
+下面原文保留不動，與本清單衝突處以本清單和網頁為準。
+
+- OpenAI tts-1 / tts-1-hd 於 2027-01-06 下架；官方替代 gpt-realtime-2.1-mini 要用 Realtime API，不能沿用 /v1/audio/speech（[公告](https://developers.openai.com/api/docs/deprecations)）。
+- TTS 價格：ElevenLabs API $0.04–0.08/千字元；Google $4–30、Azure neural 約 $15/百萬字元。「價差 10 倍」改為不帶數字。
+- 畫面工具：Runway $15/$35/$95（月繳）；Kling 3.0 單次 3–15 秒；Pika $35 為 2,600 credits、非無限；Storyblocks 年繳 $21/月起；Sora API 已終止。
+- YouTube 開關現名「AI use」，不揭露後果與可否改標籤已更新（[官方](https://support.google.com/youtube/answer/14328491)）。
+- TikTok C2PA 自 2024-05 起（非 2025-01）；刪除「移除 5 萬+ 支」與「一律記 strike」。
+- 商業帳號／商業內容在 TikTok 只能用 Commercial Music Library；不要假設可用於站外。
+- CapCut 自動字幕為 Pro；Metricool 免費 20 則/月且不含 LinkedIn、X；Buffer $5/頻道/月；Canva 免費影片可匯出 1080p。
+- n8n cloud Starter €20/月（年繳）；Creatomate $45/月起；n8n 6014、3442 模板是社群投稿，非官方。
+- 刪除 Cal AI 案例：它靠付費網紅起量（[來源](https://www.netinfluencer.com/cal-ai-founder-zach-yadegari-breaks-down-the-influencer-playbook-behind-his-apps-growth/)），不是純 faceless。
+- Instagram hashtag 上限 5 個；asmr-video-tips 連結文字改為原文標題。
+- 「40% 不露臉／38%」「52% 分享率」「Lofi 月收」標為未確認。
+
 > 研究日期：2026-07。**時效敏感**：Sora 消費端已於 2026-04 關閉（API 2026-09 終止）；YouTube inauthentic content 政策 2025-07-15 生效；TikTok C2PA 自動偵測 2025-01 起。產出前必驗證。
 > 產出紀錄：2026-07-05 W11-12 → /projects/marketing/faceless-pipeline/
 

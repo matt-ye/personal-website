@@ -3,6 +3,16 @@
 > 研究日期：2026-07。平台規則會變（如 Reddit 官方 90/10 條文已下架），產出前驗證。
 > 產出紀錄：2026-07-05 W6-7 → /projects/marketing/tech-publishing/（PR #82/#85）
 
+**2026-12-25 更新**（以下原文保留未改，以本清單與網頁為準）
+
+- HN：暫時限制新加入者發 [Show HN](https://news.ycombinator.com/showlim)；不得用 AI 生成貼文／留言、不收快速生成的一次性作品
+- PH：Coming Soon 頁已退役改論壇串；影片選填；排名公式未公開；移除前 4 小時、70%、15 分鐘等無依據門檻；79% self-hunted 未確認
+- Canonical：Google 不建議靠它防聯合發布重複，不保證原站勝出
+- DEV：AI 輔助文須揭露且不得推銷產品；Hashnode：API 發文與自訂網域需 Pro；Medium：AI 生成文不得放 paywall
+- Substack：推薦＋App 約占新訂閱 50%（2024 官方）；回推 3 倍、Notes 70% 未確認
+- Reddit 95:5 移除、90/10 下架未確認；BIP 不再點名 levelsio／Postma
+- IH 3-5 倍、README 3-5 倍、awesome list 自薦、r/SideProject 人數、Marc Lou 粉絲數、Hashnode 2 倍：未確認
+
 **本模組核心觀念**：每個平台的反 spam 免疫系統不同，但原理相同——**社群先於促銷**。HN 看留言史、Reddit 看 promotional ratio、PH 看 engagement quality、GitHub 看真實使用訊號。
 
 **標準 launch 鏈路**（貫穿兩週的大圖景）：
