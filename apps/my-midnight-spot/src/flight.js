@@ -1,4 +1,7 @@
-import { quadcopter, tradeRoof } from './drone.js'
+import { tradeRoof } from './drone.js'
+import { droneRig } from './rig15.js'
+import { createContact } from './contact15.js'
+import { miniMap } from './map15.js'
 import * as T from 'three'
 import { flightBounds } from './flight-bounds.js'
 
@@ -10,15 +13,39 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
   const pov = $('#pov'),
     land = $('#land'),
     status = $('#flightStatus')
-  const roof = tradeRoof(grid),
-    probe = new T.Vector3(),
-    start = new T.Vector3()
-  let model,
-    loading,
+  const rig = droneRig({ scene, camera, wake, pov })
+  const probe = new T.Vector3(),
+    start = new T.Vector3(),
+    before = new T.Vector3()
+  let roof = data.river ? null : tradeRoof(grid),
+    selected,
+    contact,
+    map,
     frozen = false,
     phase = 'manual',
     elapsed = 0,
-    disposed = false
+    notice = ''
+  const here = $('#here')
+  const ensureContact = () => (contact ??= createContact(scene, data, grid))
+  function initMap() {
+    const { sites } = ensureContact()
+    if (selected === undefined) selected = sites[0] ?? roof
+    if (!map && typeof document !== 'undefined') {
+      map = miniMap({
+        $,
+        en,
+        data,
+        sites,
+        select(site) {
+          if (phase !== 'manual') return
+          selected = site
+          notice = ''
+          readout()
+          wake()
+        },
+      })
+    }
+  }
   const manual = () => !frozen && phase === 'manual'
   const orientation = new T.Quaternion(),
     detailState = new Map()
@@ -43,7 +70,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     yaw = euler.y
   }
   function aim() {
-    craft.lookAt(0, 55, 0)
+    craft.lookAt(0, data.penghu ? 4 : data.river ? 21 : 55, 0)
     // Object3D looks along +Z whereas the camera points along -Z.
     pitch = -craft.rotation.x
     yaw = craft.rotation.y + Math.PI
@@ -58,26 +85,56 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     yaw += dx
     pitch = limit(pitch + dy, -1.54, 1.54)
   }
+  const checkedAt = new T.Vector3(Infinity, 0, 0)
+  let belowRoof = null,
+    nearest = Infinity
   function readout() {
     const { x, y, z } = position
-    const clearance = (y - constrain(probe.set(x, -100, z)).y) * 5
+
+    if (!checkedAt.equals(position)) {
+      nearest = contact.distance(position)
+      belowRoof = contact.roof(position)
+      checkedAt.copy(position)
+    }
+    const clearance = nearest * 5
+    const below = phase === 'manual' ? belowRoof : null
+    here.disabled = !below || frozen
+
+    land.disabled = frozen || (phase === 'manual' ? !selected : phase !== 'landed')
+    map?.(position, yaw, flying, selected)
+    const gap = Number.isFinite(clearance)
+      ? (en ? ' · Surface ' : ' · 距表面 ') + clearance.toFixed(1) + ' m'
+      : ''
+    if (status.dataset && status.dataset.clearance !== String(clearance))
+      status.dataset.clearance = String(clearance)
+    if (status.style) status.style.color = clearance < 1.5 && phase === 'manual' ? '#ffbe80' : ''
+    const hud = $('#proximity')
+    hud.hidden = !Number.isFinite(clearance) || phase === 'landed'
+    if (!hud.hidden) {
+      const distanceText = '↔ ' + clearance.toFixed(1) + ' m'
+      if (hud.textContent !== distanceText) hud.textContent = distanceText
+      if (hud.dataset && hud.dataset.close !== String(clearance < 1.5))
+        hud.dataset.close = String(clearance < 1.5)
+    }
     const sector = en
-      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + ' of 101'
-      : '塔' + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
+      ? (z > 0 ? 'S' : 'N') + (x > 0 ? 'E' : 'W') + (data.river ? ' of bridge' : ' of 101')
+      : (data.river ? '橋' : '塔') + (x > 0 ? '東' : '西') + (z > 0 ? '南' : '北') + '側'
     const text =
       phase === 'manual'
-        ? sector + (clearance < 12 ? (en ? ' · Low clearance' : ' · 接近安全下限') : '')
+        ? sector +
+          gap +
+          (notice ? ' · ' + notice : below ? (en ? ' · Flat roof below' : ' · 下方可降落') : '')
         : phase === 'landed'
           ? en
-            ? 'TWTC · Landed'
-            : '世貿一館 · 已降落'
+            ? 'Landed'
+            : '已降落'
           : phase === 'up'
             ? en
               ? 'Taking off'
               : '起飛中'
             : en
-              ? 'TWTC · Approach'
-              : '飛往世貿一館'
+              ? 'Approach'
+              : '降落中'
     if (status.textContent !== text) status.textContent = text
     const height = Math.round(y * 5),
       range = Math.round(Math.hypot(x, z) * 5)
@@ -86,7 +143,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       (en ? 'ALT ' : '高 ') +
       height +
       ' m  ·  ' +
-      (en ? '101 ' : '距塔 ') +
+      (data.river ? (en ? 'BR ' : '距橋 ') : en ? '101 ' : '距塔 ') +
       range +
       ' m  ·  ' +
       String(bearing).padStart(3, '0') +
@@ -194,7 +251,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     frame.hidden = $('#pilot').hidden = !on
     $('#views').hidden = on
     if (on) {
-      constrain ??= flightBounds(data, grid)
+      initMap()
       setPhase('manual')
       saved.copy(camera.position)
       orientation.copy(camera.quaternion)
@@ -203,8 +260,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
         if (obj.isLOD)
           for (const level of obj.levels) detailState.set(level.object, level.object.visible)
       })
-      position.copy(camera.position)
-      constrain(position)
+      contact.spawn(position.copy(camera.position))
+      notice = ''
       aim()
       hint.textContent = matchMedia('(pointer: coarse), (max-width:720px)').matches
         ? en
@@ -214,7 +271,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
           ? 'WASD move · Q/E down/up · Drag or arrows to aim · Shift to boost'
           : 'WASD 移動，Q 降 E 升，拖曳或方向鍵轉鏡，Shift 加速。'
     } else {
-      if (model) model.visible = false
+      map?.(position, yaw, false, selected)
       setPhase('manual')
       hint.textContent = original
       camera.position.copy(saved)
@@ -239,8 +296,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     if (frozen) return
     stop()
     setPhase('manual')
-    position.copy(saved)
-    constrain(position)
+    contact.spawn(position.copy(saved))
     aim()
     wake()
   }
@@ -248,86 +304,79 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     phase = next
     elapsed = 0
     start.copy(position)
-    land.textContent = next === 'landed' ? (en ? 'Take off' : '起飛') : en ? 'Land' : '降落'
+    land.textContent = next === 'landed' ? (en ? 'Take off' : '起飛') : en ? 'Land' : '飛往屋頂'
     land.title =
-      next === 'landed' ? land.textContent : en ? 'Land on TWTC Hall 1' : '自動降落至世貿一館屋頂'
-    land.disabled = frozen || (next !== 'manual' && next !== 'landed')
+      next === 'landed'
+        ? land.textContent
+        : en
+          ? 'Fly to the roof selected on the map'
+          : '飛往小地圖選定的屋頂'
+    if (next === 'manual') notice = ''
   }
-  land.onclick = () => {
-    if (!flying || frozen || land.disabled) return
+  function descend(target, local) {
+    if (!flying || !manual() || !target) return
     stop()
     lock(false)
+    roof = target
     pov.value = 'chase'
-    setPhase(phase === 'manual' ? 'approach' : 'up')
+    setPhase(local ? 'down' : 'approach')
     wake()
+  }
+  land.onclick = () => {
+    if (!flying || land.disabled || frozen) return
+    if (phase === 'landed') {
+      setPhase('up')
+      wake()
+    } else descend(selected, false)
+  }
+  here.onclick = () => {
+    if (flying) descend(contact.roof(position), true)
   }
   pov.onchange = wake
   function autopilot(dt) {
+    if (phase === 'landed') return
+    before.copy(position)
     elapsed += dt
     const duration = phase === 'approach' ? 4 : phase === 'down' ? 3 : 1.5
-    const t = T.MathUtils.smoothstep(elapsed / duration, 0, 1)
+    const u = elapsed / duration
+    const smooth = (a, b) => T.MathUtils.smoothstep(u, a, b)
+    const t = smooth(0, 1)
+    const hoverHeight = Math.max(40, roof.y + 6)
     if (phase === 'approach') {
-      position.lerpVectors(start, roof, t)
-      position.y = T.MathUtils.lerp(start.y, 40, t) + 75 * Math.sin(Math.PI * t)
-      constrain(position)
-      if (t === 1) setPhase('down')
-    } else if (phase === 'down') {
-      position.lerpVectors(start, roof, t)
-      if (t === 1) setPhase('landed')
-    } else if (phase === 'up') {
-      position.y = T.MathUtils.lerp(roof.y, 40, t)
-      if (t === 1) setPhase('manual')
+      // Vertical departure, transit above the skyline, then vertical descent.
+      const cruise = Math.max(115, start.y, hoverHeight)
+      position.lerpVectors(start, roof, smooth(0.22, 0.78))
+      position.y =
+        T.MathUtils.lerp(start.y, cruise, smooth(0, 0.22)) +
+        (hoverHeight - cruise) * smooth(0.78, 1)
+    } else if (phase === 'down') position.lerpVectors(start, roof, t)
+    else position.y = T.MathUtils.lerp(roof.y, hoverHeight, t)
+    probe.copy(position)
+    // A checked landing pad needs room for the skids in the last metre.
+    if (phase === 'approach' || Math.min(before.y, position.y) > roof.y + 0.2)
+      contact.move(before, position)
+    if (position.distanceToSquared(probe) > 1e-6) {
+      setPhase('manual')
+      notice = en ? 'Path blocked' : '前方受阻，請移至空曠處'
+      return
     }
+    if (t === 1) setPhase(phase === 'approach' ? 'down' : phase === 'down' ? 'landed' : 'manual')
     aim()
   }
-  function compose(dt) {
+  function compose() {
     camera.position.copy(position)
     camera.rotation.set(pitch, yaw, 0, 'YXZ')
-    if (model) model.visible = pov.value !== 'fpv'
-    if (pov.value === 'fpv') return
-    loading ??= import('./drone-mesh.js')
-      .then(({ default: parts }) => {
-        if (disposed) return
-        model = quadcopter(parts)
-        model.visible = false
-        scene.add(model)
-        wake()
-      })
-      .catch(() => {
-        pov.value = 'fpv'
-        loading = null
-        wake()
-      })
-    const rear = pov.value === 'chase'
-    const approach = phase === 'manual' ? 0 : 1 - T.MathUtils.smoothstep(position.y - roof.y, 0, 25)
-    const angle = T.MathUtils.lerp(limit(pitch, -0.8, 0.65), rear ? -0.22 : 0.22, approach)
-    const dist = Math.max(0.88, 0.49 / camera.aspect)
-    const offset = (rear ? 1 : -1) * dist * Math.cos(angle)
-    const elevation = Math.max(
-      phase === 'manual' ? 0 : roof.y + 0.24 - position.y,
-      dist * (0.24 - (rear ? 1 : -1) * Math.sin(angle)),
-    )
-    camera.position.x += Math.sin(yaw) * offset
-    camera.position.z += Math.cos(yaw) * offset
-    camera.position.y += elevation
-    camera.lookAt(position.x, position.y + dist * 0.13, position.z)
-    if (!model) return
-    model.position.copy(position)
-    model.rotation.y = yaw
-    if (phase !== 'landed' && !frozen)
-      for (let i = 1; i <= 4; i++)
-        model.children[i].rotation.y += dt * (i === 1 || i === 4 ? 41 : -41)
   }
   function step(dt, paused = false) {
     if (!flying) return false
     if (paused && phase !== 'manual') {
-      compose(0)
+      compose()
       readout()
       return false
     }
     if (frozen || phase !== 'manual') {
       if (!frozen) autopilot(dt)
-      compose(dt)
+      compose()
       readout()
       return !frozen && phase !== 'landed'
     }
@@ -338,44 +387,65 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
     const turn = key('ArrowLeft') - key('ArrowRight') - lift.x
     const tilt = key('ArrowUp') - key('ArrowDown')
     if (turn || tilt) look(turn * dt * 1.3, tilt * dt * 0.95)
-    const speed = (key('ShiftLeft') || key('ShiftRight') ? 99 : 38) * dt
+    const gap = checkedAt.equals(position) ? nearest : contact.distance(position)
+    const speed =
+      Math.min(key('ShiftLeft') || key('ShiftRight') ? 99 : 38, Math.max(1.5, gap * 5)) * dt
+    before.copy(position)
     const d = speed / Math.max(1, Math.hypot(dx, forward))
     position.x += d * (Math.cos(yaw) * dx - Math.sin(yaw) * forward)
     position.z -= d * (Math.sin(yaw) * dx + Math.cos(yaw) * forward)
     position.y += speed * 0.6 * limit(up, -1, 1)
-    constrain(position)
+    if (dx || forward || up) {
+      notice = ''
+      contact.move(before, position)
+    }
     if (locked) aim()
-    compose(dt)
+    compose()
     readout()
     return Boolean(dx || forward || up || turn || tilt)
   }
   return {
     toggle,
+    render(dt = 0, mv = false) {
+      const near = flying || mv ? 0.06 : 0.5
+      if (camera.near !== near) {
+        camera.near = near
+        camera.updateProjectionMatrix()
+      }
+      return rig.render(
+        dt,
+        flying && phase === 'landed',
+        flying && phase !== 'manual' ? 1 - T.MathUtils.smoothstep(position.y - roof.y, 0, 25) : 0,
+        pov.value === 'fpv' ? null : ensureContact(),
+      )
+    },
     freeze(on) {
       frozen = on
       stop()
-      for (const el of [pov, $('#aim'), $('#lock'), $('#home')]) el.disabled = on
+      for (const el of [here, $('#aim'), $('#lock'), $('#home')]) el.disabled = on
       land.disabled = on || (phase !== 'manual' && phase !== 'landed')
       wake()
     },
     constrain(position) {
+      if (data.river) {
+        position.y = Math.max(position.y, 32)
+        return
+      }
       constrain ??= flightBounds(data, grid)
       constrain(position)
     },
     takeOver() {
-      position.copy(camera.position)
+      stop()
+      lock(false)
+      setPhase('manual')
+      contact.spawn(position.copy(camera.position))
       angles()
       readout()
     },
     step,
     stop,
     dispose() {
-      disposed = true
-      if (model) {
-        scene.remove(model)
-        model.children[0].material.dispose()
-        for (const part of model.children) part.geometry.dispose()
-      }
+      rig.dispose()
       stop()
       flying = false
     },
