@@ -1,3 +1,7 @@
+import { tower as legacyTower } from './tower12.js'
+import { glass } from './glass.js'
+import { nightSky } from './atmosphere.js'
+import { tower } from './tower.js'
 import { district } from './district.js'
 import * as T from 'three'
 
@@ -6,7 +10,7 @@ export function random(seed) {
 }
 
 // Collect the static faces into one draw per block and detail tier.
-function batch() {
+export function batch() {
   const pos = [],
     rgb = []
   function face(a, b, c, d, color) {
@@ -45,25 +49,9 @@ function batch() {
   return { face, box, mesh, tri }
 }
 
-export function taipei(scene, data, grid) {
+export function taipei(scene, data, grid, mobile, map, cues, trace) {
   const rand = random(101)
-  scene.fog = new T.FogExp2(0x554773, 0.00155)
-  const sky = new T.Mesh(
-    new T.SphereGeometry(1100, 48, 32),
-    new T.ShaderMaterial({
-      side: T.BackSide,
-      depthWrite: false,
-      vertexShader:
-        'varying vec3 v;void main(){v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 v;
-      void main(){
-        float y=normalize(v).y;
-        vec3 c=mix(vec3(.69,.38,.46),vec3(.14,.15,.34),smoothstep(-.1,.14,y));
-        gl_FragColor=vec4(mix(c,vec3(.016,.035,.115),smoothstep(.07,.47,y)),1.);
-      }`,
-    }),
-  )
-  scene.add(sky)
+  const sky = nightSky(scene, map)
   const stars = []
   for (let i = 0; i < 4600; i++) {
     const a = rand() * 6.283
@@ -71,38 +59,22 @@ export function taipei(scene, data, grid) {
   }
   const g = new T.BufferGeometry()
   g.setAttribute('position', new T.Float32BufferAttribute(stars, 3))
-  scene.add(
-    new T.Points(
-      g,
-      new T.PointsMaterial({ size: 1.6, sizeAttenuation: false, fog: false, color: 0xacacda }),
-    ),
+  const legacyStars = new T.Points(
+    g,
+    new T.PointsMaterial({ size: 1.15, sizeAttenuation: false, fog: false, color: 0x8182a5 }),
   )
-  const city = batch(),
-    { box } = city
-  // The map origin is the complex, the spire sits ~32 m east and south.
+  scene.add(legacyStars)
   const surroundings = new T.Group()
   surroundings.position.set(-6.3, 0, -6.4)
-  district(surroundings, data, grid, batch, rand)
+  const facade = glass(mobile, cues)
+  const traffic = district(surroundings, data, grid, batch, rand, mobile, facade, random(318))
   scene.add(surroundings)
-  // Eight flared sections, gold cornices, green glass, spire.
-  box(0, 0, 0, 16, 23, 16, 0x225067, 0.71)
-  for (let i=1;i<22;i++){
-    const w=16.1-i*.2
-    box(0,i,0,w,.22,w,i%4?0x5995a5:0xecc38b)
+  const illuminate = (data.v12 ? legacyTower : tower)(scene, batch, mobile, trace, data.buildings)
+  return (time, light, duration, clock, on, timecode, lit) => {
+    sky(clock, on, data.sky)
+    legacyStars.visible = data.sky === 'dusk'
+    facade.update(timecode, light, lit)
+    illuminate(light, lit)
+    traffic(time, duration)
   }
-  for (let i = 0; i < 8; i++) {
-    const y = 23 + i * 7.4
-    box(0, y, 0, 10, 7.4, 10, 0x147879, 1.26)
-    for (let j = 1; j <= 6; j++) {
-      const w = 10.14 + j * 0.36
-      box(0, y + j, 0, w, 0.24, w, j % 3 ? 0x78dac5 : 0xffeda8)
-    }
-    box(0, y + 7, 0, 13, 0.5, 13, 0xffc064)
-    for (const x of [-1, 1]) for (const z of [-1, 1]) box(x * 5.1, y, z * 5.1, 0.42, 7.4, 0.42, 0xffde91)
-  }
-  box(0, 82.2, 0, 6, 5, 6, 0x57bcb7, 0.76)
-  box(0, 87, 0, 4, 3, 4, 0xffce7e, 0.63)
-  box(0, 90, 0, 0.88, 11, 0.88, 0xffe2ab, 0.3)
-  box(0, 101, 0, 0.85, 0.85, 0.85, 0xff4942)
-  scene.add(city.mesh())
 }
