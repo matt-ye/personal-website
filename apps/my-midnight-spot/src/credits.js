@@ -13,12 +13,17 @@ https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
 政府資料開放授權條款第 1 版 https://data.gov.tw/license`
 
-export function creditPNG(blob, river = false) {
-  const source = river
-    ? attribution.split('Geofabrik')[0] +
-      'Geofabrik Taiwan 2026-12-16 · modified databases tamsui.json, terrain18.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' +
-      attribution.slice(attribution.indexOf('\n地形改作'))
-    : attribution
+export function creditPNG(blob, place = 'taipei') {
+  const source =
+    place === 'penghu'
+      ? attribution.split('Geofabrik')[0] +
+        'Geofabrik Taiwan 2026-12-16 · modified database magong20.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'
+      : place === 'tamsui'
+        ? attribution.split('Geofabrik')[0] +
+          'Geofabrik Taiwan 2026-12-16 · modified databases tamsui.json, terrain18.json, trees19.json, lamps19.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' +
+          '\n新北市政府 路燈資料 https://data.gov.tw/dataset/123962 · 行道樹資料 https://data.gov.tw/dataset/125339' +
+          attribution.slice(attribution.indexOf('\n地形改作'))
+        : attribution
   const data = new TextEncoder().encode('iTXtCopyright\0\0\0\0\0' + source)
   let crc = 0xffffffff
   for (const byte of data) {

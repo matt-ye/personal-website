@@ -17,6 +17,9 @@ async (page) => {
     check(await page.isVisible('#river[aria-current=page]'), 'river')
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow')
     for (const id of [
+      'marina',
+      'mangrove',
+      'boulevard',
       'north',
       'south',
       'ferry',

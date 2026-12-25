@@ -23,6 +23,7 @@ export function traffic18(scene, routes, mobile, roads) {
   const stride = (k) => (mobile ? 3 : k % 2 ? 4 : 6)
   const count = routes.length + per * 4
   const fleet = new T.InstancedMesh(template.geometry, template.material, count)
+  fleet.name='vehicle-fleet'
   fleet.instanceMatrix.setUsage(T.DynamicDrawUsage)
   const dummy = new T.Object3D()
   const palette = [0xc6d5ef, 0xffbb52, 0x889bad, 0xf3edda, 0x779ab6, 0xb95660, 0x566078]

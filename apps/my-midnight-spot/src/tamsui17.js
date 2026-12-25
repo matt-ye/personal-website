@@ -6,10 +6,13 @@ import { nightSky } from './atmosphere.js'
 import { banks17 } from './banks17.js'
 import { bridge17 } from './bridge17.js'
 import { riverSurface } from './river17.js'
-export { chapters, tamsuiScore } from './tamsui-score.js'
+export { chapters, tamsuiScore, tamsuiScore as score } from './tamsui-score.js'
 
 // Local east/south in 5 m units, with the main pylon at the origin.
 export const views = {
+  marina: ['遊艇泊區', 'Marina', [-108, 6.3, -152], [-94, 1.2, -169]],
+  mangrove: ['挖子尾', 'Wetland', [-20, 21, 273], [-15, 5, 211]],
+  boulevard: ['夜間街道', 'Night road', [25, 8, -175], [41, 1.5, -135]],
   north: ['淡水橋頭', 'North ramp', [13, 22, -107], [22, 1, -80]],
   south: ['八里橋頭', 'South ramp', [-100, 19, 177], [-73, 1, 173]],
   ferry: ['河上渡輪', 'Ferries', [-63, 6, 51], [-42, 2, 36]],
@@ -107,6 +110,7 @@ export function create(scene, data, mobile, map, batch) {
     sail(clock)
     water.update(clock)
   }
+  update.focusDetail = banks.focusDetail
   update.water = water
   return update
 }

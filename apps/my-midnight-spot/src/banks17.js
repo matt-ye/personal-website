@@ -1,3 +1,5 @@
+import { trees19 } from './trees19.js'
+import { lamps19 } from './lamps19.js'
 import { feeders } from './span18.js'
 import * as T from 'three'
 import relief from './ridges17.json' with { type: 'json' }
@@ -118,23 +120,10 @@ export function banks17(scene, data, batch, mobile) {
   }
   for (const park of data.parks) {
     const ring = vec(park)
-    const faces = fill(land, ring, 0.656, 0x102d30)
-    for (const [a, b, c] of faces) {
-      const tri = new T.Triangle(...[a, b, c].map((i) => new T.Vector3(...pos(ring[i], base))))
-      const count = Math.min(32, Math.floor(tri.getArea() / (mobile ? 16 : 7) + rand()))
-      for (let i = 0; i < count; i++) {
-        const u = Math.sqrt(rand()),
-          v = rand()
-        const { x, z } = tri.a
-          .clone()
-          .multiplyScalar(1 - u)
-          .addScaledVector(tri.b, u * v)
-          .addScaledVector(tri.c, u * (1 - v))
-        const h = 0.6 + rand() * 1.3
-        land.box(x, ground(x, z), z, h * 0.7, h, h * 0.76, rand() < 0.5 ? 0x19443f : 0x103637, 0.48)
-      }
-    }
+    fill(land, ring, 0.656, 0x102d30)
   }
+  const focusTrees = trees19(scene, data, batch, mobile)
+  const focusLamps = lamps19(scene, data, batch, mobile)
   const dots = [],
     colors = []
   let streetCount = 0
@@ -148,7 +137,6 @@ export function banks17(scene, data, batch, mobile) {
   for (const [index, [kind, line]] of data.roads.entries()) {
     const w = [0.34, 0.65, 0.88, 1.12, 1.42][kind],
       y = 0.68 + 0.009 * kind
-    let next = rand() * 6
     const route = [],
       path = vec(line)
     let distance = 0
@@ -173,34 +161,6 @@ export function banks17(scene, data, batch, mobile) {
             )
         }
       } else if (kind >= 2) strip(land, p, 0, len, y + 0.005, 0.034, 0xa18e69)
-      for (; next < len; next += kind >= 2 ? 7 : 10) {
-        const side = rand() > 0.5 ? w : -w,
-          [x, , z] = p(next, y, side)
-        const high = kind ? 1.45 : 0.8
-        if (!mobile && Math.hypot(x - 339, z + 278) < 305)
-          land.box(x, y + ground(x, z) - base, z, 0.055, high, 0.055, 0x788085)
-        if (kind <= 1 && Math.hypot(x - 339, z + 278) < 270 && rand() < (mobile ? 0.22 : 0.42)) {
-          const [tx, , tz] = p(next, y, side * 1.8)
-          land.box(tx, y + ground(tx, tz) - base, tz, 0.08, 0.52, 0.08, 0x392e37)
-          land.box(tx, y + ground(tx, tz) - base + 0.44, tz, 0.71, 0.83, 0.75, 0x27504b, 0.53)
-        }
-        bulb(
-          [x, y + ground(x, z) - base + high, z],
-          kind >= 2 ? 0xffcc85 : kind ? 0xffe4b0 : 0x9cdef2,
-        )
-        const r = kind ? 0.71 : 0.42
-        if (!through.has(index))
-          strip(
-            land,
-            (s, h, d) => p(s, h, d + side * 0.59),
-            next - r,
-            next + r,
-            y + 0.007,
-            r * 0.57,
-            kind ? 0x715849 : 0x466077,
-          )
-      }
-      next -= len
     })
     if (!through.has(index) && kind >= 2 && distance > 6) {
       for (let i = 0; i < Math.ceil(distance / (mobile ? 32 : 17)); i++) {
@@ -301,7 +261,7 @@ export function banks17(scene, data, batch, mobile) {
   const geo = new T.BufferGeometry()
   geo.setAttribute('position', new T.Float32BufferAttribute(dots, 3))
   geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-  const lamps = new T.Points(
+  const windowPoints = new T.Points(
     geo,
     new T.PointsMaterial({
       size: 1.8,
@@ -312,8 +272,8 @@ export function banks17(scene, data, batch, mobile) {
       blending: T.AdditiveBlending,
     }),
   )
-  scene.add(terrain, town, windows, lamps)
-  return (time, light, lit) => {
+  scene.add(terrain, town, windows, windowPoints)
+  const update = (time, light, lit) => {
     updateTraffic(time)
     const flash = Number.isFinite(light) ? Math.min(1, Math.max(0, light)) : 0
     terrain.material.color.setScalar(1 + flash * 0.65)
@@ -321,4 +281,9 @@ export function banks17(scene, data, batch, mobile) {
     geo.setDrawRange(0, lit === false ? streetCount : dots.length / 3)
     windows.visible = lit !== false
   }
+  update.focusDetail = (eye) => {
+    focusTrees(eye)
+    focusLamps(eye)
+  }
+  return update
 }
