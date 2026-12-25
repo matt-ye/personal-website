@@ -53,7 +53,7 @@
   .crs .quote{margin:1.2rem 0;padding:1rem 1.3rem;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);font-size:1rem;font-weight:700;color:var(--ink)}
   .crs .sttable{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}
   .crs .sttable th, .crs .sttable td{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:right}
-  .crs .sttable th:first-child, .crs .sttable td:first-child{text-align:left}
+  .crs .sttable th:first-child, .crs .sttable td:first-child{text-align:left;min-width:10rem}
   .crs .sttable th{font-size:.75rem;color:var(--ink-3);letter-spacing:.06em}
   .crs .sttable td.l{color:var(--down);font-weight:700;font-family:var(--font-mono)}
   .crs .sttable tr.over td:first-child::after{content:" ⚠";color:var(--warn)}
@@ -112,10 +112,12 @@
     <div class="ctl"><label>債券 <output id="o-b">30%</output></label><input type="range" id="in-b" min="0" max="100" step="5" value="30" aria-label="債券比例"></div>
     <div class="ctl"><label>組合金額 <output id="o-amt">100 萬</output></label><input type="range" id="in-amt" min="10" max="1000" step="10" value="100" aria-label="組合金額"></div>
     <div class="ctl"><label>IPS 可承受最大虧損 <output id="o-tol">25%</output></label><input type="range" id="in-tol" min="5" max="50" step="1" value="25" aria-label="可承受最大虧損"></div>
+    <div class="tablewrap">
     <table class="sttable" id="st">
       <thead><tr><th>情境</th><th>組合損失</th><th>剩下</th><th>回本年數</th></tr></thead>
       <tbody></tbody>
     </table>
+    </div>
     <div class="ibox" id="stnote"></div>
   </div>
 
