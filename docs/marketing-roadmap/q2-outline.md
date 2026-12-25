@@ -8,6 +8,7 @@
 - 依下列順序分六個單元撰寫，先做 W13-15。
 - W13-15 納入 [YAEO skill](https://github.com/matt-ye/yaeo)（`skills/seo-aeo-audit`）的檢核內容與其盤點來源，並補上新查到的官方資料，例如 [Google 生成式 AI 搜尋最佳化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)（指出 Google 搜尋不需要 llms.txt）。
 - 各單元實作練習用 telaaurealab、ActOnRay、Cottagent 三個產品（見 README）。
+- ActOnRay、Cottagent 的內容暫不放上公開網頁，只記在 roadmap；網頁上的練習題先用 telaaurealab 或讓讀者套自己的產品。
 
 ## W13-15：SEO → AEO/GEO
 
