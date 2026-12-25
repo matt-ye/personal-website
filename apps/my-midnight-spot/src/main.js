@@ -409,7 +409,9 @@ export async function start($, en, fallback, place = 'taipei') {
     closeup: [38, 64, 55],
   }
   function draw(dt = 0) {
-    const aspect = canvas.clientWidth / (canvas.clientHeight || 1)
+    const aspect = document.documentElement.classList.contains('immersive')
+      ? canvas.clientWidth / (canvas.clientHeight || 1)
+      : document.documentElement.classList.contains('vertical') ? 9 / 16 : 16 / 9
     if (aspect && camera.aspect !== aspect) {
       camera.aspect = aspect
       camera.updateProjectionMatrix()
