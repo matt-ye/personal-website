@@ -15,7 +15,7 @@ export const endpoints = [
 export const center = [0.66, -25.68]
 export const temple = [40.265, 8.54]
 
-export function xiying20(world, batch, mobile) {
+export function xiying20(world, batch, mobile, legacy = false) {
   const steel = batch(),
     glow = batch(),
     hall = batch()
@@ -75,23 +75,43 @@ export function xiying20(world, batch, mobile) {
   function segment(a, c) {
     const u = deck(a),
       v = deck(c)
-    beam(steel, point, [a, u - 0.19, 0], [c, v - 0.19, 0], 0.19, 0.92, slate)
+    beam(steel, point, [a, u - 0.19, 0], [c, v - 0.19, 0], 0.19, 0.92, legacy ? slate : 0x487ca5)
     for (const side of sides) {
       const w = side * 0.44
       beam(glow, point, [a, u - 0.136, w], [c, v - 0.136, w], 0.14, 0.09, 0xffffff)
       beam(steel, point, [a, u + 0.218, w], [c, v + 0.218, w], 0.035, 0.038, blue)
       if (!mobile) beam(steel, point, [a, u + 0.085, w], [c, v + 0.085, w], 0.018, 0.024, blue)
+      if (!legacy) {
+        beam(steel, point, [a, u + 0.04, w], [c, v + 0.04, w], 0.026, 0.044, 0xc7e0e8)
+        beam(steel, point, [a, u + 0.253, w], [c, v + 0.253, w], 0.018, 0.042, 0x86b8df)
+      }
       const posts = mobile ? 2 : 5
       for (let k = 0; k < posts; k++) {
         const s = a + ((c - a) * k) / posts
         block(steel, point, s, deck(s) - 0.01, w, 0.024, 0.25, 0.024, blue)
       }
     }
-    if (!mobile && Math.abs(v - u) > 0.024) {
-      const steps = Math.ceil(Math.abs(v - u) / 0.045)
+    if ((!mobile || !legacy) && Math.abs(v - u) > 0.024) {
+      const steps = Math.ceil(Math.abs(v - u) / (mobile ? 0.089 : 0.045))
       for (let k = 0; k < steps; k++) {
         const s = a + ((c - a) * (k + 0.5)) / steps
-        block(steel, point, s, deck(s) - 0.045, 0, (c - a) / steps, 0.077, 0.83, 0xa4b1be)
+        if (legacy)
+          block(steel, point, s, deck(s) - 0.045, 0, (c - a) / steps, 0.077, 0.83, 0xa4b1be)
+        else {
+          const edge = s - (Math.sign(v - u) * (c - a)) / steps / 2
+          block(
+            steel,
+            point,
+            s,
+            deck(s) - 0.06,
+            0,
+            (c - a) / steps,
+            mobile ? 0.113 : 0.09,
+            0.83,
+            0x568fc4,
+          )
+          if (!mobile) block(steel, point, edge, deck(s) + 0.024, 0, 0.023, 0.009, 0.82, 0xbcdcef)
+        }
       }
     }
   }
@@ -127,6 +147,16 @@ export function xiying20(world, batch, mobile) {
           )
         }
       }
+      if (!legacy) {
+        // Tie the two arch ribs together above the navigation opening.
+        beam(steel, point, [a, u + 0.024, -0.37], [c, v + 0.024, 0.37], 0.053, 0.067, 0x326ea4)
+        if (!mobile)
+          beam(steel, point, [a, u + 0.024, 0.37], [c, v + 0.024, -0.37], 0.053, 0.067, 0x326ea4)
+        for (const side of sides) {
+          const w = side * 0.386
+          beam(steel, point, [a, u - 0.065, w], [c, v - 0.065, w], 0.073, 0.135, 0x225285)
+        }
+      }
       if (i % 2 === 0) block(steel, point, a, u, 0, 0.095, 0.08, 0.78, blue)
     }
   }
@@ -139,6 +169,17 @@ export function xiying20(world, batch, mobile) {
   for (const s of [-18.92, -9.32, 11.48, 21.08]) {
     block(steel, point, s, -0.12, 0, 0.94, 0.74, 1.32, 0x666475)
     if (deck(s) < 1) continue
+    if (!legacy) {
+      block(steel, point, s, -0.09, 0, 0.82, 0.71, 1.19, 0xd45036)
+      block(steel, point, s, 0.57, 0, 0.94, 0.13, 1.25, 0xff8657)
+      block(steel, point, s, 0.7, 0, 0.31, deck(s) - 0.89, 0.87, 0xb93d32)
+      for (const side of sides) {
+        for (const offset of [-0.18, 0.18])
+          block(steel, point, s + offset, 0.63, side * 0.458, 0.082, deck(s) - 0.82, 0.09, 0xf45238)
+        block(steel, point, s, 0.08, side * 0.608, 0.77, 0.07, 0.055, 0xffc279)
+      }
+      continue
+    }
     for (const side of sides) {
       block(steel, point, s, 0.6, side * 0.35, 0.45, deck(s) - 0.75, 0.23, 0x465387)
       for (let i = 0; i < 5; i++) {
@@ -216,7 +257,7 @@ export function xiying20(world, batch, mobile) {
   const box = (...args) => block(hall, local, ...args)
   box(0, 0.61, 0, 5.64, 0.19, 6.5, stone)
   function roof(x, z, width, depth, h, rise) {
-    const n = mobile ? 8 : 16
+    const n = legacy ? (mobile ? 8 : 16) : mobile ? 6 : 12
     const vertex = (i, t, side) => {
       const q = (2 * i) / n - 1
       return [
@@ -231,11 +272,25 @@ export function xiying20(world, batch, mobile) {
         for (const t of [0, 0.5]) {
           hall.face(
             ...[at(i, t), at(i + 1, t), at(i + 1, t + 0.5), at(i, t + 0.5)].map((v) => local(...v)),
-            side < 0 ? 0xcf5c36 : 0x8e3725,
+            legacy ? (side < 0 ? 0xcf5c36 : 0x8e3725) : side < 0 ? 0xd76f48 : 0xa44733,
           )
         }
         beam(hall, local, at(i, 0), at(i + 1, 0), 0.045, 0.06, 0xf2a569)
-        if (!mobile)
+        if (!legacy) {
+          for (const t of [0, 0.5]) {
+            const a = at(i, t),
+              c = at(i, t + 0.5)
+            const w = i === 0 ? 0.042 : 0.012
+            const tile = (p, k) => local(p[0] + w * k, p[1] + 0.019, p[2])
+            hall.face(
+              tile(a, -1),
+              tile(a, 1),
+              tile(c, 1),
+              tile(c, -1),
+              i === 0 ? 0xf8dcc2 : 0xf9ab7a,
+            )
+          }
+        } else if (!mobile)
           for (const t of [0, 0.5])
             beam(hall, local, at(i, t), at(i + 0.15, t + 0.5), 0.025, 0.03, 0xea8756)
       }
@@ -244,6 +299,73 @@ export function xiying20(world, batch, mobile) {
     for (const side of sides) {
       const a = vertex(side < 0 ? 0 : n, 1, 1)
       beam(hall, local, a, [a[0] + 0.12 * side, a[1] + 0.24, z], 0.068, 0.07, gold)
+      if (!legacy) {
+        const end = side < 0 ? 0 : n
+        for (const dir of sides) {
+          for (const t of [0, 0.5]) {
+            const b = vertex(end, t, dir),
+              c = vertex(end, t + 0.5, dir)
+            hall.face(
+              local(...b),
+              local(...c),
+              local(c[0], h, c[2]),
+              local(b[0], h, b[2]),
+              0xb7a899,
+            )
+          }
+        }
+        beam(
+          hall,
+          local,
+          [a[0] - side * 0.21, a[1] - 0.03, z],
+          [a[0] + side * 0.03, a[1] + 0.17, z],
+          0.069,
+          0.095,
+          0xffead1,
+        )
+      }
+    }
+  }
+  // Side doors are semicircular recesses set into white plaster, framed by dark stone.
+  function moonDoor(x) {
+    box(x, 0.8, -2.68, 1.04, 1.13, 0.79, 0xe8d6bf)
+    box(x, 0.8, -3.09, 0.53, 0.46, 0.04, 0x322927)
+    const arc = (i, r) =>
+      local(x + r * Math.cos((Math.PI * i) / 10), 1.26 + r * Math.sin((Math.PI * i) / 10), -3.119)
+    for (let i = 0; i < 10; i++) {
+      hall.face(arc(i, 0.265), arc(i + 1, 0.265), arc(i + 1, 0), arc(i, 0), 0x322927)
+      hall.face(arc(i, 0.265), arc(i + 1, 0.265), arc(i + 1, 0.307), arc(i, 0.307), 0x79706b)
+    }
+    for (const sign of sides) box(x + sign * 0.286, 0.8, -3.1, 0.042, 0.46, 0.045, 0x79706b)
+    box(x, 1.59, -3.1, 0.42, 0.15, 0.053, 0xb8884f)
+    box(x, 1.78, -3.16, 0.18, 0.14, 0.15, 0xff4824)
+  }
+  if (!legacy) {
+    for (let i = 0; i < 3; i++)
+      box(0, 0.59 + i * 0.065, -3.53 + i * 0.13, 4.1 - i * 0.1, 0.077, 0.34, 0xaca49a)
+    for (const sign of sides) {
+      moonDoor(sign * 1.16)
+      const x = sign * 2.25
+      box(x, 1.45, -3.13, 1, 0.076, 0.04, 0x3c5691)
+      for (const dir of sides) {
+        box(x + dir * 0.31, 0.86, -3.13, 0.037, 0.55, 0.04, 0xc5b6a6)
+        beam(
+          hall,
+          local,
+          [x - 0.2, 1.24 + dir * 0.18, -3.14],
+          [x + 0.2, 1.24 - dir * 0.18, -3.14],
+          0.035,
+          0.024,
+          0xe3d4bd,
+        )
+      }
+      // Raised bell and drum pavilions above the connecting wings.
+      box(x, 1.93, 0, 0.94, 0.102, 0.96, 0x606774)
+      for (const dx of sides)
+        for (const dz of sides) box(x + dx * 0.35, 2.03, dz * 0.34, 0.073, 0.35, 0.073, vermilion)
+      box(x, 2.08, 0, 0.33, 0.25, 0.32, 0xce9f57)
+      roof(x, 0, 1.08, 1.01, 2.38, 0.21)
+      box(x, 2.63, 0, 0.08, 0.21, 0.09, gold)
     }
   }
   for (const side of sides) {
@@ -269,7 +391,17 @@ export function xiying20(world, batch, mobile) {
           box(x + sign * 0.38, h - 0.41, z - 0.87, 0.114, 0.18, 0.114, 0xff5228)
     }
     box(0, h - 0.09, z - 0.91, 3.79, 0.12, 0.17, vermilion)
-    roof(0, z, 3.84, 2.32, h, 0.57)
+    if (!legacy && z < 0) {
+      for (const side of sides) {
+        roof(side * 1.2, z, 1.19, 2.43, h, 0.31)
+        box(side * 0.49, 0.81, -3.02, 0.095, 0.94, 0.118, 0x695249)
+        box(side * 0.49, 1.26, -3.09, 0.043, 0.47, 0.018, gold)
+        box(side * 0.31, 1.75, -3.14, 0.087, 0.14, 0.087, gold)
+      }
+      box(0, 1.62, -3.1, 0.51, 0.204, 0.07, 0x342623)
+      for (const x of [-0.15, 0, 0.15]) box(x, 1.68, -3.145, 0.067, 0.086, 0.01, gold)
+      roof(0, z, 1.35, 2.66, h + 0.058, 0.39)
+    } else roof(0, z, 3.84, 2.32, h, 0.57)
   }
   mount(hall, 'building')
   return (time, light, lit) => {

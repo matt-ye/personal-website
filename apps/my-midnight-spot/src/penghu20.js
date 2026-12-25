@@ -1,3 +1,4 @@
+import { skyshow } from './skyshow21.js'
 import * as T from 'three'
 import { nightSky } from './atmosphere.js'
 import { riverSurface } from './river17.js'
@@ -9,6 +10,7 @@ export { chapters, penghuScore as score } from './penghu-score.js'
 // East +X, south +Z, local origin on the central arch. Watch west over the sea.
 const shrine = [temple[0] - center[0], 2.1, temple[1] - center[1]]
 export const views = {
+  formation: ['燈光秀', 'Light show', [69, 12, -12], [-80, 56, 12]],
   hill: ['海上花火', 'Festival', [111, 16, -19], [-6, 17, 0]],
   street: ['觀音亭', 'Temple', [27, 10, 32], shrine],
   avenue: ['海堤步道', 'Seawall', [41, 5, -48], [2, 4, -7]],
@@ -80,7 +82,7 @@ function fleet(scene, batch, mobile) {
     boatsAtSea.position.y = 0.036 * Math.sin(clock * Math.PI * 0.875)
   }
 }
-export function create(scene, data, mobile, map, batch) {
+export function create(scene, data, mobile, map, batch, legacy = false) {
   const sky = nightSky(scene, map)
   data.river = true
   data.penghu = true
@@ -89,8 +91,9 @@ export function create(scene, data, mobile, map, batch) {
   const world = new T.Group()
   world.position.set(-center[0], 0, -center[1])
   scene.add(world)
-  const city = magong20(world, data, batch, mobile)
-  const bridge = xiying20(world, batch, mobile)
+  const city = magong20(world, data, batch, mobile, legacy)
+  const bridge = xiying20(world, batch, mobile, legacy)
+  const swarm = legacy ? null : skyshow(scene, mobile)
   const sea = riverSurface(scene, mobile, true)
   const bob = fleet(scene, batch, mobile)
   const update = (time, light, duration, clock, on, timecode, lit) => {
@@ -98,6 +101,7 @@ export function create(scene, data, mobile, map, batch) {
     scene.fog.density *= 0.77
     city(time, light, lit)
     bridge(time, light, lit)
+    swarm?.(timecode, data.swarm !== false)
     bob(clock)
     sea.update(clock)
   }

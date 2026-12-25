@@ -28,7 +28,10 @@ async (page) => {
     }
     await page.goto(root + '?scene=penghu')
     await page.waitForSelector('#controls')
+    await page.uncheck('#swarm')
+    await page.check('#swarm')
     for (const id of [
+      'formation',
       'hill',
       'street',
       'avenue',
@@ -61,6 +64,10 @@ async (page) => {
     )
     await page.click('#back')
   }
+  await page.goto(root + '?scene=penghu&v20&view=formation')
+  await page.waitForSelector('#controls')
+  check(await page.isHidden('#swarmSwitch') && await page.isHidden('#formation'),'V20 controls')
+  check(await page.getAttribute('#hill','aria-pressed')==='true','V20 camera')
   await page.goto(root + '?scene=penghu&flyby&pov=chase')
   await page.waitForSelector('#style')
   check((await page.inputValue('#style')) === 'fly', 'MV')

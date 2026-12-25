@@ -401,6 +401,32 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 - 景點列提供台北 101、淡水河口、澎湖馬公三個獨立網址。換站時重新載入圖資，一般播放從新場次開頭接續，保留語言、自動運鏡、隨機、循環、夜空與建築燈設定。手動機位與本機歌曲只留在原場景。
 - 桌機和 390 像素寬度的 Chrome 測試各走完六種切換方向，另驗證 11 個澎湖鏡位、六處屋頂、追尾、MV、照片署名與靜態模式。兩種細節設定各抽查 1,440 個運鏡位置，實機幀率未確認。
 
+## V21 · 抬頭看鯨魚，低頭看虹橋
+
+這回想解決兩個取景問題。走上橋面時，階梯和護欄要有足夠的細節，讓人感覺自己真的在橋上。從岸上看向天空時，即使煙火剛落下，也可以等下一個隊形慢慢成形。
+
+### 同一秒、同一台相機
+
+上下排分別是 V20、V21。兩次都停在 29.05 秒，逐鏡核對相機位置和四元數。左起為觀音亭、橋面、海上花火。另有[橋拱、街廓和海面](midnight-gallery/v21-bay.png)三組對照。
+
+![觀音亭、橋面與海上花火的上下對照](midnight-gallery/v21-penghu.png)
+
+[開幕空拍](https://www.youtube.com/watch?v=6fUhh_5phbU)約 26 秒能看到海上火光和橋線，[園區夕陽影片](https://www.youtube.com/watch?v=vIN3k1VXjRo)約 21 秒能看到步道與橋墩。兩支影片後段跳播遇到緩衝，沒有完整看完。我們依[三張照片與建築紀錄](../apps/my-midnight-spot/tools/xiying21.md)重畫藍階、紅墩、橋下斜撐、廟前雙拱門和鐘鼓樓。[海堤石塊、廟埕鋪面、燈與街屋雨棚](../apps/my-midnight-spot/tools/magong21.md)按原有地圖位置補景，尺寸與樣式為推估。
+
+### 讓圖案有時間被讀懂
+
+[2023 年縣府施政報告](https://www.penghu.gov.tw/uploaddowndoc?file=bulletin33%2F202305231128580.pdf&filedisplay=%E7%AC%AC20%E5%B1%86%E7%AC%AC1%E6%AC%A1%E5%AE%9A%E6%9C%9F%E6%9C%83%E6%96%BD%E6%94%BF%E5%A0%B1%E5%91%8A.pdf&flag=doc#page=3)和[2024 年旅遊處紀錄](https://www.penghu.gov.tw/tourism/home.jsp?act=view&dataserno=11306250009&id=81)都提過 700 架無人機。實際演出會[依風況及觀眾視角調整](https://www.penghu.gov.tw/ch/home.jsp?act=view&dataserno=11305030010&id=10819)。本版另編 32 秒的海上共演，隊形、位置和施放時序是藝術設計。燈光秀沿時間軸循環，每八秒一幕，前五秒停留、後三秒變換。隨機排列只改煙火段落。
+
+![帆船、鯨魚、雙心和海鳥](midnight-gallery/v21-sky.png)
+
+燈點放在海面上方的三維空間，從側面看會縮窄。想看清輪廓可切「燈光秀」，要同時收進大橋就用「海上花火」。沿輪廓等距取樣，預先依水平位置分組、再按高度配對。每幀只更新同一批位置與顏色，手機 144 點、桌機 216 點。這是視覺模擬，沒有計算實體機群的飛行間距。
+
+建置與 23 支 Node 檢查通過，另以 Chrome 驗證手機寬度中英文、燈光秀切換不中斷、三站六向切換、相片、MV、靜態替代圖和 V20 回看。手機實機幀率未確認。
+
+### 支線提案
+
+[一鏡穿城](midnight-missions.md)先讓玩家用八秒拍一段澎湖穿橋 MV，再去淡水追渡輪、台北穿空橋。評分結合取景、節拍和避險。這版只寫企劃，觀景模式仍可自由飛行。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -441,6 +467,7 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V18 | [8001778](https://github.com/matt-ye/personal-website/tree/80017781013313c69ba28cfd305e7c5747659d00/apps/my-midnight-spot) | [橋頭](midnight-gallery/v18-ramps.png) · [渡輪](midnight-gallery/v18-water.png) · [兩岸](midnight-gallery/v18-town.png) | 8001778 | 兩岸銜接、立體車流及尾流 |
 | V19 | [6e3c56c](https://github.com/matt-ye/personal-website/tree/6e3c56c4ce01b4d3be9000a475dd7bc89e9554cc/apps/my-midnight-spot) | [林地與街燈](midnight-gallery/v19-banks.png) · [港灣](midnight-gallery/v19-marina.png) · [八里](midnight-gallery/v19-bali.png) | 6e3c56c | 淡水篇收尾 |
 | V20 | [6e07e6a](https://github.com/matt-ye/personal-website/tree/6e07e6a84a2ad09a00338923d5d978c8e7957b7a/apps/my-midnight-spot) | [馬公三景](midnight-gallery/v20-penghu.png) | 6e07e6a | 三站切換與海上花火 |
+| V21 | [bf777a0](https://github.com/matt-ye/personal-website/tree/bf777a02ed502bbaebe49e36df51ca0833e57408/apps/my-midnight-spot) | [同鏡位](midnight-gallery/v21-penghu.png) · [街景](midnight-gallery/v21-bay.png) · [燈光秀](midnight-gallery/v21-sky.png) | bf777a0 | 澎湖海空共演 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 
