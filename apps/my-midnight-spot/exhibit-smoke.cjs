@@ -1,0 +1,26 @@
+async page=>{
+ const errors=[]
+ page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(0,200))})
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('http://127.0.0.1:4178/?junction')
+ await page.waitForSelector('#crossing',{timeout:6000})
+ for(let i=1;i<5;i++)await page.selectOption('#crossing',String(i))
+ await page.click('#exhibit')
+ await page.waitForSelector('nav button',{timeout:5000})
+ for(let i=0;i<5;i++)await page.locator('nav button').nth(i).click()
+ await page.click('#version')
+ if(!(await page.innerText('#version')).includes('13'))throw Error('compare')
+ await page.click('#version')
+ await page.locator('canvas').press('ArrowUp')
+ if(await page.inputValue('#height')!=='463')throw Error('altitude')
+ await page.click('#spin')
+ await page.locator('#sky button').nth(1).click()
+ await page.locator('#sky button').nth(2).click()
+ const [photo]=await Promise.all([page.waitForEvent('download'),page.click('#photo')])
+ await page.click('#city')
+ await page.waitForSelector('#junction',{timeout:6000})
+ if(errors.length)throw Error(errors.join())
+ return {photo:photo.suggestedFilename(),errors}
+}

@@ -1,9 +1,46 @@
 # My Midnight Spot｜私房煙火
-> 2026-12-18 · Astra 第六版台北互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
+> 2026-12-21 · Astra 第二十一版台北、淡水與澎湖互動試片已可在本機操作，正式發布待審。[執行與驗收](./my-midnight-spot-handoff.md) · [街廓金色終章 PNG](../apps/my-midnight-spot/src/taipei.png) · [煙火分鏡與待辦](../apps/my-midnight-spot/tools/fireworks.md) · [主塔參考](../apps/my-midnight-spot/tools/tower.md)
 
-[開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md)
+[開發交接與 Mermaid 圖](./my-midnight-spot-handoff.md) · [開源與圖資清單](./my-midnight-spot-resources.md) · [植被、照明及下一站澎湖](./midnight-lighting-vegetation.md)
 
-## 第六版現場操作
+## 第十六版現場操作
+
+開 `/?glass&dark` 直接看關燈後的塔身第 7.35 秒，按「繼續」或拖曳時間軸到第 14.85、17.85 秒。開 `/?glass&skyline` 看鄰棟剪影。獨立展示可用 `/tower.html?view=2&show`。台北篇至此收尾。後續選址參見[台灣](midnight-taiwan.md)、[海外](midnight-world.md)、[共用圖資](midnight-geodata.md)。
+
+## 第十五版現場操作
+
+- 開 `/?walk` 手動穿越，W 前進、S 後退、Q 降、E 升，手機用雙桿。開 `/?flyby&pov=chase` 看 MV 跟拍，`/?cinema&pov=front` 看自動運鏡正面機位。
+- 開 `/?drone` 點地圖選屋頂，再按「飛往屋頂」。也能在空中找平坦處，按「原地降落」。地圖和測距只供模型互動，不提供真實飛行判斷。
+
+## 第十四版現場操作
+
+開 `/?drone&sky=stars` 看後方跟拍，按「降落」前往世貿一館。按「懸停」等煙火、按「續飛」接回，或按「暫停」連演出一起停。可切正面或機上視角。開 `/?junction` 與 `/?junction&v13` 對照第 6.4 秒，夜色有深夜、澄澈星空和暮色。
+
+## 第十三版現場操作
+
+「101 建築展示」可逐面檢查三脊、窗格和塔冠。城市「路口」可選五個取景位置，MV 快速穿越加入兩段空橋追塔。[同角度比較](midnight-gallery/v13-corner.png)及[結構圖與照片依據](../apps/my-midnight-spot/tools/tower.md)。
+
+## 第十二版現場操作
+
+選「路口」觀察立體車流，MV 快速穿越從有頂空橋內起飛。[道路對照](midnight-gallery/v12-junction.png)與[估算依據](../apps/my-midnight-spot/tools/lanes.md)。
+
+## 第十一版現場操作
+
+選「空橋」觀察 A11 與 A9 之間的雙層橋，或用 MV 快速穿越沿商圈低飛。參見[同鏡位比較](midnight-gallery/v11-bridge.png)與[走線依據](../apps/my-midnight-spot/tools/skywalk.md)。橋面高度與百貨門位為推估。
+
+## 第十版現場操作
+
+[信義路](http://127.0.0.1:4178/?avenue)看樹冠、路燈與街廓。[熄燈看倒影](http://127.0.0.1:4178/?mirror&dark)從 14.02 秒定格開始，按「繼續」播放。「建築燈光」可在任何模式切換，保留車流和路燈。[同鏡位比較](./my-midnight-spot-devlog.md)
+
+## 第九版現場操作
+
+[MV 示範](http://127.0.0.1:4178/?mv)載入 45 秒授權節錄曲，若瀏覽器擋下自動播放，請按「繼續」。也可從一般入口選「本機選曲」。分析後可改拍速，或將「自動剪輯」改成環景、穿越、快切。音樂與煙火聲音量獨立。退出後回到原本模式，時間軸重設。詳見[開發誌](./my-midnight-spot-devlog.md)及[示範音樂來源](../apps/my-midnight-spot/tools/demo.md)。
+
+## 第八版現場操作
+
+先在一般入口勾選「煙火音效」，用「塔身」播放，再切換「空拍」重播。音量滑桿旁顯示塔身中段到鏡頭的預估延遲。自動運鏡入口也預設靜音，勾選後從下一發開始計算，遠景需等待數秒。[十版開發誌與圖庫](./my-midnight-spot-devlog.md) · [配樂與 MV 後續提案](https://github.com/matt-ye/personal-website/issues/375)
+
+「雲霧」預設開啟。從「望象山」拖到 14.85 秒，切換開關比較山稜與塔頂的殘煙。從「街廓」播放 6 至 9 秒，觀察扇面逐層點亮前一波煙霧。關閉後回到原有天空與距離霧。風向與天色為美術設定，沒有串接氣象資料。[開源做法與效能取捨](../apps/my-midnight-spot/tools/atmosphere.md)
 
 [本機連播入口](http://127.0.0.1:4178/?cinema)自動開啟運鏡、隨機和循環。一般入口保留手動環繞起點。「自動運鏡」會開始或接續播放，慢速、標準、快速只調整繞塔速度。鏡頭跟著煙火類型移動，螺旋上升、星環俯拍、終章拉遠。切到自由飛行可直接接手，切回環繞會還原原先的環繞構圖。
 
@@ -37,7 +74,7 @@
 
 ## 1. 作品是什麼
 
-**找一個自己的位置，看一場煙火，帶走那一刻。** 這是可全年體驗的虛擬微縮夜景，不是只能在跨年開啟的賀卡，也不是真實活動直播或煙火重播。第一站只有台北 101；未來可加入淡水河口、東京鐵塔等地標，首版不承諾任何第二站。
+**找一個自己的位置，看一場煙火，帶走那一刻。** 這是可全年體驗的虛擬微縮夜景，不是只能在跨年開啟的賀卡，也不是真實活動直播或煙火重播。澎湖另有可獨立開關的無人機燈光秀。[拍攝任務](midnight-missions.md)尚在規劃。已提供台北 101、淡水河口與澎湖馬公三站，切換時重新載入，各自提供預設取景、自由飛行、自動運鏡和 MV。
 
 - 位置：**personal-website** 同 repo 的獨立靜態 app，正式體驗網址定為 `https://midnight.mattye.dev/`。個人站的 `/projects/my-midnight-spot/` 作為轉址入口。不修改 Dreamcatcher／聖誕賀卡，不另開 repo。
 - [Taipei · First Snow](https://pocket-astrolabe-taipei.z-praeger.chatgpt.site/globe/) 的參考點是可轉動、有反應的掌中小世界；[某處 · SOMEWHERE](https://somewhere.itsmigu.com/web/) 的參考點是選一塊地方、變成微縮模型。這裡的新意是使用者親自找構圖並留下照片；不取用參考站原始碼或美術，除非後續查明授權。

@@ -52,6 +52,7 @@ async page=>{
  await page.waitForTimeout(140)
  assert(after===await read(),'Stick still moving')
  await click('snap')
+ await page.waitForSelector('dialog[open] img[src]')
  await page.locator('dialog img').evaluate(img=>img.decode())
  assert(await page.locator('dialog img').evaluate(img=>img.naturalWidth===1080 && img.naturalHeight===1920),'Bad photo')
  await click('back')

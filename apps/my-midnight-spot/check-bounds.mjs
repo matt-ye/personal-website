@@ -1,3 +1,4 @@
+import { addRetail } from './src/skywalk.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Vector3 } from 'three'
@@ -6,6 +7,8 @@ import { flightBounds } from './src/flight-bounds.js'
 const load = (name) => JSON.parse(readFileSync(new URL('./src/' + name + '.json', import.meta.url)))
 const data = load('xinyi'),
   grid = load('terrain')
+for (const [id, height] of load('heights10')) data.buildings[id][0] = height
+addRetail(data, load('podiums'), load('skywalk'))
 const constrain = flightBounds(data, grid)
 const at = (x, z, y = -10) => constrain(new Vector3(x, y, z))
 assert.equal(at(0, 0).y, 105)
