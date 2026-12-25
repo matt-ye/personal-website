@@ -1,8 +1,9 @@
-const edge = 440
+const extent = data => data.dadao?910:data.lake?1900:data.extended ? 920 : 440
 const side = 1024
 
 // Cache the city once on entering flight. Scene unit = 5 m, north = -Z.
 function baseMap(data) {
+  const edge=extent(data)
   const image = document.createElement('canvas')
   image.width = image.height = side
   const g = image.getContext('2d')
@@ -14,6 +15,16 @@ function baseMap(data) {
   function path(points) {
     g.beginPath()
     for (const [east, south] of points) g.lineTo(east / 5 - ox, south / 5 - oz)
+  }
+  if(data.lake){
+    g.fillStyle='#25423b'
+    g.fillRect(-edge,-edge,edge*2,edge*2)
+    for(const ring of [data.lake.lake,...data.lake.islands]){
+      g.fillStyle=ring===data.lake.lake?'#132542':'#387767'
+      g.beginPath()
+      for(const [x,z] of ring)g.lineTo(x,z)
+      g.fill()
+    }
   }
   if (data.river) {
     g.fillStyle = '#283546'
@@ -43,6 +54,18 @@ function baseMap(data) {
     g.strokeStyle = '#ffda92'
     g.lineWidth = 3.4
     g.stroke()
+  }
+  // Project the static model once, when the pilot opens the map.
+  const v=data.outline
+  if(v) for(let i=0;i<v.length;i+=9){
+    const y=v[i+1]
+    if(y<0 || y!==v[i+4] || y!==v[i+7]) continue
+    g.fillStyle=y>6?'#537e87':y>1?'#375366':'#202e40'
+    g.beginPath()
+    g.moveTo(v[i],v[i+2])
+    g.lineTo(v[i+3],v[i+5])
+    g.lineTo(v[i+6],v[i+8])
+    g.fill()
   }
   return image
 }
@@ -80,7 +103,7 @@ export function miniMap({ $, en, data, sites, select }) {
     return site.name || '屋頂 ' + (i + 1)
   }
   const pins = sites.map((site, i) => {
-    picker.add(new Option(i + 1 + ' · ' + name(site, i) + ' · ' + Math.round(site.y * 5) + ' m', i))
+    picker.add(new Option(i + 1 + ' · ' + name(site, i) + ' · ' + Math.round(site.y * (data.tour ? 2 : 5)) + ' m', i))
     return { site, x: 0, y: 0 }
   })
   let expanded = false,
@@ -131,6 +154,7 @@ export function miniMap({ $, en, data, sites, select }) {
   }
 
   function draw() {
+    const edge=extent(data)
     const w = canvas.width,
       h = canvas.height
     // Keep 101, the aircraft and the destination in frame, even near the city edge.
@@ -145,6 +169,15 @@ export function miniMap({ $, en, data, sites, select }) {
         maxX = Math.max(maxX, site.x)
         maxZ = Math.max(maxZ, site.z)
       }
+    if(data.dadao&&expanded){minX=Math.min(minX,-415);maxZ=Math.max(maxZ,430)}
+    if(data.lake && expanded){
+      minX=Math.min(minX,-610);maxX=Math.max(maxX,1600)
+      minZ=Math.min(minZ,-500);maxZ=Math.max(maxZ,1770)
+    }
+    if(data.extended && expanded){
+      minX=Math.min(minX,-265)
+      maxZ=Math.max(maxZ,700)
+    }
     const scale = Math.min(
       (w - 68) / Math.max(95, maxX - minX),
       (h - 68) / Math.max(95, maxZ - minZ),
@@ -169,11 +202,22 @@ export function miniMap({ $, en, data, sites, select }) {
       ctx.fillStyle = color
       ctx.fillText(text, a, b)
     }
-    label('N', 16, 24, '#f6f8ff')
+    label(data.dadao?'N↙':data.harbor ? 'N↗' : 'N', data.harbor||data.dadao ? 26 : 16, 24, '#f6f8ff')
     label(expanded ? '−' : '+', w - 16, 24, '#f6f8ff')
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(ox - 4, oz - 4, 8, 8)
-    label(data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
+    label(data.tour ? '◆' : data.river ? (en ? 'BR' : '橋') : '101', ox, oz + 25, '#ffffff')
+    if(data.dadao&&expanded) label(en?'Taipei Br.':'台北橋',ox-350*scale,oz+192*scale,'#ffcc81')
+    if(data.lake&&expanded){
+      for(const [name,a,b] of data.lake.terminals){
+        if(name==='朝霧碼頭')continue
+        const title=en?({'水社碼頭':'Shuishe','玄光碼頭':'Xuanguang','伊達紹碼頭':'Ita Thao'})[name]:name.slice(0,-2)
+        label(title,ox+a*scale,oz+b*scale-18,'#ffd881')
+      }
+    }
+    if(data.extended) for(const [name,a,b] of [['85',-58,678],[en?'Port':'旅',-239,398]]){
+      label(name,ox+a*scale,oz+b*scale,'#ffd881')
+    }
     pins.forEach((pin, i) => {
       const active = selected === pin.site
       if (!expanded && !active) return

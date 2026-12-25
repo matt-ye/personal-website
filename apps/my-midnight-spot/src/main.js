@@ -28,15 +28,16 @@ export async function start($, en, fallback, place = 'taipei') {
   orbit.target.set(0, 55, 0)
   const params = new URLSearchParams(location.search)
   const penghu = place === 'penghu'
-  const river = penghu || place === 'tamsui'
-  const coast = penghu
+  const tour = !['taipei','tamsui','penghu'].includes(place)
+  const river = tour || penghu || place === 'tamsui'
+  const coast = tour ? await (await import('./tour26.js')).destination(place,params.has('v26'),params.has('v27'),params.has('v28'),params.has('v29'),params.has('v30')) : penghu
     ? await import('./penghu20.js')
     : river
       ? await import('./tamsui17.js')
       : null
   const chapters = coast?.chapters ?? cityChapters
   const shot = coast?.shot ?? cityShot
-  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = river
+  const [data, grid, trees, lamps, heights, podiums, skywalk, lanes] = tour ? [coast.data] : river
     ? [await fetch(penghu ? './magong20.json' : './tamsui.json').then((r) => r.json())]
     : await Promise.all(
         ['xinyi', 'terrain', 'trees10', 'lamps10', 'heights10', 'podiums', 'skywalk', 'lanes'].map(
@@ -82,7 +83,10 @@ export async function start($, en, fallback, place = 'taipei') {
     )
     for (const id of ['north', 'south', 'ferry', 'marina', 'mangrove', 'boulevard'])
       $('#' + id).hidden = !Object.hasOwn(coast.views, id)
-    for (const [id, view] of Object.entries(coast.views)) $('#' + id).textContent = view[en ? 1 : 0]
+    for (const [id, view] of Object.entries(coast.views)) {
+      $('#' + id).textContent = view[en ? 1 : 0]
+      if (['night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
+    }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
     $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
@@ -92,6 +96,24 @@ export async function start($, en, fallback, place = 'taipei') {
     $('#hint').textContent = en
       ? 'Drag to orbit. Pinch or scroll to zoom.'
       : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
+  }
+  if (tour) {
+    canvas.setAttribute('aria-label',document.title)
+    $('#aim').textContent = en ? 'Face landmark' : '看向地標'
+    $('#lock').textContent = en ? 'Lock landmark' : '鎖定地標'
+    $('#corridor').textContent = en ? 'Fly past' : '掠景試飛'
+    $('summary').textContent = en ? 'Illustrative miniature · Credits' : '微縮示意景觀 · 素材與授權'
+    if(data.dadao){camera.far=4800;camera.updateProjectionMatrix();$('summary').textContent='© OpenStreetMap contributors · Dadaocheng'}
+    if(data.lake){camera.far=14000;camera.updateProjectionMatrix();$('summary').textContent='© OpenStreetMap contributors · 內政部地政司 DTM'}
+    if(data.extended){ camera.far=3400; camera.updateProjectionMatrix() }
+    if(data.harbor){
+      for(const id of ['pier28','gate85','terminal','tower85','skyline','harborView']){
+        const el=$('#'+id)
+        if(!el.hidden) $('#views').prepend(el)
+      }
+    }
+    if (data.harbor || place==='dream') $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
+    $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
   }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
@@ -110,9 +132,36 @@ export async function start($, en, fallback, place = 'taipei') {
       draw()
     }
   }
+  if(data.lake||data.dadao) data.lakeTrace=fireworksAt.trace
   const update = river
     ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
+  if (!tour && !legacy && !data.v13 && params.has('mission')) {
+    orbit.dispose()
+    const { mission } = await import('./mission22.js')
+    return mission({
+      place,
+      grid,
+      scene,
+      data,
+      camera,
+      renderer,
+      canvas,
+      update,
+      fireworksAt,
+      en,
+      mobile,
+    })
+  }
+  const taskLink = $('#missionLink')
+  taskLink.hidden = tour || legacy || data.v13
+  taskLink.href = '?scene=' + place + '&mission=1' + (en ? '&en' : '')
+  taskLink.querySelector('strong').textContent = en ? 'One Take · 8 s' : '一鏡穿城 · 8 秒'
+  taskLink.querySelector('span').textContent = {
+    taipei: en ? 'Skywalk ↗' : '台北穿空橋 ↗',
+    tamsui: en ? 'Ferry chase ↗' : '淡水追船 ↗',
+    penghu: en ? 'Bridge run ↗' : '澎湖穿橋 ↗',
+  }[place]
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {
@@ -398,16 +447,27 @@ export async function start($, en, fallback, place = 'taipei') {
     const index = selector.selectedIndex
     const spot = junctions[index]
     preset = id
+    const compare=$('#compare27')
+    if(compare){
+      const url=new URL(compare.href)
+      url.searchParams.set('view', (data.lake||data.dadao&&url.searchParams.has('v29'))&&['boulevard','north','marina','south','mangrove','ferry'].includes(id)?'hill':['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
+      for(const flag of ['cinema','auto','play','drone','walk','mv','flyby','mix'])url.searchParams.delete(flag)
+      compare.href=url.href
+    }
     for (const key of Object.keys(presets))
       $('#' + key).setAttribute('aria-pressed', String(key === id))
     if (river) {
       const [, , pos, target] = coast.views[id]
+      if(data.extended||data.lake||data.dadao) {
+        data.aimTarget=target
+        data.view=id
+      }
       orbit.target.set(...target)
       camera.position.set(...pos)
       orbit.minPolarAngle = 0.14
-      orbit.maxPolarAngle = Math.PI / 2 - 0.01
-      orbit.minDistance = 12
-      orbit.maxDistance = 350
+      orbit.maxPolarAngle = tour ? Math.PI / 2 + 0.13 : Math.PI / 2 - 0.01
+      orbit.minDistance = ['night31','dihua'].includes(id) ? 3 : 12
+      orbit.maxDistance = data.dadao?720:data.lake&&id==='mangrove'?5500:data.extended ? 410 : 350
       orbit.update()
       draw()
       return
@@ -489,7 +549,7 @@ export async function start($, en, fallback, place = 'taipei') {
       saved.copy(camera)
       camera.copy(start)
       orbit.enabled = false
-      auto = director(camera, flight.constrain, river, penghu)
+      auto = tour ? coast.cruise(camera) : director(camera, flight.constrain, river, penghu)
       $('#views').hidden = true
       $('#hint').textContent = en
         ? 'Camera follows the fireworks. Choose an orbit speed.'
@@ -613,7 +673,14 @@ export async function start($, en, fallback, place = 'taipei') {
   }
   for (const id in presets) $('#' + id).onclick = () => view(id)
   $('#reset').onclick = () => view(preset)
-  orbit.addEventListener('change', draw)
+  orbit.addEventListener('change', () => {
+    const floor = data.ground ? data.ground(camera.position.x,camera.position.z)+1.2 : 1.2
+    if (tour && camera.position.y < floor) {
+      camera.position.y = floor
+      camera.lookAt(orbit.target)
+    }
+    draw()
+  })
   const dialog = $('dialog')
   $('#back').onclick = () => dialog.close()
   let priorPause = false
@@ -643,7 +710,7 @@ export async function start($, en, fallback, place = 'taipei') {
       canvas.toBlob((blob) => {
         button.disabled = false
         if (!blob || renderer.getContext().isContextLost()) return failed()
-        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, place))
+        $('#download').href = $('dialog img').src = URL.createObjectURL(creditPNG(blob, data.dadao?'dadao30':data.lake?'lake29':data.extended ? 'love28' : data.harbor ? 'love27' : place))
         dialog.showModal()
       }, 'image/png')
     } catch {
@@ -676,7 +743,7 @@ export async function start($, en, fallback, place = 'taipei') {
       ? Object.hasOwn(coast.views, params.get('view')) &&
         !(legacy && params.get('view') === 'formation')
         ? params.get('view')
-        : 'hill'
+        : data.extended ? 'skyline' : 'hill'
       : params.has('glass')
         ? 'closeup'
         : params.has('junction')
@@ -694,7 +761,7 @@ export async function start($, en, fallback, place = 'taipei') {
     lights.onchange()
   }
   if (river) {
-    jump(29.05)
+    jump(tour ? coast.poster : 29.05)
     $('#play').textContent = en ? 'Restart' : '重播'
   } else if (params.has('glass')) jump(7.35)
   else if (params.has('mirror')) jump(14.02)

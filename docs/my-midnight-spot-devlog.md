@@ -427,6 +427,284 @@ V18 取兩岸四條 OSM 道路的末端和切線，各自銜接雙向引橋。�
 
 [一鏡穿城](midnight-missions.md)先讓玩家用八秒拍一段澎湖穿橋 MV，再去淡水追渡輪、台北穿空橋。評分結合取景、節拍和避險。這版只寫企劃，觀景模式仍可自由飛行。
 
+## V22 · 一鏡穿城，八秒拍下西瀛虹橋
+
+第一關先試一件事。把前進速度交給遊戲，讓玩家決定怎麼從橋影抬頭看見主花。觀景模式照舊，在景點列下方點「一鏡穿城」才進入獨立任務。直接開啟可用 `?scene=penghu&mission=1`。按「觀景」回澎湖，離開後不保留這次錄影。
+
+![手機寬度下的光門、穿橋回看與成績](midnight-gallery/v22-mission.png)
+
+倒數兩秒後自動前進八秒，取用澎湖煙火第 21.6 至 29.6 秒，搭配原示範曲。倒數時就能把左搖桿往右推，對準第一道青色光門後鬆手。穿過第二門才往左移，避開出口的紅色煙火。右手上下拖曳微調雲台，鍵盤用方向鍵或 WASD 控制機身，Q、E 控制俯仰。自動抬頭在第三門附近開始，玩家仍可改變構圖。
+
+三道門各占 20 分，越接近中心越好。最後 1.3 秒以鏡頭與主花中心的夾角計算 40 分。紅色煙火是額外設計的兩個虛構危險區。橋體沿用三角網格碰撞，水面、錯過光門及碰撞都結束當次拍攝，允許整段重試。這不是現實航線。
+
+回看把記憶體裡的機位與俯仰角插值後重新渲染，隱藏光門、準星與操控桿。沒有上傳、影片匯出或跨次存檔。音訊解鎖受瀏覽器限制，音樂無法播放時仍能飛行。完整設計與後續關卡見[支線企劃](midnight-missions.md)。
+
+驗收時，桌面鍵盤在公開預覽完成 90 分並回看。390 × 844 的 Chrome 用指標操作左搖桿，先撞煙火，再重試完成 92 分並退出觀景。兩種地景細節各以 15、30、60 FPS 模擬相同路徑，分數都是 91，刻意壓低鏡頭則是 61。手機實機效能未確認。重跑可用 `node check-mission22.mjs`。
+
+## V23 · 三座城市，三種八秒鏡頭
+
+這次把「一鏡穿城」接回三座城市。從觀景頁進入當地任務，起飛前和結算時都能換關。按「觀景」回到當地。各關最高分只留在這個瀏覽器，切換後不保留上一次的拍攝軌跡。
+
+![澎湖穿橋、淡水跟拍渡輪、台北從空橋轉向 101](midnight-gallery/v23-stages.png)
+
+| 關卡 | 怎麼拍 | 評分 |
+| --- | --- | --- |
+| 澎湖穿橋 | 起步向右，通過第二道門再往左。閃過兩處紅色煙火，出橋後抬頭。 | 穿門 60、主花構圖 40 |
+| 淡水追船 | 以金色框追蹤渡輪，短推向右跟上，船偏左就放手。八秒分三段，每段至少穩定跟拍 1.55 秒。 | 跟拍 70、船與煙火同框 30 |
+| 台北穿空橋 | 橋內先穩住。提示出現時向左推約一秒，飛控輔助轉出欄杆，再微調仰角拍塔冠。 | 穩定 30、轉出 30、塔冠 40 |
+
+[淡水](../apps/my-midnight-spot/src/chase23.js)使用渡輪本身的動畫時鐘，從船艙在取景框中的偏移算跟拍分數。[台北](../apps/my-midnight-spot/src/skywalk23.js)沿空橋內部飛行，用既有碰撞網格驗證路徑。回看多記一個水平旋轉角，沿較短方向插值。台北和澎湖的仰角限制在垂直之前，避免鏡頭翻轉。
+
+共用等速前進與輔助運鏡。手機左搖桿控制機身，右側滑桿調俯仰。電腦用方向鍵或 WASD，Q、E 調雲台。只載入本關的城市圖資，單一畫布重新渲染八秒軌跡，沿用示範曲。尚無影片匯出。這是虛構關卡，沒有提供實際航線。
+
+26 支 Node 檢查通過。Chrome 的 390 × 844 指標搖桿及 1280 × 860 鍵盤都通過三關、回看並返回觀景。手機實機幀率未確認。可在本機 4178 預覽站用 Playwright CLI 執行 missions-smoke.cjs。
+
+## V24 · 什麼時候該鬆手？
+
+在澎湖穿橋，過第二道門才轉向，往往還來得及。加上慣性以後，更難的是決定何時收手。操控桿已經回中，機身還會繼續滑一小段。淡水跟拍要提早收住側移，台北則要預留轉出空橋的時間。
+
+![三個任務的運動模式、即時速度及傾斜指示](midnight-gallery/v24-flight.png)
+
+| 難度 | 操控 | 澎湖光門半徑 | 淡水每段穩定跟拍 | 台北累計左轉輸入 |
+| --- | --- | --- | --- | --- |
+| 輔助 | 沿用 V23 操控與最佳成績 | 100% | 1.55 秒 | 0.50 秒 |
+| 運動 | 慣性時間常數 0.14 秒，加速上限 1.18 倍 | 94% | 1.70 秒 | 0.62 秒 |
+| 挑戰 | 慣性時間常數 0.25 秒，加速上限 1.28 倍 | 80% | 1.95 秒 | 0.82 秒 |
+
+八秒的前進時程維持不變。Shift 搭配方向鍵或手機搖桿推到底，加快側移和升降反應。第一人稱鏡頭會隨轉向傾斜，收手時有反向回正的動作。速度由相鄰機位和場景比例推算，並非真實飛行儀表。關卡和難度各自保存個人最佳紀錄。
+
+[飛行控制](../apps/my-midnight-spot/src/inertia24.js)沿用碰撞網格，額外的近距離查詢每秒至多 20 次。接近橋體、水面或有效的煙火危險區時亮起邊緣提示，沒有擦身分數。回看記錄傾角與視野變化。系統選擇減少動態時保留操作判定，關閉滾轉、視野變化和擦身光效。
+
+27 支 Node 檢查通過。[操控測試](../apps/my-midnight-spot/check-inertia24.mjs)以模擬碰撞測三關、三難度和五種幀率。Chrome 以 390 × 844 指標搖桿完成運動三關，1280 × 860 鍵盤完成挑戰三關，均可回看和返回觀景。手機實機幀率未確認。
+
+## V25｜把八秒航線剪成直式 MV
+
+[澎湖穿橋](https://e103b646.personal-website-1m7.pages.dev/?scene=penghu&mission=1) · [淡水追船](https://e103b646.personal-website-1m7.pages.dev/?scene=tamsui&mission=1) · [台北空橋](https://e103b646.personal-website-1m7.pages.dev/?scene=taipei&mission=1)
+
+這一版從兩個問題開始。推滿搖桿時，怎麼讓鏡頭平順起步？飛完之後，怎麼留下剛才那一趟的煙火？
+
+任務與觀景的自由飛行共用[漸進控制](../apps/my-midnight-spot/src/inertia24.js)。搖桿和鍵盤都會逐步加速，鬆手後減速，反向時先煞車。輔助模式收得最快。任務的前進節奏仍固定八秒，讓三種難度的玩家都能趕上同一波煙火。
+
+通關後「我的 MV」預設保留原航線。開啟精華剪輯後，每關有三段預設鏡頭，可以各自開關，至少保留一段。全選共五秒，半速可把精華拉到十秒或把完整航線拉到十六秒。台北版試剪時，切到塔冠的第一眼還是牆面，最後把這一刀改在原航線第 6.4 秒。不同飛法仍會影響構圖。
+
+![通關剪輯、錄製中與下載分享](midnight-gallery/v25-studio.png)
+
+[剪輯器](../apps/my-midnight-spot/src/studio25.js)在回看時重播飛行紀錄，只有匯出時才錄製直式畫布。[混音](../apps/my-midnight-spot/src/mix25.js)沿用專案內 Kevin MacLeod 的〈EDM Detection Mode〉節錄（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），配樂維持原速，煙火音效跟著剪接後的施放時機與距離播放。署名保留在影片底部。這版使用固定配樂。
+
+手機目標 540 × 960、24 fps，桌機 720 × 1280、30 fps。請讓分頁保持在前景直到錄完。依瀏覽器支援輸出 MP4 或 WebM。支援檔案分享時可叫出系統選單，其他裝置可下載後自行上傳。影片在瀏覽器內產生。
+
+28 支 Node 檢查通過，含[剪輯組合測試](../apps/my-midnight-spot/check-studio25.mjs)。Chrome 桌機測了澎湖全程、淡水自選兩段、取消重錄和下載備援。公開預覽以 390 × 844 視窗跑台北半速精華，輸出 H.264 約 9.96 秒、AAC 約 9.92 秒，實際約 22 fps。分享以模擬接收端驗證檔案，實體手機效能與各社群 App 相容性未確認。
+
+## V26｜從三個城市到九個取景點
+
+[觀景預覽](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=love&cinema) · [六景實拍](midnight-gallery/v26-tour.jpg) · [各地煙火紀錄](midnight-taiwan.md)
+
+遊戲停在 V25。沿用台灣候選清單第 3 至 8 站，先試六種地標與煙火的構圖。九宮格可隨時切換地點，切換時保留循環、隨機與自動運鏡設定。原本三關入口仍在台北、淡水及澎湖。
+
+| 地點 | 構圖與終章 | 造型參考 |
+|---|---|---|
+| [大稻埕](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=dadaocheng) | 貨櫃市集、渡輪和河面金色垂柳 | [台北旅遊網](https://www.travel.taipei/en/event-calendar/details/66808) |
+| [日月潭](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=sunmoon) | 水社遊艇與層疊山影，一大一小兩束花火 | [日月潭風管處](https://www.sunmoonlake.gov.tw/zh-TW/Attractions/Attractions?a=20&id=148) |
+| [夢時代](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=dream) | 弧形商場上方的摩天輪，五束煙火沿弧線展開 | [高雄旅遊網](https://khh.travel/zh-tw/attractions/detail/192/) |
+| [真愛碼頭](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=love) | 高流蜂巢立面、輕軌與港面，煙火順著天際線往下走 | [高雄旅遊網](https://khh.travel/en/attractions/detail/1180/) |
+| [義大世界](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=eda) | 山坡上的歐式商場，環形煙火呼應大輪 | [義大遊樂世界](https://www.edathemepark.com.tw/Intro/Info/31) |
+| [故宮南院](https://e06e8f9c.personal-website-1m7.pages.dev/?scene=npm) | 兩道曲面、至美橋與湖面，雙環在館頂會合 | [故宮南院](https://south.npm.gov.tw/AboutUs/Info.htm) |
+
+[場景程式](../apps/my-midnight-spot/src/tour26.js)按需載入港口、湖畔或商場模組。每處有八個鏡位，四個水岸場景才開啟低解析倒影。前八段沿用淡水編排骨架，依景點調整發射位置和配色，最後一段各自編排。以原創幾何建模，未匯入實測街廓、高程或照片貼圖，建築、車站、山形、方位與距離皆為示意，煙火也沒有逐秒復刻歷史演出。
+
+飛行小地圖取自靜態模型，動態船隻、輪體和車廂未逐幀納入碰撞。故宮南院曲面未找到可預選的平坦屋頂。其餘五景可選擇平面。沒有加入新任務。
+
+[六景測試](../apps/my-midnight-spot/check-tour26.mjs)涵蓋手機和桌機兩種細節層級。29 支 Node 檢查通過。Chrome 以 390 × 844 視窗測試六景掠景試飛和 1080 × 1920 拍照，桌機檢查六張預設構圖。實機手機效能未確認。
+
+## V27｜沿著愛河灣，從真愛碼頭看高流
+
+[觀景預覽](https://2dc256a9.personal-website-1m7.pages.dev/?scene=love) · [V26 同鏡位](https://2dc256a9.personal-website-1m7.pages.dev/?scene=love&v26) · [輕軌過灣](https://2dc256a9.personal-website-1m7.pages.dev/?scene=love&view=north&play=1&loop=1)
+
+V26 把一排六角形和輕軌都放在海邊。對照 [Xbike 高雄港空拍 00:35](https://www.youtube.com/watch?v=2q8GlZji6HM&t=35s)、[夜景](https://khh.travel/en/attractions/detail/1180/)與[日間空拍](https://newtalk.tw/news/view/2020-11-08/491229)，從海面看，高低塔和海音館有截然不同的輪廓。軌道沿館後轉彎，從同一機位不一定看得到車。這次保留八組舊鏡位，另設四組看輕軌、鯨魚堤岸、珊瑚礁群和海風廣場。頁首可切換版本，比較時請用兩版都有的預設鏡位。手動拖曳的姿態不會跨頁保留。
+
+![左 V26，右 V27。全景，兩版均為第 29.05 秒](midnight-gallery/v27-love.png)
+
+### 港灣與建築
+
+[轉檔程式](../apps/my-midnight-spot/tools/kaohsiung27.py)將 [OpenStreetMap](https://www.openstreetmap.org/copyright) 經 Overpass 取得的海岸與愛河水域拼成兩岸。資料時間 2026-12-24 16:30:21 UTC。[衍生資料](../apps/my-midnight-spot/src/kaohsiung27.json)依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。421 個一般建築輪廓中，49 個有高度或樓層標記，樓層按每層 3.2 公尺折算，另 372 個依區位推估。還有 7 處地標、1,017 段含步道的道路、2 條軌道與 4 站。路寬、路燈、植栽、橋高、列車班距和船行軌跡為示意。
+
+[高流主體](../apps/my-midnight-spot/src/kmc27.js)把六角結構、折面條紋、海音館拱頂與入口分開建模。參考[建築施工紀錄](https://www.twarchitect.org.tw/special/高雄流行音樂中心的施工難題/)、[高雄旅遊網](https://khh.travel/zh-tw/attractions/detail/1175/)及[文化局導覽圖](https://khcc.kcg.gov.tw/PhotoData/7YdbsU89tTNEo2U.pdf#page=7)處理中庭、珊瑚礁群與六座鯨魚館。外觀與樓高依照片推估。空拍影片有部分跳轉失敗，沒有做全片量測。
+
+![輕軌過灣、珊瑚礁群和鯨魚堤岸](midnight-gallery/v27-shore.jpg)
+
+### 把三公里的施放面放進直式畫面
+
+[2021 國慶官方紀錄](https://takao.kcg.gov.tw/article/667)的七艘平台船分布在五個布彈點，演出三十分鐘、面寬約三公里。V27 保留七船五組的關係，把位置縮到愛河灣內，確認七個點都落在圖資的水面上。這是 32 秒九段的原創濃縮編排，無法代表歷史船位或實際秒表。
+
+- [2021 試放 01:09](https://www.youtube.com/watch?v=F3TdWVP8fEU&t=69s) 的金柳與白星、01:17 的中央高花和對稱側花，成為第四和第五段。
+- [2021 台視直播 58:43](https://www.youtube.com/watch?v=GwldtPXYdLk&t=3523s) 可看見高流旁的殘星與煙。
+- [2024 亞灣跨年 01:47](https://www.youtube.com/watch?v=wDHplPNMxSM&t=107s) 的低扇、彩芯及高低呼應用於第八段。夢時代煙火只參考節奏，沒有搬用施放地點。
+
+### 效能與驗收
+
+兩列輕軌各五節，以實例繪製沿路徑取樣。手機減少遠處窗格、欄杆、路燈與粒子，港面沿用低解析反射。全景第 29.05 秒主畫面統計為桌機 93,187 個三角形、手機尺寸 59,103 個，均為 20 次繪製，另有水面反射成本。30 支 Node 檢查通過，包含[鏡位、軌道、平台船與飛行測試](../apps/my-midnight-spot/check-harbor27.mjs)。公開預覽以 Chrome 390 × 844 視窗測過跨版空拍鏡位、播放、自由飛行與 1080 × 1920 拍照。實體手機幀率未確認。遊戲維持 V25。
+
+## V28｜從高流飛往 85 大樓與港埠旅運中心
+
+[港灣天際線](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=harborView) · [亞灣煙火](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=skyline) · [雙塔近景](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=gate85) · [旅運中心](https://8f531e9d.personal-website-1m7.pages.dev/?scene=love&view=terminal) · [夢時代](https://8f531e9d.personal-website-1m7.pages.dev/?scene=dream)
+
+原本的高流全景背向兩座新地標。保留既有鏡位，兩版另共用「港灣天際線」和「亞灣煙火」兩個預設角度。頁首對照鈕可切換版本。選用 V28 才有的特寫時，對照鈕回到港灣天際線。自由飛行姿態不會跨頁保留。
+
+![第 29.05 秒。左起 V27、V28 港灣天際線，V27、V28 亞灣煙火](midnight-gallery/v28-compare.png)
+
+### 從空拍核對輪廓
+
+[85 大樓空拍 00:17](https://www.youtube.com/watch?v=KiHyfWU1Kao&t=17s)看得到中空基座和上方塔身的比例。[高雄港空拍 02:05](https://www.youtube.com/watch?v=2q8GlZji6HM&t=125s)可同時辨認愛河灣、旅運中心和 85 大樓。取樣畫面用於比對輪廓，未拿去當模型貼圖。
+
+- [85 大樓](../apps/my-midnight-spot/src/tower85.js)取 [OSM 建築輪廓](https://www.openstreetmap.org/way/34170948)中心與方向，依[林同棪的工程介紹](https://www.tylin.com.tw/ProjectPage?ID=09BD4BEAE05D72883B7DBCF111949901)採屋頂 348 公尺、含天線約 378 公尺。保留 35 樓以上連接的雙塔、中空處底板、塔冠和航空燈。窗格、亮燈比例及各段退縮依照片推估。
+- [旅運中心](../apps/my-midnight-spot/src/terminal28.js)取 [OSM 輪廓](https://www.openstreetmap.org/way/668444820)的旋轉外框，取代 V27 簡單量體。參照[建築師作品照片](https://www.reiser-umemoto.com/reiser-umemoto-selected-projects/kaohsiung-port-terminal)和[高雄市府介紹](https://takao.kcg.gov.tw/article/971)調整三座登船廊、弧形塔樓與銀色肋條。採[台灣大樓資料中心](https://skyscrapers.tw/building/?id=1107)的屋頂高度 79.15 公尺，未將其當成最高樓層高度。燈光與局部尺寸為示意。
+
+![左起 85 大樓、雙塔開口、旅運中心、登船廊](midnight-gallery/v28-detail.jpg)
+
+### 補圖資與飛行範圍
+
+圖資來自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，經 Overpass API 取得，衍生資料採 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。資料及可重建的轉檔工具如下。
+
+| 範圍 | 資料與工具 | 使用方式 |
+|---|---|---|
+| 高雄港外圈 | [圖資](../apps/my-midnight-spot/src/skyline28.json) · [工具](../apps/my-midnight-spot/tools/skyline28.py) | 延伸至原點兩側各約 1.8 公里，新增 297 個一般建築輪廓，62 個有高度或樓層資料。另有 203 段道路與 18 座公園。 |
+| 更遠的天際線 | [圖資](../apps/my-midnight-spot/src/distant28.json) · [工具](../apps/my-midnight-spot/tools/distant28.py) | 41 棟有高度或樓層標記的遠樓，採建物外框中心和簡化平面。圖資範圍外的遠岸為示意。 |
+| 夢時代 | [圖資](../apps/my-midnight-spot/src/dream28.json) · [工具](../apps/my-midnight-spot/tools/dream28.py) | 以高雄之眼為原點，增補 167 個建築輪廓、353 段道路、7 處公園，5 棟有高度或樓層。保留手工商場及前庭。 |
+
+樓層換算每層 3.2 公尺，其餘缺值為固定種子的估算。這輪沿用其他七處觀景內容與 V25 遊戲。愛河灣自由飛行半徑從約 720 公尺擴大到 1.7 公里，同步擴充碰撞範圍和小地圖。「雙塔近景」起點在約 124 公尺高度，選自由飛行後，按 W 或往上推左搖桿就能穿越開口。模擬場景不提供現實飛行指引。
+
+### 效能與測試
+
+[區域模型](../apps/my-midnight-spot/src/region28.js)共用窗光材質和多層解析度貼圖，手機超過約 660 公尺隱藏兩地標的細部鋼構，保留主樓與窗光。港灣天際線預設鏡位第 29.05 秒，Chrome 主畫面統計為桌機 124,198 個三角形、390 × 844 視窗 80,910 個，另有倒影成本。較 V27 同鏡位增加，實體手機幀率未確認。
+
+31 支 Node 檢查通過。[V28 測試](../apps/my-midnight-spot/check-skyline28.mjs)涵蓋共用鏡位、兩種細節、巡航、雙塔開口和側牆碰撞。瀏覽器測試涵蓋版本切換、搖桿穿越、登船廊試飛及直式拍照。
+
+## V29｜從水社碼頭看日月潭花火
+
+[播放雙台花火](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&play&auto&loop) · [全潭鳥瞰](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&view=mangrove) · [V28 同鏡位](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&v28)
+
+這次先保留 V28 的八個鏡位，把水社放回真實湖岸。從潭面回望，旅館沿坡往上疊，四排浮台斜伸入水。切到高空，就看得到水岸轉折和從浮台間駛出的遊艇。對照按鈕保留共用鏡位，四個新特寫則回到全景。兩版的煙火編排不同，以下取相同播放時間比較。
+
+![第 28.88 秒，左起為 V28、V29 全景，再來是 V28、V29 高空](midnight-gallery/v29-compare.png)
+
+### 讓湖水沿著山腳收邊
+
+[空拍的水社段落](https://www.youtube.com/watch?v=SgeOXmTPIgU&t=198s)可以看到浮台的平行間距、淺色遮棚與兩側船席。[玄光碼頭](https://www.youtube.com/watch?v=SgeOXmTPIgU&t=135s)和[拉魯島](https://www.youtube.com/watch?v=SgeOXmTPIgU&t=308s)則用來核對航向與環島浮植帶。影片只作觀察參考。
+
+- [內政部地政司 2026 年版全臺灣 20 公尺網格數值地形模型 DTM 資料](https://data.gov.tw/dataset/178729)依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。裁切南投縣分幅，在水社附近保留約 20 公尺間距，遠山逐步放寬到 160 公尺，離線產生 19,886 個地形三角形。[滿水位 748.48 公尺](https://www.sunmoonlake.gov.tw/guides/ArticlesText?a=35)用作基準，未接即時水位。
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 經 Overpass 擷取於 2026-12-24，改作資料採 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。以[湖岸關係](https://www.openstreetmap.org/relation/3858334)的 811 個外環點裁切地形，水面挖出拉魯島。水社周邊採用 151 段道路、147 棟建築輪廓，只有 6 棟有可用高度或樓層資訊。其餘樓高、窗燈、樹叢和碼頭棚架採微縮推估。
+- 重建順序為 [lake29.py](../apps/my-midnight-spot/tools/lake29.py)、[dem29.py](../apps/my-midnight-spot/tools/dem29.py)，最後以 [relief29.py](../apps/my-midnight-spot/tools/relief29.py) 裁切三角網。網頁只為日月潭載入 [湖區資料](../apps/my-midnight-spot/src/lake29.json)及[地形網格](../apps/my-midnight-spot/src/relief29.json)。
+
+![左起為水社浮台、遊艇航線、拉魯島、全潭鳥瞰](midnight-gallery/v29-detail.png)
+
+### 遊艇從哪裡轉彎
+
+依[船班資訊](https://www.boat.com.tw/time_price_list.php)和[航線表](https://www.boat.com.tw/schedule.pdf)，把公開航線接成水社 → 玄光 → 伊達邵 → 水社。直接連接圖資會穿過水社三號浮台，也會在伊達邵撞上棧橋。靠港前加入轉向點，將折角磨圓，再沿全程約每公尺檢查水面和浮台間距。每圈 576 秒，船尾水紋沿已走過的路徑展開。夜航、船速和班距為展示設定，沒有使用即時船位。
+
+### 兩座浮台如何接力
+
+[2018 年音樂會紀錄](https://corp.taiwanmobile.com/press-release/news/press_20181020_043007.html)提到分段展演，[2025 年主辦方資料](https://corp.taiwanmobile.com/press-release/news/press_20251001_302771.html)則描述雙點施放。看片時挑了三組轉折。
+
+- [2025 年 01:05](https://www.youtube.com/watch?v=x_LscG4SucU&t=65s) 的金橘花束，用大小不同的開花交替。
+- [2026 年 01:40 起](https://www.youtube.com/watch?v=gCEhnyOjy0A&t=100s) 從低銀到右側金柳，刻意留一段暗場，讓殘星落進倒影。
+- [2025 年 04:03 起](https://www.youtube.com/watch?v=i6MkFl9h8wU&t=243s) 的紅閃轉銀白，收在中央高、兩側低的三冠。
+
+重編為 [32 秒、九段、128 個事件](../apps/my-midnight-spot/src/lake-score29.js)。兩座煙火平台按水社取景和航線留白配置，歷年實際施放座標未確認。未使用現場影音。
+
+### 手機與驗證
+
+手機保留四艘行駛中的遊艇，桌機七艘，另有八艘停泊。手機倒影緩衝為 192 × 341，動態更新上限每秒 16 次。用同一張反射貼圖拉出燈影，壓低窗光並保留煙火亮點。第 28.88 秒全景在 Chrome 手機尺寸 390 × 844 的主畫面為 61,085 個三角形，桌面為 73,659 個，兩者皆 14 次繪製，另計倒影通道。這些數字不代表實機幀率。
+
+32 支 Node 檢查全數通過。[日月潭回歸檢查](../apps/my-midnight-spot/check-lake29.mjs)涵蓋兩種細節、共用鏡位、巡航、航線、屋頂與煙火。瀏覽器另驗證對照、搖桿、巡航和 1080 像素寬截圖。實機耗電與 iOS Safari 未確認。
+
+### V29.1｜靠近水社浮台
+
+[精修後的碼頭](https://4ec24d6e.personal-website-1m7.pages.dev/?scene=sunmoon&view=marina) · [精修前的碼頭](https://fd4b280d.personal-website-1m7.pages.dev/?scene=sunmoon&view=marina) · [播放全景](https://4ec24d6e.personal-website-1m7.pages.dev/?scene=sunmoon&play&auto&loop)
+
+![第 28.88 秒。左起是精修前後的水社浮台，再來是精修前後的全景](midnight-gallery/v29-polish.png)
+
+靠近浮台時，舊版窗燈像整排色紙，遊艇也只看得見一塊白色船頭。這次讓房間共用一張有窗框、窗簾與明暗差異的貼圖，沿建築輪廓另做陽台、遮棚和地面店鋪。岸邊加欄杆和暖燈，山坡換成多面樹冠和遠距林紋。從船頭能看到分隔風擋、駕駛艙、欄杆與護舷。尾波向外變薄，透出湖面倒影。這些造型和燈位是推估，沿用原來的湖岸、地形和航線。
+
+手機窗景貼圖 384 × 384，桌面 768 × 768，啟動場景時在裝置上產生。Chrome 相同全景第 28.88 秒的主畫面三角形數，390 × 844 從 61,085 降至 60,143，桌面從 73,659 降至 68,355。兩者繪製次數從 14 增至 17。這組比較未計反射通道，也未量測實機幀率。回歸檢查新增貼圖尺寸、頂點和貼圖座標配對。
+
+### V29.2｜在湖岸看見煙火的顏色
+
+[隔潭山色巡航](https://a99d5c61.personal-website-1m7.pages.dev/?scene=sunmoon&view=boulevard&auto&play&loop) · [涵碧半島](https://a99d5c61.personal-website-1m7.pages.dev/?scene=sunmoon&view=north) · [水社全景](https://a99d5c61.personal-website-1m7.pages.dev/?scene=sunmoon) · [V29.1 原全景](https://4ec24d6e.personal-website-1m7.pages.dev/?scene=sunmoon)
+
+隔著湖面看山，前景的金桅和後方的稜線應該能分辨遠近。這版保留 V29 的高程與湖岸，依鏡頭到山坡的水平距離和頂點高度調整藍灰色薄霧。谷地較濃，高處保留暗色稜線，切換全潭鳥瞰時減弱霧氣。遠處水紋也隨距離變淡，減少湖面亮點在山腳閃爍。
+
+![第 1.25 秒，依序為 V29.1、V29.2 隔潭山色及 V29.1、V29.2 涵碧半島](midnight-gallery/v29-ridges.png)
+
+「隔潭山色」與「涵碧半島」是新增鏡位。對照時在測試瀏覽器替 V29.1 暫時加入相同相機位置和注視點，沿用原版模型、光照、煙火與播放時間。兩版的預設全景和高空則直接使用原有按鈕。
+
+涵碧樓跨過一段陡坡，舊版把坡下基座也填滿窗戶。現在以分層露台遮擋擋土牆，參考[涵碧樓的木格柵與庭園材質](https://lotustours.com.hk/files/travel/client/LOT-2001016.pdf#page=3)，加深簷口。依[日月行館過往外觀紀錄](https://yoke918.tw/2840/)補上金桅和斜索。水社的台灣真美日月潭會館補上立面分隔與屋頂設備。沿用 OSM 建築輪廓，露台、格柵、屋頂及桅杆尺寸為造型推估，現況未逐項測繪。
+
+![左起為 V29.1、V29.2 高空紅花第 1.25 秒，以及 V29.1、V29.2 全景第 28.88 秒](midnight-gallery/v29-light.png)
+
+舊版把煙火亮度套到整片場景。新版[湖岸光影程式](../apps/my-midnight-spot/src/lake-light.js)讀取已算好的粒子頭位置和顏色，按左右兩區以亮度加權求出發光中心。顏色與位置跟著升空、綻放和消散改變。每個頂點依距離與表面朝向分配光量，既有湖面反射也能拍到岸邊變色。這是局部補光，沒有計算建築遮蔽投影或體積光。
+
+| 第 28.88 秒全景 | V29.1 | V29.2 |
+| V29.2 | 75e2ae2 | [隔潭與半島](midnight-gallery/v29-ridges.png) · [映光對照](midnight-gallery/v29-light.png) | 75e2ae2 | 遠山空氣透視與煙火局部映光 |
+| V30 | d3a26fb | [同鏡位比較](midnight-gallery/v30-compare.png) · [橋與市集](midnight-gallery/v30-detail.png) | d3a26fb | 大稻埕碼頭、台北橋、兩岸與夏日節 |
+| V31 | 37c4277 | [同鏡位](midnight-gallery/v31-compare.png) · [市集](midnight-gallery/v31-market.png) | 37c4277 | 台北橋車流與迪化街 |
+| --- | ---: | ---: |
+| Chrome 390 × 844 主畫面三角形 | 60,143 | 63,627 |
+| Chrome 1280 × 880 主畫面三角形 | 68,355 | 72,775 |
+| 兩種尺寸的主畫面繪製次數 | 17 | 17 |
+
+手機減少木格柵和植栽密度，沿用原本的反射緩衝。表中不計反射通道，頂點運算增加，實機幀率、耗電和 iOS Safari 未確認。[測試](../apps/my-midnight-spot/check-lake29.mjs)另驗證紅色花火的左右光源、跳回起點清空光色，以及重新定位到同一秒能重現結果。
+
+## V30｜大稻埕碼頭，從水上看市集，從岸上看煙火
+
+[全景循環播放](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&play&auto&loop) · [PIER 5 市集](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=marina) · [台北橋](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=north) · [三重河岸](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=south) · [岸上看煙火](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&view=boulevard&play&loop) · [V29.2 全景](https://07509ae7.personal-website-1m7.pages.dev/?scene=dadaocheng&v29)
+
+V29.2 的大稻埕沿用 V26 示意舞台，河岸是一條直線。這版先保留八個共用鏡位和第 28.86 秒的時間點，再把貨櫃市集放回五號水門旁。船席在市集北側，台北橋和忠孝橋分別穿過上、下游不同方向的河段。比較按鈕會保留共用鏡位，六個新增鏡位回到舊版時則改看全景。
+
+![第 28.86 秒。左起為 V29.2、V30 全景，再來是 V29.2、V30 高空](midnight-gallery/v30-compare.png)
+
+### 河岸與街廓
+
+[大稻埕空拍 02:37](https://www.youtube.com/watch?v=pQvR3ci7cSg&t=157s)能辨認碼頭旁的水岸動線、綠帶和高架車道。另參考[市集營運方介紹](https://mediasphere.com.tw/venues/1)及 [PIER 5 輪廓](https://www.openstreetmap.org/way/655884914)安排貨櫃、吧台、餐桌、遮陽傘、燈串與招牌。未逐攤測量，部分空拍時間點跳轉逾時，沒有採用停在緩衝中的畫面。
+
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，2026-12-25 經 Overpass 取得[淡水河多邊形](https://www.openstreetmap.org/relation/4010571)、河中沙洲、碼頭、道路與建築。裁切後保留 979 段道路和步道、3,690 個建築輪廓。橋梁以多條道路中心線簡化，另建主橋、兩側機慢車道、橋墩、路燈和移動車燈。橋寬、坡度、橋墩間距、樹木和燈位為示意，交流道未逐一還原。
+- 高空取景時，民生西路附近部分街廓缺樓。用臺北市建築管理工程處[臺北市建築執照套繪圖](https://data.gov.tw/dataset/151936) taipei_1151005 版補入 153 個輪廓，排除與已採用建物、道路緩衝區及水面重疊者。此開放資料依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。套繪範圍和現存建物可能不同。三重側未套用臺北市執照。
+- 共 3,843 筆建築，2,491 筆有高度或樓層資訊。樓層換算採每層約 3.3 公尺，其餘採示意高度。場景一單位代表兩公尺，座標軸沿市集轉向，飛行方位和小地圖同步校正。
+- [轉檔程式](../apps/my-midnight-spot/tools/dadao30.py)使用 requests、Shapely 2、pyshp 和 pyproj。重建完整版本時依序傳入 AREA、WATER 的 Overpass JSON 與 V10 同版套繪 ZIP。程式只取輪廓和地上層數。[衍生圖資](../apps/my-midnight-spot/src/dadao30.json)依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 釋出。
+
+![左起為台北橋、碼頭市集、船席、岸上看煙火](midnight-gallery/v30-detail.png)
+
+### 河面上展開的煙火
+
+[2024 年「戀曲 140」公告](https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=1741512AAEB314C5)記載在三至五號水門間的淡水河水域施放 480 秒。[2025 年開幕場紀錄](https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=DDC76B88590CAD05&sms=72544237BBE4C5F6)提到百鳥雷鳴、變色雙層菊和七彩流瀑。[夏日節影片約 00:10](https://www.youtube.com/watch?v=G8l5P2QXSeY&t=10s)可見橫向多點展開、紅色底花與銀白射線。
+
+將上述節奏重編成[九段、32 秒的原創花火](../apps/my-midnight-spot/src/festival30.js)。七個浮台沿市集前方河面橫向展開，先從中央開花，兩側交替追光，中段放慢讓彩色流瀑落下，最後向中央收束。為了直式畫幅，展演範圍縮到碼頭前。實際船數和歷年座標未確認，影片及音樂未嵌入。
+
+### 手機取捨與檢查
+
+只在進入大稻埕時載入約 373 KB 的圖資。依距離、輪廓面積和高度排序，手機保留 1,654 棟、桌面 2,901 棟，並共用窗景貼圖、局部煙火映光和低解析度河面倒影。橋上車燈以 96 秒循環，對應三輪花火。
+
+| 第 28.86 秒全景 | V29.2 | V30 |
+| --- | ---: | ---: |
+| Chrome 390 × 844 主畫面三角形 | 23,574 | 59,483 |
+| Chrome 1280 × 880 主畫面三角形 | 24,808 | 78,541 |
+| 主畫面繪製次數 | 8 | 15 |
+
+表中不含反射通道。33 支 Node 檢查全數通過。[大稻埕檢查](../apps/my-midnight-spot/check-dadao30.mjs)測試共用鏡位、七個水上發射點、兩種細節、橋面碰撞、巡航和全段花火。每 0.05 秒取樣，手機同時運算的粒子頭數峰值為 411，桌面為 1,080。Chrome 手機尺寸另驗證版本對照、巡航、搖桿與直式截圖。實機幀率、耗電和 iOS Safari 未確認。
+
+## V31｜台北橋車流、迪化街與碼頭夜遊
+
+[橋上車流](https://1736b6e0.personal-website-1m7.pages.dev/?scene=dadaocheng&view=traffic31&play&loop) · [迪化街](https://1736b6e0.personal-website-1m7.pages.dev/?scene=dadaocheng&view=dihua) · [市集夜遊](https://1736b6e0.personal-website-1m7.pages.dev/?scene=dadaocheng&view=night31&play&loop)
+
+延續 V30 的[河岸空拍](https://www.youtube.com/watch?v=pQvR3ci7cSg&t=157s)，另從[台北橋機車瀑布](https://www.youtube.com/watch?v=zBz7xU1fA4Y&t=5s)觀察側道車群。橋下加縱梁、斜撐和承台，主橋加中央分隔與側欄。兩座橋的汽車和台北橋側道機車各用一批實例繪製，沿橋面坡度轉向，每 96 秒重複。手機用 38 輛汽車、24 輛機車，桌面用 72 輛汽車、48 輛機車。車距和橋墩細節是示意。
+
+![第 28.86 秒，橋上車流與迪化街，各組左 V30 右 V31](midnight-gallery/v31-compare.png)
+
+依[迪化街一段道路](https://www.openstreetmap.org/way/1274537831)和原有街屋輪廓，挑選面向街道的牆面，參考[臺北旅遊網街屋資料](https://www.travel.taipei/file/2422/#page=17)，補上磚牆、拱窗、山牆與店面暖燈。造型按街區風格推估，沒有逐戶復刻。
+
+![第 28.86 秒，貨櫃市集和夜遊近景，各組左 V30 右 V31](midnight-gallery/v31-market.png)
+
+參考[碼頭夜間市集照片](https://www.travel.taipei/file/34573/#page=59)，沿攤位配置暖光、候餐隊伍和河岸散步人群。手機 42 人，桌面 80 人。街屋裝飾及人群在遠景隱藏。新鏡位同步提供給 V30 對照模式，按頁首按鈕可原位切換。測試新增車輛位移及循環接點檢查。實機幀率未確認。
+
 ## 版本與影像索引
 
 ### 前八版對照圖（第九版見上節）
@@ -468,6 +746,15 @@ V1 到 V7 都找得到當版完整 app 原始碼和靜態備用照。下表以 G
 | V19 | [6e3c56c](https://github.com/matt-ye/personal-website/tree/6e3c56c4ce01b4d3be9000a475dd7bc89e9554cc/apps/my-midnight-spot) | [林地與街燈](midnight-gallery/v19-banks.png) · [港灣](midnight-gallery/v19-marina.png) · [八里](midnight-gallery/v19-bali.png) | 6e3c56c | 淡水篇收尾 |
 | V20 | [6e07e6a](https://github.com/matt-ye/personal-website/tree/6e07e6a84a2ad09a00338923d5d978c8e7957b7a/apps/my-midnight-spot) | [馬公三景](midnight-gallery/v20-penghu.png) | 6e07e6a | 三站切換與海上花火 |
 | V21 | [bf777a0](https://github.com/matt-ye/personal-website/tree/bf777a02ed502bbaebe49e36df51ca0833e57408/apps/my-midnight-spot) | [同鏡位](midnight-gallery/v21-penghu.png) · [街景](midnight-gallery/v21-bay.png) · [燈光秀](midnight-gallery/v21-sky.png) | bf777a0 | 澎湖海空共演 |
+| V22 | [e14150b](https://github.com/matt-ye/personal-website/tree/e14150bf7110c206bd57370a0f85e60370c3e241/apps/my-midnight-spot) | [澎湖拍攝任務](midnight-gallery/v22-mission.png) | e14150b | 一鏡穿城 |
+| V23 | [3e06e83](https://github.com/matt-ye/personal-website/tree/3e06e83abff91f457a42844981e9560cf0e6cf4e/apps/my-midnight-spot) | [三站拍攝](midnight-gallery/v23-stages.png) | 3e06e83 | 三關與個人最佳 |
+| V24 | [4955b65](https://github.com/matt-ye/personal-website/tree/4955b65c5e32673c295ae8deef228272c70623c7/apps/my-midnight-spot) | [飛行儀表](midnight-gallery/v24-flight.png) | 4955b65 | 慣性與難度 |
+| V25 | [7082a85](https://github.com/matt-ye/personal-website/tree/7082a857ac269e5db9bc17fbce192f67420718b5/apps/my-midnight-spot) | [MV 剪輯](midnight-gallery/v25-studio.png) | 7082a85 | 影音匯出與分享 |
+| V26 | 323576a | [六景](midnight-gallery/v26-tour.jpg) | 323576a | 新增六處觀景 |
+| V27 | 63f7933 | [真愛碼頭對照](midnight-gallery/v27-love.png) | 63f7933 | 高流與愛河灣 |
+| V28 | 71b5690 | [同鏡位比較](midnight-gallery/v28-compare.png) | 71b5690 | 高雄港天際線與夢時代圖資 |
+| V29 | a28460a | [同鏡位比較](midnight-gallery/v29-compare.png) · [湖區細節](midnight-gallery/v29-detail.png) | a28460a | 日月潭水社、遊艇航線與雙台花火 |
+| V29.1 | e3d9eff | [水社精修前後](midnight-gallery/v29-polish.png) | e3d9eff | 湖畔夜景、浮台與遊艇 |
 
 另在本機展示資料中找到 `xinyi-v3.mp4` 至 `xinyi-v8.mp4`，以及 `flight-controls.png`、`flight-sample.png`、`xinyi-compare.png` 等。這批檔案未隨上述提交保存。V6 當時有無另存獨立截圖未確認，上方 V6 採用錄影畫格。未能核對每一張臨時測試截圖是否仍存在。
 

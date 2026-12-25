@@ -2,7 +2,10 @@ import * as T from 'three'
 
 // A mirrored camera records only the low-resolution river image. Reproject
 // world positions into that camera so roll, drone views and stills stay aligned.
-export function riverSurface(scene, mobile, bay = false) {
+export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
+  const points=r=>r.map(([x,z])=>new T.Vector2(x,-z))
+  const shape=lake&&new T.Shape(points(lake.lake))
+  if(shape)shape.holes=lake.islands.map(r=>new T.Path(points(r)))
   const size = mobile ? 192 : 320
   const buffer = new T.WebGLRenderTarget(size, Math.round((size * 16) / 9), { depthBuffer: true })
   const mirror = new T.PerspectiveCamera()
@@ -11,7 +14,7 @@ export function riverSurface(scene, mobile, bay = false) {
     up = new T.Vector3()
   const seconds = { value: 0 }
   const surface = new T.Mesh(
-    new T.PlaneGeometry(1750, 1750),
+    shape?new T.ShapeGeometry(shape):new T.PlaneGeometry(sizeWorld, sizeWorld),
     new T.ShaderMaterial({
       uniforms: { env: { value: buffer.texture }, viewMirror: { value: view }, seconds },
       vertexShader: `varying vec3 world;
@@ -37,6 +40,7 @@ export function riverSurface(scene, mobile, bay = false) {
   float longWave=noise(p*vec2(.11,.46)+vec2(.12*t,-.43*t));
   float ripple=noise(p*vec2(.45,2.8)+longWave+vec2(-.36*t,.75*t));
   float fine=noise(p*vec2(.94,5.)+vec2(.4*t,-1.1*t));
+  ${lake?'float distant=smoothstep(170.,720.,d);fine=mix(fine,.5,distant);ripple=mix(ripple,.5,distant);longWave=mix(longWave,.5,.88*distant);':''}
   float swell=(longWave-.5)*.48+(ripple-.5)*.86+(fine-.5)*.45;
   vec4 clip=viewMirror*vec4(world,1.);
   vec2 uv=.5+.5*clip.xy/clip.w;
@@ -44,7 +48,7 @@ export function riverSurface(scene, mobile, bay = false) {
   // Quieter water inside the marina keeps narrow hulls and short lamp streaks legible.
   float harbour=${bay ? '1.-smoothstep(6.,68.,length(p*vec2(1.,.59)))' : '1.-smoothstep(22.,48.,length((p-vec2(-118.,-169.))*vec2(.65,1.4)))'};
   delta*=1.-.57*harbour;
-  uv+=delta;
+  uv+=delta*${lake?'vec2(.35,.78)':'1.'};
   vec3 c=texture2D(env,uv).rgb;
   vec3 bleed=texture2D(env,uv+vec2(0,.012)).rgb+texture2D(env,uv-vec2(0,.012)).rgb;
   vec3 dark=${bay ? 'vec3(.002,.008,.021)' : 'vec3(.003,.012,.029)'}*(.78+.44*longWave);
@@ -53,7 +57,8 @@ export function riverSurface(scene, mobile, bay = false) {
   // Pull a little of each bright source into a vertical ripple without a bloom pass.
   vec3 shimmer=max(bleed-vec3(.23),vec3(0.));
   light+=shimmer*(.045+.14*harbour)*(.3+ripple);
-  ${bay ? 'light=light*vec3(.42,.5,.57)/(1.+light*1.25)+vec3(.0,.012,.014)*harbour*(.25+.8*ripple);' : ''}
+  ${lake?'light=light*vec3(.47,.59,.71)/(1.+1.25*light)+shimmer*(.055+.17*ripple)+vec3(.001,.009,.011)*longWave;' : bay ? 'light=light*vec3(.42,.5,.57)/(1.+light*1.25)+vec3(.0,.012,.014)*harbour*(.25+.8*ripple);' : ''}
+  ${lake?'float band=smoothstep(.42,.9,swell+.44); light*=.69+.69*band; dark+=vec3(.001,.007,.008)*ripple;':''}
   float edge=smoothstep(.0,.04,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
   gl_FragColor=vec4(mix(dark,dark+light,edge),1.);
   #include <colorspace_fragment>

@@ -15,7 +15,9 @@ https://data.taipei/dataset/detail?id=262e80cf-579c-4bfb-ba73-31621bc84616
 
 export function creditPNG(blob, place = 'taipei') {
   const source =
-    place === 'penghu'
+    place==='dadao30'?attribution.split('Geofabrik')[0]+'Overpass API · dadao30.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/\n臺北市建築管理工程處 臺北市建築執照套繪圖 https://data.gov.tw/dataset/151936 · 政府資料開放授權條款第 1 版 https://data.gov.tw/license':place==='lake29'?attribution.split('Geofabrik')[0]+'Overpass API · lake29.json, relief29.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'+attribution.slice(attribution.indexOf('地形改作')): place === 'love28' || place === 'dream'
+      ? attribution.split('Geofabrik')[0] + 'Overpass API · '+(place==='dream'?'dream28.json':'kaohsiung27.json, skyline28.json, distant28.json')+' · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'
+      : place === 'love27' ? attribution.split('Geofabrik')[0]+'Overpass API, modified database kaohsiung27.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' : place === 'penghu'
       ? attribution.split('Geofabrik')[0] +
         'Geofabrik Taiwan 2026-12-16 · modified database magong20.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/'
       : place === 'tamsui'
@@ -23,7 +25,7 @@ export function creditPNG(blob, place = 'taipei') {
           'Geofabrik Taiwan 2026-12-16 · modified databases tamsui.json, terrain18.json, trees19.json, lamps19.json · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/' +
           '\n新北市政府 路燈資料 https://data.gov.tw/dataset/123962 · 行道樹資料 https://data.gov.tw/dataset/125339' +
           attribution.slice(attribution.indexOf('\n地形改作'))
-        : attribution
+        : place === 'taipei' ? attribution : attribution.split('© OpenStreetMap')[0] + 'Midnight Spot · ' + place + ' · illustrative model'
   const data = new TextEncoder().encode('iTXtCopyright\0\0\0\0\0' + source)
   let crc = 0xffffffff
   for (const byte of data) {
