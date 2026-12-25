@@ -180,18 +180,21 @@ export async function destination(id, legacy = false, v27 = false,v28=false) {
     const sea = wheel ? null : riverSurface(scene, mobile, true, data.extended ? 3700 : 1750,data.lake)
     function update(time, light, duration, clock, on, t, lit) {
       sky(clock, on, data.sky)
-      if(lake) data.baseFog=scene.fog.density
+      if(lake) {
+        data.baseFog=scene.fog.density
+        data.illumination.update(data.lakeTrace)
+      }
       else scene.fog.density *= data.extended ? 0.59 : 0.78
       if (!harbor) animate?.(clock)
       for (const [m, tint] of tones)
-        m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + light * 0.55)
+        m.color.copy(tint).multiplyScalar((lit ? 1 : 0.23) + (lake ? 0 : light * 0.55))
       if (harbor) animate(clock, light, lit)
       extra?.(clock, light, lit)
       sea?.update(clock)
     }
     update.focusDetail = lake ? eye => {
       // Zoom and preset changes also redraw paused frames.
-      scene.fog.density=(data.baseFog??.00118)*Math.min(.38, 150/Math.max(1,eye.position.y))
+      scene.fog.density=(data.baseFog??.00118)*Math.min(.28, 150/Math.max(1,eye.position.y))
     } : extra?.focus
     update.water = sea
     return update
@@ -219,7 +222,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false) {
   function cruise(camera) {
     let phase = 0
     const p = new T.Vector3()
-    const detail = !!(lake&&['marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
+    const detail = !!(lake&&['boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
       data.view,
     )
     const start = camera.position.clone()

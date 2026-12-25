@@ -17,12 +17,27 @@ for (const mobile of [true, false]) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera()
   const render = fireworks(scene, mobile, d.score, 0)
+  data.lakeTrace = render.trace
   const update = d.create(scene, data, mobile, new T.Texture(), batch)
   const facade = scene.getObjectByProperty('name', 'Shuishe windows')
   assert.equal(facade.material.map.image.width, mobile ? 384 : 768)
   const { uv, position } = facade.geometry.attributes
   assert.equal(uv.count, position.count)
   assert.ok(uv.array.every(Number.isFinite))
+  // The red opening should affect both halves, then disappear on seeking back.
+  const { colors, sources } = data.illumination
+  const sample = (t) => update(t, render(t, 0), 32, t, true, t, true)
+  sample(1.25)
+  assert.ok(colors.every((c) => c.x > c.y && c.x > 0))
+  assert.ok(sources[0].x < 4 && sources[1].x >= 4)
+  const red = colors.map((c) => c.toArray())
+  sample(0)
+  assert.ok(colors.every((c) => c.lengthSq() === 0))
+  sample(1.25)
+  assert.deepEqual(
+    colors.map((c) => c.toArray()),
+    red,
+  )
   const contact = createContact(scene, data)
   assert.ok(contact.sites.length)
   assert.equal(d.chapters.length, 9)

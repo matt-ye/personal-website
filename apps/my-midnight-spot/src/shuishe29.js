@@ -18,15 +18,36 @@ export function town({ scene, batch, beam, mobile }, g, ground) {
     for (const [i, j, k] of T.ShapeUtils.triangulateShape(pts, []))
       batch.tri(v[i], v[j], v[k], new T.Color(c))
   }
-  g.buildings.forEach(([height, r], i) => {
+  g.buildings.forEach(([height, r, name], i) => {
+    const lalu = name === '涵碧樓',
+      mast = name === '漢來日月行館',
+      tower = name === '台灣真美日月潭會館'
     const levels = r.map((p) => ground(...p))
-    const h = height || 3 + ((i * 17) % 7)
+    const h = height || (lalu ? 10.5 : 3 + ((i * 17) % 7))
     const base = Math.max(...levels),
       roof = base + h,
       bottom = Math.min(...levels) - 0.3
     const paint = [0x505262, 0x726257, 0x344055, 0x4b555c][i % 4]
-    cap(b, r, roof, 0x343d4b)
-    const far = Math.hypot(...r[0]) > 210
+    cap(b, r, roof, lalu ? 0x252124 : 0x343d4b)
+    if (mast) {
+      const tip = [-118, roof + 12, 14]
+      beam(b, [-120, roof, 14], tip, 0.61, 0xf3b84b)
+      beam(b, [-119.7, roof, 14], tip, 0.15, 0xffefb6)
+      for (const foot of [
+        [-145, roof, 27],
+        [-112, roof, 14],
+        [-132, roof, 12],
+      ])
+        beam(b, foot, tip, 0.09, 0xeab469)
+      lamps.add(tip, 0xffac4c)
+    }
+    if (tower) {
+      b.box(6, roof, -91, 6, 1.2, 5, 0x46505a)
+      b.box(6, roof + 1.2, -91, 6.2, 0.12, 5.2, 0xd5ae78)
+      b.box(6, roof + 1.3, -91, 0.09, 2.4, 0.09, 0xb6c4ca)
+      lamps.add([6, roof + 3.7, -91], 0xff5545)
+    }
+    const far = !lalu && Math.hypot(...r[0]) > 210
     const dir = Math.sign(T.ShapeUtils.area(r.map((p) => new T.Vector2(...p))))
     r.forEach(([x, z], j) => {
       const [u, v] = r[(j + 1) % r.length],
@@ -34,7 +55,7 @@ export function town({ scene, batch, beam, mobile }, g, ground) {
       if (l < 0.03) return
       const p = (a, y) => [x + (u - x) * a, y, z + (v - z) * a]
       const factor = 0.72 + (0.24 * dir * (u - x)) / l
-      if (base - bottom > 1.3 && l > 2 && !far)
+      if (!lalu && base - bottom > 1.3 && l > 2 && !far)
         hotel.wall(p, bottom, base, l, new T.Color(0x9a8875))
       else
         b.face(
@@ -42,10 +63,18 @@ export function town({ scene, batch, beam, mobile }, g, ground) {
           p(1, bottom),
           p(1, base),
           p(0, base),
-          new T.Color(paint).multiplyScalar(0.58 * factor),
+          new T.Color(lalu ? 0x403936 : paint).multiplyScalar(0.58 * factor),
         )
       const tint = [0xb3def9, 0xffdbbf, 0xbcd6ff, 0xfff3e9][i % 4]
-      hotel.wall(p, base, roof, l, new T.Color(height ? 0xffebcd : tint).multiplyScalar(factor))
+      hotel.wall(
+        p,
+        base,
+        roof,
+        l,
+        new T.Color(lalu ? 0xffbc81 : mast ? 0xffdaa0 : height ? 0xffebcd : tint).multiplyScalar(
+          factor,
+        ),
+      )
       if (far || l < 1.25) return
       // Project balconies and fabric awnings along the actual facade normal.
       function edge(t, y, d) {
@@ -54,18 +83,70 @@ export function town({ scene, batch, beam, mobile }, g, ground) {
         q[2] -= (dir * d * (u - x)) / l
         return q
       }
+      if (lalu && l > 4) {
+        // Two recessed garden terraces screen the retaining wall on steep banks.
+        for (const [drop, d] of [
+          [0.3, 1.48],
+          [3.4, 2.3],
+          [6.3, 2.88],
+        ]) {
+          const y = base - drop
+          if (y < Math.min(levels[j], levels[(j + 1) % r.length])) continue
+          b.face(p(0, y), p(1, y), edge(1, y, d), edge(0, y, d), drop === 0.3 ? 0x508484 : 0x304232)
+          b.face(edge(0, y, d), edge(1, y, d), edge(1, y - 0.56, d), edge(0, y - 0.56, d), 0x654f3c)
+          beam(b, edge(0, y, d), edge(1, y, d), 0.074, drop === 0.3 ? 0xffc17b : 0xa58a60)
+          const shrubs = Math.ceil(l / (mobile ? 4 : 2.35))
+          for (let k = 0; k < shrubs; k++) {
+            const start = edge(k / shrubs, y, d - 0.24),
+              end = edge((k + 1) / shrubs, y, d - 0.24)
+            const top = edge((k + 0.52) / shrubs, y + 0.62 + Math.sin(k) * 0.19, d - 0.47)
+            b.tri(start, end, top, new T.Color(k % 2 ? 0x37604a : 0x285540))
+            b.tri(end, edge((k + 0.5) / shrubs, y, d - 1), top, new T.Color(0x1a402e))
+          }
+        }
+      }
+      if (lalu || mast || tower) {
+        const deep = lalu ? 0.93 : 0.52
+        b.face(p(0, roof), p(1, roof), edge(1, roof, deep), edge(0, roof, deep), 0x484451)
+        beam(
+          b,
+          edge(0, roof, deep),
+          edge(1, roof, deep),
+          lalu ? 0.26 : 0.14,
+          lalu ? 0x9d6441 : 0xffce83,
+        )
+        const spans = Math.ceil(l / (lalu ? (mobile ? 4.8 : 2.6) : tower ? 3.9 : 5))
+        for (let j = 0; j < spans; j++) {
+          const u = j / spans
+          const wall = lalu ? 0.62 : 0.24
+          b.face(
+            edge(u, base, wall),
+            edge(u, roof, wall),
+            p(u, roof),
+            p(u, base),
+            lalu ? 0x56311c : 0x798291,
+          )
+          beam(
+            b,
+            edge(u, base, wall),
+            edge(u, roof, wall),
+            lalu ? 0.19 : 0.13,
+            lalu ? 0xb67b53 : 0xbabcb0,
+          )
+        }
+      }
       const floors = Math.max(1, Math.round(h / 1.64))
-      if (l > 3 && (height || Math.hypot(x, z) < 90)) {
+      if (l > 3 && (height || lalu || Math.hypot(x, z) < 90)) {
         for (let f = 1; f <= floors; f++) {
           const y = base + (f * h) / floors
-          const depth = f === floors ? 0.44 : height ? 0.32 : 0.18
+          const depth = lalu ? 0.74 : f === floors ? 0.44 : height ? 0.32 : 0.18
           b.face(p(0, y), p(1, y), edge(1, y, depth), edge(0, y, depth), 0x546173)
           b.face(
             edge(0, y, depth),
             edge(1, y, depth),
             edge(1, y - 0.115, depth),
             edge(0, y - 0.115, depth),
-            f === floors ? 0xe8b173 : 0x778290,
+            lalu ? 0xa26d47 : f === floors ? 0xe8b173 : 0x778290,
           )
           if (height && f < floors)
             b.face(

@@ -40,6 +40,7 @@ export function riverSurface(scene, mobile, bay = false, sizeWorld=1750,lake) {
   float longWave=noise(p*vec2(.11,.46)+vec2(.12*t,-.43*t));
   float ripple=noise(p*vec2(.45,2.8)+longWave+vec2(-.36*t,.75*t));
   float fine=noise(p*vec2(.94,5.)+vec2(.4*t,-1.1*t));
+  ${lake?'float distant=smoothstep(170.,720.,d);fine=mix(fine,.5,distant);ripple=mix(ripple,.5,distant);longWave=mix(longWave,.5,.88*distant);':''}
   float swell=(longWave-.5)*.48+(ripple-.5)*.86+(fine-.5)*.45;
   vec4 clip=viewMirror*vec4(world,1.);
   vec2 uv=.5+.5*clip.xy/clip.w;

@@ -131,6 +131,7 @@ export async function start($, en, fallback, place = 'taipei') {
       draw()
     }
   }
+  if(data.lake) data.lakeTrace=fireworksAt.trace
   const update = river
     ? coast.create(scene, data, mobile, map, batch, legacy)
     : taipei(scene, data, grid, mobile, map, fireworksAt.cues, fireworksAt.trace)
@@ -448,7 +449,7 @@ export async function start($, en, fallback, place = 'taipei') {
     const compare=$('#compare27')
     if(compare){
       const url=new URL(compare.href)
-      url.searchParams.set('view', data.lake&&['marina','south','mangrove','ferry'].includes(id)?'hill':['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
+      url.searchParams.set('view', data.lake&&['boulevard','north','marina','south','mangrove','ferry'].includes(id)?'hill':['pier28','terminal','tower85','gate85'].includes(id) ? 'harborView' : id)
       for(const flag of ['cinema','auto','play','drone','walk','mv','flyby','mix'])url.searchParams.delete(flag)
       compare.href=url.href
     }
