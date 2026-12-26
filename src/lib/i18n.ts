@@ -58,6 +58,9 @@ export const MIGRATED_PATHS = [
   '/writing/hello-world/',
   '/writing/hardcore-presentation-00-roadmap/',
   '/writing/management-3r-01-manifesto/',
+  /* #02、#03 目前是 draft，先登記：翻成 draft: false 時不必再改這裡 */
+  '/writing/management-3r-02-what-is-management/',
+  '/writing/management-3r-03-decision-traps/',
   '/writing/seo-rules-with-sources/',
   '/writing/family-investing-01-why-invest/',
   '/writing/family-investing-02-inflation/',
