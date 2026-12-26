@@ -231,6 +231,12 @@ draft: false   # true 時不顯示在列表
 ---
 ```
 
+- **草稿在預覽站看得到**：`draft: true` 的文章在正式站與 CI 不會被 build；Cloudflare Pages 的
+  非 main 分支部署會把它建出來（頁面標「草稿預覽」、noindex、不進列表與 RSS），只能從網址直接打開。
+  規則在 `scripts/lib/preview-drafts.mjs`；本機要看用 `SHOW_DRAFTS=1 npm run build`
+- 草稿可以先只有中文檔；翻成 `draft: false` 時，英文對應檔、`MIGRATED_PATHS` 登記、佔位字檢查照常擋
+- PR 改到 `src/content/blog/` 時，`.github/workflows/preview-links.yml` 會在 PR 留言貼每篇文章的預覽直達連結
+
 ---
 
 ## SEO 規則
