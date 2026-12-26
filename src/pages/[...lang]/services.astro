@@ -9,13 +9,13 @@ import { localeHref } from '../../lib/i18n';
    入口：預約頁開頭（首頁「合作洽詢」會到那裡）、培訓頁底。首頁不直接放按鈕。
 
    ⚠ 文案只寫交付項目與固定金額：不寫成果承諾、名額、成效數字，開發類不寫時數。
-   ⚠ `service` 是預約頁 /booking/?service=<id> 的服務 id，要是 booking.astro 裡有的。 */
+   ⚠ `service` 是預約頁 /booking/#service=<id> 的服務 id，要是 booking.astro 裡有的。 */
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
 }
 
 const isEn = Astro.currentLocale === 'en';
-const booking = (service: string) => `${localeHref('/booking/', Astro.currentLocale)}?service=${service}`;
+const booking = (service: string) => `${localeHref('/booking/', Astro.currentLocale)}#service=${service}`;
 
 const groups = [
   {

@@ -194,8 +194,8 @@ export const moreProjects: Project[] = [
     description: '從認知科學、語言學到表演藝術，拆解「簡報表達」這項職能。',
     descriptionEn: 'Deconstructing presentation as an occupation, from cognitive science and linguistics to the performing arts.',
     status: 'in-progress',
-    /* ?series= 的值必須與 /writing 卡片的 data-category 完全相同（中文），篩選是直接字串比對 */
-    url: '/writing/?series=硬核簡報',
+    /* #series= 的值必須與 /writing 卡片的 data-category 完全相同（中文），篩選是直接字串比對。用 hash 不用 query，避免爬蟲把篩選網址當成另一頁（hreflang 對照錯誤） */
+    url: '/writing/#series=硬核簡報',
     internal: true,
     kind: 'serial',
     series: 'hardcore-presentation',
@@ -208,7 +208,7 @@ export const moreProjects: Project[] = [
     description: '從基礎金融知識到價值投資心法，寫給我的家人。',
     descriptionEn: 'From financial fundamentals to value-investing principles, written for my family.',
     status: 'in-progress',
-    url: '/writing/?series=投資專欄',
+    url: '/writing/#series=投資專欄',
     internal: true,
     kind: 'serial',
     series: 'family-investing',
@@ -221,7 +221,7 @@ export const moreProjects: Project[] = [
     description: '用「天時、地利、人和」對接策略、營運、組織三大管理面向。',
     descriptionEn: 'Mapping strategy, operations and organization onto Right Time, Right Place, Right People.',
     status: 'in-progress',
-    url: '/writing/?series=管理專欄',
+    url: '/writing/#series=管理專欄',
     internal: true,
     kind: 'serial',
     series: 'management-3r',

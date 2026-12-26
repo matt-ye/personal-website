@@ -80,8 +80,13 @@ const catLabel = (c: string) => CAT_EN[c] ?? 'Essays';
 </style>
 
 <script>
-  const params = new URLSearchParams(window.location.search);
-  const state = { cat: params.get('series') ?? '' };
+  /* 系列篩選用 hash（#series=）不用 query（?series=）：query 會被爬蟲當成
+     另一個網址，hreflang 對照就出現「對方沒有連回來」（2026-12-25 外部健檢）。
+     hash 不送到伺服器，爬蟲看到的永遠是 /writing/ 本身。舊的 ?series=
+     連結仍讀得到，apply() 會把它換成 hash 寫法。 */
+  const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('series');
+  const fromQuery = new URLSearchParams(window.location.search).get('series');
+  const state = { cat: fromHash ?? fromQuery ?? '' };
 
   /* 筆數文字原本寫死中文。這頁現在有 /en/ 版本，讀 <html lang> 決定語言——
      不另外傳旗標，因為 lang 屬性本來就是這頁語言的唯一真相來源。 */
@@ -102,7 +107,8 @@ const catLabel = (c: string) => CAT_EN[c] ?? 'Essays';
     if (rc) rc.textContent = isEn ? `${count} article${count === 1 ? '' : 's'}` : `顯示 ${count} 篇`;
 
     const url = new URL(window.location.href);
-    state.cat ? url.searchParams.set('series', state.cat) : url.searchParams.delete('series');
+    url.searchParams.delete('series');
+    url.hash = state.cat ? `series=${encodeURIComponent(state.cat)}` : '';
     history.replaceState(null, '', url.toString());
   }
 

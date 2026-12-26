@@ -43,6 +43,9 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\.html\/$/, '.html'), s
    而忘記的症狀（少了 hreflang）在頁面上完全看不出來。
 
    x-default 指中文版：這是網站的主要語言，也是網址沒有前綴的那一版。 */
+/* canonical 與 hreflang 只用 pathname、不帶 query：query 變體（如舊的
+   ?series=／?service= 連結）會被搜尋引擎併回正式網址，hreflang 對照以
+   正式網址為準才成立。站內深連結改用 hash，避免再產生 query 網址。 */
 const zhPath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 const localeAlternates = hasEnglishRoute(Astro.url.pathname)
   ? [

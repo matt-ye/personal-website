@@ -9,7 +9,7 @@ import { EMAIL } from '../../data/contact';
           → Apps Script（apps-script/booking/Code.gs：日曆、試算表、寄信）。
    送出後是「待確認」：Matt 在信裡按確認，訪客才會收到含 Google Meet 的日曆邀請。
 
-   入口：全站頁尾、關於頁聯絡區。/booking/?service=<id> 可直接預選服務。
+   入口：全站頁尾、關於頁聯絡區。/booking/#service=<id> 可直接預選服務（hash 不產生 query 網址，舊 ?service= 連結仍相容）。
    ⚠ BNI 1對1 只在本頁出現（紅色按鈕，不用官方 logo——商標未確認授權），主站其他地方不提 BNI。
    ⚠ PUBLIC_TURNSTILE_SITE_KEY 沒設（Cloudflare Pages 環境變數）就只顯示「尚未開放」，
      build 照常成功。
@@ -245,9 +245,10 @@ const bni = { id: 'bni', minutes: 60, zh: 'BNI 1對1', en: 'BNI one-on-one' };
         loadMonth();
       }),
     );
-    // /booking/?service=bni 之類的連結直接預選
+    // /booking/#service=bni 之類的連結直接預選（hash 優先，舊 ?service= 連結仍相容）
     // 舊連結的 collab／talk 已併入需求盤點
-    const asked = new URLSearchParams(location.search).get('service');
+    const asked = new URLSearchParams(location.hash.slice(1)).get('service')
+      ?? new URLSearchParams(location.search).get('service');
     const wanted = asked === 'collab' || asked === 'talk' ? 'intake' : asked;
     const pre = radios.find((r) => r.value === wanted);
     if (pre) {
