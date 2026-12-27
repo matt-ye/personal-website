@@ -214,6 +214,7 @@ async function fetchAiReferrals(token, streamId, hosts, propertyId) {
     // 沒有任何 AI 造訪的視窗，GA4 一列都不回；補成空陣列，畫面才分得出「0」與「還沒抓」
     const perWindow = (obj, map = (x) => x) =>
       Object.fromEntries(Object.keys(WINDOWS).map((k) => [k, map(obj[k] ?? [])]));
+    console.log(`  AI 助理來源: ok（${sources.d365 ? '有' : '無'}資料）`);
     return {
       assistants: perWindow(sources, groupAssistants),
       pages: perWindow(pages),
@@ -882,7 +883,7 @@ const summary = {
   cloudflare,
   github: githubOut,
 };
-const summaryJson = JSON.stringify(summary, null, 2);
+const summaryJson = JSON.stringify(summary); // 不縮排：加了搜尋字詞後檔案變大，dashboard 每次都要整份下載
 
 mkdirSync('out', { recursive: true });
 writeFileSync('out/summary.json', summaryJson);
