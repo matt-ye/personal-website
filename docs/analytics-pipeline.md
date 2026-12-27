@@ -275,6 +275,8 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
   - **AI**：兩種來源，不能相加。一是 Google 的 AI 摘要與 AI 模式（Search Console，`scope: generativeAi`），
     二是從 ChatGPT、Perplexity、Gemini 等 AI 助理點進來的造訪（GA4，名單在 `scripts/ai-referrals.mjs`）。
 - 同一個網域有兩個來源（OpenGSA 的 GA4 與 Web Analytics）會合成一頁，頁內切換，預設 GA4。
+- GitHub 的瀏覽、clone 與星數讀 `history.ndjson`，跟著同一個時間視窗；GitHub 自己只留 14 天。看半年以上時每 7 天加總成一點。
+  卡片裡的來源網站還是近 14 天，因為歷史檔沒有存這一項。
 - 「未追蹤」的網站與「專案」的配對，都來自 GitHub repo 的 **Website 欄位**，不寫在設定檔裡——
   這個 repo 是公開的，私人專案的名稱不要寫進來。想讓專案對上網站，到那個 repo 填 Website 即可。
 - 預覽部署（`*.pages.dev`）與本機讀不到真資料，會改用 `src/lib/dashboardDemo.mjs` 的示範資料，頁面上會標明。

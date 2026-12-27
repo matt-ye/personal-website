@@ -84,10 +84,12 @@ export function demoData(now = Date.now()) {
     repo('demo-untracked', null, 'https://example.com', 0, true),
     repo('Toutour', null, null, 6),
   ];
-  const history = Array.from({ length: 60 }, (_, i) => ({
-    v: 1, date: iso(now - (59 - i) * DAY_MS),
+  const history = Array.from({ length: 208 }, (_, i) => ({
+    v: 1, date: iso(now - (207 - i) * DAY_MS),
     cf: { req: 900 + ((i * 37) % 200), pv: 300, uniq: 80 + (i % 9), bytes: 5e7, cachedReq: 600, cachedBytes: 1e7, threats: 0 },
-    gh: Object.fromEntries(repos.map((r, j) => [r.repo, { v: (i * (j + 2)) % 9 }])),
+    gh: Object.fromEntries(repos.map((r, j) => [r.repo, {
+      v: Math.round((j + 1) * (1 + i / 80) * (1 + 0.5 * Math.sin(i / 6 + j))), c: (i * (j + 1)) % 5, stars: Math.floor((r.stars * i) / 207),
+    }])),
   }));
   return {
     summary: {
@@ -98,6 +100,7 @@ export function demoData(now = Date.now()) {
         { key: 'opengsa-ga4', label: { zh: 'OpenGSA（GA4）', en: 'OpenGSA (GA4)' }, site: 'https://opengsa.mattye.dev', ...site(7, 12, 50, now) },
         { key: 'links', label: { zh: '連結頁', en: 'Links page' }, site: 'https://links.mattye.dev', ...site(2, 0.8, 30, now) },
         { key: 'dreamcatcher', label: { zh: '捕夢網 Tela Aurea', en: 'Dreamcatcher · Tela Aurea' }, site: 'https://telaaurealab.com', ...site(4, 9, 130, now) },
+        { key: 'demo-new', label: { zh: '剛裝好的網站', en: 'New site' }, site: 'https://newsite.example', configured: true, totals: {}, daily: [] },
         { key: 'opengsa', label: { zh: 'OpenGSA 碩博士獎助', en: 'OpenGSA' }, site: 'https://opengsa.mattye.dev', source: 'cf-wa', ...site(7, 14, 80, now), ai: undefined },
       ],
       search: { configured: true, sites: [

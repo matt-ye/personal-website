@@ -43,7 +43,7 @@ import T from '../components/T.astro';
       <!-- 固定列：緊接在標題下，捲動時貼在站台頁首下方。
            會改變頁面內容的控制項全部放在這裡，新增控制項也請放這裡，不要放進會捲走的內容區。
            第一排是分頁與時間視窗，第二排跟著分頁換：網站選單、資料來源、流量／搜尋／AI（網站）、公開／私人（GitHub）。
-           視窗控制網站流量與 Cloudflare；GitHub 只有近 14 天，那一頁把視窗隱藏但保留位置，列高才不會變。 -->
+           視窗控制四個分頁的所有數字；GitHub 的數字來自每天存下來的歷史，不受它自己 14 天的限制。 -->
       <div class="dash-bar" id="dash-bar">
         <div class="dash-bar-top">
           {/* 不用 <nav>：全站 nav / nav a 的樣式（手機版有負 margin）會讓按鈕疊在一起 */}
@@ -107,6 +107,7 @@ import T from '../components/T.astro';
         </div>
         <div class="dash-sec-body">
           <div class="dash-attention" id="repos-attention"></div>
+          <div id="gh-trends"></div>
           <div class="dash-repos" id="repos-grid"></div>
         </div>
         <div class="dash-note" style="display:none"></div>
@@ -130,7 +131,7 @@ import T from '../components/T.astro';
 <script>
 import {
   WIN_DAYS, buildSites, groupSites, buildProjects, dailyWindow, viewsChange, sumOrNull, parseRoute,
-  aiReferrals, clickRate, countryName, pagePath,
+  aiReferrals, clickRate, countryName, pagePath, repoDaily, starDaily, byWeek,
 } from '../lib/dashboardModel.mjs';
 
 const DATA_API = '/api/dashboard/data';
@@ -260,7 +261,7 @@ onPick('repo-picker', (key) => {
   repoTab = key;
   const y = window.scrollY;
   renderRepos();
-  const listTop = document.getElementById('repos-grid').getBoundingClientRect().top + window.scrollY - stickyTop() - bar.offsetHeight - 12;
+  const listTop = document.getElementById('gh-trends').getBoundingClientRect().top + window.scrollY - stickyTop() - bar.offsetHeight - 12;
   window.scrollTo({ top: Math.min(y, listTop), behavior: 'instant' });
 });
 
@@ -286,7 +287,6 @@ function applyRoute() {
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.querySelectorAll('.dash-view').forEach((el) => { el.style.display = el.id === `view-${route.view}` ? '' : 'none'; });
-  document.getElementById('win-picker').style.visibility = route.view === 'github' ? 'hidden' : '';
   document.getElementById('bar-site').hidden = route.view !== 'site';
   document.getElementById('bar-github').hidden = route.view !== 'github';
 }
@@ -508,6 +508,9 @@ const eventWin = (e) => e?.windows?.[win] ?? ({ d28: e?.d28, d90: e?.d90 })[win]
 // 網站 + 目前選的來源 → siteSectionHTML() 吃的形狀
 const siteBlock = (s) => ({ ...sourceOf(s), name: siteName(s), host: s.host, site: s.site, isMain: s.isMain, sources: s.sources });
 
+// 追蹤接好了，但一年內一筆都沒有
+const isEmpty = (d) => Array.isArray(d?.daily) && !d.daily.length;
+
 const tile = (label, value, sub) => {
   const isNum = typeof value === 'number';
   return `
@@ -567,6 +570,7 @@ function siteSectionHTML(b) {
   }
 
   const d = b.data;
+  if (isEmpty(d)) return `<section class="dash-source">${head}${noteHTML(L('追蹤已經接好，還沒收到資料。剛裝好的網站通常要等幾小時。', 'Tracking is connected but no data has arrived yet. A newly tagged site usually takes a few hours.'))}</section>`;
   const t = d.totals?.[win];
 
   /* KPI */
@@ -820,14 +824,14 @@ const lineCard = (title, id) => `
     <div class="chart-card-title">${title} <span class="dash-muted">· ${winLabel()}</span></div>
     <div class="year-chart-wrap"><canvas id="${id}"></canvas></div>
   </div>`;
-function lineChart(canvasId, rows, key, label, color) {
+function lineChart(canvasId, rows, key, label, color, { store = chartInstances, stepped = false } = {}) {
   const el = document.getElementById(canvasId);
   if (!hasChart() || !el || !rows.length) return;
-  chartInstances.push(new Chart(el, {
+  store.push(new Chart(el, {
     type: 'line',
     data: {
       labels: rows.map(x => fmtDay(x.date)),
-      datasets: [{ label, data: rows.map(x => x[key] ?? 0), borderColor: color, backgroundColor: color + '22', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2 }],
+      datasets: [{ label, data: rows.map(x => x[key] ?? 0), borderColor: color, backgroundColor: color + '22', fill: true, tension: stepped ? 0 : 0.35, stepped, pointRadius: 0, borderWidth: 2 }],
     },
     options: { ...LINE_OPTS, plugins: { legend: { display: false } } },
   }));
@@ -986,13 +990,13 @@ function renderSite() {
     root.innerHTML = `
       <section class="dash-source">
         <div class="dash-source-head"><h2 class="dash-source-title">${esc(siteName(s))}</h2><a class="dash-source-link" href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.host)} ↗</a></div>
-        <div class="dash-note" style="display:block">${L('這個網站還沒有接流量追蹤，所以沒有數字。裝好追蹤碼後，在 scripts/analytics-config.mjs 加一筆就會出現。', 'This site has no traffic tracking yet. Add a tag, then an entry in scripts/analytics-config.mjs.')}</div>
+        <div class="dash-note" style="display:block">${L('還沒收到這個網站的流量。裝好追蹤碼，並在 GitHub repo 的 Website 欄位填網址，收到資料後就會自動出現。', 'No traffic received from this site yet. Once the tag is in place and the GitHub Website field is filled in, it appears by itself.')}</div>
       </section>`;
     return;
   }
   const b = siteBlock(s);
   root.innerHTML = siteSectionHTML(b);
-  if (b.configured) siteSectionCharts(b);
+  if (b.configured && !isEmpty(b.data)) siteSectionCharts(b);
   if (s.isMain) renderCf();
 }
 
@@ -1008,7 +1012,7 @@ function renderOverview() {
     if (c === null) return '—';
     return `<span class="${c < 0 ? 'dash-down' : 'dash-up'}">${c > 0 ? '+' : ''}${c}%</span>`;
   };
-  const status = (s) => !s.tracked ? L('未追蹤', 'untracked') : (sourceOf(s).error ? L('抓取失敗', 'fetch failed') : (sourceOf(s).configured ? '' : L('未設定', 'not configured')));
+  const status = (s) => !s.tracked ? L('未追蹤', 'untracked') : (sourceOf(s).error ? L('抓取失敗', 'fetch failed') : (!sourceOf(s).configured ? L('未設定', 'not configured') : (isEmpty(sourceOf(s).data) ? L('還沒有資料', 'no data yet') : '')));
   const rows = groupSites(sites).flatMap(g => g.sites).map(s => {
     const t = siteTotals(s);
     return `<tr><td><a href="${esc(siteHref(s.host))}">${esc(siteName(s))}</a><span class="dash-cell-sub">${esc(s.host)}${status(s) ? ` · ${status(s)}` : ''}</span></td>
@@ -1043,6 +1047,13 @@ function renderOverview() {
   if (repos.length) renderRepoAttention(repos, 'overview-attention');
 }
 
+// 幾個 repo 在目前視窗的瀏覽與 clone；沒有任何紀錄時回 null
+function repoWindow(repos) {
+  const daily = repoDaily(history, repos.map(r => r.repo), dataDay()).slice(-WIN_DAYS[win]);
+  if (!daily.length) return null;
+  return { daily, views: daily.reduce((n, d) => n + d.views, 0), clones: daily.reduce((n, d) => n + d.clones, 0) };
+}
+
 /* ══ 專案 ═════════════════════════════════════════════ */
 function renderProjects() {
   const rows = buildProjects(summary, sites).map(p => {
@@ -1056,15 +1067,16 @@ function renderProjects() {
     const where = [s ? `<a href="${esc(siteHref(s.host))}">${esc(s.host)}</a>` : (p.url ? esc(p.id) : ''), ...repoLinks].filter(Boolean).join(' · ');
     return `<tr><td>${esc(name)}<span class="dash-cell-sub">${where}</span></td>
       <td>${s && !s.tracked ? L('未追蹤', 'untracked') : cell(t?.users)}</td>
-      <td>${cell(sumOrNull(p.repos, r => r.views14?.count))}</td>
-      <td>${cell(sumOrNull(p.repos, r => r.stars))}</td>
+      <td>${cell(s?.search?.ai?.totals?.[win]?.impressions)}</td>
+      <td>${cell(repoWindow(p.repos)?.views)}</td>
+      <td class="dash-col-rate">${cell(sumOrNull(p.repos, r => r.stars))}</td>
       <td>${cell(open)}${failed ? ` · <b class="dash-ci-fail">CI</b>` : ''}</td></tr>`;
   }).join('');
   document.getElementById('view-projects').innerHTML = `
     <section class="dash-source">
-      <div class="dash-source-head"><h2 class="dash-source-title">${L('專案', 'Projects')}</h2></div>
-      <div class="dash-attention-scroll"><table class="dash-table">
-        <thead><tr><th>${L('專案', 'Project')}</th><th>${L('網站訪客', 'Site visitors')}<span class="dash-cell-sub">${winLabel()}</span></th><th>${L('repo 瀏覽', 'Repo views')}<span class="dash-cell-sub">${L('近 14 天', 'last 14 days')}</span></th><th>★</th><th>PR + issue</th></tr></thead>
+      <div class="dash-source-head"><h2 class="dash-source-title">${L('專案', 'Projects')}</h2><span class="dash-muted">· ${winLabel()}</span></div>
+      <div class="dash-attention-scroll"><table class="dash-table dash-table-projects">
+        <thead><tr><th>${L('專案', 'Project')}</th><th>${L('網站', 'Site')}<span class="dash-cell-sub">${L('訪客', 'visitors')}</span></th><th>Google<span class="dash-cell-sub">${L('AI 曝光', 'AI views')}</span></th><th>${L('repo', 'Repo')}<span class="dash-cell-sub">${L('瀏覽', 'views')}</span></th><th class="dash-col-rate">★<span class="dash-cell-sub">${L('目前', 'now')}</span></th><th>${L('待處理', 'Open')}<span class="dash-cell-sub dash-col-rate">PR + issue</span></th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <p class="dash-chart-note">${L('網站和 repo 用 GitHub 的 Website 欄位自動配對。網址在主站底下的專案，沒有自己的訪客數。', 'Sites and repos are matched through the GitHub Website field. Projects that live under a path of the main site have no visitor count of their own.')}</p>
     </section>`;
@@ -1142,6 +1154,36 @@ function renderRepoAttention(all, id = 'repos-attention') {
     <div class="dash-muted dash-attention-note">${L('不含 draft PR 與機器人開的 issue', 'Excludes draft PRs and bot-opened issues')}</div>`;
 }
 
+/* GitHub 長期趨勢：目前清單（公開或私人）的合計 */
+const chartPoints = (daily) => (WIN_DAYS[win] > 90 ? byWeek(daily) : daily);
+function renderRepoTrends(list) {
+  const el = document.getElementById('gh-trends');
+  const names = list.map(r => r.repo);
+  const all = repoDaily(history, names, dataDay());
+  const traffic = repoWindow(list);
+  const stars = starDaily(history, names, dataDay()).slice(-WIN_DAYS[win]);
+  if (!traffic) { el.innerHTML = noteHTML(L('還沒有累積到這些 repo 的流量紀錄。', 'No traffic history for these repos yet.')); return; }
+  const change = viewsChange(all, WIN_DAYS[win], dataDay());
+  const gained = stars.length ? stars.at(-1).stars - stars[0].stars : null;
+  const weekly = WIN_DAYS[win] > 90;
+  const short = all.length < WIN_DAYS[win]
+    ? L(`紀錄從 ${all[0].date.replaceAll('-', '/')} 開始，這個期間還不完整。`, `History starts on ${all[0].date}, so this window is not complete yet.`) : '';
+  el.innerHTML = `
+    <h3 class="dash-subhead">${L('長期趨勢', 'Long-term trend')} <span class="dash-muted">· ${winLabel()} · ${repoTab === 'public' ? L('公開作品合計', 'all public work') : L('私人 repo 合計', 'all private repos')}</span></h3>
+    <div class="bento-grid dash-kpi-4">
+      ${tile(L('repo 瀏覽', 'Repo views'), traffic.views, winLabel())}
+      ${tile(L('跟前期比', 'vs previous'), change === null ? '—' : `${change > 0 ? '+' : ''}${change}%`, L('瀏覽數，不含今天', 'views, excluding today'))}
+      ${tile('Clones', traffic.clones, winLabel())}
+      ${tile(L('新增星數', 'Stars gained'), gained === null ? '—' : `${gained > 0 ? '+' : ''}${gained}`, stars.length ? L(`目前 ★ ${fmtNum(stars.at(-1).stars)}`, `★ ${fmtNum(stars.at(-1).stars)} now`) : '—')}</div>
+    <div class="dash-grid-2 dash-trends">
+      ${lineCard(weekly ? L('每週瀏覽', 'Weekly views') : L('每日瀏覽', 'Daily views'), 'gh-views')}
+      ${lineCard(L('星數', 'Stars'), 'gh-stars-trend')}</div>
+    <p class="dash-chart-note">${short}${L('Clone 包含 GitHub Actions 自己抓的次數，只適合看高低，不代表人數。', 'Clones include the ones GitHub Actions makes itself; read them as a rough level, not as people.')}</p>
+    <h3 class="dash-subhead">${L('各 repo', 'By repo')}</h3>`;
+  lineChart('gh-views', chartPoints(traffic.daily), 'views', L('瀏覽', 'Views'), PALETTE[0], { store: repoCharts });
+  lineChart('gh-stars-trend', stars, 'stars', L('星數', 'Stars'), PALETTE[3], { store: repoCharts, stepped: true });
+}
+
 function renderRepos() {
   const gh = summary.github;
   if (!sectionOk('sec-gh', !!(gh && gh.configured && gh.repos && !gh.error), ...NOT_CONFIGURED)) return;
@@ -1157,18 +1199,19 @@ function renderRepos() {
   document.getElementById('gh-stars').textContent = `★ ${fmtNum(stars)} ${L('顆星（全專案）', 'stars total')}`;
   renderPicker('repo-picker', [['public', `${L('公開作品', 'Public')} (${pub.length})`], ['private', `${L('私人', 'Private')} (${priv.length})`]], repoTab);
 
-  // 排序：瀏覽數 desc → stars desc（無 traffic 數據者殿後）
-  const list = (repoTab === 'public' ? pub : priv).slice().sort((a, b) =>
-    ((b.views14?.count ?? -1) - (a.views14?.count ?? -1)) || ((b.stars ?? 0) - (a.stars ?? 0))
+  // 排序：視窗內瀏覽數 desc → stars desc（讀不到流量的殿後）
+  const list = (repoTab === 'public' ? pub : priv).map(r => ({ ...r, win: repoWindow([r]) })).sort((a, b) =>
+    ((b.win?.views ?? -1) - (a.win?.views ?? -1)) || ((b.stars ?? 0) - (a.stars ?? 0))
   );
 
   renderRepoAttention(all);
+  renderRepoTrends(list);
 
   const grid = document.getElementById('repos-grid');
   grid.innerHTML = list.map((r, i) => {
     const name = L(r.label?.zh ?? r.repo.split('/')[1] ?? r.repo, r.label?.en ?? r.repo.split('/')[1] ?? r.repo);
-    const traffic = r.views14
-      ? `${L('瀏覽', 'Views')} <b>${fmtNum(r.views14.count)}</b> (${r.views14.uniques} uniq) · Clones <b>${fmtNum(r.clones14?.count ?? 0)}</b>`
+    const traffic = r.win
+      ? `${L('瀏覽', 'Views')} <b>${fmtNum(r.win.views)}</b> · Clones <b>${fmtNum(r.win.clones)}</b> <span class="dash-muted">· ${winLabel()}</span>`
       : `<span class="dash-muted">${esc(r.traffic?.error ?? r.error ?? L('無 traffic 數據', 'no traffic data'))}</span>`;
     const refs = (r.referrers ?? []).slice(0, 5).map(ref => `<span class="chip dash-ref">${esc(ref.referrer)} · ${ref.count}</span>`).join('');
     return `
@@ -1181,26 +1224,23 @@ function renderRepos() {
         <div class="dash-repo-stats">
           ★ <b>${r.stars ?? '—'}</b> · Forks <b>${r.forks ?? '—'}</b> · Issues <b>${r.openIssues ?? '—'}</b>
         </div>
-        <div class="dash-repo-traffic">${traffic} <span class="dash-muted">· 14d</span></div>
+        <div class="dash-repo-traffic">${traffic}</div>
         <div class="dash-spark-wrap"><canvas id="spark-${i}"></canvas></div>
-        ${refs ? `<div class="dash-ref-chips">${refs}</div>` : ''}
+        ${refs ? `<div class="dash-ref-chips"><span class="dash-cell-sub">${L('來源（近 14 天）', 'Referrers (last 14 days)')}</span>${refs}</div>` : ''}
       </div>
     `;
   }).join('');
 
-  /* traffic sparkline（來自 history 累積，超越 14 天窗口） */
+  /* 每張卡片的小圖：同一個視窗的每日瀏覽 */
   if (!hasChart()) return;
   list.forEach((r, i) => {
-    const days = history
-      .filter(row => row.gh?.[r.repo]?.v !== undefined)
-      .slice(-60)
-      .map(row => ({ date: row.date, v: row.gh[r.repo].v }));
+    const days = chartPoints(r.win?.daily ?? []);
     if (days.length < 2) return;
     repoCharts.push(new Chart(document.getElementById(`spark-${i}`), {
       type: 'line',
       data: {
         labels: days.map(d => fmtDay(d.date)),
-        datasets: [{ label: 'views', data: days.map(d => d.v), borderColor: PALETTE[i % PALETTE.length], backgroundColor: PALETTE[i % PALETTE.length] + '22', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 1.5 }],
+        datasets: [{ label: 'views', data: days.map(d => d.views), borderColor: PALETTE[i % PALETTE.length], backgroundColor: PALETTE[i % PALETTE.length] + '22', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 1.5 }],
       },
       options: {
         responsive: true, maintainAspectRatio: false,
@@ -1327,9 +1367,11 @@ a.chip, a.chip:hover { text-decoration: none; }
 @media (max-width: 959.98px) {
   .dash-source .dash-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* 手機寬度留給字詞與頁面；點擊率可由點擊與曝光看出，先收起來 */
+/* 手機寬度留給第一欄（字詞、頁面、專案名稱）；點擊率可由點擊與曝光看出、星數在 GitHub 分頁看得到，先收起來 */
 @media (max-width: 640px) {
   .dash-col-rate { display: none; }
+  .dash-table-projects th:first-child { min-width: 7.5rem; }
+  .dash-table-projects th, .dash-table-projects td { padding-inline: 6px; }
 }
 .dash-trends { margin-top: 20px; }
 .dash-source .dash-grid-2 > .year-chart-card { margin-top: 0; min-width: 0; }
@@ -1391,5 +1433,7 @@ a.chip, a.chip:hover { text-decoration: none; }
 .dash-repo-traffic { color: var(--color-text-muted); font-size: var(--fs-small); margin-top: 4px; }
 .dash-spark-wrap { height: 56px; margin-top: 12px; position: relative; }
 .dash-ref-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.dash-ref-chips .dash-cell-sub { flex: 0 0 100%; }
+#gh-trends .dash-subhead:first-child { margin-top: 24px; }
 .dash-ref { cursor: default; font-size: 0.8125rem; }
 </style>

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addDays, aiReferrals, buildProjects, buildSites, clickRate, countryName, dailyWindow, groupSites, pagePath, parseRoute, sumOrNull, viewsChange,
+  addDays, aiReferrals, buildProjects, byWeek, repoDaily, starDaily, buildSites, clickRate, countryName, dailyWindow, groupSites, pagePath, parseRoute, sumOrNull, viewsChange,
 } from '../src/lib/dashboardModel.mjs';
 import { GA4_EXTRA_SITES, HOSTS } from '../scripts/analytics-config.mjs';
 
@@ -107,4 +107,30 @@ test('search labels: rate, country and page path', () => {
   assert.equal(countryName('zzz', 'en'), 'ZZZ');
   assert.equal(pagePath('https://mattye.dev/writing/%E6%96%87/?a=1'), '/writing/文/?a=1');
   assert.equal(pagePath('https://mattye.dev/%E6%96'), '/%E6%96');
+});
+
+test('repoDaily sums repos, fills silent days, and stays empty when nothing was ever recorded', () => {
+  const history = [
+    { date: '2026-12-01', gh: { 'o/a': { v: 3, c: 1 }, 'o/b': { v: 2 }, 'o/x': { v: 99 } } },
+    { date: '2026-12-03', gh: { 'o/a': { v: 1 }, 'o/b': { stars: 5 } } },
+  ];
+  assert.deepEqual(repoDaily(history, ['o/a', 'o/b'], '2026-12-04'), [
+    { date: '2026-12-01', views: 5, clones: 1 }, { date: '2026-12-02', views: 0, clones: 0 },
+    { date: '2026-12-03', views: 1, clones: 0 }, { date: '2026-12-04', views: 0, clones: 0 },
+  ]);
+  assert.deepEqual(repoDaily(history, ['o/none'], '2026-12-04'), []);
+});
+
+test('starDaily carries values over gaps and does not jump when a repo starts being recorded later', () => {
+  const history = [
+    { date: '2026-12-01', gh: { 'o/a': { stars: 2 } } },
+    { date: '2026-12-03', gh: { 'o/a': { stars: 4 }, 'o/late': { stars: 10 } } },
+  ];
+  assert.deepEqual(starDaily(history, ['o/a', 'o/late'], '2026-12-04').map((d) => d.stars), [12, 12, 14, 14]);
+  assert.deepEqual(starDaily(history, ['o/none'], '2026-12-04'), []);
+});
+
+test('byWeek groups back from the last day and drops the short first week', () => {
+  const daily = Array.from({ length: 16 }, (_, i) => ({ date: addDays('2026-12-01', i), views: 1, clones: 2 }));
+  assert.deepEqual(byWeek(daily), [{ date: '2026-12-03', views: 7, clones: 14 }, { date: '2026-12-10', views: 7, clones: 14 }]);
 });
