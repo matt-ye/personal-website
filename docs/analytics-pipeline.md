@@ -114,13 +114,14 @@ GA4 Admin → Events → 等自訂事件出現後（通常 24h 內），將下�
 
 ### 9. 主站以外的網站（捕夢網）
 
-GA4 帳戶 `Ching-Wei Ye`（396606977）底下目前有**三個 property**：
+GA4 帳戶 `Ching-Wei Ye`（396606977）底下目前有**四個 property**：
 
 | Property | ID | 串流 | 串流 ID | 評估 ID |
 |---|---|---|---|---|
 | 個人網站流量 | 539989003 | `Matt的個人網站` | 14990442923 | G-1RKL72DPPW |
 | 捕夢網網站流量 | 549920338 | `Tela Aurea Lab` | 15435291446 | G-KGQQ7E4JLG |
 | Cottagent 網站流量 | 571677543 | （2026-12-27 建立） | 16636298814 | G-7P37G0R700 |
+| ActOnRay | 571706960 | （2026-12-28 建立，actonray.com 與 actonray.app 共用） | 16637163296 | G-FQQGZNK85E |
 
 OpenGSA 是主站 property 底下的第二個串流：`OpenGSA`，串流 ID 16291327860，評估 ID G-GEFSZXE0RE。
 **這個串流的「遮蓋資料」必須涵蓋所有網址參數、加強型評估必須維持關閉**：載入時的第一筆 page_view 一律帶原始網址，

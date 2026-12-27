@@ -76,7 +76,7 @@ export const CF_WA_SITES = [
 ];
 
 // Search Console 資源與底下要分開看的網域。service account 在每個資源都要有「限制」以上的權限。
-// mattye.dev 和 cottagent.app 是網域資源，一個資源涵蓋所有子網域；telaaurealab.com 是網址前置字元資源。
+// sc-domain: 開頭的是網域資源，一個資源涵蓋所有子網域；telaaurealab.com 是網址前置字元資源。
 // 沒裝追蹤碼的 *.mattye.dev 會從 GitHub 的 Website 欄位自動補上，不要寫在這裡（公開 repo）。
 export const GSC_PROPERTIES = [
   {
@@ -85,6 +85,8 @@ export const GSC_PROPERTIES = [
   },
   { property: 'https://telaaurealab.com/', hosts: ['telaaurealab.com'] },
   { property: 'sc-domain:cottagent.app', hosts: ['cottagent.app'] },
+  { property: 'sc-domain:actonray.com', hosts: ['actonray.com'] },
+  { property: 'sc-domain:actonray.app', hosts: ['actonray.app'] },
 ];
 
 // GitHub 的 Website 欄位有網址、又用主站 property 的網站，收到資料後會自動出現，不必寫在這裡
@@ -122,6 +124,23 @@ export const GA4_EXTRA_SITES = [
     propertyId: '571677543',
     streamId: '16636298814',
     hosts: ['cottagent.app', 'www.cottagent.app'],
+  },
+  {
+    // 獨立資源，2026-12-28 起收資料。兩個網域共用同一個串流，靠網域切分。
+    key: 'actonray',
+    label: { zh: 'ActOnRay 行動透視', en: 'ActOnRay' },
+    site: 'https://actonray.com',
+    propertyId: '571706960',
+    streamId: '16637163296',
+    hosts: ['actonray.com', 'www.actonray.com'],
+  },
+  {
+    key: 'actonray-app',
+    label: { zh: 'ActOnRay 帳號', en: 'ActOnRay accounts' },
+    site: 'https://actonray.app',
+    propertyId: '571706960',
+    streamId: '16637163296',
+    hosts: ['actonray.app', 'www.actonray.app'],
   },
   {
     key: 'dreamcatcher',
