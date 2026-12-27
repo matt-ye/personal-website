@@ -1034,7 +1034,7 @@ function renderOverview() {
     <section class="dash-source">
       <div class="dash-source-head"><h2 class="dash-source-title">${L('搜尋與 AI', 'Search and AI')}</h2><span class="dash-muted">· ${winLabel()}</span></div>
       ${searchRows ? `<div class="dash-attention-scroll"><table class="dash-table">
-        <thead><tr><th>${L('網站', 'Site')}</th><th>${L('搜尋點擊', 'Search clicks')}</th><th>${L('搜尋曝光', 'Impressions')}</th><th>${L('Google AI 曝光', 'Google AI')}</th><th>${L('AI 助理造訪', 'AI assistants')}</th></tr></thead>
+        <thead><tr><th>${L('網站', 'Site')}</th><th>${L('搜尋', 'Search')}<span class="dash-cell-sub">${L('點擊', 'clicks')}</span></th><th>${L('搜尋', 'Search')}<span class="dash-cell-sub">${L('曝光', 'impressions')}</span></th><th>${L('Google AI', 'Google AI')}<span class="dash-cell-sub">${L('曝光', 'impressions')}</span></th><th>${L('AI 助理', 'Assistants')}<span class="dash-cell-sub">${L('造訪', 'sessions')}</span></th></tr></thead>
         <tbody>${searchRows}</tbody></table></div>
       <p class="dash-chart-note">${L('Google AI 曝光已包含在搜尋曝光裡。搜尋數字落後 2～3 天。', 'Google AI impressions are part of search impressions. Search figures run 2–3 days behind.')}</p>` : PENDING()}
     </section>
