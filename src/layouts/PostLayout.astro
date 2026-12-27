@@ -17,6 +17,7 @@ import EvidenceBody from '../components/page-templates/EvidenceBody.astro';
 import { tagLabel } from '../lib/tagLabels';
 import { localeHref } from '../lib/i18n';
 import { getPostsByLocale } from '../lib/writing';
+import { projects, projectShareImage } from '../data/projects';
 import { ptLabels } from '../components/page-templates/labels';
 
 interface Props {
@@ -49,7 +50,11 @@ const SERIES_LABEL: Record<string, [string, string]> = {
 const [kZh, kEn] = (series && SERIES_LABEL[series]) || ['隨筆', 'Essays'];
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/OG.png', Astro.site).href;
+/* 專案圖卡直接指向這篇文章時，分享圖用那個專案的；其他文章照舊 */
+const self = Astro.url.pathname.replace(/\/$/, '').split('/').pop();
+const project = projects.find((p) => p.url === `/writing/${self}/`);
+const share = project && projectShareImage(project.slug, isEn);
+const ogImage = new URL(share?.src ?? '/OG.png', Astro.site).href;
 
 const articleLd = {
   "@context": "https://schema.org",
@@ -73,7 +78,6 @@ const articleLd = {
 
 /* 延伸閱讀：同語言、最新的其他三篇。系列內的上一篇／下一篇已經寫在內文，
    這裡刻意不挑同系列，讓讀者看到別的專欄。 */
-const self = Astro.url.pathname.replace(/\/$/, '').split('/').pop();
 const related = (await getPostsByLocale(lang))
   .filter((p) => p.slug !== self)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -98,6 +102,8 @@ const related = (await getPostsByLocale(lang))
   ]}
   related={related}
   ogType="article"
+  image={share?.src}
+  imageAlt={share?.alt}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
 

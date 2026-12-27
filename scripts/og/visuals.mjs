@@ -34,6 +34,11 @@ export const visuals = {
     return box(w, h, bg, `<img src="${asset(file)}" style="position:absolute;left:${(w - s) / 2}px;top:${(h - s) / 2}px;width:${s}px;height:${s}px">`);
   },
 
+  // 一張橫幅圖鋪滿，超出的部分裁掉；pos 是要留住的位置（CSS object-position）
+  cover(w, h, { file, pos }, asset) {
+    return box(w, h, SURF, `<img src="${asset(file)}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">`);
+  },
+
   // 截圖裡的地球，裁成圓形
   globe(w, h, { file, width, cx, cy, r }, asset) {
     const D = Math.min(w * 0.88, h * 0.94), s = D / (2 * r);
