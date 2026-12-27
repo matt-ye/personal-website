@@ -76,7 +76,7 @@ export const CF_WA_SITES = [
 ];
 
 // Search Console 資源與底下要分開看的網域。service account 在每個資源都要有「限制」以上的權限。
-// mattye.dev 是網域資源，一個資源涵蓋所有子網域；telaaurealab.com 是網址前置字元資源。
+// mattye.dev 和 cottagent.app 是網域資源，一個資源涵蓋所有子網域；telaaurealab.com 是網址前置字元資源。
 // 沒裝追蹤碼的 *.mattye.dev 會從 GitHub 的 Website 欄位自動補上，不要寫在這裡（公開 repo）。
 export const GSC_PROPERTIES = [
   {
@@ -84,6 +84,7 @@ export const GSC_PROPERTIES = [
     hosts: ['mattye.dev', 'brain-exposome.mattye.dev', 'opengsa.mattye.dev', 'links.mattye.dev'],
   },
   { property: 'https://telaaurealab.com/', hosts: ['telaaurealab.com'] },
+  { property: 'sc-domain:cottagent.app', hosts: ['cottagent.app'] },
 ];
 
 // GitHub 的 Website 欄位有網址、又用主站 property 的網站，收到資料後會自動出現，不必寫在這裡
