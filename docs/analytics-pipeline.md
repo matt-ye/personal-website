@@ -1,11 +1,12 @@
 # Analytics Pipeline 設定手冊
 
 `/dashboard` 儀表板的資料管線：GitHub Actions **每 6 小時**（09:30 / 15:30 / 21:30 / 03:30 台北）
-執行 `scripts/fetch-analytics.mjs`，抓取 GA4 + Cloudflare + GitHub 數據後寫入 secret gist，
+執行 `scripts/fetch-analytics.mjs`，抓取 GA4 + Search Console + Cloudflare + GitHub 數據後寫入 secret gist，
 dashboard 頁面透過 Access 保護的 `dashboard-api` worker 取資料渲染。（public repo 的 Actions 免費不限量，頻率無成本壓力）
 
 ```
 GA4 Data API ─┐
+Search Console┤
 Cloudflare  ──┼─→ fetch-analytics.mjs ─→ secret gist（summary.json + history.ndjson）
 GitHub API  ──┘        (GitHub Actions)         ↑ 每日 upsert，長期累積
                                                 └─← dashboard-api worker ─← /dashboard 瀏覽器端 fetch
@@ -32,6 +33,14 @@ GitHub API  ──┘        (GitHub Actions)         ↑ 每日 upsert，長期
    **Property Access Management** → 加入服務帳戶的 email（`xxx@xxx.iam.gserviceaccount.com`），
    角色選 **Viewer**
 5. Admin → Property Settings → 記下 **Property ID**（純數字，**不是** `G-1RKL72DPPW` 那個）
+
+### 1b. Search Console API（~5 分鐘，共用第 1 步的服務帳戶，不需要新的 secret）
+
+1. 同一個 Google Cloud 專案 →「API 和服務」→ 啟用 **Google Search Console API**
+2. [Search Console](https://search.google.com/search-console) → 選資源 → 設定 →「使用者和權限」→
+   加入服務帳戶的 email，權限選 **限制**（只能讀就夠了）
+3. 資源與網域的對應寫在 `scripts/analytics-config.mjs` 的 `GSC_PROPERTIES`。新的 `*.mattye.dev`
+   子網域不用重新授權，網域資源已經涵蓋；全新的網域要先在 Search Console 驗證，再重複第 2 步
 
 ### 2. Cloudflare Analytics API（~5 分鐘）
 
@@ -253,6 +262,10 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
 - 四個固定分頁：總覽／網站／GitHub／專案。網域在「網站」底下第二層，每個網域一頁，狀態在網址 hash（`#/site/opengsa.mattye.dev`）。
 - 頁面骨架用全站的 `TemplateShell`（`width="xwide"`，1120px）。會改變內容的控制項（分頁、時間視窗、網站選單、資料來源、GitHub 公開／私人）都在同一條固定列，捲動時貼在站台頁首下方；
   切換分頁或網站時固定列不動，新內容從它下面開始（`rerender()`）。
+- 每個網站分三段：流量／搜尋／AI，切換鈕在固定列，換網站時停在同一段。
+  - **搜尋**：Search Console 的 Google 搜尋成效，含搜尋字詞。已包含 AI 摘要與 AI 模式。
+  - **AI**：兩種來源，不能相加。一是 Google 的 AI 摘要與 AI 模式（Search Console，`scope: generativeAi`），
+    二是從 ChatGPT、Perplexity、Gemini 等 AI 助理點進來的造訪（GA4，名單在 `scripts/ai-referrals.mjs`）。
 - 同一個網域有兩個來源（OpenGSA 的 GA4 與 Web Analytics）會合成一頁，頁內切換，預設 GA4。
 - 「未追蹤」的網站與「專案」的配對，都來自 GitHub repo 的 **Website 欄位**，不寫在設定檔裡——
   這個 repo 是公開的，私人專案的名稱不要寫進來。想讓專案對上網站，到那個 repo 填 Website 即可。
@@ -275,6 +288,11 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
     "channels":  { "d7": [{ "channel": "Organic Search", "sessions": 10 }], "...": [] },
     "devices":   { "d7": [{ "device": "mobile", "users": 12 }], "...": [] },
     "countries": { "d7": [{ "country": "Taiwan", "users": 15 }], "...": [] },
+    "ai": {                        // AI 助理帶來的工作階段；抓取失敗時只有 error
+      "assistants": { "d7": [{ "name": "ChatGPT", "sessions": 3 }], "...": [] },
+      "pages": { "d7": [{ "path": "/writing/…/", "sessions": 2 }], "...": [] },
+      "daily": [{ "date": "2026-07-23", "sessions": 1 }]
+    },
     "events": [{ "name": "click_github", "d28": 12, "d90": 31, "windows": { "d7": 3, "d28": 12, "d90": 31, "d180": 31, "d365": 31 }, "topPages": [{ "path": "/", "count": 5 }] }]
   },
   "ga4Sites": [{                     // 同 property 的其他網站（GA4_EXTRA_SITES）——欄位形狀與 ga4 完全一致
@@ -284,6 +302,21 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
     "topPages": {}, "channels": {}, "devices": {}, "countries": {},
     "topEvents": { "d28": [{ "name": "purchase", "count": 3 }], "...": [] }
   }],
+  "search": {                        // Search Console（scripts/search-console.mjs）
+    "configured": true,
+    "sites": [{
+      "host": "mattye.dev", "property": "sc-domain:mattye.dev",
+      "until": "2026-12-24",         // 最後一個定案的日子；各視窗都以這天為終點，不是今天
+      "web": {                       // Google 搜尋全部成效
+        "daily":  [{ "date": "2026-12-24", "clicks": 1, "impressions": 20, "position": 8.2 }],
+        "totals": { "d7": { "clicks": 5, "impressions": 140, "position": 8.4 }, "...": {} },
+        "query":  { "d7": [{ "query": "…", "clicks": 1, "impressions": 9, "position": 3.1 }], "...": [] },  // 前 100
+        "listed": { "d7": { "count": 30, "clicks": 3, "impressions": 90 }, "...": {} },  // 有列出的字詞加總；與 totals 的差＝被 Google 隱藏的
+        "page": {}, "country": {}, "device": {}
+      },
+      "ai": { "daily": [], "totals": {}, "page": {}, "country": {}, "device": {} }  // web 的一部分；沒有 query 與 position
+    }]                               // 單一網域失敗時只有 host、property、error
+  },
   "cloudflare": {
     "configured": true,
     "daily": [{ "date": "2026-07-23", "req": 900, "pv": 300, "uniq": 80, "bytes": 1, "cachedReq": 700, "cachedBytes": 1, "threats": 0 }],

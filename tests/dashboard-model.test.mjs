@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addDays, buildProjects, buildSites, dailyWindow, groupSites, parseRoute, sumOrNull, viewsChange,
+  addDays, aiReferrals, buildProjects, buildSites, clickRate, countryName, dailyWindow, groupSites, pagePath, parseRoute, sumOrNull, viewsChange,
 } from '../src/lib/dashboardModel.mjs';
 import { GA4_EXTRA_SITES, HOSTS } from '../scripts/analytics-config.mjs';
 
@@ -86,4 +86,25 @@ test('parseRoute falls back safely', () => {
   assert.deepEqual(parseRoute('#/github', sites), { view: 'github' });
   assert.deepEqual(parseRoute('#/site/shop.example', sites), { view: 'site', host: 'shop.example' });
   assert.deepEqual(parseRoute('#/site/gone.example', sites), { view: 'site', host: 'mattye.dev' });
+});
+
+test('search figures attach by host, also to a site without a tag, and AI visits always come from GA4', () => {
+  const search = { configured: true, sites: [{ host: 'new.mattye.dev', web: {} }, { host: 'opengsa.mattye.dev', web: {} }] };
+  const ga4Sites = summary.ga4Sites.map((s) => (s.key === 'opengsa-ga4' ? { ...s, ai: { assistants: {} } } : s));
+  const by = Object.fromEntries(buildSites({ ...summary, search, ga4Sites }).map((s) => [s.host, s]));
+  assert.equal(by['new.mattye.dev'].tracked, false);
+  assert.ok(by['new.mattye.dev'].search);
+  assert.equal(by['mattye.dev'].search, null);
+  assert.deepEqual(aiReferrals(by['opengsa.mattye.dev']), { assistants: {} });
+  assert.equal(aiReferrals(by['new.mattye.dev']), null);
+  assert.equal(buildSites(summary)[0].search, null); // 舊資料沒有 search
+});
+
+test('search labels: rate, country and page path', () => {
+  assert.equal(clickRate({ clicks: 1, impressions: 8 }), '12.5%');
+  assert.equal(clickRate({ clicks: 0, impressions: 0 }), '—');
+  assert.equal(countryName('jpn', 'en'), 'Japan');
+  assert.equal(countryName('zzz', 'en'), 'ZZZ');
+  assert.equal(pagePath('https://mattye.dev/writing/%E6%96%87/?a=1'), '/writing/文/?a=1');
+  assert.equal(pagePath('https://mattye.dev/%E6%96'), '/%E6%96');
 });

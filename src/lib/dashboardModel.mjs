@@ -82,7 +82,37 @@ export function buildSites(summary) {
     if (!host || byHost.has(host) || host.endsWith('github.io') || host === 'github.com') continue;
     byHost.set(host, { host, root: rootOf(host), site: `https://${host}`, label: r.label ?? null, isMain: false, tracked: false, sources: [] });
   }
+
+  // Search Console 的成效（一個網域一筆，跟流量來源無關；沒裝追蹤碼的網站也可能有）
+  const search = new Map((summary.search?.sites ?? []).map((s) => [s.host, s]));
+  for (const site of byHost.values()) site.search = search.get(site.host) ?? null;
   return [...byHost.values()];
+}
+
+// AI 助理的造訪只有 GA4 有；同時有 Web Analytics 的網站固定用 GA4 那筆，不跟著來源切換。
+export const aiReferrals = (site) => site?.sources.find((s) => s.kind === 'ga4' && s.configured)?.data.ai ?? null;
+
+export const clickRate = (t) => (t?.impressions ? `${((t.clicks / t.impressions) * 100).toFixed(1)}%` : '—');
+
+// Search Console 的國家是三碼小寫，瀏覽器的 Intl 只吃兩碼。列常見的，其餘直接顯示代碼。
+const COUNTRY2 = {
+  twn: 'TW', hkg: 'HK', mac: 'MO', chn: 'CN', jpn: 'JP', kor: 'KR', sgp: 'SG', mys: 'MY', tha: 'TH', vnm: 'VN', phl: 'PH',
+  idn: 'ID', ind: 'IN', aus: 'AU', nzl: 'NZ', usa: 'US', can: 'CA', mex: 'MX', bra: 'BR', arg: 'AR', gbr: 'GB', irl: 'IE',
+  deu: 'DE', fra: 'FR', nld: 'NL', bel: 'BE', che: 'CH', aut: 'AT', ita: 'IT', esp: 'ES', prt: 'PT', swe: 'SE', nor: 'NO',
+  dnk: 'DK', fin: 'FI', pol: 'PL', cze: 'CZ', ukr: 'UA', rus: 'RU', tur: 'TR', isr: 'IL', sau: 'SA', are: 'AE', egy: 'EG',
+  zaf: 'ZA', nga: 'NG', ken: 'KE', pak: 'PK', bgd: 'BD', lka: 'LK', npl: 'NP',
+};
+export function countryName(code, locale) {
+  const two = COUNTRY2[code];
+  return two ? new Intl.DisplayNames([locale], { type: 'region' }).of(two) : String(code).toUpperCase();
+}
+
+// 完整網址 → 顯示用的路徑（中文網址還原成中文；壞掉的編碼照原樣）
+export function pagePath(url) {
+  const u = parseUrl(url);
+  if (!u) return String(url);
+  const path = u.pathname + u.search + u.hash;
+  try { return decodeURI(path); } catch { return path; }
 }
 
 // 依主網域分組；mattye.dev 排第一，組內主站第一、未追蹤的排最後，其餘維持設定檔順序。

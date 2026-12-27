@@ -8,7 +8,8 @@
 //
 // 版面：四個固定分頁（總覽／網站／GitHub／專案），網域在「網站」底下的第二層，各自一頁。
 // 分頁狀態在網址 hash（#/site/opengsa.mattye.dev），只畫目前這一頁。
-// 每個網站由同一個 siteSectionHTML() 渲染——KPI → 趨勢 → 分佈 → 子頁面成效 → 事件/轉換。
+// 每個網站再分三段：流量（siteSectionHTML：KPI → 趨勢 → 分佈 → 子頁面成效 → 事件/轉換）、
+// 搜尋（searchHTML：Search Console）、AI（aiHTML：Google 的 AI 結果＋AI 助理帶來的造訪）。
 // 新站只要進 GA4_EXTRA_SITES config 就會自動多一頁。資料整理在 src/lib/dashboardModel.mjs。
 import TemplateShell from '../layouts/TemplateShell.astro';
 import T from '../components/T.astro';
@@ -41,7 +42,7 @@ import T from '../components/T.astro';
 
       <!-- 固定列：緊接在標題下，捲動時貼在站台頁首下方。
            會改變頁面內容的控制項全部放在這裡，新增控制項也請放這裡，不要放進會捲走的內容區。
-           第一排是分頁與時間視窗，第二排跟著分頁換：網站選單與資料來源（網站）、公開／私人（GitHub）。
+           第一排是分頁與時間視窗，第二排跟著分頁換：網站選單、資料來源、流量／搜尋／AI（網站）、公開／私人（GitHub）。
            視窗控制網站流量與 Cloudflare；GitHub 只有近 14 天，那一頁把視窗隱藏但保留位置，列高才不會變。 -->
       <div class="dash-bar" id="dash-bar">
         <div class="dash-bar-top">
@@ -58,6 +59,7 @@ import T from '../components/T.astro';
         <div class="dash-bar-row" id="bar-site">
           <div id="site-nav" class="dash-site-nav" role="navigation" aria-label="Sites"></div>
           <div class="dash-pick" id="source-picker" data-label="Data source"></div>
+          <div class="dash-pick" id="section-picker" data-label="Section"></div>
         </div>
         <div class="dash-bar-row" id="bar-github">
           <div class="dash-pick dash-pick--chips" id="repo-picker" data-label="Repo list"></div>
@@ -68,7 +70,6 @@ import T from '../components/T.astro';
       <div id="view-overview" class="dash-view" style="display:none"></div>
 
       <div id="view-site" class="dash-view" style="display:none">
-      <div id="site-nav" role="navigation" aria-label="Sites"></div>
       <div id="site-root"></div>
 
       <!-- Cloudflare -->
@@ -118,8 +119,8 @@ import T from '../components/T.astro';
 
       <p class="dash-footnote">
         <T
-          zh="資料來源：GA4 Data API · Cloudflare GraphQL Analytics · GitHub REST API。每 6 小時更新；GA4 近 48 小時數據為暫定值。"
-          en="Sources: GA4 Data API · Cloudflare GraphQL Analytics · GitHub REST API. Refreshed every 6 hours; GA4 figures for the last 48h are provisional."
+          zh="資料來源：GA4 Data API · Search Console API · Cloudflare GraphQL Analytics · GitHub REST API。每 6 小時更新；GA4 近 48 小時數據為暫定值，Search Console 落後 2～3 天。"
+          en="Sources: GA4 Data API · Search Console API · Cloudflare GraphQL Analytics · GitHub REST API. Refreshed every 6 hours; GA4 figures for the last 48h are provisional and Search Console runs 2–3 days behind."
         />
       </p>
 
@@ -129,6 +130,7 @@ import T from '../components/T.astro';
 <script>
 import {
   WIN_DAYS, buildSites, groupSites, buildProjects, dailyWindow, viewsChange, sumOrNull, parseRoute,
+  aiReferrals, clickRate, countryName, pagePath,
 } from '../lib/dashboardModel.mjs';
 
 const DATA_API = '/api/dashboard/data';
@@ -239,6 +241,16 @@ function onPick(id, fn) {
 }
 
 onPick('win-picker', setWindow);
+/* 網站頁的三段：換網站時停在同一段，方便比較同一種數字 */
+const SECTIONS = { traffic: ['流量', 'Traffic'], search: ['搜尋', 'Search'], ai: ['AI', 'AI'] };
+let section = null;
+try { section = localStorage.getItem('dash-section'); } catch (e) {}
+if (!SECTIONS[section]) section = 'traffic';
+onPick('section-picker', (key) => {
+  section = key;
+  try { localStorage.setItem('dash-section', key); } catch (e) {}
+  rerender({ newPage: true });
+});
 onPick('source-picker', (key) => { pickedSource[route.host] = key; rerender(); });
 /* repo 清單：公開作品（public + 有架站的 private）/ 私人。
    已經捲進清單裡時，切換後從新清單的開頭看起 */
@@ -760,23 +772,178 @@ function siteSectionCharts(b) {
   donutChart(`ch-${b.key}`, (forWin(d.channels) ?? []).map(c => [c.channel, c.sessions]), 'sessions');
   donutChart(`dev-${b.key}`, (forWin(d.devices) ?? []).map(x => [x.device, x.users]), L('人', 'users'));
 
-  const countries = (forWin(d.countries) ?? []).slice(0, 8);
-  const geoEl = document.getElementById(`geo-${b.key}`);
-  if (geoEl && countries.length) {
-    chartInstances.push(new Chart(geoEl, {
-      type: 'bar',
-      data: {
-        labels: countries.map(c => c.country),
-        datasets: [{ data: countries.map(c => c.users), backgroundColor: countries.map((_, i) => PALETTE[i % PALETTE.length]), borderRadius: 4, borderSkipped: false, maxBarThickness: 16 }],
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } },
-      },
-    }));
+  barChart(`geo-${b.key}`, (forWin(d.countries) ?? []).slice(0, 8).map(c => [c.country, c.users]));
+}
+
+function barChart(canvasId, entries) {
+  const el = document.getElementById(canvasId);
+  if (!hasChart() || !el || !entries.length) return;
+  chartInstances.push(new Chart(el, {
+    type: 'bar',
+    data: {
+      labels: entries.map(([k]) => k),
+      datasets: [{ data: entries.map(([, v]) => v), backgroundColor: entries.map((_, i) => PALETTE[i % PALETTE.length]), borderRadius: 4, borderSkipped: false, maxBarThickness: 16 }],
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } },
+    },
+  }));
+}
+
+/* ══ 搜尋與 AI（Search Console + GA4 的 AI 助理來源）═══ */
+const noteHTML = (text) => `<div class="dash-note" style="display:block">${text}</div>`;
+
+// 讀不到 Search Console 時的說明；讀得到回 null
+function searchProblem(s) {
+  const all = summary.search;
+  if (!all) return PENDING();
+  if (!all.configured) return noteHTML(L(...NOT_CONFIGURED));
+  if (all.error || s.search?.error) return noteHTML(`${L('本次抓取失敗：', 'Fetch failed: ')}${esc(all.error ?? s.search.error)}`);
+  if (!s.search) return noteHTML(L('這個網域還沒加進 Search Console，所以沒有搜尋數字。', 'This domain is not in Search Console yet, so there are no search figures.'));
+  return null;
+}
+
+const siteHead = (s, link) => `
+  <div class="dash-source-head">
+    <h2 class="dash-source-title">${esc(siteName(s))}</h2>
+    <a class="dash-source-link" href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.host)} ↗</a>
+    ${link ?? ''}
+  </div>`;
+const consoleLink = (s) => (s.search?.property ? `<a class="dash-source-link" href="https://search.google.com/search-console/performance/search-analytics?resource_id=${encodeURIComponent(s.search.property)}" target="_blank" rel="noopener">Search Console ↗</a>` : '');
+
+// 點擊與曝光差一兩個數量級，畫在同一張圖上點擊會貼成一條線，所以分成兩張
+const lineCard = (title, id) => `
+  <div class="year-chart-card">
+    <div class="chart-card-title">${title} <span class="dash-muted">· ${winLabel()}</span></div>
+    <div class="year-chart-wrap"><canvas id="${id}"></canvas></div>
+  </div>`;
+function lineChart(canvasId, rows, key, label, color) {
+  const el = document.getElementById(canvasId);
+  if (!hasChart() || !el || !rows.length) return;
+  chartInstances.push(new Chart(el, {
+    type: 'line',
+    data: {
+      labels: rows.map(x => fmtDay(x.date)),
+      datasets: [{ label, data: rows.map(x => x[key] ?? 0), borderColor: color, backgroundColor: color + '22', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2 }],
+    },
+    options: { ...LINE_OPTS, plugins: { legend: { display: false } } },
+  }));
+}
+
+// 搜尋成效表：第一欄是字詞或頁面。先列 20 筆，其餘收合。
+function searchTable(rows, title, nameOf) {
+  const withPos = rows.some(r => typeof r.position === 'number');
+  const line = (r) => `<tr><td>${nameOf(r)}</td><td>${fmtNum(r.clicks)}</td><td>${fmtNum(r.impressions)}</td><td class="dash-col-rate">${clickRate(r)}</td>${withPos ? `<td>${r.position?.toFixed(1) ?? '—'}</td>` : ''}</tr>`;
+  const table = (list) => `<div class="dash-attention-scroll"><table class="dash-table">
+    <thead><tr><th>${title}</th><th>${L('點擊', 'Clicks')}</th><th>${L('曝光', 'Impressions')}</th><th class="dash-col-rate">${L('點擊率', 'CTR')}</th>${withPos ? `<th>${L('排名', 'Position')}</th>` : ''}</tr></thead>
+    <tbody>${list.map(line).join('')}</tbody></table></div>`;
+  const rest = rows.slice(20);
+  return table(rows.slice(0, 20)) + (rest.length ? `<details class="dash-more"><summary>${L(`其餘 ${rest.length} 筆`, `${rest.length} more`)}</summary>${table(rest)}</details>` : '');
+}
+const pageCell = (r) => {
+  const text = `<span class="dash-path">${esc(pagePath(r.page))}</span>`;
+  return /^https?:\/\//.test(r.page) ? `<a href="${esc(r.page)}" target="_blank" rel="noopener">${text}</a>` : text;
+};
+
+const DEVICE = { MOBILE: ['手機', 'Mobile'], DESKTOP: ['電腦', 'Desktop'], TABLET: ['平板', 'Tablet'] };
+const namedCountries = (data) => (data.country?.[win] ?? []).slice(0, 8)
+  .map(r => ({ name: countryName(r.country, L('zh-TW', 'en')), n: r.impressions }));
+const namedDevices = (data) => (data.device?.[win] ?? []).map(r => ({ name: L(...(DEVICE[r.device] ?? [r.device, r.device])), n: r.impressions }));
+const splitCards = (id, data) => `<div class="charts-grid dash-grid-2">
+  ${chartCard(L('裝置（曝光）', 'Devices (impressions)'), `${id}-dev`, namedDevices(data), x => x.n)}
+  ${chartCard(L('國家（曝光）', 'Countries (impressions)'), `${id}-geo`, namedCountries(data), x => x.n)}</div>`;
+
+function searchCharts(id, data, until) {
+  const rows = dailyWindow(data.daily, WIN_DAYS[win], until);
+  lineChart(`${id}-clicks`, rows, 'clicks', L('點擊', 'Clicks'), PALETTE[0]);
+  lineChart(`${id}-impressions`, rows, 'impressions', L('曝光', 'Impressions'), PALETTE[6]);
+  if (!hasChart()) return;
+  donutChart(`${id}-dev`, namedDevices(data).map(x => [x.name, x.n]), L('次', 'impressions'));
+  barChart(`${id}-geo`, namedCountries(data).map(x => [x.name, x.n]));
+}
+const trendCards = (id) => `<div class="dash-grid-2 dash-trends">
+  ${lineCard(L('點擊', 'Clicks'), `${id}-clicks`)}${lineCard(L('曝光', 'Impressions'), `${id}-impressions`)}</div>`;
+
+function renderSearch(s, root) {
+  const problem = searchProblem(s);
+  if (problem) { root.innerHTML = `<section class="dash-source">${siteHead(s, consoleLink(s))}${problem}</section>`; return; }
+  const { web, until } = s.search;
+  const t = web.totals[win];
+  const upTo = L(`Google 搜尋，資料到 ${fmtDay(until)}`, `Google Search, data to ${fmtDay(until)}`);
+  const head = `${siteHead(s, consoleLink(s))}<p class="dash-muted dash-intro">${upTo}${L('。已包含 AI 摘要與 AI 模式。', '. AI Overviews and AI Mode are included.')}</p>`;
+  const kpis = `<div class="bento-grid dash-kpi-4">
+    ${tile(L('點擊', 'Clicks'), t.clicks, winLabel())}${tile(L('曝光', 'Impressions'), t.impressions, winLabel())}
+    ${tile(L('點擊率', 'CTR'), clickRate(t), L('點擊 ÷ 曝光', 'clicks ÷ impressions'))}
+    ${tile(L('平均排名', 'Position'), t.position?.toFixed(1) ?? '—', L('數字越小越前面', 'lower is better'))}</div>`;
+  if (!t.impressions) {
+    root.innerHTML = `<section class="dash-source">${head}${kpis}${noteHTML(L('這段期間沒有出現在 Google 搜尋結果。', 'No Google Search appearances in this window.'))}</section>`;
+    return;
   }
+  const listed = web.listed[win];
+  const hidden = t.impressions > listed.impressions ? Math.round((1 - listed.impressions / t.impressions) * 100) : 0;
+  const queries = web.query[win];
+  root.innerHTML = `<section class="dash-source">${head}${kpis}
+    <h3 class="dash-subhead">${L('搜尋字詞', 'Search queries')} <span class="dash-muted">· ${winLabel()}</span></h3>
+    ${queries.length ? searchTable(queries, L('字詞', 'Query'), r => esc(r.query)) : noteHTML(L('Google 沒有提供這段期間的字詞，通常是搜尋的人太少。', 'Google lists no queries for this window, usually because too few people searched.'))}
+    <p class="dash-chart-note">${L(
+      `很少人搜尋的字詞 Google 會隱藏${hidden ? `，這段期間約有 ${hidden}% 的曝光查不到字詞` : ''}。AI 摘要與 AI 模式裡的提問，Google 也不提供。`,
+      `Google hides rare queries${hidden ? `; about ${hidden}% of impressions here have no listed query` : ''}. It does not share what people asked in AI Overviews or AI Mode either.`)}</p>
+    ${trendCards('gs')}
+    <h3 class="dash-subhead">${L('出現在搜尋結果的頁面', 'Pages in search')} <span class="dash-muted">· ${winLabel()}</span></h3>
+    ${searchTable(web.page[win], L('頁面', 'Page'), pageCell)}
+    ${splitCards('gs', web)}</section>`;
+  searchCharts('gs', web, until);
+}
+
+function renderAi(s, root) {
+  const problem = searchProblem(s);
+  const g = problem ? null : s.search.ai;
+  const t = g?.totals[win];
+  const refs = aiReferrals(s);
+  const assistants = refs?.assistants?.[win] ?? null;
+  const visits = assistants ? assistants.reduce((n, a) => n + a.sessions, 0) : null;
+
+  const googleHTML = problem ?? (t.impressions ? `
+    ${trendCards('ga')}
+    <h3 class="dash-subhead">${L('出現在 Google AI 的頁面', 'Pages shown in Google AI')} <span class="dash-muted">· ${winLabel()}</span></h3>
+    ${searchTable(g.page[win], L('頁面', 'Page'), pageCell)}
+    ${splitCards('ga', g)}` : noteHTML(L('這段期間沒有出現在 Google 的 AI 結果。', 'No appearances in Google AI results in this window.')));
+
+  let refsHTML;
+  if (refs?.error) refsHTML = noteHTML(`${L('本次抓取失敗：', 'Fetch failed: ')}${esc(refs.error)}`);
+  else if (!assistants) refsHTML = s.sources.some(x => x.kind === 'ga4') ? PENDING() : noteHTML(L('這個網站沒有接 GA4，看不到訪客是不是從 AI 助理來的。', 'This site has no GA4, so visits from AI assistants cannot be seen.'));
+  else if (!visits) refsHTML = noteHTML(L('這段期間沒有測到從 AI 助理來的造訪。', 'No visits from AI assistants detected in this window.'));
+  else {
+    const table = (title, rows, name) => `<div class="dash-attention-scroll"><table class="dash-table">
+      <thead><tr><th>${title}</th><th>${L('造訪', 'Sessions')}</th><th>${L('佔比', 'Share')}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${name(r)}</td><td>${fmtNum(r.sessions)}</td><td>${Math.round(r.sessions / visits * 100)}%</td></tr>`).join('')}</tbody></table></div>`;
+    refsHTML = `<div class="dash-grid-2">
+        ${table(L('AI 助理', 'Assistant'), assistants, r => esc(r.name))}
+        ${table(L('進站頁面', 'Landing page'), refs.pages[win] ?? [], r => `<span class="dash-path">${esc(r.path)}</span>`)}</div>
+      ${lineCard(L('AI 助理帶來的造訪', 'Visits from AI assistants'), 'ai-visits')}`;
+  }
+
+  root.innerHTML = `<section class="dash-source">${siteHead(s, consoleLink(s))}
+    <div class="bento-grid dash-kpi-4">
+      ${tile(L('Google AI 曝光', 'Google AI impressions'), t?.impressions, winLabel())}
+      ${tile(L('Google AI 點擊', 'Google AI clicks'), t?.clicks, winLabel())}
+      ${tile(L('Google AI 點擊率', 'Google AI CTR'), clickRate(t), L('點擊 ÷ 曝光', 'clicks ÷ impressions'))}
+      ${tile(L('AI 助理造訪', 'AI assistant visits'), visits, winLabel())}</div>
+    <h3 class="dash-subhead">${L('Google 的 AI 摘要與 AI 模式', 'Google AI Overviews and AI Mode')}</h3>
+    <p class="dash-muted">${L(
+      `來源：Search Console${g ? `，資料到 ${fmtDay(s.search.until)}` : ''}。已經算在「搜尋」的數字裡，不要相加。資料從 2026/05/18 開始，Google 不提供字詞與排名。`,
+      `Source: Search Console${g ? `, data to ${fmtDay(s.search.until)}` : ''}. Already counted under Search, so do not add them up. Starts on 2026-05-18; Google shares no queries or positions.`)}</p>
+    ${googleHTML}
+    <h3 class="dash-subhead">${L('從 AI 助理點進來的造訪', 'Visits from AI assistants')} <span class="dash-muted">· ${winLabel()}</span></h3>
+    <p class="dash-muted dash-intro">${L(
+      '來源：GA4。ChatGPT、Perplexity、Gemini、Claude、Copilot 等。手機 App 打開的連結常常沒有來源，會算成直接流量，所以實際只會更多。',
+      'Source: GA4. ChatGPT, Perplexity, Gemini, Claude, Copilot and others. Links opened in mobile apps often carry no source and count as direct, so the real number is higher.')}</p>
+    ${refsHTML}</section>`;
+  if (g && t.impressions) searchCharts('ga', g, s.search.until);
+  if (visits) lineChart('ai-visits', dailyWindow(refs.daily, WIN_DAYS[win], dataDay()), 'sessions', L('造訪', 'Sessions'), PALETTE[4]);
 }
 
 /* 網站選單在固定列裡。內容沒變就不重建，只換目前的標記——
@@ -807,11 +974,14 @@ function renderSiteNav() {
 }
 
 function renderSite() {
-  renderSiteNav();
   const root = document.getElementById('site-root');
   const s = sites.find(x => x.host === route.host);
-  document.getElementById('sec-cf').style.display = s?.isMain ? '' : 'none';
-  renderPicker('source-picker', s.sources.length > 1 ? s.sources.map(x => [x.key, x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4']) : [], s.sources.length ? sourceOf(s).key : '');
+  document.getElementById('sec-cf').style.display = s.isMain && section === 'traffic' ? '' : 'none';
+  renderPicker('section-picker', Object.entries(SECTIONS).map(([k, text]) => [k, L(...text)]), section);
+  renderPicker('source-picker', section === 'traffic' && s.sources.length > 1 ? s.sources.map(x => [x.key, x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4']) : [], s.sources.length ? sourceOf(s).key : '');
+  renderSiteNav(); // 要在兩個選單之後：選單會佔走寬度，先畫才算得出目前的網站有沒有被遮到
+  if (section === 'search') return renderSearch(s, root);
+  if (section === 'ai') return renderAi(s, root);
   if (!s.tracked) {
     root.innerHTML = `
       <section class="dash-source">
@@ -844,6 +1014,15 @@ function renderOverview() {
     return `<tr><td><a href="${esc(siteHref(s.host))}">${esc(siteName(s))}</a><span class="dash-cell-sub">${esc(s.host)}${status(s) ? ` · ${status(s)}` : ''}</span></td>
       <td>${cell(t?.users)}</td><td>${cell(t?.views)}</td><td>${change(s)}</td></tr>`;
   }).join('');
+  // 兩邊都還沒有資料的網站不列，免得一整排「—」
+  const searchRows = groupSites(sites).flatMap(g => g.sites).map(s => {
+    const g = s.search && !s.search.error ? s.search : null;
+    const a = aiReferrals(s)?.assistants?.[win];
+    if (!g && !a) return '';
+    return `<tr><td><a href="${esc(siteHref(s.host))}">${esc(siteName(s))}</a><span class="dash-cell-sub">${esc(s.host)}${s.search?.error ? ` · ${L('抓取失敗', 'fetch failed')}` : ''}</span></td>
+      <td>${cell(g?.web.totals[win].clicks)}</td><td>${cell(g?.web.totals[win].impressions)}</td><td>${cell(g?.ai.totals[win].impressions)}</td>
+      <td>${cell(a?.reduce((n, x) => n + x.sessions, 0))}</td></tr>`;
+  }).join('');
   document.getElementById('view-overview').innerHTML = `
     <section class="dash-source">
       <div class="dash-source-head"><h2 class="dash-source-title">${L('所有網站', 'All sites')}</h2><span class="dash-muted">· ${winLabel()}</span></div>
@@ -851,6 +1030,13 @@ function renderOverview() {
         <thead><tr><th>${L('網站', 'Site')}</th><th>${L('訪客', 'Visitors')}</th><th>${L('瀏覽', 'Views')}</th><th>${L('跟前期比', 'vs previous')}</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <p class="dash-chart-note">${L('各網站的訪客不能相加，同一個人看兩個網站會算兩次。「跟前期比」是瀏覽數，不含今天；前期資料不完整時顯示 —。', 'Visitors cannot be added up across sites: one person on two sites counts twice. “vs previous” compares views, excluding today; — means the previous period is incomplete.')}</p>
+    </section>
+    <section class="dash-source">
+      <div class="dash-source-head"><h2 class="dash-source-title">${L('搜尋與 AI', 'Search and AI')}</h2><span class="dash-muted">· ${winLabel()}</span></div>
+      ${searchRows ? `<div class="dash-attention-scroll"><table class="dash-table">
+        <thead><tr><th>${L('網站', 'Site')}</th><th>${L('搜尋', 'Search')}<span class="dash-cell-sub">${L('點擊', 'clicks')}</span></th><th>${L('搜尋', 'Search')}<span class="dash-cell-sub">${L('曝光', 'impressions')}</span></th><th>${L('Google AI', 'Google AI')}<span class="dash-cell-sub">${L('曝光', 'impressions')}</span></th><th>${L('AI 助理', 'Assistants')}<span class="dash-cell-sub">${L('造訪', 'sessions')}</span></th></tr></thead>
+        <tbody>${searchRows}</tbody></table></div>
+      <p class="dash-chart-note">${L('Google AI 曝光已包含在搜尋曝光裡。搜尋數字落後 2～3 天。', 'Google AI impressions are part of search impressions. Search figures run 2–3 days behind.')}</p>` : PENDING()}
     </section>
     <div class="dash-attention" id="overview-attention"></div>`;
   const repos = summary.github?.repos ?? [];
@@ -1117,6 +1303,7 @@ html { scrollbar-gutter: stable; }
   .dash-site-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
 }
 @media (max-width: 640px) {
+  #source-picker select { max-width: 5rem; } /* 不讓「Cloudflare」撐寬，網站選單才有位置 */
   .dash-site-group:first-child > .dash-muted { display: none; }
 }
 @media (max-width: 480px) {
@@ -1135,6 +1322,22 @@ a.chip, a.chip:hover { text-decoration: none; }
 .dash-table th { color: var(--color-text-muted); font-size: 0.8125rem; font-weight: 400; }
 .dash-table th:first-child, .dash-table td:first-child { padding-left: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .dash-cell-sub { color: var(--color-text-muted); display: block; font-size: 0.8125rem; font-weight: 400; }
+.dash-grid-2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.dash-intro { margin-bottom: 16px; }
+@media (max-width: 959.98px) {
+  .dash-source .dash-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 手機寬度留給字詞與頁面；點擊率可由點擊與曝光看出，先收起來 */
+@media (max-width: 640px) {
+  .dash-col-rate { display: none; }
+}
+.dash-trends { margin-top: 20px; }
+.dash-source .dash-grid-2 > .year-chart-card { margin-top: 0; min-width: 0; }
+.dash-more { font-size: var(--fs-small); margin-top: 8px; }
+.dash-more summary { color: var(--color-accent); cursor: pointer; padding: 8px 0; }
+@media (min-width: 960px) {
+  .dash-grid-2, .dash-source .charts-grid.dash-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .dash-up { color: var(--color-good); }
 .dash-down { color: var(--color-danger); }
 

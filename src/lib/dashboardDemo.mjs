@@ -14,7 +14,7 @@ function site(seed, scale, days, now) {
   const sum = (n, k) => daily.filter((d) => d.date > iso(now - n * DAY_MS)).reduce((a, d) => a + d[k], 0);
   const share = (n, parts, key, val) => parts.map(([name, p]) => ({ [key]: name, [val]: Math.round(sum(n, 'users') * p) }));
   return {
-    configured: true, daily,
+    configured: true, daily, ai: aiVisits(daily),
     totals: perWin((n) => ({ users: sum(n, 'users'), views: sum(n, 'views'), sessions: sum(n, 'sessions'), newUsers: Math.round(sum(n, 'users') * 0.7), engagementRate: 0.5 })),
     channels: perWin((n) => share(n, [['Organic Search', 0.5], ['Direct', 0.3], ['Organic Social', 0.2]], 'channel', 'sessions')),
     devices: perWin((n) => share(n, [['mobile', 0.6], ['desktop', 0.4]], 'device', 'users')),
@@ -24,6 +24,45 @@ function site(seed, scale, days, now) {
     topEvents: perWin((n) => [{ name: 'demo_event', count: Math.round(sum(n, 'views') * 0.1) }]),
   };
 }
+
+// Search Console 的形狀（見 scripts/search-console.mjs）
+function search(host, scale, now, property = 'sc-domain:mattye.dev') {
+  const until = iso(now - 3 * DAY_MS);
+  const scope = (k, start, withPosition) => {
+    const daily = Array.from({ length: 365 }, (_, i) => {
+      const impressions = Math.round(scale * k * (1 + 0.4 * Math.sin(i / 6)));
+      return { date: iso(now - (367 - i) * DAY_MS), clicks: Math.round(impressions * 0.06), impressions, ...(withPosition ? { position: 8 + 3 * Math.sin(i / 20) } : {}) };
+    }).filter((d) => d.date >= start && d.impressions);
+    const total = (n) => daily.filter((d) => d.date > iso(now - (n + 3) * DAY_MS))
+      .reduce((a, d) => ({ clicks: a.clicks + d.clicks, impressions: a.impressions + d.impressions, ...(withPosition ? { position: 8.4 } : {}) }), { clicks: 0, impressions: 0 });
+    const split = (key, parts) => perWin((n) => parts.map(([name, p], i) => ({
+      [key]: name, clicks: Math.round(total(n).clicks * p), impressions: Math.round(total(n).impressions * p), ...(withPosition ? { position: 3 + i * 1.7 } : {}),
+    })).filter((r) => r.impressions));
+    const paths = ['/', '/writing/demo-article/', `/writing/${encodeURIComponent('示範文章')}/`, '/about/'];
+    return {
+      daily, totals: perWin(total),
+      page: split('page', paths.map((path, i) => [`https://${host}${path}`, [0.4, 0.3, 0.2, 0.1][i]])),
+      country: split('country', [['twn', 0.7], ['usa', 0.15], ['jpn', 0.1], ['zzz', 0.05]]),
+      device: split('device', [['MOBILE', 0.6], ['DESKTOP', 0.37], ['TABLET', 0.03]]),
+      ...(withPosition ? {
+        query: split('query', Array.from({ length: 26 }, (_, i) => [`${['示範字詞', 'demo query', '很長很長的示範搜尋字詞用來檢查手機畫面會不會換行'][i % 3]} ${i + 1}`, 0.7 * 0.8 ** i * 0.2])),
+        listed: perWin((n) => ({ count: 26, clicks: Math.round(total(n).clicks * 0.7), impressions: Math.round(total(n).impressions * 0.7) })),
+      } : {}),
+    };
+  };
+  return { host, property, until, web: scope(1, '', true), ai: scope(0.15, '2026-05-18', false) };
+}
+
+const aiVisits = (daily) => {
+  const rows = daily.map((d, i) => ({ date: d.date, sessions: i % 3 ? 0 : Math.ceil(d.sessions * 0.1) })).filter((d) => d.sessions);
+  const sum = (n) => { const last = daily.slice(-n)[0]?.date ?? ''; return rows.filter((d) => d.date >= last).reduce((a, d) => a + d.sessions, 0); };
+  const split = (key, parts) => perWin((n) => parts.map(([name, p]) => ({ [key]: name, sessions: Math.round(sum(n) * p) })).filter((r) => r.sessions));
+  return {
+    assistants: split('name', [['ChatGPT', 0.5], ['Perplexity', 0.2], ['Gemini', 0.15], ['Claude', 0.1], ['Copilot', 0.05]]),
+    pages: split('path', [['/writing/demo-article/', 0.6], ['/', 0.4]]),
+    daily: rows,
+  };
+};
 
 export function demoData(now = Date.now()) {
   const main = site(3, 20, 365, now);
@@ -59,8 +98,12 @@ export function demoData(now = Date.now()) {
         { key: 'opengsa-ga4', label: { zh: 'OpenGSA（GA4）', en: 'OpenGSA (GA4)' }, site: 'https://opengsa.mattye.dev', ...site(7, 12, 50, now) },
         { key: 'links', label: { zh: '連結頁', en: 'Links page' }, site: 'https://links.mattye.dev', ...site(2, 0.8, 30, now) },
         { key: 'dreamcatcher', label: { zh: '捕夢網 Tela Aurea', en: 'Dreamcatcher · Tela Aurea' }, site: 'https://telaaurealab.com', ...site(4, 9, 130, now) },
-        { key: 'opengsa', label: { zh: 'OpenGSA 碩博士獎助', en: 'OpenGSA' }, site: 'https://opengsa.mattye.dev', source: 'cf-wa', ...site(7, 14, 80, now) },
+        { key: 'opengsa', label: { zh: 'OpenGSA 碩博士獎助', en: 'OpenGSA' }, site: 'https://opengsa.mattye.dev', source: 'cf-wa', ...site(7, 14, 80, now), ai: undefined },
       ],
+      search: { configured: true, sites: [
+        search('mattye.dev', 60, now), search('brain-exposome.mattye.dev', 6, now), search('opengsa.mattye.dev', 25, now),
+        search('links.mattye.dev', 0, now), search('telaaurealab.com', 15, now, 'https://telaaurealab.com/'),
+      ] },
       regUsers: { configured: false },
       cloudflare: { configured: true, daily: [], notes: [] },
       github: { configured: true, repos },
