@@ -36,12 +36,13 @@ import T from '../components/T.astro';
       <!-- 控制列：分頁 + 時間視窗，捲動時 sticky 貼在 header 下方。
            視窗控制網站流量與 Cloudflare；GitHub 只有近 14 天，那一頁不顯示視窗。 -->
       <div class="dash-controls">
-        <nav class="dash-tabs" id="dash-tabs" aria-label="Dashboard">
+        {/* 不用 <nav>：全站 nav / nav a 的樣式（手機版有負 margin）會讓按鈕疊在一起 */}
+        <div role="navigation" class="dash-tabs" id="dash-tabs" aria-label="Dashboard">
           <a class="chip" data-view="overview" href="#/overview"><T zh="總覽" en="Overview" /></a>
           <a class="chip" data-view="site" href="#/site"><T zh="網站" en="Sites" /></a>
           <a class="chip" data-view="github" href="#/github">GitHub</a>
           <a class="chip" data-view="projects" href="#/projects"><T zh="專案" en="Projects" /></a>
-        </nav>
+        </div>
         <div class="dash-window-row" id="win-chips">
           <button class="chip" data-win="d7"><T zh="7 天" en="7d" /></button>
           <button class="chip" data-win="d28"><T zh="28 天" en="28d" /></button>
@@ -54,7 +55,7 @@ import T from '../components/T.astro';
       <div id="view-overview" class="dash-view" style="display:none"></div>
 
       <div id="view-site" class="dash-view" style="display:none">
-      <nav id="site-nav" aria-label="Sites"></nav>
+      <div id="site-nav" role="navigation" aria-label="Sites"></div>
       <div id="site-root"></div>
 
       <!-- Cloudflare -->
@@ -142,7 +143,7 @@ function countUp(el, finalVal, dur) {
     : v => String(Math.round(v));
   const start = performance.now();
   const step = now => {
-    const t = Math.min((now - start) / dur, 1);
+    const t = Math.max(0, Math.min((now - start) / dur, 1)); // rAF 時間可能略早於 start，不夾住會先閃負數
     const ease = 1 - Math.pow(1 - t, 3);
     el.textContent = fmt(finalVal * ease);
     if (t < 1) requestAnimationFrame(step);
@@ -1016,7 +1017,7 @@ init();
    內容捲過時不會從兩側縫隙露出。top 由 JS 實測 header 高度寫入。 */
 .dash-controls {
   background: var(--color-bg);
-  margin: 0 calc(-1 * clamp(1rem, 4vw, 2rem));
+  margin: 12px calc(-1 * clamp(1rem, 4vw, 2rem)) 0;
   padding: 10px clamp(1rem, 4vw, 2rem) 12px;
   position: sticky;
   top: var(--dash-sticky-top, 57px);
@@ -1025,7 +1026,8 @@ init();
 
 .dash-tabs { display: grid; gap: 6px; grid-template-columns: repeat(4, 1fr); margin: 0 auto 8px; max-width: 560px; }
 .dash-tabs .chip { padding: 8px 4px; text-align: center; }
-a.chip { text-decoration: none; }
+a.chip, a.chip:hover { text-decoration: none; }
+.chip.active:hover { color: var(--color-accent-fg); }
 .dash-window-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 #site-nav { margin-top: 20px; }
 .dash-site-row { align-items: baseline; display: flex; gap: 12px; margin-bottom: 10px; }
