@@ -974,12 +974,12 @@ function renderSiteNav() {
 }
 
 function renderSite() {
-  renderSiteNav();
   const root = document.getElementById('site-root');
   const s = sites.find(x => x.host === route.host);
   document.getElementById('sec-cf').style.display = s.isMain && section === 'traffic' ? '' : 'none';
   renderPicker('section-picker', Object.entries(SECTIONS).map(([k, text]) => [k, L(...text)]), section);
   renderPicker('source-picker', section === 'traffic' && s.sources.length > 1 ? s.sources.map(x => [x.key, x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4']) : [], s.sources.length ? sourceOf(s).key : '');
+  renderSiteNav(); // 要在兩個選單之後：選單會佔走寬度，先畫才算得出目前的網站有沒有被遮到
   if (section === 'search') return renderSearch(s, root);
   if (section === 'ai') return renderAi(s, root);
   if (!s.tracked) {
@@ -1303,6 +1303,7 @@ html { scrollbar-gutter: stable; }
   .dash-site-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
 }
 @media (max-width: 640px) {
+  #source-picker select { max-width: 5rem; } /* 不讓「Cloudflare」撐寬，網站選單才有位置 */
   .dash-site-group:first-child > .dash-muted { display: none; }
 }
 @media (max-width: 480px) {
