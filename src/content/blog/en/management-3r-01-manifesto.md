@@ -110,4 +110,4 @@ Most of the concepts above have a traceable origin. They are grouped below into 
 
 ---
 
-Next, we start with **Right Time** — on timing, and why in management it isn't enough to do the right thing; you have to do it at the right moment.
+Next, we start with the most basic question: once you become a manager, where does your day actually go? As for the three drawers, I'll begin with the judgment calls and people questions that come up every day, then move on to process, and only then to strategy and timing.
