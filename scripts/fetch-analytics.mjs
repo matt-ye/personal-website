@@ -23,7 +23,7 @@ import {
 import { fetchCfWebAnalytics } from './cf-web-analytics.mjs';
 import { fetchRepoHealth } from './repo-health.mjs';
 
-// v2：維度報表（topPages/channels/devices/countries/hosts/topEvents）從單一 28 天陣列
+// v2：維度報表（topPages/channels/devices/countries/topEvents）從單一 28 天陣列
 // 改為「視窗 → 陣列」物件（{d7:[…],d28:[…],…}）。dashboard 兩種形狀都能讀。
 const SCHEMA_VERSION = 2;
 const env = (k) => (process.env[k] ?? '').trim() || null;
@@ -282,13 +282,7 @@ async function fetchGa4() {
   }
   for (const ev of Object.values(events)) ev.windows = eventWindows[ev.name] ?? {};
 
-  // 7) hostName 切分（主站 vs 腦齡；SCOPE 已限縮到 HOSTS）——5 視窗
-  const hosts = await ga4WindowsByDim(token, 'hosts', SCOPE, 'hostName',
-    ['activeUsers', 'screenPageViews', 'sessions'],
-    (d, m) => ({ host: d, users: m[0], views: m[1], sessions: m[2] }),
-    { sortBy: (r) => r.users, topN: 5, limit: 50 });
-
-  // 8) 逐日事件數（餵 history，供長期轉換趨勢）
+  // 7) 逐日事件數（餵 history，供長期轉換趨勢）
   const dailyEventsRes = await ga4Report(token, 'dailyEvents', {
     dateRanges: [{ startDate: '90daysAgo', endDate: 'today' }],
     dimensions: dims('date', 'eventName'),
@@ -306,7 +300,7 @@ async function fetchGa4() {
   return {
     configured: true,
     totals, daily, topPages, channels, devices, countries,
-    hosts, events: Object.values(events), dailyEvents,
+    events: Object.values(events), dailyEvents,
   };
 }
 

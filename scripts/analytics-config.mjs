@@ -49,8 +49,10 @@ export const EXCLUDE = [
 export const INCLUDE_FORKS = false;    // fork 的 star 不是自己的貢獻，預設排除
 export const INCLUDE_ARCHIVED = false; // 封存的 repo 已停更，預設排除
 
-// GA4 hostName 切分要保留的 host（其餘如 localhost、*.pages.dev 會被過濾）
-export const HOSTS = ['mattye.dev', 'brain-exposome.mattye.dev'];
+// 主站報表要保留的 host（其餘如 localhost、*.pages.dev 會被過濾）。
+// 只放主站自己：子網域各自在 GA4_EXTRA_SITES 有一筆，放進來會把流量算進「個人網站」
+// （2026-12 之前 brain-exposome 就是這樣混進主站數字的）。
+export const HOSTS = ['mattye.dev'];
 
 // 主站的 data stream ID（GA4 Admin → 資料串流 →「Matt的個人網站」）。
 // 主站報表以 streamId + hostName 雙重過濾：property 裡還有其他網站的 stream，
@@ -75,12 +77,28 @@ export const CF_WA_SITES = [
 
 export const GA4_EXTRA_SITES = [
   {
+    // 頁面用的是主站的評估 ID，所以與主站同一個串流，只靠網域切分。
+    key: 'brain-exposome',
+    label: { zh: '腦健康 Exposome', en: 'Brain Exposome' },
+    site: 'https://brain-exposome.mattye.dev',
+    streamId: MAIN_STREAM_ID,
+    hosts: ['brain-exposome.mattye.dev'],
+  },
+  {
     // 2026-11-07 起與 Cloudflare Web Analytics 並行；與主站同一個 property，靠串流與網域切分。
     key: 'opengsa-ga4',
     label: { zh: 'OpenGSA（GA4）', en: 'OpenGSA (GA4)' },
     site: 'https://opengsa.mattye.dev',
     streamId: '16291327860',
     hosts: ['opengsa.mattye.dev'],
+  },
+  {
+    // workers/links 送的也是主站的評估 ID；2026-12 之前不在 HOSTS 裡，資料有進 GA4 但沒顯示。
+    key: 'links',
+    label: { zh: '連結頁', en: 'Links page' },
+    site: 'https://links.mattye.dev',
+    streamId: MAIN_STREAM_ID,
+    hosts: ['links.mattye.dev'],
   },
   {
     key: 'dreamcatcher',

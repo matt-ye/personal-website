@@ -4,10 +4,10 @@
 // 這頁的 HTML 不含任何資料或資料網址：Access 只保護 mattye.dev，擋不住 pages.dev 與預覽網址，
 // 所以 HTML 必須是外流也無妨的空殼，資料一律經 Access 保護的同源 API 取得。
 //
-// 版型原則：每個「網站」（主站、捕夢網…）是一個標準區塊，由同一個 siteSectionHTML()
-// 渲染——KPI → 趨勢 → 分佈 → 子頁面成效 → 事件/轉換。新站只要進 GA4_EXTRA_SITES
-// config 就會自動長出完整區塊，不會再有兩邊漂移的問題。
-// 各區無外框，以分隔線 + 大標題（.dash-source）區隔。
+// 版面：四個固定分頁（總覽／網站／GitHub／專案），網域在「網站」底下的第二層，各自一頁。
+// 分頁狀態在網址 hash（#/site/opengsa.mattye.dev），只畫目前這一頁。
+// 每個網站由同一個 siteSectionHTML() 渲染——KPI → 趨勢 → 分佈 → 子頁面成效 → 事件/轉換。
+// 新站只要進 GA4_EXTRA_SITES config 就會自動多一頁。資料整理在 src/lib/dashboardModel.mjs。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import T from '../components/T.astro';
 ---
@@ -25,9 +25,23 @@ import T from '../components/T.astro';
 
     <div id="dash-main" style="display:none">
 
-      <!-- 控制列：時間視窗 + 手動更新 + 更新時間，捲動時 sticky 貼在 header 下方。
-           視窗控制所有網站區塊與 Cloudflare（GitHub 區的 traffic 資料性質不適用）。 -->
+      <div class="dash-refresh-row">
+        <button class="chip" id="refresh-btn">↻ <T zh="立即更新資料" en="Refresh data now" /></button>
+        <span class="dash-muted" id="dash-updated"></span>
+        <span class="dash-muted" id="refresh-status"></span>
+      </div>
+      <div class="dash-progress" id="refresh-progress" style="display:none"><div class="dash-progress-bar"></div></div>
+      <p class="dash-note" id="demo-note" style="display:none"><T zh="示範資料，不是真實流量。真實資料只在 mattye.dev/dashboard 登入後看得到。" en="Demo data, not real traffic. Real data is only on mattye.dev/dashboard after sign-in." /></p>
+
+      <!-- 控制列：分頁 + 時間視窗，捲動時 sticky 貼在 header 下方。
+           視窗控制網站流量與 Cloudflare；GitHub 只有近 14 天，那一頁不顯示視窗。 -->
       <div class="dash-controls">
+        <nav class="dash-tabs" id="dash-tabs" aria-label="Dashboard">
+          <a class="chip" data-view="overview" href="#/overview"><T zh="總覽" en="Overview" /></a>
+          <a class="chip" data-view="site" href="#/site"><T zh="網站" en="Sites" /></a>
+          <a class="chip" data-view="github" href="#/github">GitHub</a>
+          <a class="chip" data-view="projects" href="#/projects"><T zh="專案" en="Projects" /></a>
+        </nav>
         <div class="dash-window-row" id="win-chips">
           <button class="chip" data-win="d7"><T zh="7 天" en="7d" /></button>
           <button class="chip" data-win="d28"><T zh="28 天" en="28d" /></button>
@@ -35,21 +49,18 @@ import T from '../components/T.astro';
           <button class="chip" data-win="d180"><T zh="半年" en="6 months" /></button>
           <button class="chip" data-win="d365"><T zh="一年" en="1 year" /></button>
         </div>
-        <div class="dash-refresh-row">
-          <button class="chip" id="refresh-btn">↻ <T zh="立即更新資料" en="Refresh data now" /></button>
-          <span class="dash-muted" id="dash-updated"></span>
-          <span class="dash-muted" id="refresh-status"></span>
-        </div>
-        <div class="dash-progress" id="refresh-progress" style="display:none"><div class="dash-progress-bar"></div></div>
       </div>
 
-      <!-- 網站區塊（主站 + GA4_EXTRA_SITES，共用渲染器動態生成） -->
-      <div id="sites-root"></div>
+      <div id="view-overview" class="dash-view" style="display:none"></div>
+
+      <div id="view-site" class="dash-view" style="display:none">
+      <nav id="site-nav" aria-label="Sites"></nav>
+      <div id="site-root"></div>
 
       <!-- Cloudflare -->
       <section class="dash-source" id="sec-cf">
         <div class="dash-source-head">
-          <span class="dash-source-title"><T zh="Cloudflare 邊緣" en="Cloudflare edge" /></span>
+          <span class="dash-source-title"><T zh="Cloudflare 邊緣（整個 mattye.dev，含子網域）" en="Cloudflare edge (all of mattye.dev, subdomains included)" /></span>
           <span class="dash-muted" id="cf-win"></span>
           <a class="dash-source-link" href="https://dash.cloudflare.com" target="_blank" rel="noopener">mattye.dev zone ↗</a>
         </div>
@@ -69,10 +80,13 @@ import T from '../components/T.astro';
         <div class="dash-note" style="display:none"></div>
       </section>
 
-      <!-- GitHub 專案 -->
+      </div>
+
+      <!-- GitHub -->
+      <div id="view-github" class="dash-view" style="display:none">
       <section class="dash-source" id="sec-gh">
         <div class="dash-source-head">
-          <span class="dash-source-title"><T zh="GitHub 專案" en="GitHub projects" /></span>
+          <span class="dash-source-title"><T zh="GitHub repo 流量" en="GitHub repo traffic" /></span>
           <span class="chart-badge" id="badge-repos"></span>
           <span class="dash-muted" id="gh-stars"></span>
         </div>
@@ -87,6 +101,10 @@ import T from '../components/T.astro';
         <div class="dash-note" style="display:none"></div>
       </section>
 
+      </div>
+
+      <div id="view-projects" class="dash-view" style="display:none"></div>
+
       <p class="dash-footnote">
         <T
           zh="資料來源：GA4 Data API · Cloudflare GraphQL Analytics · GitHub REST API。每 6 小時更新；GA4 近 48 小時數據為暫定值。"
@@ -98,7 +116,11 @@ import T from '../components/T.astro';
   </div>
 </BaseLayout>
 
-<script is:inline>
+<script>
+import {
+  WIN_DAYS, buildSites, groupSites, buildProjects, dailyWindow, viewsChange, sumOrNull, parseRoute,
+} from '../lib/dashboardModel.mjs';
+
 const DATA_API = '/api/dashboard/data';
 /* ── helpers（骨架沿用 speeches.astro）─────────────── */
 const lang = () => document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
@@ -139,7 +161,6 @@ let summary = null;
 let history = [];
 
 /* 全域時間視窗 */
-const WIN_DAYS = { d7: 7, d28: 28, d90: 90, d180: 180, d365: 365 };
 const WIN_LABEL = {
   d7: ['近 7 天', 'last 7 days'],
   d28: ['近 28 天', 'last 28 days'],
@@ -189,6 +210,37 @@ document.querySelectorAll('#repo-tabs .chip').forEach((btn) => {
   });
 });
 
+/* ── 分頁 ───────────────────────────────────────────── */
+let sites = [];                 // buildSites() 的結果，資料載入時重算
+let route = { view: 'overview' };
+const pickedSource = {};        // host → 使用者選的來源 key（只有兩個來源的網站用得到）
+const dataDay = () => String(summary?.generatedAt ?? '').slice(0, 10);
+const siteHref = (host) => `#/site/${host}`;
+const siteName = (s) => (s.label ? L(s.label.zh, s.label.en) : s.host);
+const sourceOf = (s) => s.sources.find((x) => x.key === pickedSource[s.host]) ?? s.sources[0];
+
+function applyRoute() {
+  let hash = location.hash;
+  // 點「網站」分頁時回到上次看的那個網站
+  if (/^#\/site\/?$/.test(hash)) {
+    try { hash = siteHref(localStorage.getItem('dash-site') ?? ''); } catch (e) {}
+  }
+  route = parseRoute(hash, sites);
+  if (route.view === 'site') { try { localStorage.setItem('dash-site', route.host); } catch (e) {} }
+  document.querySelectorAll('#dash-tabs .chip').forEach((a) => {
+    const on = a.dataset.view === route.view;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.dash-view').forEach((el) => { el.style.display = el.id === `view-${route.view}` ? '' : 'none'; });
+  document.getElementById('win-chips').style.display = route.view === 'github' ? 'none' : '';
+}
+window.addEventListener('hashchange', () => {
+  if (!summary) return;
+  renderAll();
+  window.scrollTo({ top: 0 });
+});
+
 /* 手動更新：開 GitHub Run workflow 頁 + 輪詢執行狀態。
    公開 repo 的 Actions API 不需憑證且允許 CORS——真正的觸發在 GitHub 頁面上按
    （token 不能放進靜態頁：*.pages.dev 網域不受 Access 保護，會直接外洩）。
@@ -198,13 +250,17 @@ const WF_PAGE = `https://github.com/${GH_REPO}/actions/workflows/analytics.yml`;
 const RUNS_API = `https://api.github.com/repos/${GH_REPO}/actions/workflows/analytics.yml/runs?per_page=1`;
 let watching = false;
 
+const parseHistory = (text) => text.split('\n').filter(Boolean)
+  .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+
 async function refetchData() {
   const [sRes, hRes] = await Promise.all([
     fetch(`${DATA_API}/summary.json`, { cache: 'no-store' }),
     fetch(`${DATA_API}/history.ndjson`, { cache: 'no-store' }),
   ]);
   if (sRes.ok) summary = await sRes.json();
-  if (hRes.ok) history = (await hRes.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  if (hRes.ok) history = parseHistory(await hRes.text());
+  sites = buildSites(summary);
   renderAll();
 }
 
@@ -312,16 +368,22 @@ function regUsersDelta(key) {
 async function init() {
   const state = document.getElementById('dash-state');
   try {
-    const [sRes, hRes] = await Promise.all([
-      fetch(`${DATA_API}/summary.json`, { cache: 'no-store' }),
-      fetch(`${DATA_API}/history.ndjson`, { cache: 'no-store' }),
-    ]);
-    if (!sRes.ok) throw new Error(`summary HTTP ${sRes.status}`);
-    summary = await sRes.json();
-    if ((summary.schemaVersion ?? 0) > 2) throw new Error(`unknown schemaVersion ${summary.schemaVersion}`);
-    history = hRes.ok
-      ? (await hRes.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean)
-      : [];
+    if (location.hostname === 'mattye.dev') {
+      const [sRes, hRes] = await Promise.all([
+        fetch(`${DATA_API}/summary.json`, { cache: 'no-store' }),
+        fetch(`${DATA_API}/history.ndjson`, { cache: 'no-store' }),
+      ]);
+      if (!sRes.ok) throw new Error(`summary HTTP ${sRes.status}`);
+      summary = await sRes.json();
+      if ((summary.schemaVersion ?? 0) > 2) throw new Error(`unknown schemaVersion ${summary.schemaVersion}`);
+      history = hRes.ok ? parseHistory(await hRes.text()) : [];
+    } else {
+      // API 只綁 mattye.dev；預覽部署與本機改用假資料，才看得到版面
+      ({ summary, history } = (await import('../lib/dashboardDemo.mjs')).demoData());
+      document.getElementById('demo-note').style.display = 'block';
+      document.getElementById('refresh-btn').style.display = 'none';
+    }
+    sites = buildSites(summary);
     state.style.display = 'none';
     document.getElementById('dash-main').style.display = '';
     renderAll();
@@ -365,12 +427,14 @@ function renderAll() {
     updated.title = dt.toLocaleString(L('zh-TW', 'en-US'));
   }
 
-  renderSites();
-  renderCf();
-  renderRepos();
+  applyRoute();
+  if (route.view === 'overview') renderOverview();
+  if (route.view === 'site') renderSite();
+  if (route.view === 'github') renderRepos();
+  if (route.view === 'projects') renderProjects();
 }
 
-/* ══ 網站區塊（主站與其他站共用同一套渲染）═══════════ */
+/* ══ 單一網站（主站與其他站共用同一套渲染）═══════════ */
 
 const EVENT_LABELS = {
   click_github: ['點擊 GitHub', 'GitHub clicks'],
@@ -384,33 +448,8 @@ const EVENT_LABELS = {
 
 const eventWin = (e) => e?.windows?.[win] ?? ({ d28: e?.d28, d90: e?.d90 })[win];
 
-function siteBlocks() {
-  const blocks = [];
-  const ga = summary.ga4;
-  blocks.push({
-    key: 'main',
-    name: L('個人網站', 'Personal site'),
-    host: 'mattye.dev',
-    site: 'https://mattye.dev',
-    isMain: true,
-    configured: !!(ga && ga.configured && ga.totals && !ga.error),
-    error: ga?.error,
-    data: ga ?? {},
-  });
-  for (const s of summary.ga4Sites ?? []) {
-    blocks.push({
-      key: s.key,
-      name: L(s.label?.zh ?? s.key, s.label?.en ?? s.key),
-      host: (s.site ?? '').replace(/^https?:\/\//, '').replace(/\/$/, ''),
-      site: s.site,
-      isMain: false,
-      configured: !!(s.configured && s.totals && !s.error),
-      error: s.error,
-      data: s,
-    });
-  }
-  return blocks;
-}
+// 網站 + 目前選的來源 → siteSectionHTML() 吃的形狀
+const siteBlock = (s) => ({ ...sourceOf(s), name: siteName(s), host: s.host, site: s.site, isMain: s.isMain, sources: s.sources });
 
 const tile = (label, value, sub) => {
   const isNum = typeof value === 'number';
@@ -461,6 +500,7 @@ function siteSectionHTML(b) {
     <div class="dash-source-head">
       <span class="dash-source-title">${esc(b.name)}</span>
       ${b.site ? `<a class="dash-source-link" href="${esc(b.site)}" target="_blank" rel="noopener">${esc(b.host)} ↗</a>` : ''}
+      ${b.sources.length > 1 ? `<span class="dash-source-switch">${b.sources.map(x => `<button class="chip${x.key === b.key ? ' active' : ''}" data-source="${esc(x.key)}" aria-pressed="${x.key === b.key}">${x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4'}</button>`).join('')}</span>` : ''}
     </div>${isCfWa ? `<p class="dash-muted">${L('來源：Cloudflare Web Analytics。Visitors 為造訪次數（非不重複人數）；最多保留約 6 個月；區間較長時為抽樣估算，分佈可能與短區間略有差異；阻擋追蹤的訪客不計。', 'Source: Cloudflare Web Analytics. Visitors means visits, not unique people; kept about 6 months; longer ranges are sampled estimates, so breakdowns may differ slightly; visitors who block trackers are not counted.')}</p>` : ''}`;
 
   if (!b.configured) {
@@ -499,7 +539,7 @@ function siteSectionHTML(b) {
   }
 
   /* 趨勢 */
-  const sliced = (d.daily ?? []).slice(-WIN_DAYS[win]);
+  const sliced = dailyWindow(d.daily, WIN_DAYS[win], dataDay());
   const peak = [...sliced].sort((a, x) => x.views - a.views)[0];
   const trend = `
     <div class="year-chart-card">
@@ -513,10 +553,9 @@ function siteSectionHTML(b) {
       ${hasChart() ? '' : `<p class="dash-chart-note">${L('圖表元件載入失敗（CDN 無法連線），數字仍為正確資料。', 'Chart library failed to load; numbers are still accurate.')}</p>`}
     </div>`;
 
-  /* 分佈（管道 / 裝置 / 站點(主站) / 國家）*/
+  /* 分佈（管道 / 裝置 / 國家）*/
   const channels = forWin(d.channels);
   const devices = forWin(d.devices);
-  const hosts = b.isMain ? forWin(d.hosts) : null;
   const countries = forWin(d.countries);
   let breakdown;
   if (channels === null && devices === null && countries === null) {
@@ -525,7 +564,6 @@ function siteSectionHTML(b) {
     breakdown = `<div class="charts-grid">`
       + chartCard(L('流量管道', 'Channels'), `ch-${b.key}`, channels, x => x.sessions)
       + chartCard(L('裝置', 'Devices'), `dev-${b.key}`, devices, x => x.users)
-      + (hosts && hosts.length > 1 ? chartCard(L('站點', 'Sites'), `host-${b.key}`, hosts, x => x.users) : '')
       + chartCard(L('國家', 'Countries'), `geo-${b.key}`, countries, x => x.users)
       + `</div>`;
   }
@@ -661,7 +699,7 @@ function donutChart(canvasId, entries, unit) {
 function siteSectionCharts(b) {
   if (!hasChart()) return;
   const d = b.data;
-  const sliced = (d.daily ?? []).slice(-WIN_DAYS[win]);
+  const sliced = dailyWindow(d.daily, WIN_DAYS[win], dataDay());
   const trendEl = document.getElementById(`trend-${b.key}`);
   if (trendEl && sliced.length) {
     chartInstances.push(new Chart(trendEl, {
@@ -679,7 +717,6 @@ function siteSectionCharts(b) {
 
   donutChart(`ch-${b.key}`, (forWin(d.channels) ?? []).map(c => [c.channel, c.sessions]), 'sessions');
   donutChart(`dev-${b.key}`, (forWin(d.devices) ?? []).map(x => [x.device, x.users]), L('人', 'users'));
-  if (b.isMain) donutChart(`host-${b.key}`, (forWin(d.hosts) ?? []).map(h => [h.host, h.users]), L('人', 'users'));
 
   const countries = (forWin(d.countries) ?? []).slice(0, 8);
   const geoEl = document.getElementById(`geo-${b.key}`);
@@ -701,15 +738,103 @@ function siteSectionCharts(b) {
   }
 }
 
-function renderSites() {
-  const root = document.getElementById('sites-root');
-  const blocks = siteBlocks();
-  root.innerHTML = blocks.map(siteSectionHTML).join('');
-  blocks.forEach(b => { if (b.configured) siteSectionCharts(b); });
+function renderSiteNav() {
+  const short = (s) => s.host === s.root
+    ? (s.isMain ? L('主站', 'Main') : s.host)
+    : s.host.slice(0, -s.root.length - 1);
+  const chip = (s) => `<a class="chip${s.host === route.host ? ' active' : ''}${s.tracked ? '' : ' dash-untracked'}" href="${esc(siteHref(s.host))}"${s.host === route.host ? ' aria-current="page"' : ''}>${esc(short(s))}${s.tracked ? '' : ` · ${L('未追蹤', 'untracked')}`}</a>`;
+  // 只有一個網站的網域不需要自己一列，全部收在「其他網域」
+  const groups = groupSites(sites);
+  const own = groups.filter(g => g.sites.length > 1);
+  const rest = groups.filter(g => g.sites.length === 1).flatMap(g => g.sites);
+  const row = (title, list) => `<div class="dash-site-row"><span class="dash-muted">${title}</span><div>${list.map(chip).join('')}</div></div>`;
+  document.getElementById('site-nav').innerHTML =
+    own.map(g => row(esc(g.root), g.sites)).join('') + (rest.length ? row(L('其他網域', 'Other domains'), rest) : '');
+}
+
+function renderSite() {
+  renderSiteNav();
+  const root = document.getElementById('site-root');
+  const s = sites.find(x => x.host === route.host);
+  document.getElementById('sec-cf').style.display = s?.isMain ? '' : 'none';
+  if (!s.tracked) {
+    root.innerHTML = `
+      <section class="dash-source">
+        <div class="dash-source-head"><span class="dash-source-title">${esc(siteName(s))}</span><a class="dash-source-link" href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.host)} ↗</a></div>
+        <div class="dash-note" style="display:block">${L('這個網站還沒有接流量追蹤，所以沒有數字。裝好追蹤碼後，在 scripts/analytics-config.mjs 加一筆就會出現。', 'This site has no traffic tracking yet. Add a tag, then an entry in scripts/analytics-config.mjs.')}</div>
+      </section>`;
+    return;
+  }
+  const b = siteBlock(s);
+  root.innerHTML = siteSectionHTML(b);
+  if (b.configured) siteSectionCharts(b);
+  root.querySelectorAll('[data-source]').forEach(btn => btn.addEventListener('click', () => {
+    pickedSource[s.host] = btn.dataset.source;
+    renderAll();
+  }));
   root.querySelectorAll('[data-countup]').forEach(el => countUp(el, Number(el.dataset.countup), 1400));
   requestAnimationFrame(() => requestAnimationFrame(() => {
     root.querySelectorAll('.org-bar[data-width]').forEach(el => { el.style.width = el.dataset.width + '%'; });
   }));
+  if (s.isMain) renderCf();
+}
+
+/* ══ 總覽 ═════════════════════════════════════════════ */
+const cell = (v) => (typeof v === 'number' ? fmtNum(v) : '—');
+// 網站在目前視窗的數字；未追蹤、未設定、抓取失敗都回 null
+const siteTotals = (s) => { const src = s?.sources.length ? sourceOf(s) : null; return src?.configured ? src.data.totals?.[win] ?? null : null; };
+
+function renderOverview() {
+  const change = (s) => {
+    if (!siteTotals(s)) return '—';
+    const c = viewsChange(sourceOf(s).data.daily, WIN_DAYS[win], dataDay());
+    if (c === null) return '—';
+    return `<span class="${c < 0 ? 'dash-down' : 'dash-up'}">${c > 0 ? '+' : ''}${c}%</span>`;
+  };
+  const status = (s) => !s.tracked ? L('未追蹤', 'untracked') : (sourceOf(s).error ? L('抓取失敗', 'fetch failed') : (sourceOf(s).configured ? '' : L('未設定', 'not configured')));
+  const rows = groupSites(sites).flatMap(g => g.sites).map(s => {
+    const t = siteTotals(s);
+    return `<tr><td><a href="${esc(siteHref(s.host))}">${esc(siteName(s))}</a><span class="dash-cell-sub">${esc(s.host)}${status(s) ? ` · ${status(s)}` : ''}</span></td>
+      <td>${cell(t?.users)}</td><td>${cell(t?.views)}</td><td>${change(s)}</td></tr>`;
+  }).join('');
+  document.getElementById('view-overview').innerHTML = `
+    <section class="dash-source">
+      <div class="dash-source-head"><span class="dash-source-title">${L('所有網站', 'All sites')}</span><span class="dash-muted">· ${winLabel()}</span></div>
+      <div class="dash-attention-scroll"><table class="dash-table">
+        <thead><tr><th>${L('網站', 'Site')}</th><th>${L('訪客', 'Visitors')}</th><th>${L('瀏覽', 'Views')}</th><th>${L('跟前期比', 'vs previous')}</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="dash-chart-note">${L('各網站的訪客不能相加，同一個人看兩個網站會算兩次。「跟前期比」是瀏覽數，不含今天；前期資料不完整時顯示 —。', 'Visitors cannot be added up across sites: one person on two sites counts twice. “vs previous” compares views, excluding today; — means the previous period is incomplete.')}</p>
+    </section>
+    <div class="dash-attention" id="overview-attention"></div>`;
+  const repos = summary.github?.repos ?? [];
+  if (repos.length) renderRepoAttention(repos, 'overview-attention');
+}
+
+/* ══ 專案 ═════════════════════════════════════════════ */
+function renderProjects() {
+  const rows = buildProjects(summary, sites).map(p => {
+    const s = p.siteHost ? sites.find(x => x.host === p.siteHost) : null;
+    const t = siteTotals(s);
+    const failed = p.repos.some(r => r.health?.ci === 'failure');
+    const open = sumOrNull(p.repos, r => (r.health && r.health.prs !== null && r.health.issues !== null) ? r.health.prs + r.health.issues : null);
+    const first = p.repos[0];
+    const name = p.label ? L(p.label.zh, p.label.en) : (first?.repo.split('/')[1] ?? p.id);
+    const repoLinks = p.repos.map(r => `<a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${r.private ? '🔒 ' : ''}${esc(r.repo.split('/')[1] ?? r.repo)}</a>`);
+    const where = [s ? `<a href="${esc(siteHref(s.host))}">${esc(s.host)}</a>` : (p.url ? esc(p.id) : ''), ...repoLinks].filter(Boolean).join(' · ');
+    return `<tr><td>${esc(name)}<span class="dash-cell-sub">${where}</span></td>
+      <td>${s && !s.tracked ? L('未追蹤', 'untracked') : cell(t?.users)}</td>
+      <td>${cell(sumOrNull(p.repos, r => r.views14?.count))}</td>
+      <td>${cell(sumOrNull(p.repos, r => r.stars))}</td>
+      <td>${cell(open)}${failed ? ` · <b class="dash-ci-fail">CI</b>` : ''}</td></tr>`;
+  }).join('');
+  document.getElementById('view-projects').innerHTML = `
+    <section class="dash-source">
+      <div class="dash-source-head"><span class="dash-source-title">${L('專案', 'Projects')}</span></div>
+      <div class="dash-attention-scroll"><table class="dash-table">
+        <thead><tr><th>${L('專案', 'Project')}</th><th>${L('網站訪客', 'Site visitors')}<span class="dash-cell-sub">${winLabel()}</span></th><th>${L('repo 瀏覽', 'Repo views')}<span class="dash-cell-sub">${L('近 14 天', 'last 14 days')}</span></th><th>★</th><th>PR + issue</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="dash-chart-note">${L('網站和 repo 用 GitHub 的 Website 欄位自動配對。網址在主站底下的專案，沒有自己的訪客數。', 'Sites and repos are matched through the GitHub Website field. Projects that live under a path of the main site have no visitor count of their own.')}</p>
+    </section>`;
 }
 
 /* ══ Cloudflare（依視窗切 history；歷史從 pipeline 上線日開始累積）═══ */
@@ -765,8 +890,8 @@ function renderCf() {
 
 /* ══ GitHub 專案 ═══════════════════════════════════════ */
 /* 需要處理的 repo：跨公開／私有分頁一次列出。null 代表 token 讀不到，顯示「—」而不是 0 */
-function renderRepoAttention(all) {
-  const el = document.getElementById('repos-attention');
+function renderRepoAttention(all, id = 'repos-attention') {
+  const el = document.getElementById(id);
   const rows = all.filter(r => r.health).filter(({ health: h }) => h.prs || h.botPrs || h.issues || h.ci === 'failure');
   const unknown = all.filter(({ health: h }) => h && (h.prs === null || h.issues === null || h.ci === null)).length;
   const n = v => v === null || v === undefined ? '—' : (v ? `<b>${v}</b>` : '0');
@@ -898,7 +1023,27 @@ init();
   z-index: 40;
 }
 
-.dash-window-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.dash-tabs { display: grid; gap: 6px; grid-template-columns: repeat(4, 1fr); margin: 0 auto 8px; max-width: 560px; }
+.dash-tabs .chip { padding: 8px 4px; text-align: center; }
+a.chip { text-decoration: none; }
+.dash-window-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+#site-nav { margin-top: 20px; }
+.dash-site-row { align-items: baseline; display: flex; gap: 12px; margin-bottom: 10px; }
+.dash-site-row > .dash-muted { flex: 0 0 84px; }
+.dash-site-row > div { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.dash-site-row .chip { padding: 7px 12px; }
+.dash-untracked { border-style: dashed; }
+.dash-source-switch { display: inline-flex; gap: 6px; }
+.dash-view > .dash-source:first-child, #site-root > .dash-source { border-top: 0; margin-top: 12px; padding-top: 12px; }
+.dash-table { border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; width: 100%; }
+.dash-table th, .dash-table td { border-bottom: 1px solid var(--color-border); padding: 10px 8px; text-align: right; vertical-align: top; white-space: nowrap; }
+.dash-table th { color: var(--color-text-muted); font-size: 0.78rem; font-weight: 500; }
+.dash-table th:first-child, .dash-table td:first-child { padding-left: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.dash-cell-sub { color: var(--color-text-muted); display: block; font-size: 0.75rem; font-weight: 400; }
+.dash-up { color: #15803d; }
+.dash-down { color: #dc2626; }
+[data-theme="dark"] .dash-up { color: #4ade80; }
+[data-theme="dark"] .dash-down { color: #f87171; }
 
 .dash-refresh-row { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 0; }
 #refresh-btn:disabled { cursor: wait; opacity: 0.6; }

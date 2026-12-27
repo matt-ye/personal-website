@@ -133,6 +133,10 @@ pipeline 兩種型態都支援，差別只在 `GA4_EXTRA_SITES` 有沒有給 `pr
 > ⚠ **拆 property 後不要沿用舊的 streamId**——舊 ID 在新資源裡不存在，
 > 過濾後是零筆資料，而且 API **不會報錯**，畫面只會安靜地變成 0。
 
+**主站底下的子網域（brain-exposome、links）** 用的是主站的評估 ID，資料在同一個串流裡，
+所以寫成 `streamId: MAIN_STREAM_ID` + 自己的 `hosts`。主站的 `HOSTS` 只放 `mattye.dev`；
+同一個網域不可同時出現在 `HOSTS` 與 `GA4_EXTRA_SITES`，否則會重複計算（`tests/dashboard-model.test.mjs` 會擋）。
+
 再加網站：GA4 建 property（或在既有 property 建 stream）→ `GA4_EXTRA_SITES`
 加一項（key / label / site / hosts＋`propertyId` 或 `streamId`）→ 若是獨立
 property，記得授權 service account。
@@ -244,6 +248,15 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
 
 ---
 
+## 頁面分層（2026-12 起）
+
+- 四個固定分頁：總覽／網站／GitHub／專案。網域在「網站」底下第二層，每個網域一頁，狀態在網址 hash（`#/site/opengsa.mattye.dev`）。
+- 同一個網域有兩個來源（OpenGSA 的 GA4 與 Web Analytics）會合成一頁，頁內切換，預設 GA4。
+- 「未追蹤」的網站與「專案」的配對，都來自 GitHub repo 的 **Website 欄位**，不寫在設定檔裡——
+  這個 repo 是公開的，私人專案的名稱不要寫進來。想讓專案對上網站，到那個 repo 填 Website 即可。
+- 預覽部署（`*.pages.dev`）與本機讀不到真資料，會改用 `src/lib/dashboardDemo.mjs` 的示範資料，頁面上會標明。
+- 資料整理是純函式，在 `src/lib/dashboardModel.mjs`；測試：`node --test tests/dashboard-model.test.mjs`。
+
 ## 資料格式
 
 ### `summary.json`（dashboard 主要讀這份）
@@ -260,7 +273,6 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
     "channels":  { "d7": [{ "channel": "Organic Search", "sessions": 10 }], "...": [] },
     "devices":   { "d7": [{ "device": "mobile", "users": 12 }], "...": [] },
     "countries": { "d7": [{ "country": "Taiwan", "users": 15 }], "...": [] },
-    "hosts":     { "d7": [{ "host": "mattye.dev", "users": 20, "views": 44, "sessions": 24 }], "...": [] },
     "events": [{ "name": "click_github", "d28": 12, "d90": 31, "windows": { "d7": 3, "d28": 12, "d90": 31, "d180": 31, "d365": 31 }, "topPages": [{ "path": "/", "count": 5 }] }]
   },
   "ga4Sites": [{                     // 同 property 的其他網站（GA4_EXTRA_SITES）——欄位形狀與 ga4 完全一致
