@@ -146,7 +146,14 @@ pipeline 兩種型態都支援，差別只在 `GA4_EXTRA_SITES` 有沒有給 `pr
 所以寫成 `streamId: MAIN_STREAM_ID` + 自己的 `hosts`。主站的 `HOSTS` 只放 `mattye.dev`；
 同一個網域不可同時出現在 `HOSTS` 與 `GA4_EXTRA_SITES`，否則會重複計算（`tests/dashboard-model.test.mjs` 會擋）。
 
-再加網站：GA4 建 property（或在既有 property 建 stream）→ `GA4_EXTRA_SITES`
+**其他網站會自動出現。** repo 的 Website 欄位填了網址，而且主站的 property 收到那個網域的資料，
+下一次更新就會多一筆（`scripts/ga4-auto-sites.mjs`），不必改設定檔。步驟：
+
+1. 頁面放追蹤碼：`*.mattye.dev` 用主站的評估 ID；其他網域在「個人網站流量」新增一個網站串流，用它的評估 ID。
+2. 到那個 repo 填 Website。
+3. 收到資料之前，後台顯示「未追蹤」。log 只印數量，不印網域。
+
+需要獨立 property 或自訂名稱時才手動加：GA4 建 property（或在既有 property 建 stream）→ `GA4_EXTRA_SITES`
 加一項（key / label / site / hosts＋`propertyId` 或 `streamId`）→ 若是獨立
 property，記得授權 service account。
 
@@ -179,10 +186,10 @@ owner 2026-08-14 的決定是**先不接**——真要做的話得處理 until �
 ```
 - GA4:dreamcatcher: property 549920338（獨立資源） / stream 15435291446
 - GA4:dreamcatcher: ok
-  dreamcatcher 近 28 天：users N / views N / sessions N
+  dreamcatcher: 有資料
 ```
 
-第一行證明查對資源與串流、第二行證明授權有效、第三行是實際數字。
+第一行證明查對資源與串流、第二行證明授權有效、第三行說有沒有資料。
 **`ok` 不等於有資料**——查錯資源時 GA4 回零筆而不是報錯，兩者在 log 上
 長得一樣，所以第三行才是關鍵（這行就是為了這件事加的）。
 

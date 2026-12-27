@@ -38,7 +38,7 @@ export const FEATURED = [
   {
     repo: 'matt-ye/The-Golden-Lag-Engine',
     label: { zh: 'The Golden Lag Engine', en: 'The Golden Lag Engine' },
-    site: null,
+    site: 'https://the-golden-lag-engine.mattye.dev',
   },
 ];
 
@@ -86,6 +86,8 @@ export const GSC_PROPERTIES = [
   { property: 'https://telaaurealab.com/', hosts: ['telaaurealab.com'] },
 ];
 
+// GitHub 的 Website 欄位有網址、又用主站 property 的網站，收到資料後會自動出現，不必寫在這裡
+// （scripts/ga4-auto-sites.mjs）。這裡只放需要獨立 property、固定串流或自訂名稱的。
 export const GA4_EXTRA_SITES = [
   {
     // 頁面用的是主站的評估 ID，所以與主站同一個串流，只靠網域切分。
