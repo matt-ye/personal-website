@@ -155,6 +155,61 @@ export function sumOrNull(list, pick) {
   return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
 }
 
+const dayRange = (first, last) => {
+  const out = [];
+  for (let date = first; date <= last; date = addDays(date, 1)) out.push(date);
+  return out;
+};
+
+// 幾個 repo 合計的每日瀏覽與 clone（history 的 gh.<repo>）。GitHub 自己只給 14 天，這裡是逐日存下來的累積。
+// GitHub 不回沒有瀏覽的日子，從第一筆紀錄起補 0；完全沒有紀錄（token 讀不到）時回空陣列，不誤報成 0。
+export function repoDaily(history, names, end) {
+  const byDate = new Map();
+  for (const row of history) {
+    for (const name of names) {
+      const g = row.gh?.[name];
+      if (typeof g?.v !== 'number' && typeof g?.c !== 'number') continue;
+      const d = byDate.get(row.date) ?? { date: row.date, views: 0, clones: 0 };
+      d.views += g.v ?? 0;
+      d.clones += g.c ?? 0;
+      byDate.set(row.date, d);
+    }
+  }
+  if (!byDate.size) return [];
+  const dates = [...byDate.keys()].sort();
+  const last = [end ?? '', dates.at(-1)].sort().at(-1);
+  return dayRange(dates[0], last).map((date) => byDate.get(date) ?? { date, views: 0, clones: 0 });
+}
+
+// 幾個 repo 合計的每日星數。中途才開始記錄的 repo，往前沿用它的第一筆，圖上才不會憑空跳一段。
+export function starDaily(history, names, end) {
+  const series = names.map((name) => history
+    .filter((row) => typeof row.gh?.[name]?.stars === 'number')
+    .map((row) => ({ date: row.date, stars: row.gh[name].stars }))
+    .sort((a, b) => a.date.localeCompare(b.date))).filter((list) => list.length);
+  if (!series.length) return [];
+  const first = series.map((list) => list[0].date).sort()[0];
+  const last = [end ?? '', ...series.map((list) => list.at(-1).date)].sort().at(-1);
+  const at = series.map(() => 0);
+  return dayRange(first, last).map((date) => ({
+    date,
+    stars: series.reduce((sum, list, i) => {
+      while (at[i] + 1 < list.length && list[at[i] + 1].date <= date) at[i]++;
+      return sum + list[at[i]].stars;
+    }, 0),
+  }));
+}
+
+// 看半年以上時每天一點太密，改成每 7 天加總；從最後一天往回分，最前面不滿 7 天的不畫。
+export function byWeek(daily) {
+  const out = [];
+  for (let to = daily.length; to >= 7; to -= 7) {
+    const week = daily.slice(to - 7, to);
+    out.unshift({ date: week[0].date, views: week.reduce((n, d) => n + d.views, 0), clones: week.reduce((n, d) => n + d.clones, 0) });
+  }
+  return out;
+}
+
 // 網址 hash → 畫面。認不得的一律回總覽；#/site 後面的網域不存在時回第一個網站。
 export function parseRoute(hash, sites) {
   const [view, host] = String(hash ?? '').replace(/^#\/?/, '').split('/');
