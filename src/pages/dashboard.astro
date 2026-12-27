@@ -4,52 +4,77 @@
 // 這頁的 HTML 不含任何資料或資料網址：Access 只保護 mattye.dev，擋不住 pages.dev 與預覽網址，
 // 所以 HTML 必須是外流也無妨的空殼，資料一律經 Access 保護的同源 API 取得。
 //
-// 版型原則：每個「網站」（主站、捕夢網…）是一個標準區塊，由同一個 siteSectionHTML()
-// 渲染——KPI → 趨勢 → 分佈 → 子頁面成效 → 事件/轉換。新站只要進 GA4_EXTRA_SITES
-// config 就會自動長出完整區塊，不會再有兩邊漂移的問題。
-// 各區無外框，以分隔線 + 大標題（.dash-source）區隔。
-import BaseLayout from '../layouts/BaseLayout.astro';
+// 骨架用全站版型 TemplateShell（xwide）＋ pt- 樣式；這裡只加 dash- 開頭的儀表板專用樣式。
+//
+// 版面：四個固定分頁（總覽／網站／GitHub／專案），網域在「網站」底下的第二層，各自一頁。
+// 分頁狀態在網址 hash（#/site/opengsa.mattye.dev），只畫目前這一頁。
+// 每個網站由同一個 siteSectionHTML() 渲染——KPI → 趨勢 → 分佈 → 子頁面成效 → 事件/轉換。
+// 新站只要進 GA4_EXTRA_SITES config 就會自動多一頁。資料整理在 src/lib/dashboardModel.mjs。
+import TemplateShell from '../layouts/TemplateShell.astro';
 import T from '../components/T.astro';
 ---
-<BaseLayout title="Dashboard" description="流量儀表板（私人頁面）">
+<TemplateShell title="Dashboard" description="流量儀表板（私人頁面）" width="xwide" header={false} noindex>
   <script slot="head" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  <meta slot="head" name="robots" content="noindex, nofollow" />
 
-  <div class="container-wide">
+  {/* 麵包屑與標題自己寫（header={false}）：這頁沒有 /en/ 路由，兩種語言要靠 <T> 同頁切換，
+      TemplateShell 的 title 只收單一語言字串 */}
+  <nav class="pt-crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/"><T zh="首頁" en="Home" /></a></li>
+      <li><span aria-current="page"><T zh="流量儀表板" en="Site dashboard" /></span></li>
+    </ol>
+  </nav>
+  <header class="pt-head dash-head">
+    <h1 class="pt-title"><T zh="流量儀表板" en="Site dashboard" /></h1>
+    <div class="dash-refresh-row" id="dash-refresh" hidden>
+      <span class="dash-muted" id="dash-updated"></span>
+      <button class="chip" id="refresh-btn">↻ <T zh="立即更新資料" en="Refresh data now" /></button>
+    </div>
+    <p class="dash-muted dash-refresh-status" id="refresh-status"></p>
+    <div class="dash-progress" id="refresh-progress" style="display:none"><div class="dash-progress-bar"></div></div>
+    <p class="dash-muted" id="demo-note" style="display:none"><T zh="示範資料，不是真實流量。真實資料只在 mattye.dev/dashboard 登入後看得到。" en="Demo data, not real traffic. Real data is only on mattye.dev/dashboard after sign-in." /></p>
+  </header>
 
-    <section class="speeches-hero">
-      <h1><T zh="流量" en="Site" /> <T zh="儀表板" en="Dashboard" /></h1>
-    </section>
+  <div id="dash-state" class="data-loading"><T zh="資料載入中…" en="Loading data…" /></div>
 
-    <div id="dash-state" class="data-loading"><T zh="資料載入中…" en="Loading data…" /></div>
+  <div id="dash-main" style="display:none">
 
-    <div id="dash-main" style="display:none">
-
-      <!-- 控制列：時間視窗 + 手動更新 + 更新時間，捲動時 sticky 貼在 header 下方。
-           視窗控制所有網站區塊與 Cloudflare（GitHub 區的 traffic 資料性質不適用）。 -->
-      <div class="dash-controls">
-        <div class="dash-window-row" id="win-chips">
-          <button class="chip" data-win="d7"><T zh="7 天" en="7d" /></button>
-          <button class="chip" data-win="d28"><T zh="28 天" en="28d" /></button>
-          <button class="chip" data-win="d90"><T zh="90 天（季）" en="Quarter" /></button>
-          <button class="chip" data-win="d180"><T zh="半年" en="6 months" /></button>
-          <button class="chip" data-win="d365"><T zh="一年" en="1 year" /></button>
+      <!-- 固定列：緊接在標題下，捲動時貼在站台頁首下方。
+           會改變頁面內容的控制項全部放在這裡，新增控制項也請放這裡，不要放進會捲走的內容區。
+           第一排是分頁與時間視窗，第二排跟著分頁換：網站選單與資料來源（網站）、公開／私人（GitHub）。
+           視窗控制網站流量與 Cloudflare；GitHub 只有近 14 天，那一頁把視窗隱藏但保留位置，列高才不會變。 -->
+      <div class="dash-bar" id="dash-bar">
+        <div class="dash-bar-top">
+          {/* 不用 <nav>：全站 nav / nav a 的樣式（手機版有負 margin）會讓按鈕疊在一起 */}
+          <div role="navigation" class="pt-tablist dash-tabs" id="dash-tabs" aria-label="Dashboard">
+            <a class="pt-tab" data-view="overview" href="#/overview"><T zh="總覽" en="Overview" /></a>
+            <a class="pt-tab" data-view="site" href="#/site"><T zh="網站" en="Sites" /></a>
+            <a class="pt-tab" data-view="github" href="#/github">GitHub</a>
+            <a class="pt-tab" data-view="projects" href="#/projects"><T zh="專案" en="Projects" /></a>
+          </div>
+          {/* 寬螢幕用按鈕、窄螢幕用下拉選單：手機放不下五顆按鈕，換行會讓固定列吃掉太多畫面 */}
+          <div class="dash-pick" id="win-picker" data-label="Time range"></div>
         </div>
-        <div class="dash-refresh-row">
-          <button class="chip" id="refresh-btn">↻ <T zh="立即更新資料" en="Refresh data now" /></button>
-          <span class="dash-muted" id="dash-updated"></span>
-          <span class="dash-muted" id="refresh-status"></span>
+        <div class="dash-bar-row" id="bar-site">
+          <div id="site-nav" class="dash-site-nav" role="navigation" aria-label="Sites"></div>
+          <div class="dash-pick" id="source-picker" data-label="Data source"></div>
         </div>
-        <div class="dash-progress" id="refresh-progress" style="display:none"><div class="dash-progress-bar"></div></div>
+        <div class="dash-bar-row" id="bar-github">
+          <div class="dash-pick dash-pick--chips" id="repo-picker" data-label="Repo list"></div>
+        </div>
       </div>
 
-      <!-- 網站區塊（主站 + GA4_EXTRA_SITES，共用渲染器動態生成） -->
-      <div id="sites-root"></div>
+      <div id="dash-views">
+      <div id="view-overview" class="dash-view" style="display:none"></div>
+
+      <div id="view-site" class="dash-view" style="display:none">
+      <div id="site-nav" role="navigation" aria-label="Sites"></div>
+      <div id="site-root"></div>
 
       <!-- Cloudflare -->
       <section class="dash-source" id="sec-cf">
         <div class="dash-source-head">
-          <span class="dash-source-title"><T zh="Cloudflare 邊緣" en="Cloudflare edge" /></span>
+          <h2 class="dash-source-title"><T zh="Cloudflare 邊緣（整個 mattye.dev，含子網域）" en="Cloudflare edge (all of mattye.dev, subdomains included)" /></h2>
           <span class="dash-muted" id="cf-win"></span>
           <a class="dash-source-link" href="https://dash.cloudflare.com" target="_blank" rel="noopener">mattye.dev zone ↗</a>
         </div>
@@ -69,23 +94,27 @@ import T from '../components/T.astro';
         <div class="dash-note" style="display:none"></div>
       </section>
 
-      <!-- GitHub 專案 -->
+      </div>
+
+      <!-- GitHub -->
+      <div id="view-github" class="dash-view" style="display:none">
       <section class="dash-source" id="sec-gh">
         <div class="dash-source-head">
-          <span class="dash-source-title"><T zh="GitHub 專案" en="GitHub projects" /></span>
+          <h2 class="dash-source-title"><T zh="GitHub repo 流量" en="GitHub repo traffic" /></h2>
           <span class="chart-badge" id="badge-repos"></span>
           <span class="dash-muted" id="gh-stars"></span>
         </div>
         <div class="dash-sec-body">
-          <div class="orgs-filter-row" id="repo-tabs">
-            <button class="chip active" data-tab="public"><T zh="公開作品" en="Public" /> <span id="count-public"></span></button>
-            <button class="chip" data-tab="private"><T zh="私人" en="Private" /> <span id="count-private"></span></button>
-          </div>
           <div class="dash-attention" id="repos-attention"></div>
           <div class="dash-repos" id="repos-grid"></div>
         </div>
         <div class="dash-note" style="display:none"></div>
       </section>
+
+      </div>
+
+      <div id="view-projects" class="dash-view" style="display:none"></div>
+      </div>
 
       <p class="dash-footnote">
         <T
@@ -94,11 +123,14 @@ import T from '../components/T.astro';
         />
       </p>
 
-    </div>
   </div>
-</BaseLayout>
+</TemplateShell>
 
-<script is:inline>
+<script>
+import {
+  WIN_DAYS, buildSites, groupSites, buildProjects, dailyWindow, viewsChange, sumOrNull, parseRoute,
+} from '../lib/dashboardModel.mjs';
+
 const DATA_API = '/api/dashboard/data';
 /* ── helpers（骨架沿用 speeches.astro）─────────────── */
 const lang = () => document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
@@ -113,22 +145,6 @@ function destroyCharts() {
   repoCharts = [];
 }
 
-function countUp(el, finalVal, dur) {
-  if (!el || isNaN(finalVal)) return;
-  const fmt = finalVal >= 1000
-    ? v => `${(v / 1000).toFixed(1)}K`
-    : v => String(Math.round(v));
-  const start = performance.now();
-  const step = now => {
-    const t = Math.min((now - start) / dur, 1);
-    const ease = 1 - Math.pow(1 - t, 3);
-    el.textContent = fmt(finalVal * ease);
-    if (t < 1) requestAnimationFrame(step);
-    else el.textContent = fmt(finalVal);
-  };
-  requestAnimationFrame(step);
-}
-
 const fmtNum = n => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
 const fmtGB = bytes => `${(bytes / 1e9).toFixed(bytes >= 1e10 ? 0 : 1)} GB`;
 const fmtDay = iso => iso.slice(5).replace('-', '/');
@@ -139,7 +155,6 @@ let summary = null;
 let history = [];
 
 /* 全域時間視窗 */
-const WIN_DAYS = { d7: 7, d28: 28, d90: 90, d180: 180, d365: 365 };
 const WIN_LABEL = {
   d7: ['近 7 天', 'last 7 days'],
   d28: ['近 28 天', 'last 28 days'],
@@ -147,6 +162,7 @@ const WIN_LABEL = {
   d180: ['近半年', 'last 6 months'],
   d365: ['近一年', 'last 12 months'],
 };
+const WIN_SHORT = { d7: ['7 天', '7d'], d28: ['28 天', '28d'], d90: ['90 天', '90d'], d180: ['半年', '6 mo'], d365: ['一年', '1 yr'] };
 let win = null;
 try { win = localStorage.getItem('dash-win'); } catch (e) {}
 if (!WIN_DAYS[win]) win = 'd28';
@@ -159,34 +175,111 @@ const forWin = (field) => Array.isArray(field)
   : (field?.[win] ?? null);
 const PENDING = () => `<div class="dash-note" style="display:block">${L('此視窗的資料將在下次資料更新後出現（Actions → analytics → Run workflow 可立即更新）。', 'Data for this window appears after the next pipeline run (trigger it via Actions → analytics → Run workflow).')}</div>`;
 
-/* sticky 控制列要貼在 sticky header 正下方——header 高度會隨視窗寬度變
-   （窄螢幕導覽列換行），用 JS 實測寫進 CSS 變數 */
-const setStickyTop = () => {
-  const h = document.querySelector('header')?.offsetHeight ?? 57;
-  document.documentElement.style.setProperty('--dash-sticky-top', `${h - 1}px`);
-};
-setStickyTop();
-window.addEventListener('resize', setStickyTop);
+/* 固定列要貼在 sticky header 正下方；header 與固定列的高度會隨寬度、語言、分頁變，
+   實測後寫進 CSS 變數（內容區的最小高度也要用） */
+const bar = document.getElementById('dash-bar');
+const siteHeader = document.querySelector('body > header');
+const stickyTop = () => (siteHeader?.offsetHeight ?? 57) - 1;
+function measure() {
+  const root = document.documentElement.style;
+  root.setProperty('--dash-sticky-top', `${stickyTop()}px`);
+  root.setProperty('--dash-bar-height', `${bar.offsetHeight}px`);
+}
+measure();
+if (typeof ResizeObserver !== 'undefined') {
+  const ro = new ResizeObserver(measure);
+  ro.observe(bar);
+  if (siteHeader) ro.observe(siteHeader);
+} else {
+  window.addEventListener('resize', measure);
+}
 
-document.querySelectorAll('#win-chips .chip').forEach((btn) => {
-  btn.classList.toggle('active', btn.dataset.win === win);
-  btn.addEventListener('click', () => {
-    win = btn.dataset.win;
-    try { localStorage.setItem('dash-win', win); } catch (e) {}
-    document.querySelectorAll('#win-chips .chip').forEach((b) => b.classList.toggle('active', b === btn));
-    if (summary) renderAll();
+/* 重畫但不讓畫面跳：
+   - 同一頁換視窗／來源：停在原來的位置
+   - 換分頁或換網站：固定列已經貼住時，捲到「新內容的開頭剛好接在固定列下面」，
+     固定列本身不動；還沒捲到固定列時完全不動。
+   #dash-views 的最小高度保證短的分頁也捲得到那個位置。 */
+function rerender({ newPage = false } = {}) {
+  const y = window.scrollY;
+  renderAll();
+  measure();
+  const mainTop = document.getElementById('dash-main').getBoundingClientRect().top + window.scrollY;
+  const pinned = Math.ceil(mainTop - stickyTop());
+  window.scrollTo({ top: newPage ? Math.min(y, pinned) : y, behavior: 'instant' });
+}
+
+function setWindow(key) {
+  win = key;
+  try { localStorage.setItem('dash-win', win); } catch (e) {}
+  if (summary) rerender();
+}
+
+/* 固定列裡的單選控制項：寬螢幕是按鈕，窄螢幕是下拉選單（.dash-pick--chips 一律是按鈕）。
+   項目沒變就只更新選取狀態，不重建，鍵盤焦點才不會掉。 */
+function renderPicker(id, items, value) {
+  const el = document.getElementById(id);
+  el.hidden = !items.length;
+  const key = JSON.stringify(items);
+  if (el.dataset.items !== key) {
+    el.dataset.items = key;
+    el.innerHTML = `
+      <div class="dash-pick-chips" role="group" aria-label="${el.dataset.label}">${items.map(([k, text]) => `<button class="chip" data-pick="${esc(k)}">${esc(text)}</button>`).join('')}</div>
+      <select class="dash-pick-select" aria-label="${el.dataset.label}">${items.map(([k, text]) => `<option value="${esc(k)}">${esc(text)}</option>`).join('')}</select>`;
+  }
+  el.querySelectorAll('.chip').forEach((b) => {
+    b.classList.toggle('active', b.dataset.pick === value);
+    b.setAttribute('aria-pressed', String(b.dataset.pick === value));
   });
-});
+  if (items.length) el.querySelector('select').value = value;
+}
+function onPick(id, fn) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) fn(b.dataset.pick); });
+  el.addEventListener('change', (e) => fn(e.target.value));
+}
 
-/* repo 雙 tab：公開作品（public + 有架站的 private）/ 私人 */
+onPick('win-picker', setWindow);
+onPick('source-picker', (key) => { pickedSource[route.host] = key; rerender(); });
+/* repo 清單：公開作品（public + 有架站的 private）/ 私人。
+   已經捲進清單裡時，切換後從新清單的開頭看起 */
 let repoTab = 'public';
 const inPublicTab = (r) => !r.private || !!r.site;
-document.querySelectorAll('#repo-tabs .chip').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    repoTab = btn.dataset.tab;
-    document.querySelectorAll('#repo-tabs .chip').forEach((b) => b.classList.toggle('active', b === btn));
-    if (summary) renderRepos();
+onPick('repo-picker', (key) => {
+  repoTab = key;
+  const y = window.scrollY;
+  renderRepos();
+  const listTop = document.getElementById('repos-grid').getBoundingClientRect().top + window.scrollY - stickyTop() - bar.offsetHeight - 12;
+  window.scrollTo({ top: Math.min(y, listTop), behavior: 'instant' });
+});
+
+/* ── 分頁 ───────────────────────────────────────────── */
+let sites = [];                 // buildSites() 的結果，資料載入時重算
+let route = { view: 'overview' };
+const pickedSource = {};        // host → 使用者選的來源 key（只有兩個來源的網站用得到）
+const dataDay = () => String(summary?.generatedAt ?? '').slice(0, 10);
+const siteHref = (host) => `#/site/${host}`;
+const siteName = (s) => (s.label ? L(s.label.zh, s.label.en) : s.host);
+const sourceOf = (s) => s.sources.find((x) => x.key === pickedSource[s.host]) ?? s.sources[0];
+
+function applyRoute() {
+  let hash = location.hash;
+  // 點「網站」分頁時回到上次看的那個網站
+  if (/^#\/site\/?$/.test(hash)) {
+    try { hash = siteHref(localStorage.getItem('dash-site') ?? ''); } catch (e) {}
+  }
+  route = parseRoute(hash, sites);
+  if (route.view === 'site') { try { localStorage.setItem('dash-site', route.host); } catch (e) {} }
+  document.querySelectorAll('#dash-tabs .pt-tab').forEach((a) => {
+    const on = a.dataset.view === route.view;
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  document.querySelectorAll('.dash-view').forEach((el) => { el.style.display = el.id === `view-${route.view}` ? '' : 'none'; });
+  document.getElementById('win-picker').style.visibility = route.view === 'github' ? 'hidden' : '';
+  document.getElementById('bar-site').hidden = route.view !== 'site';
+  document.getElementById('bar-github').hidden = route.view !== 'github';
+}
+window.addEventListener('hashchange', () => {
+  if (summary) rerender({ newPage: true });
 });
 
 /* 手動更新：開 GitHub Run workflow 頁 + 輪詢執行狀態。
@@ -198,14 +291,18 @@ const WF_PAGE = `https://github.com/${GH_REPO}/actions/workflows/analytics.yml`;
 const RUNS_API = `https://api.github.com/repos/${GH_REPO}/actions/workflows/analytics.yml/runs?per_page=1`;
 let watching = false;
 
+const parseHistory = (text) => text.split('\n').filter(Boolean)
+  .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+
 async function refetchData() {
   const [sRes, hRes] = await Promise.all([
     fetch(`${DATA_API}/summary.json`, { cache: 'no-store' }),
     fetch(`${DATA_API}/history.ndjson`, { cache: 'no-store' }),
   ]);
   if (sRes.ok) summary = await sRes.json();
-  if (hRes.ok) history = (await hRes.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-  renderAll();
+  if (hRes.ok) history = parseHistory(await hRes.text());
+  sites = buildSites(summary);
+  rerender();
 }
 
 document.getElementById('refresh-btn')?.addEventListener('click', async () => {
@@ -312,19 +409,27 @@ function regUsersDelta(key) {
 async function init() {
   const state = document.getElementById('dash-state');
   try {
-    const [sRes, hRes] = await Promise.all([
-      fetch(`${DATA_API}/summary.json`, { cache: 'no-store' }),
-      fetch(`${DATA_API}/history.ndjson`, { cache: 'no-store' }),
-    ]);
-    if (!sRes.ok) throw new Error(`summary HTTP ${sRes.status}`);
-    summary = await sRes.json();
-    if ((summary.schemaVersion ?? 0) > 2) throw new Error(`unknown schemaVersion ${summary.schemaVersion}`);
-    history = hRes.ok
-      ? (await hRes.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean)
-      : [];
+    if (location.hostname === 'mattye.dev') {
+      const [sRes, hRes] = await Promise.all([
+        fetch(`${DATA_API}/summary.json`, { cache: 'no-store' }),
+        fetch(`${DATA_API}/history.ndjson`, { cache: 'no-store' }),
+      ]);
+      if (!sRes.ok) throw new Error(`summary HTTP ${sRes.status}`);
+      summary = await sRes.json();
+      if ((summary.schemaVersion ?? 0) > 2) throw new Error(`unknown schemaVersion ${summary.schemaVersion}`);
+      history = hRes.ok ? parseHistory(await hRes.text()) : [];
+    } else {
+      // API 只綁 mattye.dev；預覽部署與本機改用假資料，才看得到版面
+      ({ summary, history } = (await import('../lib/dashboardDemo.mjs')).demoData());
+      document.getElementById('demo-note').style.display = 'block';
+      document.getElementById('refresh-btn').style.display = 'none';
+    }
+    sites = buildSites(summary);
     state.style.display = 'none';
     document.getElementById('dash-main').style.display = '';
+    document.getElementById('dash-refresh').hidden = false;
     renderAll();
+    measure();
     fetchLiveUsers();
   } catch (err) {
     state.className = 'data-error';
@@ -354,6 +459,7 @@ function renderAll() {
     Chart.defaults.color = isDark ? '#8b93bf' : '#666666';
     Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     Chart.defaults.font.size = 11;
+    Chart.defaults.animation = false; // 換分頁就重畫，動畫會讓畫面一直在動
     Chart.defaults.borderColor = isDark ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.06)';
   }
 
@@ -365,12 +471,15 @@ function renderAll() {
     updated.title = dt.toLocaleString(L('zh-TW', 'en-US'));
   }
 
-  renderSites();
-  renderCf();
-  renderRepos();
+  applyRoute();
+  renderPicker('win-picker', Object.keys(WIN_SHORT).map(k => [k, L(...WIN_SHORT[k])]), win);
+  if (route.view === 'overview') renderOverview();
+  if (route.view === 'site') renderSite();
+  if (route.view === 'github') renderRepos();
+  if (route.view === 'projects') renderProjects();
 }
 
-/* ══ 網站區塊（主站與其他站共用同一套渲染）═══════════ */
+/* ══ 單一網站（主站與其他站共用同一套渲染）═══════════ */
 
 const EVENT_LABELS = {
   click_github: ['點擊 GitHub', 'GitHub clicks'],
@@ -384,40 +493,15 @@ const EVENT_LABELS = {
 
 const eventWin = (e) => e?.windows?.[win] ?? ({ d28: e?.d28, d90: e?.d90 })[win];
 
-function siteBlocks() {
-  const blocks = [];
-  const ga = summary.ga4;
-  blocks.push({
-    key: 'main',
-    name: L('個人網站', 'Personal site'),
-    host: 'mattye.dev',
-    site: 'https://mattye.dev',
-    isMain: true,
-    configured: !!(ga && ga.configured && ga.totals && !ga.error),
-    error: ga?.error,
-    data: ga ?? {},
-  });
-  for (const s of summary.ga4Sites ?? []) {
-    blocks.push({
-      key: s.key,
-      name: L(s.label?.zh ?? s.key, s.label?.en ?? s.key),
-      host: (s.site ?? '').replace(/^https?:\/\//, '').replace(/\/$/, ''),
-      site: s.site,
-      isMain: false,
-      configured: !!(s.configured && s.totals && !s.error),
-      error: s.error,
-      data: s,
-    });
-  }
-  return blocks;
-}
+// 網站 + 目前選的來源 → siteSectionHTML() 吃的形狀
+const siteBlock = (s) => ({ ...sourceOf(s), name: siteName(s), host: s.host, site: s.site, isMain: s.isMain, sources: s.sources });
 
 const tile = (label, value, sub) => {
   const isNum = typeof value === 'number';
   return `
     <div class="bento-card">
       <div class="bento-card-label">${label}</div>
-      <div class="bento-card-num"${isNum ? ` data-countup="${value}"` : ''}>${isNum ? '—' : (value ?? '—')}</div>
+      <div class="bento-card-num">${isNum ? fmtNum(value) : (value ?? '—')}</div>
       <div class="bento-card-sub">${sub}</div>
     </div>`;
 };
@@ -450,7 +534,7 @@ function leaderboardHTML(pages) {
         <span class="org-name-zh dash-path">${esc(p.path)}</span>
         <span class="org-name-en">${fmtNum(p.users ?? 0)} ${L('人', 'users')}${p.engagementSec ? ` · ${L('平均', 'avg')} ${Math.round(p.engagementSec / (p.views || 1))}s` : ''}</span>
       </span>
-      <span class="org-bar-bg"><span class="org-bar" data-width="${(p.views / max) * 100}"></span></span>
+      <span class="org-bar-bg"><span class="org-bar" style="width:${(p.views / max) * 100}%"></span></span>
       <span class="org-count">${fmtNum(p.views)}</span>
     </div>`).join('') + `</div></div>`;
 }
@@ -459,7 +543,7 @@ function siteSectionHTML(b) {
   const isCfWa = b.data?.source === 'cf-wa';
   const head = `
     <div class="dash-source-head">
-      <span class="dash-source-title">${esc(b.name)}</span>
+      <h2 class="dash-source-title">${esc(b.name)}</h2>
       ${b.site ? `<a class="dash-source-link" href="${esc(b.site)}" target="_blank" rel="noopener">${esc(b.host)} ↗</a>` : ''}
     </div>${isCfWa ? `<p class="dash-muted">${L('來源：Cloudflare Web Analytics。Visitors 為造訪次數（非不重複人數）；最多保留約 6 個月；區間較長時為抽樣估算，分佈可能與短區間略有差異；阻擋追蹤的訪客不計。', 'Source: Cloudflare Web Analytics. Visitors means visits, not unique people; kept about 6 months; longer ranges are sampled estimates, so breakdowns may differ slightly; visitors who block trackers are not counted.')}</p>` : ''}`;
 
@@ -493,13 +577,13 @@ function siteSectionHTML(b) {
     kpis += `
       <div class="bento-card">
         <div class="bento-card-label">Registered Users</div>
-        <div class="bento-card-num" id="ru-num-${b.key}" data-countup="${count}">—</div>
+        <div class="bento-card-num" id="ru-num-${b.key}">${typeof count === 'number' ? fmtNum(count) : '—'}</div>
         <div class="bento-card-sub">${L('註冊用戶', 'Registered users')}${delta !== null && delta > 0 ? ` · +${fmtNum(delta)} ${winLabel()}` : ''}</div>
       </div>`;
   }
 
   /* 趨勢 */
-  const sliced = (d.daily ?? []).slice(-WIN_DAYS[win]);
+  const sliced = dailyWindow(d.daily, WIN_DAYS[win], dataDay());
   const peak = [...sliced].sort((a, x) => x.views - a.views)[0];
   const trend = `
     <div class="year-chart-card">
@@ -513,10 +597,9 @@ function siteSectionHTML(b) {
       ${hasChart() ? '' : `<p class="dash-chart-note">${L('圖表元件載入失敗（CDN 無法連線），數字仍為正確資料。', 'Chart library failed to load; numbers are still accurate.')}</p>`}
     </div>`;
 
-  /* 分佈（管道 / 裝置 / 站點(主站) / 國家）*/
+  /* 分佈（管道 / 裝置 / 國家）*/
   const channels = forWin(d.channels);
   const devices = forWin(d.devices);
-  const hosts = b.isMain ? forWin(d.hosts) : null;
   const countries = forWin(d.countries);
   let breakdown;
   if (channels === null && devices === null && countries === null) {
@@ -525,7 +608,6 @@ function siteSectionHTML(b) {
     breakdown = `<div class="charts-grid">`
       + chartCard(L('流量管道', 'Channels'), `ch-${b.key}`, channels, x => x.sessions)
       + chartCard(L('裝置', 'Devices'), `dev-${b.key}`, devices, x => x.users)
-      + (hosts && hosts.length > 1 ? chartCard(L('站點', 'Sites'), `host-${b.key}`, hosts, x => x.users) : '')
       + chartCard(L('國家', 'Countries'), `geo-${b.key}`, countries, x => x.users)
       + `</div>`;
   }
@@ -533,7 +615,7 @@ function siteSectionHTML(b) {
   /* 子頁面成效 */
   const pages = forWin(d.topPages);
   const pagesHTML = `
-    <h2 class="section-heading">${L('子頁面成效', 'Top pages')} <span class="dash-muted">· ${winLabel()}</span></h2>
+    <h3 class="dash-subhead">${L('子頁面成效', 'Top pages')} <span class="dash-muted">· ${winLabel()}</span></h3>
     ${pages === null ? PENDING() : leaderboardHTML(pages)}`;
 
   /* 事件 / 轉換 */
@@ -593,7 +675,7 @@ function siteSectionHTML(b) {
     }).join('');
 
     eventsHTML = `
-      <h2 class="section-heading">${L('轉換', 'Conversions')} <span class="dash-muted">· ${winLabel()}</span></h2>
+      <h3 class="dash-subhead">${L('轉換', 'Conversions')} <span class="dash-muted">· ${winLabel()}</span></h3>
       <div class="bento-grid">${cards}</div>
       <div class="dash-funnels">${funnelHTML}</div>
       <p class="dash-chart-note">${L(
@@ -606,12 +688,12 @@ function siteSectionHTML(b) {
       ? `<div class="bento-grid">` + evs.map(e => `
           <div class="bento-card">
             <div class="bento-card-label">${esc(e.name)}</div>
-            <div class="bento-card-num" data-countup="${e.count}">—</div>
+            <div class="bento-card-num">${fmtNum(e.count)}</div>
             <div class="bento-card-sub">${winLabel()}</div>
           </div>`).join('') + `</div>`
       : `<div class="dash-note" style="display:block">${L('此視窗尚無站方事件', 'No site events in this window yet')}</div>`);
     eventsHTML = `
-      <h2 class="section-heading">${L('站方事件', 'Site events')} <span class="dash-muted">· ${winLabel()}</span></h2>
+      <h3 class="dash-subhead">${L('站方事件', 'Site events')} <span class="dash-muted">· ${winLabel()}</span></h3>
       ${cards}`;
   }
 
@@ -628,7 +710,6 @@ function siteSectionHTML(b) {
 
 const LINE_OPTS = {
   responsive: true, maintainAspectRatio: false,
-  animation: { duration: 1000, easing: 'easeOutQuart' },
   interaction: { mode: 'index', intersect: false },
   plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, pointStyle: 'circle' } } },
   scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } }, y: { beginAtZero: true, ticks: { precision: 0 } } },
@@ -649,7 +730,6 @@ function donutChart(canvasId, entries, unit) {
     options: {
       cutout: '68%',
       responsive: true, maintainAspectRatio: false,
-      animation: { duration: 1000, easing: 'easeOutQuart' },
       plugins: {
         legend: { position: 'bottom', labels: { boxWidth: 8, boxHeight: 8, padding: 8, font: { size: 11 }, usePointStyle: true, pointStyle: 'circle' } },
         tooltip: { callbacks: { label: c => ` ${c.label} · ${c.parsed} ${unit} (${(c.parsed / total * 100).toFixed(1)}%)` } },
@@ -661,7 +741,7 @@ function donutChart(canvasId, entries, unit) {
 function siteSectionCharts(b) {
   if (!hasChart()) return;
   const d = b.data;
-  const sliced = (d.daily ?? []).slice(-WIN_DAYS[win]);
+  const sliced = dailyWindow(d.daily, WIN_DAYS[win], dataDay());
   const trendEl = document.getElementById(`trend-${b.key}`);
   if (trendEl && sliced.length) {
     chartInstances.push(new Chart(trendEl, {
@@ -679,7 +759,6 @@ function siteSectionCharts(b) {
 
   donutChart(`ch-${b.key}`, (forWin(d.channels) ?? []).map(c => [c.channel, c.sessions]), 'sessions');
   donutChart(`dev-${b.key}`, (forWin(d.devices) ?? []).map(x => [x.device, x.users]), L('人', 'users'));
-  if (b.isMain) donutChart(`host-${b.key}`, (forWin(d.hosts) ?? []).map(h => [h.host, h.users]), L('人', 'users'));
 
   const countries = (forWin(d.countries) ?? []).slice(0, 8);
   const geoEl = document.getElementById(`geo-${b.key}`);
@@ -693,7 +772,6 @@ function siteSectionCharts(b) {
       options: {
         indexAxis: 'y',
         responsive: true, maintainAspectRatio: false,
-        animation: { duration: 1000, easing: 'easeOutQuart' },
         plugins: { legend: { display: false } },
         scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } },
       },
@@ -701,15 +779,109 @@ function siteSectionCharts(b) {
   }
 }
 
-function renderSites() {
-  const root = document.getElementById('sites-root');
-  const blocks = siteBlocks();
-  root.innerHTML = blocks.map(siteSectionHTML).join('');
-  blocks.forEach(b => { if (b.configured) siteSectionCharts(b); });
-  root.querySelectorAll('[data-countup]').forEach(el => countUp(el, Number(el.dataset.countup), 1400));
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    root.querySelectorAll('.org-bar[data-width]').forEach(el => { el.style.width = el.dataset.width + '%'; });
-  }));
+/* 網站選單在固定列裡。內容沒變就不重建，只換目前的標記——
+   重建會把手機上橫向捲動的位置歸零，每點一次選單就跳回最左邊。 */
+let siteNavHTML = '';
+function renderSiteNav() {
+  const nav = document.getElementById('site-nav');
+  const short = (s) => s.host === s.root
+    ? (s.isMain ? L('主站', 'Main') : s.host)
+    : s.host.slice(0, -s.root.length - 1);
+  const chip = (s) => `<a class="chip${s.tracked ? '' : ' dash-untracked'}" href="${esc(siteHref(s.host))}" data-host="${esc(s.host)}">${esc(short(s))}${s.tracked ? '' : ` · ${L('未追蹤', 'untracked')}`}</a>`;
+  // 只有一個網站的網域不需要自己一組，全部收在「其他網域」
+  const groups = groupSites(sites);
+  const own = groups.filter(g => g.sites.length > 1);
+  const rest = groups.filter(g => g.sites.length === 1).flatMap(g => g.sites);
+  const group = (title, list) => `<div class="dash-site-group"><span class="dash-muted">${title}</span>${list.map(chip).join('')}</div>`;
+  const html = own.map(g => group(esc(g.root), g.sites)).join('') + (rest.length ? group(L('其他網域', 'Other domains'), rest) : '');
+  if (html !== siteNavHTML) { nav.innerHTML = html; siteNavHTML = html; }
+  nav.querySelectorAll('.chip').forEach((a) => {
+    const on = a.dataset.host === route.host;
+    a.classList.toggle('active', on);
+    if (!on) return a.removeAttribute('aria-current');
+    a.setAttribute('aria-current', 'page');
+    // 選到的網站在選單外面（或在邊緣淡出的 28px 裡）時，把選單橫向捲過去（只動選單，不動頁面）
+    const n = nav.getBoundingClientRect(), c = a.getBoundingClientRect();
+    if (c.left < n.left || c.right > n.right - 28) nav.scrollLeft += c.left - n.left - (n.width - c.width) / 2;
+  });
+}
+
+function renderSite() {
+  renderSiteNav();
+  const root = document.getElementById('site-root');
+  const s = sites.find(x => x.host === route.host);
+  document.getElementById('sec-cf').style.display = s?.isMain ? '' : 'none';
+  renderPicker('source-picker', s.sources.length > 1 ? s.sources.map(x => [x.key, x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4']) : [], s.sources.length ? sourceOf(s).key : '');
+  if (!s.tracked) {
+    root.innerHTML = `
+      <section class="dash-source">
+        <div class="dash-source-head"><h2 class="dash-source-title">${esc(siteName(s))}</h2><a class="dash-source-link" href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.host)} ↗</a></div>
+        <div class="dash-note" style="display:block">${L('這個網站還沒有接流量追蹤，所以沒有數字。裝好追蹤碼後，在 scripts/analytics-config.mjs 加一筆就會出現。', 'This site has no traffic tracking yet. Add a tag, then an entry in scripts/analytics-config.mjs.')}</div>
+      </section>`;
+    return;
+  }
+  const b = siteBlock(s);
+  root.innerHTML = siteSectionHTML(b);
+  if (b.configured) siteSectionCharts(b);
+  if (s.isMain) renderCf();
+}
+
+/* ══ 總覽 ═════════════════════════════════════════════ */
+const cell = (v) => (typeof v === 'number' ? fmtNum(v) : '—');
+// 網站在目前視窗的數字；未追蹤、未設定、抓取失敗都回 null
+const siteTotals = (s) => { const src = s?.sources.length ? sourceOf(s) : null; return src?.configured ? src.data.totals?.[win] ?? null : null; };
+
+function renderOverview() {
+  const change = (s) => {
+    if (!siteTotals(s)) return '—';
+    const c = viewsChange(sourceOf(s).data.daily, WIN_DAYS[win], dataDay());
+    if (c === null) return '—';
+    return `<span class="${c < 0 ? 'dash-down' : 'dash-up'}">${c > 0 ? '+' : ''}${c}%</span>`;
+  };
+  const status = (s) => !s.tracked ? L('未追蹤', 'untracked') : (sourceOf(s).error ? L('抓取失敗', 'fetch failed') : (sourceOf(s).configured ? '' : L('未設定', 'not configured')));
+  const rows = groupSites(sites).flatMap(g => g.sites).map(s => {
+    const t = siteTotals(s);
+    return `<tr><td><a href="${esc(siteHref(s.host))}">${esc(siteName(s))}</a><span class="dash-cell-sub">${esc(s.host)}${status(s) ? ` · ${status(s)}` : ''}</span></td>
+      <td>${cell(t?.users)}</td><td>${cell(t?.views)}</td><td>${change(s)}</td></tr>`;
+  }).join('');
+  document.getElementById('view-overview').innerHTML = `
+    <section class="dash-source">
+      <div class="dash-source-head"><h2 class="dash-source-title">${L('所有網站', 'All sites')}</h2><span class="dash-muted">· ${winLabel()}</span></div>
+      <div class="dash-attention-scroll"><table class="dash-table">
+        <thead><tr><th>${L('網站', 'Site')}</th><th>${L('訪客', 'Visitors')}</th><th>${L('瀏覽', 'Views')}</th><th>${L('跟前期比', 'vs previous')}</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="dash-chart-note">${L('各網站的訪客不能相加，同一個人看兩個網站會算兩次。「跟前期比」是瀏覽數，不含今天；前期資料不完整時顯示 —。', 'Visitors cannot be added up across sites: one person on two sites counts twice. “vs previous” compares views, excluding today; — means the previous period is incomplete.')}</p>
+    </section>
+    <div class="dash-attention" id="overview-attention"></div>`;
+  const repos = summary.github?.repos ?? [];
+  if (repos.length) renderRepoAttention(repos, 'overview-attention');
+}
+
+/* ══ 專案 ═════════════════════════════════════════════ */
+function renderProjects() {
+  const rows = buildProjects(summary, sites).map(p => {
+    const s = p.siteHost ? sites.find(x => x.host === p.siteHost) : null;
+    const t = siteTotals(s);
+    const failed = p.repos.some(r => r.health?.ci === 'failure');
+    const open = sumOrNull(p.repos, r => (r.health && r.health.prs !== null && r.health.issues !== null) ? r.health.prs + r.health.issues : null);
+    const first = p.repos[0];
+    const name = p.label ? L(p.label.zh, p.label.en) : (first?.repo.split('/')[1] ?? p.id);
+    const repoLinks = p.repos.map(r => `<a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${r.private ? '🔒 ' : ''}${esc(r.repo.split('/')[1] ?? r.repo)}</a>`);
+    const where = [s ? `<a href="${esc(siteHref(s.host))}">${esc(s.host)}</a>` : (p.url ? esc(p.id) : ''), ...repoLinks].filter(Boolean).join(' · ');
+    return `<tr><td>${esc(name)}<span class="dash-cell-sub">${where}</span></td>
+      <td>${s && !s.tracked ? L('未追蹤', 'untracked') : cell(t?.users)}</td>
+      <td>${cell(sumOrNull(p.repos, r => r.views14?.count))}</td>
+      <td>${cell(sumOrNull(p.repos, r => r.stars))}</td>
+      <td>${cell(open)}${failed ? ` · <b class="dash-ci-fail">CI</b>` : ''}</td></tr>`;
+  }).join('');
+  document.getElementById('view-projects').innerHTML = `
+    <section class="dash-source">
+      <div class="dash-source-head"><h2 class="dash-source-title">${L('專案', 'Projects')}</h2></div>
+      <div class="dash-attention-scroll"><table class="dash-table">
+        <thead><tr><th>${L('專案', 'Project')}</th><th>${L('網站訪客', 'Site visitors')}<span class="dash-cell-sub">${winLabel()}</span></th><th>${L('repo 瀏覽', 'Repo views')}<span class="dash-cell-sub">${L('近 14 天', 'last 14 days')}</span></th><th>★</th><th>PR + issue</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="dash-chart-note">${L('網站和 repo 用 GitHub 的 Website 欄位自動配對。網址在主站底下的專案，沒有自己的訪客數。', 'Sites and repos are matched through the GitHub Website field. Projects that live under a path of the main site have no visitor count of their own.')}</p>
+    </section>`;
 }
 
 /* ══ Cloudflare（依視窗切 history；歷史從 pipeline 上線日開始累積）═══ */
@@ -765,8 +937,8 @@ function renderCf() {
 
 /* ══ GitHub 專案 ═══════════════════════════════════════ */
 /* 需要處理的 repo：跨公開／私有分頁一次列出。null 代表 token 讀不到，顯示「—」而不是 0 */
-function renderRepoAttention(all) {
-  const el = document.getElementById('repos-attention');
+function renderRepoAttention(all, id = 'repos-attention') {
+  const el = document.getElementById(id);
   const rows = all.filter(r => r.health).filter(({ health: h }) => h.prs || h.botPrs || h.issues || h.ci === 'failure');
   const unknown = all.filter(({ health: h }) => h && (h.prs === null || h.issues === null || h.ci === null)).length;
   const n = v => v === null || v === undefined ? '—' : (v ? `<b>${v}</b>` : '0');
@@ -797,8 +969,7 @@ function renderRepos() {
   if (badge) badge.textContent = String(all.length);
   const stars = all.reduce((s, r) => s + (r.stars ?? 0), 0);
   document.getElementById('gh-stars').textContent = `★ ${fmtNum(stars)} ${L('顆星（全專案）', 'stars total')}`;
-  document.getElementById('count-public').textContent = `(${pub.length})`;
-  document.getElementById('count-private').textContent = `(${priv.length})`;
+  renderPicker('repo-picker', [['public', `${L('公開作品', 'Public')} (${pub.length})`], ['private', `${L('私人', 'Private')} (${priv.length})`]], repoTab);
 
   // 排序：瀏覽數 desc → stars desc（無 traffic 數據者殿後）
   const list = (repoTab === 'public' ? pub : priv).slice().sort((a, b) =>
@@ -847,7 +1018,6 @@ function renderRepos() {
       },
       options: {
         responsive: true, maintainAspectRatio: false,
-        animation: false,
         plugins: { legend: { display: false }, tooltip: { intersect: false, mode: 'index' } },
         scales: { x: { display: false }, y: { display: false, beginAtZero: true } },
       },
@@ -855,55 +1025,124 @@ function renderRepos() {
   });
 }
 
-window.addEventListener('langchange', () => { if (summary) renderAll(); });
+window.addEventListener('langchange', () => { if (summary) rerender(); });
 init();
 </script>
 
 <style is:global>
 /* dashboard 專用樣式：JS 動態注入的節點吃不到 Astro scoped style，
-   故以 .dash- 前綴 + is:global 隔離（僅 /dashboard 使用這些 class） */
+   故以 .dash- 前綴 + is:global 隔離（僅 /dashboard 使用這些 class）。
+   字級、顏色、圓角、斷點照 global.css 的全站規格（#342），輔助字最低 13px */
+
+/* 捲軸永遠佔位：長短不同的分頁互換時，內容才不會左右位移 */
+html { scrollbar-gutter: stable; }
+
+/* 標題區：右側放更新時間與按鈕，分頁列緊接在標題下 */
+/* .pt-head、.pt-tablist、.pt-tab 的樣式表排在這份後面，要覆寫得多寫一層 */
+.pt-head.dash-head { align-items: center; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; margin-bottom: 8px; }
+.dash-head > p, .dash-progress { flex: 0 0 100%; }
+.dash-head > p:empty { display: none; }
 
 /* 來源區塊：無外框，以分隔線 + 大標題區隔 */
-.dash-source { border-top: 2px solid var(--color-border); margin-top: 56px; padding-top: 36px; }
-.dash-source-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-.dash-source-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
-.dash-source-link { color: var(--color-text-muted); font-size: 0.82rem; }
-.dash-source .section-heading { margin-top: 36px; }
+.dash-source { border-top: 1px solid var(--color-border); margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); }
+.dash-source-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 16px; }
+.dash-source-title { font-size: var(--fs-h2); }
+.dash-source-link { color: var(--color-text-muted); font-size: var(--fs-small); }
+.dash-subhead { font-size: var(--fs-h3); margin: 36px 0 16px; }
+.dash-source .bento-grid { margin-bottom: 0; }
 .dash-source .year-chart-card, .dash-source .charts-grid { margin-top: 20px; }
 
 .dash-note {
   background: var(--card-bg, var(--color-surface));
   border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   color: var(--color-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   padding: 20px;
   text-align: center;
   margin-top: 8px;
 }
-.dash-chart-note { color: var(--color-text-muted); font-size: 0.75rem; padding: 8px 0; text-align: center; }
+.dash-chart-note { color: var(--color-text-muted); font-size: 0.8125rem; padding: 8px 0; text-align: center; }
 .dash-path { font-family: var(--font-mono); font-size: 0.85em; }
-.dash-muted { color: var(--color-text-muted); font-size: 0.82rem; font-weight: 400; }
-.dash-footnote { color: var(--color-text-muted); font-size: 0.78rem; margin: 48px 0 8px; text-align: center; }
+.dash-muted { color: var(--color-text-muted); font-size: var(--fs-small); font-weight: 400; }
+.dash-footnote { color: var(--color-text-muted); font-size: 0.8125rem; margin: 48px 0 8px; text-align: center; }
 
-/* 控制列：捲動時貼在 sticky header 下方持續可用。
-   負 margin + 同量 padding 讓背景蓋滿 .container-wide 的左右 gutter，
+/* 固定列。負 margin + 同量 padding 讓背景蓋滿 .pt-page 的左右 gutter，
    內容捲過時不會從兩側縫隙露出。top 由 JS 實測 header 高度寫入。 */
-.dash-controls {
+.dash-bar {
   background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
   margin: 0 calc(-1 * clamp(1rem, 4vw, 2rem));
-  padding: 10px clamp(1rem, 4vw, 2rem) 12px;
+  padding: 0 clamp(1rem, 4vw, 2rem);
   position: sticky;
   top: var(--dash-sticky-top, 57px);
   z-index: 40;
 }
+.dash-bar-top { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+.dash-bar .dash-tabs { border-bottom: 0; margin-bottom: 0; min-width: 0; scrollbar-width: none; }
+/* 選中與否粗細相同，切換時旁邊的項目才不會被擠動 */
+.dash-bar .pt-tab, .dash-bar .chip { font-weight: 600; }
+.dash-bar .pt-tab { line-height: 1.5; padding: 0.75rem 0.9rem; }
+.dash-bar-row { align-items: center; display: flex; gap: 12px; justify-content: space-between; padding: 2px 0 10px; }
+.dash-bar-row[hidden], .dash-pick[hidden] { display: none; }
+.dash-pick { flex: none; }
+.dash-pick-chips { display: none; gap: 6px; }
+.dash-pick--chips .dash-pick-chips { display: flex; }
+.dash-pick--chips .dash-pick-select { display: none; }
+.dash-pick-select {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font: inherit; /* 小於 16px 時 iPhone 點下去會自動放大整頁，固定列就會被推出畫面 */
+  line-height: 1.5;
+  padding: 4px 6px;
+}
+/* 連點按鈕時 iPhone 會當成雙擊放大，同樣會把固定列推出畫面 */
+.dash-bar a, .dash-bar button, .dash-bar select { touch-action: manipulation; }
+.dash-site-nav { display: flex; flex: 1; gap: 8px 20px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.dash-tabs::-webkit-scrollbar, .dash-site-nav::-webkit-scrollbar { display: none; }
+.dash-site-group { align-items: center; display: flex; flex: none; gap: 6px; }
+.dash-bar-row .chip { padding: 6px 12px; white-space: nowrap; }
+@media (min-width: 960px) {
+  .dash-pick-chips { display: flex; }
+  .dash-pick-select { display: none; }
+  .dash-site-nav { flex-wrap: wrap; }
+  .dash-site-group { flex: 0 1 auto; flex-wrap: wrap; }
+  .dash-source .charts-grid { grid-template-columns: repeat(3, 1fr); }
+  .dash-source .org-row .org-bar-bg { flex-basis: 240px; }
+}
+/* 窄螢幕的網站選單是可左右滑的一排：邊緣淡出，看得出後面還有 */
+@media (max-width: 959.98px) {
+  .dash-site-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+}
+@media (max-width: 640px) {
+  .dash-site-group:first-child > .dash-muted { display: none; }
+}
+@media (max-width: 480px) {
+  .dash-bar .pt-tab { padding-inline: 0.65rem; }
+}
+/* 短的分頁也要能捲到「內容開頭接在固定列下面」的位置，否則從長頁換過來會被瀏覽器往上拉 */
+#dash-views { min-height: calc(100vh - var(--dash-sticky-top, 57px) - var(--dash-bar-height, 90px)); }
 
-.dash-window-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+a.chip, a.chip:hover { text-decoration: none; }
+.chip.active:hover { color: var(--color-accent-fg); }
+.dash-bar a.chip:focus-visible { border-radius: var(--radius-pill); }
+.dash-untracked { border-style: dashed; }
+.dash-view > .dash-source:first-child, #site-root > .dash-source { border-top: 0; margin-top: 0; padding-top: 24px; }
+.dash-table { border-collapse: collapse; font-size: var(--fs-small); font-variant-numeric: tabular-nums; width: 100%; }
+.dash-table th, .dash-table td { border-bottom: 1px solid var(--color-border); padding: 10px 8px; text-align: right; vertical-align: top; white-space: nowrap; }
+.dash-table th { color: var(--color-text-muted); font-size: 0.8125rem; font-weight: 400; }
+.dash-table th:first-child, .dash-table td:first-child { padding-left: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.dash-cell-sub { color: var(--color-text-muted); display: block; font-size: 0.8125rem; font-weight: 400; }
+.dash-up { color: var(--color-good); }
+.dash-down { color: var(--color-danger); }
 
-.dash-refresh-row { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 0; }
+.dash-refresh-row { align-items: center; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.dash-refresh-row[hidden] { display: none; }
 #refresh-btn:disabled { cursor: wait; opacity: 0.6; }
-.dash-progress { background: var(--color-tag-bg, var(--color-surface)); border-radius: 999px; height: 4px; margin: 10px auto 0; max-width: 420px; overflow: hidden; width: 100%; }
-.dash-progress-bar { animation: dash-indeterminate 1.4s ease-in-out infinite; background: var(--color-accent); border-radius: 999px; height: 100%; width: 40%; }
+.dash-progress { background: var(--color-tag-bg, var(--color-surface)); border-radius: var(--radius-pill); height: 4px; margin: 10px auto 0; max-width: 420px; overflow: hidden; width: 100%; }
+.dash-progress-bar { animation: dash-indeterminate 1.4s ease-in-out infinite; background: var(--color-accent); border-radius: var(--radius-pill); height: 100%; width: 40%; }
 @keyframes dash-indeterminate { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
 
 /* minmax 用 min(100%, 300px)：容器窄於 300px（小手機）時 track 跟著縮，
@@ -913,40 +1152,41 @@ init();
 .dash-funnel {
   background: var(--card-bg, var(--color-surface));
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   padding: 18px;
 }
-.dash-funnel-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.dash-funnel-title { font-size: var(--fs-small); font-weight: 600; margin-bottom: 6px; }
 .dash-funnel-row { align-items: center; display: flex; gap: 10px; margin-top: 10px; }
-.dash-funnel-label { color: var(--color-text-muted); flex-shrink: 0; font-size: 0.78rem; width: 108px; }
+.dash-funnel .org-bar-bg { flex: 1; }
+.dash-funnel-label { color: var(--color-text-muted); flex-shrink: 0; font-size: 0.8125rem; width: 108px; }
 .dash-funnel-n { font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
-.dash-funnel-pct { color: var(--color-accent); font-size: 0.75rem; min-width: 36px; text-align: right; }
+.dash-funnel-pct { color: var(--color-accent); font-size: 0.8125rem; min-width: 36px; text-align: right; }
 
-.dash-attention { border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.85rem; margin: 12px 0 16px; padding: 14px 16px; }
+.dash-attention { border: 1px solid var(--color-border); border-radius: var(--radius); font-size: var(--fs-small); margin: 12px 0 16px; padding: 14px 16px; }
 .dash-attention:empty { display: none; }
 .dash-attention-title { font-weight: 600; margin-bottom: 8px; }
 .dash-attention-scroll { overflow-x: auto; }
 .dash-attention table { border-collapse: collapse; width: 100%; }
 .dash-attention th, .dash-attention td { padding: 4px 10px 4px 0; text-align: left; white-space: nowrap; }
-.dash-attention th { color: var(--color-text-muted); font-weight: 500; }
-.dash-attention-note { font-size: 0.78rem; margin-top: 8px; }
-.dash-ci-fail { color: #dc2626; }
+.dash-attention th { color: var(--color-text-muted); font-weight: 400; }
+.dash-attention-note { font-size: 0.8125rem; margin-top: 8px; }
+.dash-ci-fail { color: var(--color-danger); }
 .dash-repos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-top: 8px; }
 .dash-repos > * { min-width: 0; }
 .dash-repo-card {
   background: var(--card-bg, var(--color-surface));
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   padding: 18px;
 }
 .dash-repo-head { align-items: baseline; display: flex; gap: 10px; justify-content: space-between; }
 .dash-repo-head > a { font-weight: 600; }
-.dash-repo-desc { color: var(--color-text-muted); font-size: 0.8rem; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dash-repo-site { color: var(--color-text-muted); font-size: 0.78rem; white-space: nowrap; }
-.dash-repo-stats { color: var(--color-text-muted); font-size: 0.82rem; margin-top: 8px; }
+.dash-repo-desc { color: var(--color-text-muted); font-size: 0.8125rem; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-repo-site { color: var(--color-text-muted); font-size: 0.8125rem; white-space: nowrap; }
+.dash-repo-stats { color: var(--color-text-muted); font-size: var(--fs-small); margin-top: 8px; }
 .dash-repo-stats b, .dash-repo-traffic b { color: var(--color-text); }
-.dash-repo-traffic { color: var(--color-text-muted); font-size: 0.82rem; margin-top: 4px; }
+.dash-repo-traffic { color: var(--color-text-muted); font-size: var(--fs-small); margin-top: 4px; }
 .dash-spark-wrap { height: 56px; margin-top: 12px; position: relative; }
 .dash-ref-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.dash-ref { cursor: default; font-size: 0.7rem; }
+.dash-ref { cursor: default; font-size: 0.8125rem; }
 </style>

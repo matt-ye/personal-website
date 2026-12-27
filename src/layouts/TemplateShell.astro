@@ -57,8 +57,8 @@ interface Props {
   tags?: string[];
   breadcrumbs?: Crumb[];
   related?: RelatedLink[];
-  /** article＝680px 單欄；wide＝960px（教材、系列入口、專案總覽） */
-  width?: 'article' | 'wide';
+  /** article＝680px 單欄；wide＝960px（教材、系列入口、專案總覽）；xwide＝1120px（只給儀表板這種表格與圖表多的頁） */
+  width?: 'article' | 'wide' | 'xwide';
   /** off（預設）不輸出任何東西、不佔空間；preview 只給審閱頁畫虛線框 */
   ads?: 'off' | 'preview' | 'on';
   /** 只給審閱頁；正式頁不要帶 */
