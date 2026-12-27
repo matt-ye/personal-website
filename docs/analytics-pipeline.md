@@ -251,7 +251,7 @@ Access app 重建後 AUD 會變，要更新 `wrangler.toml` 的 `ACCESS_AUD`，�
 ## 頁面分層（2026-12 起）
 
 - 四個固定分頁：總覽／網站／GitHub／專案。網域在「網站」底下第二層，每個網域一頁，狀態在網址 hash（`#/site/opengsa.mattye.dev`）。
-- 頁面骨架用全站的 `TemplateShell`（`width="xwide"`，1120px）。分頁、時間視窗、網站選單在同一條固定列，捲動時貼在站台頁首下方；
+- 頁面骨架用全站的 `TemplateShell`（`width="xwide"`，1120px）。會改變內容的控制項（分頁、時間視窗、網站選單、資料來源、GitHub 公開／私人）都在同一條固定列，捲動時貼在站台頁首下方；
   切換分頁或網站時固定列不動，新內容從它下面開始（`rerender()`）。
 - 同一個網域有兩個來源（OpenGSA 的 GA4 與 Web Analytics）會合成一頁，頁內切換，預設 GA4。
 - 「未追蹤」的網站與「專案」的配對，都來自 GitHub repo 的 **Website 欄位**，不寫在設定檔裡——

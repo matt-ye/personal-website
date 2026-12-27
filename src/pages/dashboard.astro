@@ -40,7 +40,8 @@ import T from '../components/T.astro';
   <div id="dash-main" style="display:none">
 
       <!-- 固定列：緊接在標題下，捲動時貼在站台頁首下方。
-           第一排是分頁與時間視窗，第二排是網站選單（只在「網站」分頁出現）。
+           會改變頁面內容的控制項全部放在這裡，新增控制項也請放這裡，不要放進會捲走的內容區。
+           第一排是分頁與時間視窗，第二排跟著分頁換：網站選單與資料來源（網站）、公開／私人（GitHub）。
            視窗控制網站流量與 Cloudflare；GitHub 只有近 14 天，那一頁把視窗隱藏但保留位置，列高才不會變。 -->
       <div class="dash-bar" id="dash-bar">
         <div class="dash-bar-top">
@@ -52,12 +53,15 @@ import T from '../components/T.astro';
             <a class="pt-tab" data-view="projects" href="#/projects"><T zh="專案" en="Projects" /></a>
           </div>
           {/* 寬螢幕用按鈕、窄螢幕用下拉選單：手機放不下五顆按鈕，換行會讓固定列吃掉太多畫面 */}
-          <div class="dash-window" id="win-picker">
-            <div class="dash-window-chips" id="win-chips"></div>
-            <select class="dash-window-select" id="win-select" aria-label="Time range"></select>
-          </div>
+          <div class="dash-pick" id="win-picker" data-label="Time range"></div>
         </div>
-        <div id="site-nav" class="dash-site-nav" role="navigation" aria-label="Sites"></div>
+        <div class="dash-bar-row" id="bar-site">
+          <div id="site-nav" class="dash-site-nav" role="navigation" aria-label="Sites"></div>
+          <div class="dash-pick" id="source-picker" data-label="Data source"></div>
+        </div>
+        <div class="dash-bar-row" id="bar-github">
+          <div class="dash-pick dash-pick--chips" id="repo-picker" data-label="Repo list"></div>
+        </div>
       </div>
 
       <div id="dash-views">
@@ -101,10 +105,6 @@ import T from '../components/T.astro';
           <span class="dash-muted" id="gh-stars"></span>
         </div>
         <div class="dash-sec-body">
-          <div class="orgs-filter-row" id="repo-tabs">
-            <button class="chip active" data-tab="public"><T zh="公開作品" en="Public" /> <span id="count-public"></span></button>
-            <button class="chip" data-tab="private"><T zh="私人" en="Private" /> <span id="count-private"></span></button>
-          </div>
           <div class="dash-attention" id="repos-attention"></div>
           <div class="dash-repos" id="repos-grid"></div>
         </div>
@@ -213,37 +213,43 @@ function setWindow(key) {
   try { localStorage.setItem('dash-win', win); } catch (e) {}
   if (summary) rerender();
 }
-let windowPickerLang = '';
-function renderWindowPicker() {
-  const chips = document.getElementById('win-chips');
-  const select = document.getElementById('win-select');
-  if (windowPickerLang !== lang()) {
-    windowPickerLang = lang();
-    const keys = Object.keys(WIN_SHORT);
-    chips.innerHTML = keys.map(k => `<button class="chip" data-win="${k}">${L(...WIN_SHORT[k])}</button>`).join('');
-    select.innerHTML = keys.map(k => `<option value="${k}">${L(...WIN_SHORT[k])}</option>`).join('');
-  }
-  chips.querySelectorAll('.chip').forEach((b) => {
-    b.classList.toggle('active', b.dataset.win === win);
-    b.setAttribute('aria-pressed', String(b.dataset.win === win));
-  });
-  select.value = win;
-}
-document.getElementById('win-chips').addEventListener('click', (e) => {
-  const key = e.target.closest('[data-win]')?.dataset.win;
-  if (key) setWindow(key);
-});
-document.getElementById('win-select').addEventListener('change', (e) => setWindow(e.target.value));
 
-/* repo 雙 tab：公開作品（public + 有架站的 private）/ 私人 */
+/* 固定列裡的單選控制項：寬螢幕是按鈕，窄螢幕是下拉選單（.dash-pick--chips 一律是按鈕）。
+   項目沒變就只更新選取狀態，不重建，鍵盤焦點才不會掉。 */
+function renderPicker(id, items, value) {
+  const el = document.getElementById(id);
+  el.hidden = !items.length;
+  const key = JSON.stringify(items);
+  if (el.dataset.items !== key) {
+    el.dataset.items = key;
+    el.innerHTML = `
+      <div class="dash-pick-chips" role="group" aria-label="${el.dataset.label}">${items.map(([k, text]) => `<button class="chip" data-pick="${esc(k)}">${esc(text)}</button>`).join('')}</div>
+      <select class="dash-pick-select" aria-label="${el.dataset.label}">${items.map(([k, text]) => `<option value="${esc(k)}">${esc(text)}</option>`).join('')}</select>`;
+  }
+  el.querySelectorAll('.chip').forEach((b) => {
+    b.classList.toggle('active', b.dataset.pick === value);
+    b.setAttribute('aria-pressed', String(b.dataset.pick === value));
+  });
+  if (items.length) el.querySelector('select').value = value;
+}
+function onPick(id, fn) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) fn(b.dataset.pick); });
+  el.addEventListener('change', (e) => fn(e.target.value));
+}
+
+onPick('win-picker', setWindow);
+onPick('source-picker', (key) => { pickedSource[route.host] = key; rerender(); });
+/* repo 清單：公開作品（public + 有架站的 private）/ 私人。
+   已經捲進清單裡時，切換後從新清單的開頭看起 */
 let repoTab = 'public';
 const inPublicTab = (r) => !r.private || !!r.site;
-document.querySelectorAll('#repo-tabs .chip').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    repoTab = btn.dataset.tab;
-    document.querySelectorAll('#repo-tabs .chip').forEach((b) => b.classList.toggle('active', b === btn));
-    if (summary) renderRepos();
-  });
+onPick('repo-picker', (key) => {
+  repoTab = key;
+  const y = window.scrollY;
+  renderRepos();
+  const listTop = document.getElementById('repos-grid').getBoundingClientRect().top + window.scrollY - stickyTop() - bar.offsetHeight - 12;
+  window.scrollTo({ top: Math.min(y, listTop), behavior: 'instant' });
 });
 
 /* ── 分頁 ───────────────────────────────────────────── */
@@ -269,7 +275,8 @@ function applyRoute() {
   });
   document.querySelectorAll('.dash-view').forEach((el) => { el.style.display = el.id === `view-${route.view}` ? '' : 'none'; });
   document.getElementById('win-picker').style.visibility = route.view === 'github' ? 'hidden' : '';
-  document.getElementById('site-nav').hidden = route.view !== 'site';
+  document.getElementById('bar-site').hidden = route.view !== 'site';
+  document.getElementById('bar-github').hidden = route.view !== 'github';
 }
 window.addEventListener('hashchange', () => {
   if (summary) rerender({ newPage: true });
@@ -465,7 +472,7 @@ function renderAll() {
   }
 
   applyRoute();
-  renderWindowPicker();
+  renderPicker('win-picker', Object.keys(WIN_SHORT).map(k => [k, L(...WIN_SHORT[k])]), win);
   if (route.view === 'overview') renderOverview();
   if (route.view === 'site') renderSite();
   if (route.view === 'github') renderRepos();
@@ -538,7 +545,6 @@ function siteSectionHTML(b) {
     <div class="dash-source-head">
       <h2 class="dash-source-title">${esc(b.name)}</h2>
       ${b.site ? `<a class="dash-source-link" href="${esc(b.site)}" target="_blank" rel="noopener">${esc(b.host)} ↗</a>` : ''}
-      ${b.sources.length > 1 ? `<span class="dash-source-switch">${b.sources.map(x => `<button class="chip${x.key === b.key ? ' active' : ''}" data-source="${esc(x.key)}" aria-pressed="${x.key === b.key}">${x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4'}</button>`).join('')}</span>` : ''}
     </div>${isCfWa ? `<p class="dash-muted">${L('來源：Cloudflare Web Analytics。Visitors 為造訪次數（非不重複人數）；最多保留約 6 個月；區間較長時為抽樣估算，分佈可能與短區間略有差異；阻擋追蹤的訪客不計。', 'Source: Cloudflare Web Analytics. Visitors means visits, not unique people; kept about 6 months; longer ranges are sampled estimates, so breakdowns may differ slightly; visitors who block trackers are not counted.')}</p>` : ''}`;
 
   if (!b.configured) {
@@ -794,9 +800,9 @@ function renderSiteNav() {
     a.classList.toggle('active', on);
     if (!on) return a.removeAttribute('aria-current');
     a.setAttribute('aria-current', 'page');
-    // 選到的網站在選單外面時，把選單橫向捲過去（只動選單，不動頁面）
+    // 選到的網站在選單外面（或在邊緣淡出的 28px 裡）時，把選單橫向捲過去（只動選單，不動頁面）
     const n = nav.getBoundingClientRect(), c = a.getBoundingClientRect();
-    if (c.left < n.left || c.right > n.right) nav.scrollLeft += c.left - n.left - (n.width - c.width) / 2;
+    if (c.left < n.left || c.right > n.right - 28) nav.scrollLeft += c.left - n.left - (n.width - c.width) / 2;
   });
 }
 
@@ -805,6 +811,7 @@ function renderSite() {
   const root = document.getElementById('site-root');
   const s = sites.find(x => x.host === route.host);
   document.getElementById('sec-cf').style.display = s?.isMain ? '' : 'none';
+  renderPicker('source-picker', s.sources.length > 1 ? s.sources.map(x => [x.key, x.kind === 'cf-wa' ? 'Cloudflare' : 'GA4']) : [], s.sources.length ? sourceOf(s).key : '');
   if (!s.tracked) {
     root.innerHTML = `
       <section class="dash-source">
@@ -816,10 +823,6 @@ function renderSite() {
   const b = siteBlock(s);
   root.innerHTML = siteSectionHTML(b);
   if (b.configured) siteSectionCharts(b);
-  root.querySelectorAll('[data-source]').forEach(btn => btn.addEventListener('click', () => {
-    pickedSource[s.host] = btn.dataset.source;
-    rerender();
-  }));
   if (s.isMain) renderCf();
 }
 
@@ -966,8 +969,7 @@ function renderRepos() {
   if (badge) badge.textContent = String(all.length);
   const stars = all.reduce((s, r) => s + (r.stars ?? 0), 0);
   document.getElementById('gh-stars').textContent = `★ ${fmtNum(stars)} ${L('顆星（全專案）', 'stars total')}`;
-  document.getElementById('count-public').textContent = `(${pub.length})`;
-  document.getElementById('count-private').textContent = `(${priv.length})`;
+  renderPicker('repo-picker', [['public', `${L('公開作品', 'Public')} (${pub.length})`], ['private', `${L('私人', 'Private')} (${priv.length})`]], repoTab);
 
   // 排序：瀏覽數 desc → stars desc（無 traffic 數據者殿後）
   const list = (repoTab === 'public' ? pub : priv).slice().sort((a, b) =>
@@ -1081,29 +1083,41 @@ html { scrollbar-gutter: stable; }
 /* 選中與否粗細相同，切換時旁邊的項目才不會被擠動 */
 .dash-bar .pt-tab, .dash-bar .chip { font-weight: 600; }
 .dash-bar .pt-tab { line-height: 1.5; padding: 0.75rem 0.9rem; }
-.dash-window { flex: none; }
-.dash-window-chips { display: none; gap: 6px; }
-.dash-window-select {
+.dash-bar-row { align-items: center; display: flex; gap: 12px; justify-content: space-between; padding: 2px 0 10px; }
+.dash-bar-row[hidden], .dash-pick[hidden] { display: none; }
+.dash-pick { flex: none; }
+.dash-pick-chips { display: none; gap: 6px; }
+.dash-pick--chips .dash-pick-chips { display: flex; }
+.dash-pick--chips .dash-pick-select { display: none; }
+.dash-pick-select {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   color: var(--color-text);
-  font: inherit; /* 小於 16px 時 iPhone 點下去會自動放大整頁 */
+  font: inherit; /* 小於 16px 時 iPhone 點下去會自動放大整頁，固定列就會被推出畫面 */
   line-height: 1.5;
   padding: 4px 6px;
 }
-.dash-site-nav { display: flex; gap: 8px 20px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
-.dash-site-nav[hidden] { display: none; }
+/* 連點按鈕時 iPhone 會當成雙擊放大，同樣會把固定列推出畫面 */
+.dash-bar a, .dash-bar button, .dash-bar select { touch-action: manipulation; }
+.dash-site-nav { display: flex; flex: 1; gap: 8px 20px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .dash-tabs::-webkit-scrollbar, .dash-site-nav::-webkit-scrollbar { display: none; }
 .dash-site-group { align-items: center; display: flex; flex: none; gap: 6px; }
-.dash-site-group .chip { padding: 6px 12px; white-space: nowrap; }
+.dash-bar-row .chip { padding: 6px 12px; white-space: nowrap; }
 @media (min-width: 960px) {
-  .dash-window-chips { display: flex; }
-  .dash-window-select { display: none; }
+  .dash-pick-chips { display: flex; }
+  .dash-pick-select { display: none; }
   .dash-site-nav { flex-wrap: wrap; }
   .dash-site-group { flex: 0 1 auto; flex-wrap: wrap; }
   .dash-source .charts-grid { grid-template-columns: repeat(3, 1fr); }
   .dash-source .org-row .org-bar-bg { flex-basis: 240px; }
+}
+/* 窄螢幕的網站選單是可左右滑的一排：邊緣淡出，看得出後面還有 */
+@media (max-width: 959.98px) {
+  .dash-site-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+}
+@media (max-width: 640px) {
+  .dash-site-group:first-child > .dash-muted { display: none; }
 }
 @media (max-width: 480px) {
   .dash-bar .pt-tab { padding-inline: 0.65rem; }
@@ -1115,7 +1129,6 @@ a.chip, a.chip:hover { text-decoration: none; }
 .chip.active:hover { color: var(--color-accent-fg); }
 .dash-bar a.chip:focus-visible { border-radius: var(--radius-pill); }
 .dash-untracked { border-style: dashed; }
-.dash-source-switch { display: inline-flex; gap: 6px; }
 .dash-view > .dash-source:first-child, #site-root > .dash-source { border-top: 0; margin-top: 0; padding-top: 24px; }
 .dash-table { border-collapse: collapse; font-size: var(--fs-small); font-variant-numeric: tabular-nums; width: 100%; }
 .dash-table th, .dash-table td { border-bottom: 1px solid var(--color-border); padding: 10px 8px; text-align: right; vertical-align: top; white-space: nowrap; }
