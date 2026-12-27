@@ -824,14 +824,14 @@ const lineCard = (title, id) => `
     <div class="chart-card-title">${title} <span class="dash-muted">· ${winLabel()}</span></div>
     <div class="year-chart-wrap"><canvas id="${id}"></canvas></div>
   </div>`;
-function lineChart(canvasId, rows, key, label, color, store = chartInstances) {
+function lineChart(canvasId, rows, key, label, color, { store = chartInstances, stepped = false } = {}) {
   const el = document.getElementById(canvasId);
   if (!hasChart() || !el || !rows.length) return;
   store.push(new Chart(el, {
     type: 'line',
     data: {
       labels: rows.map(x => fmtDay(x.date)),
-      datasets: [{ label, data: rows.map(x => x[key] ?? 0), borderColor: color, backgroundColor: color + '22', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2 }],
+      datasets: [{ label, data: rows.map(x => x[key] ?? 0), borderColor: color, backgroundColor: color + '22', fill: true, tension: stepped ? 0 : 0.35, stepped, pointRadius: 0, borderWidth: 2 }],
     },
     options: { ...LINE_OPTS, plugins: { legend: { display: false } } },
   }));
@@ -1069,14 +1069,14 @@ function renderProjects() {
       <td>${s && !s.tracked ? L('未追蹤', 'untracked') : cell(t?.users)}</td>
       <td>${cell(s?.search?.ai?.totals?.[win]?.impressions)}</td>
       <td>${cell(repoWindow(p.repos)?.views)}</td>
-      <td>${cell(sumOrNull(p.repos, r => r.stars))}</td>
+      <td class="dash-col-rate">${cell(sumOrNull(p.repos, r => r.stars))}</td>
       <td>${cell(open)}${failed ? ` · <b class="dash-ci-fail">CI</b>` : ''}</td></tr>`;
   }).join('');
   document.getElementById('view-projects').innerHTML = `
     <section class="dash-source">
       <div class="dash-source-head"><h2 class="dash-source-title">${L('專案', 'Projects')}</h2><span class="dash-muted">· ${winLabel()}</span></div>
-      <div class="dash-attention-scroll"><table class="dash-table">
-        <thead><tr><th>${L('專案', 'Project')}</th><th>${L('網站', 'Site')}<span class="dash-cell-sub">${L('訪客', 'visitors')}</span></th><th>${L('Google AI', 'Google AI')}<span class="dash-cell-sub">${L('曝光', 'impressions')}</span></th><th>${L('repo', 'Repo')}<span class="dash-cell-sub">${L('瀏覽', 'views')}</span></th><th>★<span class="dash-cell-sub">${L('目前', 'now')}</span></th><th>${L('待處理', 'Open')}<span class="dash-cell-sub">PR + issue</span></th></tr></thead>
+      <div class="dash-attention-scroll"><table class="dash-table dash-table-projects">
+        <thead><tr><th>${L('專案', 'Project')}</th><th>${L('網站', 'Site')}<span class="dash-cell-sub">${L('訪客', 'visitors')}</span></th><th>Google<span class="dash-cell-sub">${L('AI 曝光', 'AI views')}</span></th><th>${L('repo', 'Repo')}<span class="dash-cell-sub">${L('瀏覽', 'views')}</span></th><th class="dash-col-rate">★<span class="dash-cell-sub">${L('目前', 'now')}</span></th><th>${L('待處理', 'Open')}<span class="dash-cell-sub dash-col-rate">PR + issue</span></th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <p class="dash-chart-note">${L('網站和 repo 用 GitHub 的 Website 欄位自動配對。網址在主站底下的專案，沒有自己的訪客數。', 'Sites and repos are matched through the GitHub Website field. Projects that live under a path of the main site have no visitor count of their own.')}</p>
     </section>`;
@@ -1180,8 +1180,8 @@ function renderRepoTrends(list) {
       ${lineCard(L('星數', 'Stars'), 'gh-stars-trend')}</div>
     <p class="dash-chart-note">${short}${L('Clone 包含 GitHub Actions 自己抓的次數，只適合看高低，不代表人數。', 'Clones include the ones GitHub Actions makes itself; read them as a rough level, not as people.')}</p>
     <h3 class="dash-subhead">${L('各 repo', 'By repo')}</h3>`;
-  lineChart('gh-views', chartPoints(traffic.daily), 'views', L('瀏覽', 'Views'), PALETTE[0], repoCharts);
-  lineChart('gh-stars-trend', stars, 'stars', L('星數', 'Stars'), PALETTE[3], repoCharts);
+  lineChart('gh-views', chartPoints(traffic.daily), 'views', L('瀏覽', 'Views'), PALETTE[0], { store: repoCharts });
+  lineChart('gh-stars-trend', stars, 'stars', L('星數', 'Stars'), PALETTE[3], { store: repoCharts, stepped: true });
 }
 
 function renderRepos() {
@@ -1367,9 +1367,11 @@ a.chip, a.chip:hover { text-decoration: none; }
 @media (max-width: 959.98px) {
   .dash-source .dash-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* 手機寬度留給字詞與頁面；點擊率可由點擊與曝光看出，先收起來 */
+/* 手機寬度留給第一欄（字詞、頁面、專案名稱）；點擊率可由點擊與曝光看出、星數在 GitHub 分頁看得到，先收起來 */
 @media (max-width: 640px) {
   .dash-col-rate { display: none; }
+  .dash-table-projects th:first-child { min-width: 7.5rem; }
+  .dash-table-projects th, .dash-table-projects td { padding-inline: 6px; }
 }
 .dash-trends { margin-top: 20px; }
 .dash-source .dash-grid-2 > .year-chart-card { margin-top: 0; min-width: 0; }
