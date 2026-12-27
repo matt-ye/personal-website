@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// 每日 analytics 快照：GA4 Data API + Cloudflare GraphQL + GitHub REST → secret gist。
+// 每日 analytics 快照：GA4 Data API + Search Console + Cloudflare GraphQL + GitHub REST → secret gist。
 // 零外部依賴（Node 22：內建 fetch + node:crypto）。
 //
 // 環境變數（缺少者該來源優雅跳過，不影響其他來源）：
-//   GA4_SA_KEY        service account 完整 JSON（GA4 property 需加此 SA 為 Viewer）
+//   GA4_SA_KEY        service account 完整 JSON（GA4 property 需加此 SA 為 Viewer；
+//                     Search Console 也用同一把，資源需加此 SA 為「限制」使用者）
 //   GA4_PROPERTY_ID   GA4 property 數字 ID（非 G- 開頭的 measurement ID）
 //   CF_API_TOKEN      Cloudflare API token（Zone → Analytics → Read）
 //   CF_ZONE_ID        mattye.dev 的 zone ID
@@ -18,10 +19,12 @@ import { createSign } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import {
   GA4_EVENTS, FEATURED, EXCLUDE, INCLUDE_FORKS, INCLUDE_ARCHIVED, HOSTS,
-  MAIN_STREAM_ID, GA4_EXTRA_SITES, CF_WA_SITES,
+  MAIN_STREAM_ID, GA4_EXTRA_SITES, CF_WA_SITES, GSC_PROPERTIES,
 } from './analytics-config.mjs';
 import { fetchCfWebAnalytics } from './cf-web-analytics.mjs';
 import { fetchRepoHealth } from './repo-health.mjs';
+import { fetchSearchConsole, GSC_SCOPE } from './search-console.mjs';
+import { aiFilter, groupAssistants } from './ai-referrals.mjs';
 
 // v2：維度報表（topPages/channels/devices/countries/topEvents）從單一 28 天陣列
 // 改為「視窗 → 陣列」物件（{d7:[…],d28:[…],…}）。dashboard 兩種形狀都能讀。
@@ -54,13 +57,13 @@ const gaDate = (s) => (s?.length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.
 const b64url = (input) =>
   Buffer.from(input).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 
-async function googleToken(sa) {
+async function googleToken(sa, scope = 'https://www.googleapis.com/auth/analytics.readonly') {
   const now = Math.floor(Date.now() / 1000);
   const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claims = b64url(
     JSON.stringify({
       iss: sa.client_email,
-      scope: 'https://www.googleapis.com/auth/analytics.readonly',
+      scope,
       aud: 'https://oauth2.googleapis.com/token',
       iat: now - 60, // 防時鐘偏移
       exp: now + 3540,
@@ -195,6 +198,35 @@ async function fetchSiteDimensions(token, scope, propertyId) {
   return { topPages, channels, devices, countries };
 }
 
+// AI 助理（ChatGPT、Perplexity…）帶來的工作階段。獨立 try：這組失敗不該讓整個網站沒數字。
+async function fetchAiReferrals(token, streamId, hosts, propertyId) {
+  const scope = gaScope(streamId, hosts, aiFilter());
+  const bySessions = { sortBy: (r) => r.sessions, topN: 50, limit: 500 };
+  try {
+    const sources = await ga4WindowsByDim(token, 'aiSources', scope, 'sessionSource',
+      ['sessions'], (d, m) => ({ source: d, sessions: m[0] }), bySessions, propertyId);
+    const pages = await ga4WindowsByDim(token, 'aiPages', scope, 'landingPage',
+      ['sessions'], (d, m) => ({ path: d, sessions: m[0] }), { ...bySessions, topN: 10 }, propertyId);
+    const daily = await ga4Report(token, 'aiDaily', {
+      dateRanges: [{ startDate: '365daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'date' }], metrics: [{ name: 'sessions' }], dimensionFilter: scope, limit: 400,
+    }, propertyId);
+    // 沒有任何 AI 造訪的視窗，GA4 一列都不回；補成空陣列，畫面才分得出「0」與「還沒抓」
+    const perWindow = (obj, map = (x) => x) =>
+      Object.fromEntries(Object.keys(WINDOWS).map((k) => [k, map(obj[k] ?? [])]));
+    return {
+      assistants: perWindow(sources, groupAssistants),
+      pages: perWindow(pages),
+      daily: (daily.rows ?? [])
+        .map((r) => ({ date: gaDate(r.dimensionValues[0].value), sessions: num(r.metricValues[0].value) }))
+        .sort((a, b) => a.date.localeCompare(b.date)),
+    };
+  } catch (err) {
+    console.error(`  AI 助理來源: error — ${err.message.slice(0, 200)}`);
+    return { error: String(err.message).slice(0, 300) };
+  }
+}
+
 async function fetchGa4() {
   const token = await googleToken(JSON.parse(GA4_SA_KEY));
   const dims = (...names) => names.map((name) => ({ name }));
@@ -225,6 +257,7 @@ async function fetchGa4() {
   // 3–5) 維度報表（topPages / 管道 / 裝置 / 國家，全部 5 視窗；
   //      舊的 sources 報表從未被 dashboard 使用，移除）
   const { topPages, channels, devices, countries } = await fetchSiteDimensions(token, SCOPE);
+  const ai = await fetchAiReferrals(token, MAIN_STREAM_ID, HOSTS);
 
   // 6) 自訂事件 × 頁面（28/90 天雙窗口）
   const eventFilter = {
@@ -299,7 +332,7 @@ async function fetchGa4() {
 
   return {
     configured: true,
-    totals, daily, topPages, channels, devices, countries,
+    totals, daily, topPages, channels, devices, countries, ai,
     events: Object.values(events), dailyEvents,
   };
 }
@@ -338,6 +371,7 @@ async function fetchGa4Site(site) {
   }));
 
   const { topPages, channels, devices, countries } = await fetchSiteDimensions(token, SCOPE, propertyId);
+  const ai = await fetchAiReferrals(token, site.streamId, site.hosts, propertyId);
 
   // 站方自己的熱門事件（不套主站事件白名單）——5 視窗；濾掉每站都有的雜訊事件
   const NOISE = new Set(['page_view', 'session_start', 'first_visit', 'user_engagement', 'scroll']);
@@ -349,7 +383,7 @@ async function fetchGa4Site(site) {
     topEvents[k] = list.filter((e) => !NOISE.has(e.name)).slice(0, 8);
   }
 
-  return { configured: true, totals, daily, topPages, channels, devices, countries, topEvents };
+  return { configured: true, totals, daily, topPages, channels, devices, countries, ai, topEvents };
 }
 
 /* ── Cloudflare ──────────────────────────────────────── */
@@ -808,6 +842,23 @@ for (const site of CF_WA_SITES) {
   ga4Sites.push({ key: site.key, label: site.label, site: site.site, ...result });
 }
 
+// Search Console：GitHub Website 欄位裡的子網域也一起查。log 是公開的，那些網域只印數量。
+const websiteHosts = (github.repos ?? []).flatMap((r) => {
+  try { return [new URL(r.site).hostname]; } catch { return []; }
+});
+const search = await runSource('Search Console', GA4_SA_KEY, async () => fetchSearchConsole({
+  token: await googleToken(JSON.parse(GA4_SA_KEY), GSC_SCOPE),
+  properties: GSC_PROPERTIES, extraHosts: websiteHosts,
+}));
+{
+  const listed = new Set(GSC_PROPERTIES.flatMap((p) => p.hosts));
+  const state = (s) => (s.error ? `error — ${s.error}`
+    : `ok（搜尋 ${s.web.daily.length ? '有' : '無'}資料、AI ${s.ai.daily.length ? '有' : '無'}資料）`);
+  for (const s of (search.sites ?? []).filter((x) => listed.has(x.host))) console.log(`  ${s.host}: ${state(s)}`);
+  const others = (search.sites ?? []).filter((x) => !listed.has(x.host));
+  if (others.length) console.log(`  其他子網域 ${others.length} 個，失敗 ${others.filter((x) => x.error).length} 個`);
+}
+
 let prevHistory = null;
 try {
   prevHistory = await gistRead();
@@ -827,6 +878,7 @@ const summary = {
   ga4: ga4Out,
   ga4Sites,
   regUsers,
+  search,
   cloudflare,
   github: githubOut,
 };
