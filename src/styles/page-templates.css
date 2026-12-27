@@ -7,7 +7,7 @@
    規格（改這裡之前先看 #342 的決定）
      內文     16px；行高中文 1.8、英文 1.65；輔助字 14px，最低 13px
      標題     H1 28–38px（隨螢幕縮放）、H2 24px、H3 20px；粗細上限 700
-     寬度     文章 680px（--max-width）、寬版 960px（--max-width-wide）
+     寬度     文章 680px（--max-width）、寬版 960px（--max-width-wide）、儀表板 1120px
      斷點     480／640／960（媒體查詢不能用變數，只能照這三個寫）
      圓角     容器 8px、膠囊 999px，只有這兩種
    刻意不用：漸層、單字上色、單邊色條提示框、hover 上浮、進場動畫
@@ -27,6 +27,7 @@
   overflow-wrap: break-word;
 }
 .pt-page--wide { max-width: var(--max-width-wide); padding: 0 clamp(1rem, 4vw, 2rem); }
+.pt-page--xwide { max-width: 1120px; padding: 0 clamp(1rem, 4vw, 2rem); }
 .pt-page:lang(en) { line-height: 1.65; }
 
 .pt-page :is(h1, h2, h3) { font-weight: 700; line-height: 1.3; color: var(--color-text); }
@@ -257,7 +258,7 @@
   white-space: nowrap;
 }
 .pt-tab:hover { color: var(--color-text); text-decoration: none; }
-.pt-tab[aria-selected='true'] { color: var(--color-accent); border-bottom-color: var(--color-accent); font-weight: 600; }
+.pt-tab:is([aria-selected='true'], [aria-current='page']) { color: var(--color-accent); border-bottom-color: var(--color-accent); font-weight: 600; }
 .pt-tabpanel + .pt-tabpanel { margin-top: 2rem; }
 .pt-tabpanel-title { font-size: 1.25rem; }
 /* JS 接手後只顯示一個面板；面板標題與頁籤重複，改成只給螢幕閱讀器 */
