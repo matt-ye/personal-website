@@ -836,9 +836,9 @@ function lineChart(canvasId, rows, key, label, color) {
 // 搜尋成效表：第一欄是字詞或頁面。先列 20 筆，其餘收合。
 function searchTable(rows, title, nameOf) {
   const withPos = rows.some(r => typeof r.position === 'number');
-  const line = (r) => `<tr><td>${nameOf(r)}</td><td>${fmtNum(r.clicks)}</td><td>${fmtNum(r.impressions)}</td><td>${clickRate(r)}</td>${withPos ? `<td>${r.position?.toFixed(1) ?? '—'}</td>` : ''}</tr>`;
+  const line = (r) => `<tr><td>${nameOf(r)}</td><td>${fmtNum(r.clicks)}</td><td>${fmtNum(r.impressions)}</td><td class="dash-col-rate">${clickRate(r)}</td>${withPos ? `<td>${r.position?.toFixed(1) ?? '—'}</td>` : ''}</tr>`;
   const table = (list) => `<div class="dash-attention-scroll"><table class="dash-table">
-    <thead><tr><th>${title}</th><th>${L('點擊', 'Clicks')}</th><th>${L('曝光', 'Impressions')}</th><th>${L('點擊率', 'CTR')}</th>${withPos ? `<th>${L('平均排名', 'Position')}</th>` : ''}</tr></thead>
+    <thead><tr><th>${title}</th><th>${L('點擊', 'Clicks')}</th><th>${L('曝光', 'Impressions')}</th><th class="dash-col-rate">${L('點擊率', 'CTR')}</th>${withPos ? `<th>${L('排名', 'Position')}</th>` : ''}</tr></thead>
     <tbody>${list.map(line).join('')}</tbody></table></div>`;
   const rest = rows.slice(20);
   return table(rows.slice(0, 20)) + (rest.length ? `<details class="dash-more"><summary>${L(`其餘 ${rest.length} 筆`, `${rest.length} more`)}</summary>${table(rest)}</details>` : '');
@@ -873,8 +873,8 @@ function renderSearch(s, root) {
   const { web, until } = s.search;
   const t = web.totals[win];
   const upTo = L(`Google 搜尋，資料到 ${fmtDay(until)}`, `Google Search, data to ${fmtDay(until)}`);
-  const head = `${siteHead(s, consoleLink(s))}<p class="dash-muted">${upTo}${L('。已包含 AI 摘要與 AI 模式。', '. AI Overviews and AI Mode are included.')}</p>`;
-  const kpis = `<div class="bento-grid">
+  const head = `${siteHead(s, consoleLink(s))}<p class="dash-muted dash-intro">${upTo}${L('。已包含 AI 摘要與 AI 模式。', '. AI Overviews and AI Mode are included.')}</p>`;
+  const kpis = `<div class="bento-grid dash-kpi-4">
     ${tile(L('點擊', 'Clicks'), t.clicks, winLabel())}${tile(L('曝光', 'Impressions'), t.impressions, winLabel())}
     ${tile(L('點擊率', 'CTR'), clickRate(t), L('點擊 ÷ 曝光', 'clicks ÷ impressions'))}
     ${tile(L('平均排名', 'Position'), t.position?.toFixed(1) ?? '—', L('數字越小越前面', 'lower is better'))}</div>`;
@@ -927,7 +927,7 @@ function renderAi(s, root) {
   }
 
   root.innerHTML = `<section class="dash-source">${siteHead(s, consoleLink(s))}
-    <div class="bento-grid">
+    <div class="bento-grid dash-kpi-4">
       ${tile(L('Google AI 曝光', 'Google AI impressions'), t?.impressions, winLabel())}
       ${tile(L('Google AI 點擊', 'Google AI clicks'), t?.clicks, winLabel())}
       ${tile(L('Google AI 點擊率', 'Google AI CTR'), clickRate(t), L('點擊 ÷ 曝光', 'clicks ÷ impressions'))}
@@ -938,7 +938,7 @@ function renderAi(s, root) {
       `Source: Search Console${g ? `, data to ${fmtDay(s.search.until)}` : ''}. Already counted under Search, so do not add them up. Starts on 2026-05-18; Google shares no queries or positions.`)}</p>
     ${googleHTML}
     <h3 class="dash-subhead">${L('從 AI 助理點進來的造訪', 'Visits from AI assistants')} <span class="dash-muted">· ${winLabel()}</span></h3>
-    <p class="dash-muted">${L(
+    <p class="dash-muted dash-intro">${L(
       '來源：GA4。ChatGPT、Perplexity、Gemini、Claude、Copilot 等。手機 App 打開的連結常常沒有來源，會算成直接流量，所以實際只會更多。',
       'Source: GA4. ChatGPT, Perplexity, Gemini, Claude, Copilot and others. Links opened in mobile apps often carry no source and count as direct, so the real number is higher.')}</p>
     ${refsHTML}</section>`;
@@ -1322,6 +1322,14 @@ a.chip, a.chip:hover { text-decoration: none; }
 .dash-table th:first-child, .dash-table td:first-child { padding-left: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .dash-cell-sub { color: var(--color-text-muted); display: block; font-size: 0.8125rem; font-weight: 400; }
 .dash-grid-2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.dash-intro { margin-bottom: 16px; }
+@media (max-width: 959.98px) {
+  .dash-source .dash-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 手機寬度留給字詞與頁面；點擊率可由點擊與曝光看出，先收起來 */
+@media (max-width: 640px) {
+  .dash-col-rate { display: none; }
+}
 .dash-trends { margin-top: 20px; }
 .dash-source .dash-grid-2 > .year-chart-card { margin-top: 0; min-width: 0; }
 .dash-more { font-size: var(--fs-small); margin-top: 8px; }
