@@ -1036,7 +1036,8 @@ init();
 html { scrollbar-gutter: stable; }
 
 /* 標題區：右側放更新時間與按鈕，分頁列緊接在標題下 */
-.dash-head { align-items: center; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; margin-bottom: 8px; }
+/* .pt-head、.pt-tablist、.pt-tab 的樣式表排在這份後面，要覆寫得多寫一層 */
+.pt-head.dash-head { align-items: center; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; margin-bottom: 8px; }
 .dash-head > p, .dash-progress { flex: 0 0 100%; }
 .dash-head > p:empty { display: none; }
 
@@ -1076,8 +1077,10 @@ html { scrollbar-gutter: stable; }
   z-index: 40;
 }
 .dash-bar-top { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
-.dash-tabs { border-bottom: 0; margin-bottom: 0; min-width: 0; scrollbar-width: none; }
-.dash-tabs .pt-tab { line-height: 1.5; padding: 0.75rem 0.9rem; }
+.dash-bar .dash-tabs { border-bottom: 0; margin-bottom: 0; min-width: 0; scrollbar-width: none; }
+/* 選中與否粗細相同，切換時旁邊的項目才不會被擠動 */
+.dash-bar .pt-tab, .dash-bar .chip { font-weight: 600; }
+.dash-bar .pt-tab { line-height: 1.5; padding: 0.75rem 0.9rem; }
 .dash-window { flex: none; }
 .dash-window-chips { display: none; gap: 6px; }
 .dash-window-select {
@@ -1100,9 +1103,10 @@ html { scrollbar-gutter: stable; }
   .dash-site-nav { flex-wrap: wrap; }
   .dash-site-group { flex: 0 1 auto; flex-wrap: wrap; }
   .dash-source .charts-grid { grid-template-columns: repeat(3, 1fr); }
+  .dash-source .org-row .org-bar-bg { flex-basis: 240px; }
 }
 @media (max-width: 480px) {
-  .dash-tabs .pt-tab { padding-inline: 0.65rem; }
+  .dash-bar .pt-tab { padding-inline: 0.65rem; }
 }
 /* 短的分頁也要能捲到「內容開頭接在固定列下面」的位置，否則從長頁換過來會被瀏覽器往上拉 */
 #dash-views { min-height: calc(100vh - var(--dash-sticky-top, 57px) - var(--dash-bar-height, 90px)); }
@@ -1139,6 +1143,7 @@ a.chip, a.chip:hover { text-decoration: none; }
 }
 .dash-funnel-title { font-size: var(--fs-small); font-weight: 600; margin-bottom: 6px; }
 .dash-funnel-row { align-items: center; display: flex; gap: 10px; margin-top: 10px; }
+.dash-funnel .org-bar-bg { flex: 1; }
 .dash-funnel-label { color: var(--color-text-muted); flex-shrink: 0; font-size: 0.8125rem; width: 108px; }
 .dash-funnel-n { font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
 .dash-funnel-pct { color: var(--color-accent); font-size: 0.8125rem; min-width: 36px; text-align: right; }
