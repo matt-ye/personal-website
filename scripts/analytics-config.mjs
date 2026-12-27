@@ -114,6 +114,15 @@ export const GA4_EXTRA_SITES = [
     hosts: ['links.mattye.dev'],
   },
   {
+    // 獨立資源「Cottagent 網站流量」，2026-12-27 起收資料。
+    key: 'cottagent',
+    label: { zh: 'Cottagent', en: 'Cottagent' },
+    site: 'https://cottagent.app',
+    propertyId: '571677543',
+    streamId: '16636298814',
+    hosts: ['cottagent.app', 'www.cottagent.app'],
+  },
+  {
     key: 'dreamcatcher',
     label: { zh: '捕夢網 Tela Aurea', en: 'Dreamcatcher · Tela Aurea' },
     site: 'https://telaaurealab.com',
