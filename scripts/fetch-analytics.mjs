@@ -25,6 +25,7 @@ import { fetchCfWebAnalytics } from './cf-web-analytics.mjs';
 import { fetchRepoHealth } from './repo-health.mjs';
 import { fetchSearchConsole, GSC_SCOPE } from './search-console.mjs';
 import { aiFilter, groupAssistants } from './ai-referrals.mjs';
+import { autoSites, candidateHosts } from './ga4-auto-sites.mjs';
 
 // v2：維度報表（topPages/channels/devices/countries/topEvents）從單一 28 天陣列
 // 改為「視窗 → 陣列」物件（{d7:[…],d28:[…],…}）。dashboard 兩種形狀都能讀。
@@ -826,11 +827,38 @@ for (const site of GA4_EXTRA_SITES) {
   const result = await runSource(
     `GA4:${site.key}`, GA4_SA_KEY && sitePropertyId(site), () => fetchGa4Site(site)
   );
-  /* 印出實際數字。「ok」只代表 API 沒報錯——查錯資源時 GA4 回零筆而不是
-     錯誤，兩者在 log 上長得一模一樣。有了這行，光看 log 就能判斷資料是不是
-     真的進來了，不必去翻 summary.json 或開 dashboard。 */
-  const t28 = result.totals?.d28;
+  /* 「ok」只代表 API 沒報錯——查錯資源時 GA4 回零筆而不是錯誤，兩者在 log 上
+     長得一模一樣。這行說有沒有資料；log 是公開的，不印數字。 */
+  if (result.daily) console.log(`  ${site.key}: ${result.daily.length ? '有' : '無'}資料`);
   ga4Sites.push({ key: site.key, label: site.label, site: site.site, ...result });
+}
+
+// 設定檔沒列的網站：GitHub Website 欄位有網址、主站的 property 也收到那個網域的資料，就自動加一筆。
+// 那些網域可能是私人專案，log 只印數量，錯誤也不印訊息（訊息裡會有網域）。
+if (GA4_SA_KEY && GA4_PROPERTY_ID) {
+  try {
+    const candidates = candidateHosts(github.repos, [...HOSTS, ...GA4_EXTRA_SITES.flatMap((s) => s.hosts)]);
+    const token = await googleToken(JSON.parse(GA4_SA_KEY));
+    const res = candidates.length ? await ga4Report(token, 'hosts', {
+      dateRanges: [{ startDate: '365daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'hostName' }],
+      metrics: [{ name: 'screenPageViews' }],
+      dimensionFilter: gaScope(null, candidates.flatMap((h) => [h, `www.${h}`])),
+    }) : {};
+    const found = autoSites(github.repos ?? [], candidates, (res.rows ?? []).map((r) => r.dimensionValues[0].value));
+    let failed = 0;
+    for (const site of found) {
+      try {
+        ga4Sites.push({ key: site.key, label: site.label, site: site.site, ...await fetchGa4Site(site) });
+      } catch {
+        failed++;
+        ga4Sites.push({ key: site.key, label: site.label, site: site.site, configured: true, error: 'GA4 讀取失敗' });
+      }
+    }
+    console.log(`- GA4:自動加入的網站: ${found.length} 個，失敗 ${failed} 個（Website 欄位另有 ${candidates.length - found.length} 個還沒有 GA4 資料）`);
+  } catch {
+    console.error('- GA4:自動加入的網站: error（這次略過，其他網站不受影響）');
+  }
 }
 
 // Cloudflare Web Analytics 的網站併進同一個陣列：形狀相同，dashboard 與 history 都不用分流。
@@ -839,7 +867,6 @@ for (const site of CF_WA_SITES) {
     `CF-WA:${site.key}`, process.env.CF_WA_TOKEN && CF_ACCOUNT_ID,
     () => fetchCfWebAnalytics(site, { token: process.env.CF_WA_TOKEN, accountTag: CF_ACCOUNT_ID })
   );
-  const t28 = result.totals?.d28;
   ga4Sites.push({ key: site.key, label: site.label, site: site.site, ...result });
 }
 
