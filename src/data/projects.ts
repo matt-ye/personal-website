@@ -60,6 +60,19 @@ export function projectShareImage(slug: string, en: boolean): { src: string; alt
 
 export const projects: Project[] = [
   {
+    slug: 'cottagent',
+    title: 'Cottagent',
+    titleEn: 'Cottagent',
+    description: '給工作中的 AI 一個溫暖的家。住在 Windows 桌面上，看得到 Claude、Codex 和 Antigravity 在做什麼、用量還剩多少。',
+    descriptionEn: 'A warm home for the AI you work with. It lives on your Windows desktop and shows what Claude, Codex and Antigravity are doing and how much usage is left.',
+    status: 'in-progress',
+    url: '/writing/cottagent/',
+    internal: true,
+    kind: 'works',
+    updated: '2026-12-27',
+    image: projectImage('cottagent', '草原上的小屋，門口站著貓頭鷹、機械狐狸、虎斑貓和巫師', 'A little house in a meadow with an owl, a mechanical fox, a tabby cat and a wizard outside'),
+  },
+  {
     slug: 'my-midnight-spot',
     title: '私房煙火',
     titleEn: 'My Midnight Spot',

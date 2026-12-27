@@ -23,6 +23,7 @@ export const TAG_EN: Record<string, string> = {
   表達: 'Communication',
   // 其他
   關於: 'About', 隨筆: 'Essays', 管理思維: 'Management', 發刊詞: 'Introduction',
+  桌面小工具: 'Desktop Widget', 動畫: 'Animation',
   文獻回顧: 'Literature Review', 課程設計: 'Course Design',
 };
 

@@ -150,8 +150,8 @@ try {
       const dir = join(OUT, p.slug); mkdirSync(dir, { recursive: true });
       const en = p.argsEn ?? p.args;
       const sizes = [
-        await render(b, share(p.visual, p.args, p.title ?? meta.title), join(dir, 'share.jpg'), SHARE, { format: 'jpeg', quality: 80 }),
-        await render(b, share(p.visual, en, p.titleEn ?? meta.titleEn), join(dir, 'share-en.jpg'), SHARE, { format: 'jpeg', quality: 80 }),
+        await render(b, share(p.visual, p.args, p.title ?? meta.title), join(dir, 'share.jpg'), SHARE, { format: 'jpeg', quality: p.quality ?? 80 }),
+        await render(b, share(p.visual, en, p.titleEn ?? meta.titleEn), join(dir, 'share-en.jpg'), SHARE, { format: 'jpeg', quality: p.quality ?? 80 }),
         await render(b, card(p.visual, p.args), join(dir, 'card.webp'), CARD, { format: 'webp', quality: 82 }),
       ];
       if (p.argsEn) sizes.push(await render(b, card(p.visual, p.argsEn), join(dir, 'card-en.webp'), CARD, { format: 'webp', quality: 82 }));

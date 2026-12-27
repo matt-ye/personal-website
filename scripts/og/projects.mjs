@@ -11,6 +11,11 @@ const PHONES = 'public/images/winter-visit/';
 
 export const ogProjects = [
   {
+    // 站主自己的專案圖：matt-ye/cottagent 的 scripts/build-story-art.py 產生，與文章首圖同一張
+    slug: 'cottagent', visual: 'cover', quality: 62, // 草地細節多，80 會超過 100 KB
+    args: { file: 'public/images/cottagent/home.webp', pos: '50% 100%' },
+  },
+  {
     // 私房煙火的三站實機預設照片，與減少動態效果時的靜態圖相同。
     slug: 'my-midnight-spot', visual: 'phones',
     args: { shots: ['taipei.png','tamsui.png','penghu21.png'].map(f=>'apps/my-midnight-spot/src/'+f) },
