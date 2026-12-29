@@ -4,10 +4,10 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
 .onRun main>section,.onRun #flightHud,.onRun output{display:none!important}
 .onRun main figure{margin:0;position:relative;top:auto;width:min(100vw,56.25svh);width:min(100vw,56.25dvh);aspect-ratio:9/16;container-type:inline-size}
 #missionHUD{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;color:#f7faff;font-size:clamp(13px,3.8cqw,17px);background:linear-gradient(#030916b8,transparent 23%,transparent 72%,#030916b3)}
-#missionHUD button{color:inherit;font:inherit;font-weight:600;line-height:1.24;background:#101d30de;min-height:44px;padding:8px 12px;border:1px solid #9fb9c255;border-radius:3px;cursor:pointer}
+#missionHUD button{color:inherit;font:inherit;font-weight:600;line-height:1.24;background:#101d30de;min-height:44px;padding:8px 12px;border:1px solid #9fb9c255;border-radius:8px;cursor:pointer}
 #missionHUD button:hover{border-color:#fff}
-#missionHUD .primary{background:#a4f4eb;color:#092121}
-#missionHUD .topline{position:absolute;top:3%;left:4%;right:4%;display:flex;align-items:center;gap:3%;font:600 .88em/1.3 ui-monospace,monospace;text-shadow:0 1px 4px black}
+#missionHUD .primary{background:#93c5fd;color:#0b1220}
+#missionHUD .topline{position:absolute;top:3%;left:4%;right:4%;display:flex;align-items:center;gap:3%;font:600 .88em/1.3 system-ui,sans-serif;text-shadow:0 1px 4px black}
 #missionHUD .meters{flex:1;display:flex;align-items:center;justify-content:space-between;gap:5px}
 #missionHUD .gates{display:flex;gap:4px}
 #missionHUD .gates i{width:2.8cqw;aspect-ratio:1;display:block;border:1.5px solid #88fff0;transform:rotate(45deg);margin:0 2px}
@@ -18,16 +18,16 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
 #missionHUD .progress b{display:block;height:100%;transform-origin:left;background:#8dffec}
 #missionHUD .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1em}
 #missionHUD .stages a{display:grid;align-content:center;gap:4px;min-height:49px;min-width:0;color:#b5c5da;background:#0c1d32;border-bottom:2px solid #40526a;text-decoration:none;padding:5px 7px;font-size:.86em;font-weight:600}
-#missionHUD .stages small{font:11px monospace;color:#b5c5da;line-height:1}
-#missionHUD .stages a[aria-current],#missionHUD .stages a:hover{color:#a4f4eb;border-color:currentColor;background:#15373e}
+#missionHUD .stages small{font:13px system-ui,sans-serif;color:#b5c5da;line-height:1}
+#missionHUD .stages a[aria-current],#missionHUD .stages a:hover{color:#93c5fd;border-color:currentColor;background:#1a2a45}
 #missionHUD .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 .45em}
-#missionHUD .levels a{display:flex;align-items:center;justify-content:center;min-height:42px;text-decoration:none;font-weight:600;font-size:.9em;color:#bfcce0;border:1px solid #394c68;background:#0a192d}
-#missionHUD .levels a[aria-current],#missionHUD .levels a:hover{color:#ffe0a0;background:#322b20;border-color:#e3ba64}
+#missionHUD .levels a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-weight:600;font-size:.9em;color:#bfcce0;border:1px solid #394c68;background:#0a192d}
+#missionHUD .levels a[aria-current],#missionHUD .levels a:hover{color:#93c5fd;background:#1a2a45;border-color:#93c5fd}
 #missionHUD .levelHelp{font-size:.84em;color:#d1dded;line-height:1.38;margin:0 0 1em}
-#missionHUD .telemetry{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:max-content;pointer-events:none;background:#071425bd;padding:6px 9px;line-height:1.1;text-align:center;font:600 .82em ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#missionHUD .telemetry{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:max-content;pointer-events:none;background:#071425bd;padding:6px 9px;line-height:1.1;text-align:center;font:600 .82em system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #missionHUD .telemetry strong{font-size:1.48em}
 #missionHUD .telemetry em{font-style:normal;color:#ffda86}
-#missionHUD .telemetry i{margin:4px auto 0;display:block;width:34px;border-top:2px solid #a4f4eb}
+#missionHUD .telemetry i{margin:4px auto 0;display:block;width:34px;border-top:2px solid #93c5fd}
 #missionHUD .telemetry.hot{color:#ffda86}
 #missionHUD .telemetry.hot i{border-color:currentColor}
 #missionHUD .graze{position:absolute;top:20%;left:0;width:100%;text-align:center;pointer-events:none;font-weight:bold;font-size:.9em;color:#ffe1a6;text-shadow:0 1px 3px #000,0 1px 8px #000}
@@ -38,19 +38,19 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
 #missionHUD .sheet{max-height:89%;overflow-y:auto;touch-action:pan-y}
 #missionHUD .target{position:absolute;width:41px;height:27px;transform:translate(-50%,-50%);border:2px solid #ffda86;clip-path:polygon(0 0,31% 0,31% 33%,69% 33%,69% 0,100% 0,100% 100%,69% 100%,69% 67%,31% 67%,31% 100%,0 100%);pointer-events:none}
 #missionHUD .sheet{position:absolute;bottom:0;width:100%;padding:17% 6% 5%;background:linear-gradient(transparent,#061022ed 28%,#061022 86%)}
-#missionHUD .eyebrow{color:#8df3e8;font:600 .83em/1.4 ui-monospace,monospace;letter-spacing:.1em}
+#missionHUD .eyebrow{color:#93c5fd;font:600 .83em/1.4 system-ui,sans-serif;letter-spacing:.1em}
 #missionHUD h2{font-size:1.85em;line-height:1.18;margin:.36em 0}
 #missionHUD .note{line-height:1.56;color:#e3eaf8}
 #missionHUD .actions{display:flex;gap:8px;margin-top:1em}
 #missionHUD .actions button{flex:1}
 #missionHUD .courseTip{position:absolute;top:13%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center;background:#050d1fbd;padding:5px 10px;font-weight:600;pointer-events:none}
-#missionHUD .count{position:absolute;top:39%;width:100%;text-align:center;font:700 4.7em/1 ui-monospace,monospace;text-shadow:0 2px 15px #000;pointer-events:none}
+#missionHUD .count{position:absolute;top:39%;width:100%;text-align:center;font:700 4.7em/1 system-ui,sans-serif;text-shadow:0 2px 15px #000;pointer-events:none}
 #missionHUD .pads{position:absolute;bottom:8%;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 #missionHUD .pads>div{touch-action:none;pointer-events:auto;display:grid;place-items:center;position:relative;cursor:grab}
 #missionHUD .pads span{position:absolute;top:104%;font-size:.83em;text-shadow:0 1px 5px black;white-space:nowrap}
 #missionStick{width:31cqw;aspect-ratio:1;border:1px solid #eef8ff99;border-radius:50%;background:linear-gradient(transparent 49%,#fff5 50%,transparent 51%),linear-gradient(90deg,transparent 49%,#fff5 50%,transparent 51%),#05152780}
 #missionStick b{border:2px solid #bffff7;background:#56ddd5cc;width:38%;aspect-ratio:1;border-radius:50%}
-#missionTilt{height:32cqw;width:max(44px,13cqw);background:linear-gradient(90deg,transparent 47%,#ffffff80 47% 53%,transparent 53%),#05152780;border:1px solid #daeaff77;border-radius:3px}
+#missionTilt{height:32cqw;width:max(44px,13cqw);background:linear-gradient(90deg,transparent 47%,#ffffff80 47% 53%,transparent 53%),#05152780;border:1px solid #daeaff77;border-radius:8px}
 #missionTilt b{height:8%;width:74%;border-radius:1px;background:#ffdfaf}
 #missionHUD[data-phase=replay]{background:none}
 #missionHUD[data-phase=live]::before{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:white;box-shadow:0 0 0 2px #092237aa,0 0 10px #fff}
@@ -64,7 +64,7 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
  #missionHUD h2{font-size:1.45em}
  #missionHUD .note{line-height:1.35}
  #missionHUD .actions{margin-top:7px}
- #missionHUD .stages a{padding:4px 2px;font-size:10px}
+ #missionHUD .stages a{padding:4px 2px;font-size:13px}
  #missionHUD .pads{bottom:11%}
  #missionStick{width:27dvh}
  #missionTilt{height:27dvh;width:48px}
@@ -72,7 +72,7 @@ body.onRun{overflow:hidden;overscroll-behavior:none;background:#070b14}
  #missionHUD .courseTip{top:19%}
  #missionHUD .topline{left:3%;right:3%}
  #missionHUD .meters{max-width:180px}
- #missionHUD .levels a{font-size:10px;min-height:35px}
+ #missionHUD .levels a{font-size:13px;min-height:44px}
  #missionHUD .levelHelp{margin-bottom:.5em}
  #missionHUD .graze{top:30%}
  #missionHUD .telemetry{left:18%;bottom:48%}

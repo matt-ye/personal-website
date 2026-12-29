@@ -1,6 +1,16 @@
 # My Midnight Spot｜開發交接與示意圖
 2026-12-21 · 台北、淡水與澎湖試片已可執行。下方 Mermaid 和完整模組樹描述正式版規劃。
 
+## 選單重組與浮動搖桿（2026-12-29）
+
+畫面就是整頁，按鈕浮在上面。常駐的是離開、地點、看／飛／闖關、播放、拍照、設定，其餘都在同一張面板裡，由 `src/menu35.js` 依 `data-sheet` 切換。鏡位分組寫在該檔的 `groups`，新增地點時要補一列。按鈕 id 沿用舊版，煙火、飛行與 MV 的接線不變。
+
+直接開網址會靜音自動運鏡。加 `still` 停在定格；系統設定減少動態時維持靜態照片。
+
+手機左下、右下整塊都是搖桿區，右桿一次只認升降或轉向，規則在 `src/stick34.js`。
+
+驗收：先 `npm run build`、`node preview.mjs`，再執行 `node smoke-run.cjs menu-smoke.cjs`。這支只用看得到的按鈕操作。其他 `*-smoke.cjs` 也改由 `smoke-run.cjs` 執行，需要 `playwright-core`。
+
 ## 第二十一版現場操作
 
 沿用下方建置步驟。開[海上花火循環](http://127.0.0.1:4178/?scene=penghu&play=1&loop=1)或[燈光秀特寫](http://127.0.0.1:4178/?scene=penghu&view=formation&play=1&loop=1)。取消「無人機燈光秀」可只看煙火，網址加 &solo 效果相同。開 [V20](http://127.0.0.1:4178/?scene=penghu&v20) 回看舊模型。兩版都可加 &view=street 或 &view=bridge，開場定格在 29.05 秒。

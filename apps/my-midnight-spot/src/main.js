@@ -15,7 +15,7 @@ import { batch, taipei } from './taipei.js'
 
 import { fireworks } from './show.js'
 import { duration, chapters as cityChapters, taipeiScore } from './taipei-score.js'
-export async function start($, en, fallback, place = 'taipei') {
+export async function start($, en, fallback, place = 'taipei', ui) {
   const canvas = $('canvas'),
     scene = new T.Scene()
   const renderer = new T.WebGLRenderer({ canvas, antialias: true })
@@ -96,7 +96,7 @@ export async function start($, en, fallback, place = 'taipei') {
       : '© OpenStreetMap contributors · 內政部 · 新北市'
     $('#hint').textContent = en
       ? 'Drag to orbit. Pinch or scroll to zoom.'
-      : '拖曳環繞，雙指或滾輪縮放。選「橋下試飛」穿過主跨。'
+      : '拖曳環繞，雙指或滾輪縮放。切到「飛」穿過主跨。'
   }
   if (tour) {
     canvas.setAttribute('aria-label',document.title)
@@ -116,7 +116,7 @@ export async function start($, en, fallback, place = 'taipei') {
     if(data.south) $('summary').textContent='© OpenStreetMap contributors · Southern NPM'
     if(data.eda) $('summary').textContent='© OpenStreetMap contributors · 內政部 DTM'
     if (data.harbor || place==='dream') $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
-    $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。選「掠景試飛」接手無人機。'
+    $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。切到「飛」接手無人機。'
   }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
@@ -156,15 +156,6 @@ export async function start($, en, fallback, place = 'taipei') {
       mobile,
     })
   }
-  const taskLink = $('#missionLink')
-  taskLink.hidden = tour || legacy || data.v13
-  taskLink.href = '?scene=' + place + '&mission=1' + (en ? '&en' : '')
-  taskLink.querySelector('strong').textContent = en ? 'One Take · 8 s' : '一鏡穿城 · 8 秒'
-  taskLink.querySelector('span').textContent = {
-    taipei: en ? 'Skywalk ↗' : '台北穿空橋 ↗',
-    tamsui: en ? 'Ferry chase ↗' : '淡水追船 ↗',
-    penghu: en ? 'Bridge run ↗' : '澎湖穿橋 ↗',
-  }[place]
   const lights = $('#lights')
   if (en) $('#lightSwitch span').textContent = 'Building lights'
   lights.onchange = () => {
@@ -387,7 +378,7 @@ export async function start($, en, fallback, place = 'taipei') {
     $('#stamp').textContent = Math.max(0, t).toFixed(1) + ' / ' + duration + ' s'
   }
   slider.oninput = () => {
-    $('#play').textContent = en ? 'Replay' : '重播'
+    $('#play').textContent = en ? 'Play from start' : '從頭播放'
     if (mv) {
       song.audio.currentTime = Number(slider.value)
       frameMV(0, true)
@@ -413,9 +404,7 @@ export async function start($, en, fallback, place = 'taipei') {
     closeup: [38, 64, 55],
   }
   function draw(dt = 0) {
-    const aspect = document.documentElement.classList.contains('immersive')
-      ? canvas.clientWidth / (canvas.clientHeight || 1)
-      : document.documentElement.classList.contains('vertical') ? 9 / 16 : 16 / 9
+    const aspect = canvas.clientWidth / (canvas.clientHeight || 1)
     if (aspect && camera.aspect !== aspect) {
       camera.aspect = aspect
       camera.updateProjectionMatrix()
@@ -537,7 +526,7 @@ export async function start($, en, fallback, place = 'taipei') {
     flight.freeze(on)
     orbit.enableRotate = orbit.enableZoom = !on
     $('#hover').setAttribute('aria-pressed', String(on))
-    $('#hover').textContent = on ? (en ? 'Release' : '續飛') : en ? 'Hover' : '懸停'
+    $('#hover').textContent = on ? (en ? 'Release camera' : '放開鏡頭') : en ? 'Hold camera' : '定住鏡頭'
     if (mv && !on) frameMV(0)
     wake()
   }
@@ -561,10 +550,9 @@ export async function start($, en, fallback, place = 'taipei') {
       camera.copy(start)
       orbit.enabled = false
       auto = tour ? coast.cruise(camera) : director(camera, flight.constrain, river, penghu)
-      $('#views').hidden = true
       $('#hint').textContent = en
-        ? 'Camera follows the fireworks. Choose an orbit speed.'
-        : '鏡頭跟隨煙火調整高度與遠近。下方可調環繞速度。'
+        ? 'The camera follows the fireworks. Drag to take over.'
+        : '鏡頭正跟著煙火走，拖曳畫面就能自己轉。'
       if (!running) {
         if (time < 0 || time >= duration) {
           sound.reset()
@@ -578,7 +566,6 @@ export async function start($, en, fallback, place = 'taipei') {
         auto = null
         camera.copy(saved)
         orbit.enabled = true
-        $('#views').hidden = false
         $('#hint').textContent = orbitHint
       }
       flight.toggle(id === 'fly')
@@ -592,7 +579,47 @@ export async function start($, en, fallback, place = 'taipei') {
       $('#' + name).setAttribute('aria-pressed', String(id === name))
     wake()
   }
-  for (const id of ['orbit', 'fly', 'auto']) $('#' + id).onclick = () => mode(id)
+  for (const id of ['orbit', 'fly']) $('#' + id).onclick = () => mode(id)
+  $('#auto').onclick = () => (auto ? takeOver() : mode('auto'))
+  // Hand the automatic camera to the viewer without moving the picture.
+  function takeOver() {
+    const pose = camera.clone()
+    mode('orbit')
+    camera.copy(pose)
+    const reach = T.MathUtils.clamp(
+      pose.position.distanceTo(orbit.target),
+      orbit.minDistance,
+      orbit.maxDistance,
+    )
+    orbit.target.copy(pose.position).addScaledVector(pose.getWorldDirection(new T.Vector3()), reach)
+    orbit.update()
+    draw()
+  }
+  let press = null
+  canvas.addEventListener('pointerdown', (e) => {
+    press = auto && !mv && e.isPrimary ? { x: e.clientX, y: e.clientY } : null
+  })
+  canvas.addEventListener('pointerup', () => (press = null))
+  canvas.addEventListener('pointermove', (e) => {
+    if (!press || !e.isPrimary || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return
+    press = null
+    takeOver()
+    // Orbit controls missed the original press, so replay it at the current position.
+    const { pointerId, pointerType, clientX, clientY } = e
+    canvas.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerId,
+        pointerType,
+        clientX,
+        clientY,
+        button: 0,
+        buttons: 1,
+        isPrimary: true,
+        bubbles: true,
+      }),
+    )
+  })
+  canvas.addEventListener('wheel', () => auto && !mv && takeOver(), { capture: true, passive: true })
   const speeds = $('#pace').querySelectorAll('button')
   for (const button of speeds)
     button.onclick = () => {
@@ -641,7 +668,7 @@ export async function start($, en, fallback, place = 'taipei') {
     running = false
     if (mv) song.audio.pause()
     $('#hold').disabled = mv ? song.audio.ended : time < 0 || time >= duration
-    $('#hold').textContent = en ? 'Resume' : '繼續'
+    $('#hold').textContent = en ? 'Play' : '播放'
   }
   function play() {
     pausedFlight = false
@@ -651,7 +678,7 @@ export async function start($, en, fallback, place = 'taipei') {
     previous = performance.now()
     $('#hold').disabled = false
     $('#hold').textContent = en ? 'Pause' : '暫停'
-    $('#play').textContent = en ? 'Replay' : '重播'
+    $('#play').textContent = en ? 'Play from start' : '從頭播放'
     wake()
   }
   $('#play').onclick = () => {
@@ -682,8 +709,13 @@ export async function start($, en, fallback, place = 'taipei') {
       pause()
     } else play()
   }
-  for (const id in presets) $('#' + id).onclick = () => view(id)
-  $('#reset').onclick = () => view(preset)
+  $('#again').onclick = () => $('#play').click()
+  function choose(id) {
+    if (auto) mode('orbit')
+    view(id)
+  }
+  for (const id in presets) $('#' + id).onclick = () => choose(id)
+  $('#reset').onclick = () => choose(preset)
   orbit.addEventListener('change', () => {
     const floor = data.ground ? data.ground(camera.position.x,camera.position.z)+1.2 : 1.2
     if (tour && camera.position.y < floor) {
@@ -731,6 +763,7 @@ export async function start($, en, fallback, place = 'taipei') {
       resize()
     }
   }
+  ui?.ready(flight.stop)
   const disposeStage = stage($,en,resize,flight.stop,params.has('portrait'))
   canvas.addEventListener('webglcontextlost', () => {
     pause()
@@ -776,17 +809,16 @@ export async function start($, en, fallback, place = 'taipei') {
   }
   if (river) {
     jump(tour ? coast.poster : 29.05)
-    $('#play').textContent = en ? 'Restart' : '重播'
+    $('#play').textContent = en ? 'Play from start' : '從頭播放'
   } else if (params.has('glass')) jump(7.35)
   else if (params.has('mirror')) jump(14.02)
   else if (params.has('junction')) jump(6.4)
   else if (time < 0) {
     jump(14.02)
-    $('#play').textContent = en ? 'Restart' : '重播'
+    $('#play').textContent = en ? 'Play from start' : '從頭播放'
   }
   resize()
   pause()
-  if (time < 0) $('#hold').textContent = en ? 'Pause' : '暫停'
   $('#fallback').hidden = true
   $('#controls').hidden = false
   function corridor() {
@@ -813,6 +845,7 @@ export async function start($, en, fallback, place = 'taipei') {
       const url = new URL(link.getAttribute('href'), location.href)
       const set = (key, on) => (on ? url.searchParams.set(key, '1') : url.searchParams.delete(key))
       set('play', running && !mv)
+      set('still', !running)
       set('auto', !!auto && !mv)
       set('loop', repeat)
       set('mix', mixed)
@@ -840,5 +873,18 @@ export async function start($, en, fallback, place = 'taipei') {
       mode('auto')
       if (!cinema && !params.has('play')) pause()
     }
+  }
+  // A plain visit opens on the moving show, muted. Links that ask for a state keep it.
+  const plain = [...params.keys()].every((key) =>
+    ['scene', 'en', 'sky', 'dark', 'mix', 'stats', 'portrait'].includes(key),
+  )
+  if (plain) {
+    const begin = () => {
+      $('#loop').click()
+      $('#play').click()
+      mode('auto')
+    }
+    if (document.hidden) document.addEventListener('visibilitychange', begin, { once: true })
+    else begin()
   }
 }

@@ -6,44 +6,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>私房煙火 · My Midnight Spot</title>
   <style>
+    /* Tokens follow mattye.dev: src/styles/global.css */
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d18;
+      --surface: #11142a;
+      --raised: #1a1f3a;
+      --text: #eef1ff;
+      --muted: #a7aed4;
+      --line: #2a3050;
+      --accent: #93c5fd;
+      --accent-fg: #0b1220;
+      --glass: #0b0d18d9;
+      --edge: max(12px, env(safe-area-inset-left));
+      --top: max(10px, env(safe-area-inset-top));
+      --below: calc(var(--top) + 52px);
+      background: var(--bg);
+      color: var(--text);
+      font:
+        16px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        'PingFang TC',
+        'Noto Sans TC',
+        'Microsoft JhengHei',
+        sans-serif;
+      accent-color: var(--accent);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body,
+    figure,
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    body {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      min-width: 0;
+    }
+    button,
+    select,
+    .choices a,
+    dialog nav a,
+    #backHome {
+      min-height: 44px;
+      padding: 8px 14px;
+      color: inherit;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    :is(button:enabled, select, .choices a, #backHome):hover {
+      border-color: var(--accent);
+    }
+    button[aria-pressed='true'],
+    .choices a[aria-current] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    a {
+      color: var(--accent);
+      text-underline-offset: 4px;
+    }
+
+    /* Stage */
+    figure {
+      position: fixed;
+      inset: 0;
+      background: #070915;
+    }
+    canvas,
+    figure img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    figure img {
+      object-fit: contain;
+    }
+    .vertical figure > canvas {
+      width: min(100vw, 56.25vh);
+      width: min(100vw, 56.25dvh);
+      margin: auto;
+    }
+    output {
+      position: absolute;
+      bottom: 0;
+      background: #000a;
+      font: 12px monospace;
+    }
     #flightHud {
       position: absolute;
       inset: 0;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
-    }
-    #telemetry {
-      position: absolute;
-      top: 8%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #040c1ebd;
-      border: 1px solid #ffffff40;
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 2px;
-      font: 12px monospace;
-      white-space: pre;
-    }
-    #proximity {
-      position: absolute;
-      top: 14%;
-      left: 3%;
-      font:
-        600 12px/1.4 Consolas,
-        monospace;
-      color: #dcf4ff;
-      background: #0b1226dc;
-      padding: 4px 6px;
-      border-left: 2px solid currentColor;
-      pointer-events: none;
-    }
-    #proximity[data-close='true'] {
-      color: #ffd19b;
-    }
-    #flightHud:has(#miniMap.open) #proximity {
-      visibility: hidden;
     }
     #flightHud::before {
       content: '＋';
@@ -53,6 +139,33 @@
       transform: translate(-50%, -50%);
       text-shadow: 0 1px 3px #000;
       font-size: 19px;
+    }
+    #readout {
+      position: absolute;
+      top: var(--below);
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    #telemetry,
+    #flightStatus:not(:empty),
+    #proximity {
+      background: var(--glass);
+      border-radius: 8px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    #proximity[data-close='true'] {
+      color: #fcd34d;
+    }
+    #flightHud:has(#miniMap.open) #readout {
+      visibility: hidden;
     }
     .stickPad {
       position: absolute;
@@ -73,689 +186,513 @@
     }
     .stick {
       position: absolute;
-      bottom: 6%;
-      width: min(30%, 96px);
+      bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px));
+      width: clamp(84px, 24vmin, 128px);
       aspect-ratio: 1;
       border: 1px solid #ffffff94;
       border-radius: 50%;
-      background: radial-gradient(circle, #091125bb, #09112570);
-      touch-action: none;
-      pointer-events: auto;
-      cursor: grab;
+      background: #0b0d1866;
       display: grid;
       place-items: center;
+      pointer-events: auto;
+      touch-action: none;
     }
     .stick i {
-      width: 35%;
-      height: 35%;
+      width: 36%;
+      aspect-ratio: 1;
+      background: var(--accent);
+      border: 2px solid #fff;
       border-radius: 50%;
-      border: 2px solid #fff4da;
-      background: #ffcf85c9;
-      box-shadow: 0 2px 14px #1118;
     }
     .stick span {
       position: absolute;
       top: 103%;
-      font-size: 11px;
+      font-size: 13px;
       white-space: nowrap;
-      text-shadow: 0 1px 3px black;
-      background: #091125aa;
-      border-radius: 12px;
-      padding: 0 6px;
+      text-shadow: 0 1px 3px #000;
     }
     #move {
-      left: 6%;
+      left: max(24px, env(safe-area-inset-left));
     }
     #lift {
-      right: 6%;
+      right: max(24px, env(safe-area-inset-right));
     }
-    * {
-      box-sizing: border-box;
+    #flightHud #miniMap {
+      top: var(--below);
+      right: max(12px, env(safe-area-inset-right));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
     }
-    [hidden],
-    .directing :is(#modes, #views, #pilot, #pace, #chapter, #shuffle, #sequence) {
-      display: none !important;
+    #flightHud #miniMap:not(.open) {
+      width: 72px;
     }
-    :root {
-      color-scheme: dark;
-      --line: #303747;
-      --ice: #99ceff;
-      --dim: #abb3c8;
-      --paper: #edf1fb;
-      background: #0b0d18;
-      color: var(--paper);
-      font:
-        15px/1.5 -apple-system,
-        BlinkMacSystemFont,
-        'Segoe UI',
-        Roboto,
-        'PingFang TC',
-        'Noto Sans TC',
-        'Microsoft JhengHei',
-        sans-serif;
-      accent-color: var(--ice);
+    #flightHud #miniMap.open {
+      z-index: 5;
+      max-height: 68%;
+      overflow: auto;
     }
-    body,
-    figure,
-    h1,
-    p {
-      margin: 0;
+    #flightHud #miniMap button {
+      min-height: 0;
+      border-radius: 0;
     }
-    main {
+    #flightHud #mapTarget {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Controls that float over the stage */
+    #bar {
+      position: fixed;
+      z-index: 2;
+      top: var(--top);
+      left: var(--edge);
+      right: max(12px, env(safe-area-inset-right));
       display: grid;
-      grid-template-columns: min(51svh, 43vw) minmax(350px, 465px);
-      gap: clamp(24px, 5vw, 84px);
-      justify-content: center;
-      align-items: center;
-      min-height: 100svh;
-      padding: 3svh 20px;
-    }
-    figure {
-      position: sticky;
-      top: 3svh;
-      width: 100%;
-      aspect-ratio: 9/16;
-      background: #070915;
-      align-self: center;
-      outline: 1px solid var(--line);
-    }
-    canvas,
-    figure img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-    }
-    output {
-      position: absolute;
-      bottom: 0;
-      background: #000a;
-      font: 12px monospace;
-    }
-    section {
-      min-width: 0;
-    }
-    header,
-    nav,
-    .timeline,
-    .score,
-    .audio,
-    .scene,
-    label {
-      display: flex;
-      align-items: center;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas: 'left modes right' 'context context context';
       gap: 8px;
+      align-items: start;
+      pointer-events: none;
     }
-    header {
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    h1 {
-      font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.375rem);
-      line-height: 1.2;
-      letter-spacing: 0.03em;
-    }
-    header a {
-      margin-left: auto;
-    }
-    small,
-    #stamp,
-    #sequence,
-    #track,
-    #delay,
-    #shot {
-      font:
-        12px/1.6 'SF Mono',
-        Consolas,
-        monospace;
-      color: var(--dim);
-    }
-    header small {
-      letter-spacing: 0.12em;
-    }
-    a {
-      color: var(--ice);
-      text-underline-offset: 4px;
-    }
-    header a {
-      text-decoration: none;
-      font-size: 14px;
-    }
-    button,
-    select,
-    input {
-      font: inherit;
+    #bar > div {
+      display: flex;
+      gap: 8px;
       min-width: 0;
     }
-    button,
-    select,
-    dialog a {
-      color: inherit;
-      background: #191e2e;
-      border: 1px solid transparent;
-      border-radius: 3px;
-      min-height: 40px;
-      padding: 6px 10px;
-      cursor: pointer;
+    #bar :is(button, a) {
+      pointer-events: auto;
+      white-space: nowrap;
+      flex: none;
     }
-    button:disabled {
-      opacity: 0.48;
-      cursor: default;
+    #bar :is(button, a):not([aria-pressed='true']) {
+      background: var(--glass);
+      border-color: #ffffff2e;
     }
-    button:hover:enabled,
-    select:hover {
-      border-color: var(--ice);
-    }
-    button[aria-pressed='true'] {
-      color: var(--ice);
-      background: #21344e;
-    }
-    #lang,
-    #music button {
-      background: none;
-      color: var(--ice);
+    #barLeft {
+      grid-area: left;
     }
     #controls {
+      grid-area: modes;
+    }
+    #barRight {
+      grid-area: right;
+      justify-content: flex-end;
+    }
+    #context {
+      grid-area: context;
+    }
+    #backHome {
+      flex: none;
+      width: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    #bar #openPlace {
+      flex: 0 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    [data-sheet]:is(#openPlace, #openViews, #openFlight)::after {
+      content: '▾';
+      margin-left: 6px;
+    }
+    #modes {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
-    #transport {
-      order: -6;
-      padding-top: 16px;
-    }
-    #transport button,
-    #pace button,
     #modes button {
-      flex: 1;
+      min-width: 45px;
+      border-radius: 0;
+      margin-left: -1px;
     }
-    #play {
-      background: #b7dcff;
-      color: #0d1c31;
-      font-weight: 600;
+    #modes button:first-child {
+      border-radius: 8px 0 0 8px;
+      margin: 0;
     }
-    #play:before {
-      content: '▶';
-      margin-right: 6px;
-      font-size: 0.8em;
+    #modes button:last-child {
+      border-radius: 0 8px 8px 0;
     }
-    #snap:before {
-      content: '';
-      display: inline-block;
-      background: radial-gradient(circle, #edf1fb 25%, transparent 32%);
-      border: 1.5px solid;
-      width: 14px;
-      height: 10px;
-      margin-right: 7px;
-      box-shadow: 0 -6px 0 -4px;
-      vertical-align: middle;
+    #hold:disabled,
+    #hold:enabled + #again {
+      display: none;
+    }
+    :root:not([data-mode='watch']) .forWatch,
+    :root:not([data-mode='fly']) .forFly,
+    :root:not([data-mode='mv']) .forMV,
+    :root[data-mode='fly'] :is(#caption, .timeline),
+    :root:has(#controls[hidden]) :is(#hold, #again, #snap, #context, .timeline, .needsLive),
+    :root:has(#controls.directing) :is(#modes, #pace, #chapter, #shuffle, #sequence) {
+      display: none !important;
+    }
+    #shot {
+      align-self: center;
+      font-size: 14px;
+      text-shadow: 0 1px 3px #000;
+    }
+    #hint {
+      position: fixed;
+      z-index: 1;
+      top: calc(var(--below) + 76px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: min(calc(100vw - 32px), 32em);
+      padding: 8px 14px;
+      font-size: 15px;
+      text-align: center;
+      background: var(--glass);
+      border-radius: 8px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.3s,
+        visibility 0.3s;
+    }
+    #hint.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    #foot {
+      position: fixed;
+      z-index: 1;
+      left: var(--edge);
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(8px, env(safe-area-inset-bottom));
+      pointer-events: none;
+      text-shadow: 0 1px 4px #000;
+    }
+    #foot > * > * {
+      pointer-events: auto;
+    }
+    #caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 12px;
+    }
+    h1 {
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    #caption #credit {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-shadow: inherit;
     }
     .timeline {
-      order: -5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #stamp {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     input[type='range'] {
       flex: 1;
       cursor: pointer;
-      height: 24px;
+      height: 28px;
       margin: 0;
     }
     input[type='number'] {
-      width: 64px;
+      width: 84px;
+      min-height: 44px;
+      padding: 0 8px;
+      color: inherit;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 8px;
     }
     input[type='checkbox'] {
       margin: 0;
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
     }
-    .score {
-      order: -4;
-    }
-    #chapter,
-    #shot,
-    #sky,
-    #pov {
-      flex: 1;
-    }
-    #sequence {
-      order: -3;
-    }
-    #modes {
-      gap: 0;
-      border-bottom: 1px solid var(--line);
-    }
-    #modes button {
-      background: none;
-      border-radius: 0;
-      border-width: 0 0 2px;
-    }
-    #modes button[aria-pressed='true'] {
-      border-color: var(--ice);
-    }
-    #views {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    #views button {
-      background: #131827;
-    }
-    #views button[aria-pressed='true'] {
-      background: #203049;
-      box-shadow: inset 2px 0 var(--ice);
-    }
-    #crossing,
-    #flightStatus {
-      grid-column: 1/-1;
-    }
-    #pilot {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-    #here {
-      grid-column: span 2;
-    }
-    #cameraBar {
-      font-size: 14px;
-    }
-    #cameraTitle {
-      color: var(--dim);
-    }
-    #corridor {
-      color: var(--ice);
-    }
-    .directing #corridor {
-      display: none;
-    }
-    #pilot #land {
-      padding-inline: 3px;
-    }
-    #pov {
-      min-width: 0;
-    }
-    #flightStatus {
-      color: var(--ice);
-      font-size: 14px;
-    }
-    #hint {
-      margin: 0;
-      color: var(--dim);
-      font-size: 14px;
-    }
-    .scene,
-    .audio {
-      gap: 18px;
-    }
-    .scene {
-      flex-wrap: wrap;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-    }
-    .audio {
-      flex-wrap: wrap;
-      row-gap: 0;
-    }
-    #volume {
-      min-width: 65px;
-    }
-    #music {
-      order: 5;
-      border-top: 1px solid var(--line);
-    }
-    #track {
-      display: block;
-      overflow-wrap: anywhere;
-    }
-    #musicLevel {
-      width: 70px;
-    }
-    details {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--dim);
-      line-height: 1.8;
-    }
-    summary {
-      cursor: pointer;
-    }
+
+    /* One sheet for every menu */
     dialog {
-      background: #11142a;
+      color: var(--text);
+      background: var(--surface);
       border: 1px solid var(--line);
+      border-radius: 8px;
       max-width: 95vw;
     }
     dialog img {
       display: block;
       max-height: 78svh;
       max-width: 84vw;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     dialog::backdrop {
       background: #05060dd9;
     }
     dialog nav {
+      display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
-    @media (max-width: 800px) {
-      main {
-        grid-template-columns: minmax(0, 460px);
-        padding: 0 12px 20px;
-        gap: 0;
-      }
-      figure {
-        position: relative;
-        top: auto;
-        width: min(28svh, 100%);
-        margin: auto;
-      }
-      section {
-        display: contents;
-      }
-      header {
-        grid-row: 1;
-        border: 0;
-        padding: 6px 0;
-      }
-      header small {
-        display: none;
-      }
-      h1 {
-        font-size: 22px;
-      }
-      #controls {
-        gap: 8px;
-        font-size: 14px;
-      }
-      #transport {
-        padding-top: 10px;
-      }
-      button,
-      select {
-        padding: 6px 4px;
-      }
-      .scene,
-      .audio {
-        gap: 10px;
-      }
-      #telemetry {
-        font-size: 10px;
-        top: 4%;
-        padding: 3px;
-      }
-      .stick {
-        bottom: 10%;
+    #sheet {
+      position: fixed;
+      inset: 0 0 0 auto;
+      margin: 0;
+      width: min(400px, 100vw);
+      height: 100dvh;
+      max-height: 100dvh;
+      padding: 0 max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 16px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border-width: 0 0 0 1px;
+      border-radius: 0;
+    }
+    #sheet::backdrop {
+      background: #05060d40;
+    }
+    @media (orientation: portrait) and (max-width: 640px) {
+      #sheet {
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: 58dvh;
+        border-width: 1px 0 0;
+        border-radius: 8px 8px 0 0;
       }
     }
-    @media (max-width: 380px) {
-      #snap:before,
-      #play:before {
-        display: none;
-      }
-      #controls {
-        font-size: 13px;
+    #sheetHead {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(10px, env(safe-area-inset-top)) 0 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 20px;
+    }
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    #sheet:not([data-open='place']) #scenes,
+    #sheet:not([data-open='view']) #viewSheet,
+    #sheet:not([data-open='flight']) #flightSheet,
+    #sheet:not([data-open='mission']) #missionSheet,
+    #sheet:not([data-open='settings']) #settings {
+      display: none;
+    }
+    .choices,
+    .row,
+    #pilot,
+    #pace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    #sheet .row + .row,
+    #sheet .row + :is(#music, #mvSettings, #pace),
+    #pace + .row,
+    #crossing,
+    #views {
+      margin-top: 10px;
+    }
+    .choices a {
+      display: grid;
+      place-items: center;
+    }
+    .row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .row label + label {
+      margin-left: 8px;
+    }
+    .lead,
+    #track,
+    #by,
+    #sequence,
+    #delay,
+    #about small {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .lead {
+      margin-top: 14px;
+    }
+    #track {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    #missionSheet .choices a {
+      flex: 1 1 100%;
+      justify-items: start;
+      padding: 10px 14px;
+    }
+    #missionSheet .choices span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    details {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    summary {
+      cursor: pointer;
+      min-height: 44px;
+      align-content: center;
+    }
+    @media (max-width: 719px) {
+      :root {
+        --below: calc(var(--top) + 104px);
       }
       #hint {
-        font-size: 12px;
+        top: calc(var(--below) + 108px);
       }
-      header a {
-        font-size: 12px;
+      #bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: 'left right' 'modes context';
       }
-    }
-
-    @media (max-height: 520px) and (orientation: landscape) and (min-width: 560px) {
-      main {
-        grid-template-columns: 52svh minmax(0, 460px);
-        gap: 18px;
-        align-items: start;
-        padding: 8px 10px;
-      }
-      figure {
-        width: 100%;
-        position: sticky;
-        top: 8px;
-        align-self: start;
-      }
-      section {
-        display: block;
-      }
-      #telemetry {
-        font-size: 10px;
-        padding: 2px;
-      }
-      header {
-        padding: 0;
-        border: 0;
-      }
-      h1 {
-        font-size: 20px;
-      }
-      header small {
-        display: none;
-      }
-      #controls {
+      #bar > div {
         gap: 6px;
+      }
+      #barLeft {
+        min-width: 0;
+      }
+      #context {
+        justify-content: flex-end;
+      }
+      #bar :is(button, a) {
+        padding-inline: 10px;
         font-size: 14px;
       }
-      #transport {
-        padding-top: 4px;
+      #bar #backHome {
+        padding: 0;
+        font-size: 20px;
       }
     }
-    @media (max-width: 420px) {
-      #play:before {
-        display: none;
+    @media (max-width: 379px) {
+      #bar :is(button, a) {
+        padding-inline: 8px;
       }
     }
-
-    #missionLink {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; color:#93f9ea; background:#103037;
-      border-left: 3px solid #5aedd7; text-decoration:none; font-size:14px;
-    }
-    #missionLink:hover {background:#16444d}
-    #scenes {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      background: #12192a;
-    }
-    #scenes a {
-      flex: 1;
-      min-height: 36px;
-      font-size: clamp(11px, 3.2vw, 14px);
-      text-decoration: none;
-      padding: 8px 0;
-      text-align: center;
-      font-weight: 600;
-      color: var(--dim);
-      border-bottom: 2px solid transparent;
-    }
-    #scenes a[aria-current] {
-      border-color: #eab871;
-      color: #ffe1aa;
-      background: #242635;
-    }
-    #scenes a:focus-visible {
-      outline: 2px solid #ffce90;
-      outline-offset: -3px;
-    }
-    #scenes a:hover {
-      color: white;
-    }
-    @media (max-width: 800px) and (orientation: portrait) {
-      #scenes {
-        grid-row: 2;
-        margin-bottom: 6px;
-      }
-      figure {
-        width: min(26svh, 100%);
-      }
-    }
-
-    .viewer main {grid-template-columns:minmax(0,1fr) minmax(364px,410px); align-items:start; gap:24px; padding:16px;max-width:1920px;margin:auto}
-    .viewer figure {position:sticky;top:16px;align-self:start;aspect-ratio:16/9;width:min(100%,calc((100dvh - 92px)*16/9));margin:0 auto 60px}
-    .viewer.vertical figure {aspect-ratio:9/16;width:min(100%,calc((100dvh - 92px)*9/16))}
-    .viewer #scenes a,.viewer button,.viewer select {min-height:44px;touch-action:manipulation}
-    .viewer #scenes a {display:grid;place-items:center}
-    .viewer #scenes a[aria-current],.viewer button[aria-pressed=true] {background:#153359;color:#d5f5ff;border-color:#0891b2}
-    #stageBar {position:absolute;top:calc(100% + 8px);right:0;display:flex;gap:8px;justify-content:center;white-space:nowrap}
-    #stageBar button {font:600 14px system-ui;background:#111b2eeb;border:1px solid #334155;border-radius:8px}
-    #stageToggle {background:#1d4ed8;color:white}
-    .immersive #stageBar #stageToggle {background:#111b2eeb;color:inherit;margin-right:auto}
-    .viewer #move {left:max(24px,env(safe-area-inset-left))}
-    .viewer #lift {right:max(24px,env(safe-area-inset-right))}
-    .viewer .stick {bottom:max(32px,calc(env(safe-area-inset-bottom) + 22px));width:clamp(76px,22%,112px)}
-    .viewer #miniMap:not(.open) {width:clamp(60px,10%,110px);top:6%}
-    .viewer #miniMap.open {z-index:5;max-height:85%;overflow:auto}
-    @media(max-width:960px){
-      .viewer main {grid-template-columns:minmax(0,1fr);padding:8px 12px 24px;gap:8px}
-      .viewer figure {position:relative;top:0}
-      .viewer section {display:contents}
-      .viewer header {grid-row:1}
-      .viewer #scenes {grid-row:2}
-      .viewer figure {grid-row:3}
-      .viewer:not(.vertical) .stick {width:min(22%,84px)}
-      .viewer:not(.vertical) #miniMap:not(.open){width:56px;top:3%}
-      .viewer #telemetry {top:3%;font-size:10px;padding:2px}
-    }
-    @media (pointer: coarse) {
-      /* Each pad is half the stage, so 44% keeps the stick at 22% of the picture. */
-      .viewer:not(.immersive) .stickPad .stick {width:clamp(64px,44%,112px)}
-    }
-    .immersive,.immersive body {overflow:hidden;overscroll-behavior:none}
-    .viewer.immersive figure {position:fixed;inset:0;width:100%;height:100dvh;margin:0;z-index:100;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
-    .immersive #stageBar {top:max(10px,env(safe-area-inset-top));left:env(safe-area-inset-left);right:env(safe-area-inset-right);gap:4px;padding:0 12px;pointer-events:none}
-    .immersive #stageBar button {pointer-events:auto;padding:4px 8px}
-    .immersive #telemetry {top:calc(max(10px,env(safe-area-inset-top)) + 50px)}
-    .immersive #proximity {top:calc(max(10px,env(safe-area-inset-top)) + 78px)}
-    .viewer.immersive #miniMap:not(.open),.viewer.immersive #miniMap.open {top:calc(max(10px,env(safe-area-inset-top)) + 50px);right:max(20px,env(safe-area-inset-right));max-height:68%}
-    .viewer.immersive .stick {width:clamp(84px,24vmin,128px);bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}
-    @media(max-width:500px){
-      .immersive #stageBar button {font-size:12px;padding:2px;min-width:40px;white-space:normal}
-    }
-    @media(max-width:360px){
-      .immersive #stageBar button {font-size:11px}
-    }
-    .viewer:not(.immersive) #stageBar {min-width:max-content}
-    #stageSettings {
-      position:fixed;inset:0 0 0 auto;margin:0;width:min(422px,100vw);max-width:100%;
-      height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain;
-      padding:0 max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-      background:#0b101ef7;color:var(--paper);border:none;border-left:1px solid var(--line);
-    }
-    .immersive:has(#stageSettings[open]) :is(#stageBar,#flightHud) {visibility:hidden}
-    @media(orientation:portrait) and (max-width:600px) {
-      #stageSettings {inset:auto 0 0;width:100%;height:56dvh;border:0;border-top:1px solid var(--line)}
-    }
-    @media(orientation:landscape) and (max-width:960px) {
-      #stageSettings {width:clamp(330px,44vw,410px)}
-    }
-    #stageSettings::backdrop {background:#04091840}
-    .settingsTop {
-      position:sticky;top:0;z-index:2;background:#0b101e;border-bottom:1px solid var(--line);
-      display:flex;align-items:center;justify-content:space-between;padding:max(8px,env(safe-area-inset-top)) 0 8px;
-    }
-    .settingsTop button {background:#1d4ed8;color:white;min-width:72px}
-    #stageSettings .scene {order:-8;border:0;gap:4px 14px}
-    #stageSettings .audio {order:-7;gap:4px 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-    #stageSettings :is(.scene,.audio) label {min-height:44px;cursor:pointer}
-    #stageSettings input[type=checkbox] {width:20px;height:20px}
-    #stageSettings #transport {padding-top:0}
-    #stageSettings nav {justify-content:flex-start;flex-wrap:wrap}
-    #stageSettings #views {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    #stageSettings #views button {padding-inline:3px}
-    @media(max-width:820px){
-      .immersive #stageBar button {padding-inline:4px;font-size:12px;white-space:normal;min-width:38px}
-      .immersive #stageBar {gap:3px}
-    }
-    @media(max-width:480px){
-      .immersive #stageBar {display:grid;grid-template-columns:minmax(44px,1fr) repeat(5,minmax(0,1fr)) minmax(56px,1.2fr);padding:0 4px}
-      .immersive #stageBar button {min-width:0;padding:1px;line-height:1.15;overflow-wrap:anywhere}
+    .onRun :is(#bar, #foot, #hint) {
+      display: none;
     }
   </style>
   </head>
   <body>
+  <dialog id="photo">
+    <img alt="照片預覽 · Photo preview" />
+    <nav><button id="back">返回</button><a id="download" download="midnight.png">下載 PNG</a></nav>
+  </dialog>
   <main>
     <figure>
       <canvas tabindex="0" aria-label="台北 101 · Taipei 101"></canvas><output hidden></output>
       <div id="flightHud" hidden>
         <div class="stickPad"><div class="stick" id="move"><i></i><span>前後左右</span></div></div>
         <div class="stickPad right"><div class="stick" id="lift"><i></i><span>升降或轉向</span></div></div>
-        <div id="proximity" hidden></div>
         <div id="miniMap"></div>
-        <div id="telemetry"></div>
+        <div id="readout">
+          <div id="telemetry"></div>
+          <div id="flightStatus" role="status"></div>
+          <div id="proximity" hidden></div>
+        </div>
       </div>
     </figure>
-    <section>
-      <header>
+    <div id="bar">
+      <div id="barLeft">
+        <a id="backHome" href="/projects/" aria-label="回 Matt Ye 的專案頁">←</a>
+        <button id="openPlace" data-sheet="place" aria-haspopup="dialog">台北 101</button>
+      </div>
+      <div id="controls" hidden>
+        <div id="modes">
+          <button id="watch" aria-pressed="true">看</button
+          ><button id="fly" aria-pressed="false">飛</button
+          ><button id="openMission" data-sheet="mission" aria-haspopup="dialog">闖關</button>
+        </div>
+        <button id="orbit" aria-pressed="true" hidden>自己轉</button>
+      </div>
+      <div id="barRight">
+        <button id="hold">播放</button><button id="again">重播</button>
+        <button id="snap">拍照</button>
+        <button id="openSettings" data-sheet="settings" aria-haspopup="dialog">設定</button>
+      </div>
+      <div id="context">
+        <button class="forWatch" id="openViews" data-sheet="view" aria-haspopup="dialog">鏡位</button>
+        <button class="forWatch" id="auto" aria-pressed="false">自動運鏡</button>
+        <button class="forFly" id="openFlight" data-sheet="flight" aria-haspopup="dialog">飛行選項</button>
+        <button class="forFly" id="home">回起點</button>
+        <button class="forMV" id="leave" hidden>離開 MV</button>
+        <span class="forMV" id="shot" hidden></span>
+      </div>
+    </div>
+    <p id="hint" role="status">拖曳環繞，雙指或滾輪縮放。</p>
+    <div id="foot">
+      <div id="fallback" hidden>
+        <p id="note">預設照片 · 靜態模式</p>
+        <p><a href="taipei.png" download id="save">下載預設照片</a></p>
+      </div>
+      <div id="caption">
         <h1>私房煙火</h1>
-        <small>XINYI / 26</small> <a id="exhibit" href="./tower.html">101 建築展示 ↗</a
-        ><button id="lang">EN</button>
-      </header>
-      <nav id="scenes" aria-label="場景 / Scene">
-        <a id="taipei" href="./">台北 101</a><a id="river" href="?scene=tamsui">淡水河口</a
-        ><a id="penghu" href="?scene=penghu">澎湖馬公</a>
+        <button id="credit">© OpenStreetMap contributors</button>
+      </div>
+      <label class="timeline">
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0"
+          aria-label="煙火時間軸 · Show timeline"
+        />
+        <span id="stamp"></span>
+      </label>
+    </div>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div id="sheetHead"><h2 id="sheetTitle"></h2><button id="sheetDone" autofocus>完成</button></div>
+    <nav id="scenes" aria-label="場景 / Scene">
+      <h3 data-en="North">北部</h3>
+      <div class="choices">
+        <a id="taipei" href="./">台北 101</a><a id="river" href="?scene=tamsui">淡水河口</a>
         <a id="dadaocheng" href="?scene=dadaocheng">大稻埕碼頭</a>
+      </div>
+      <h3 data-en="Central and south">中南部</h3>
+      <div class="choices">
         <a id="sunmoon" href="?scene=sunmoon">日月潭水社</a>
+        <a id="npm" href="?scene=npm">故宮南院</a>
         <a id="dream" href="?scene=dream">高雄夢時代</a>
         <a id="love" href="?scene=love">真愛碼頭</a>
         <a id="eda" href="?scene=eda">義大世界</a>
-        <a id="npm" href="?scene=npm">故宮南院</a>
-      </nav>
-
-      <a hidden id="missionLink" href="?scene=penghu&mission=1"><strong>一鏡穿城 · 澎湖</strong><span>8 秒穿橋任務 ↗</span></a>
-      <div id="controls" hidden>
-        <div id="music">
-          <nav>
-            <strong>MV</strong><button id="demo" title="EDM Detection Mode">♫ 示範曲</button
-            ><button id="choose">本機選曲</button><button id="leave" hidden>退出</button>
-          </nav>
-          <input hidden type="file" accept="audio/*" id="file" />
-          <span id="track" role="status"></span>
-          <div id="mvSettings" hidden>
-            <nav>
-              <select id="style" aria-label="MV camera">
-                <option value="mix">自動剪輯</option>
-                <option value="orbit">環景巡航</option>
-                <option value="fly">快速穿越</option>
-                <option value="cut">重拍快切</option>
-              </select>
-              <label>BPM <input id="bpm" type="number" min="40" max="240" step="any" /></label>
-              ♫
-              <input
-                id="musicLevel"
-                type="range"
-                value="70"
-                aria-label="Music volume"
-                min="0"
-                max="100"
-              />
-            </nav>
-            <small id="by">Kevin MacLeod · incompetech.com · CC BY 4.0 · Edit</small>
-          </div>
-        </div>
-        <nav id="modes">
-          <button id="orbit" aria-pressed="true">環繞取景</button
-          ><button id="fly" aria-pressed="false">自由飛行</button>
-          <button id="auto" aria-pressed="false">自動運鏡</button>
-        </nav>
-        <nav id="pace" hidden aria-label="環繞速度 · Camera speed">
-          <button data-speed=".6" aria-pressed="false">慢速</button>
-          <button data-speed="1" aria-pressed="true">標準</button>
-          <button data-speed="1.4" aria-pressed="false">快速</button>
-        </nav>
-        <nav id="cameraBar">
-          <label for="pov" id="cameraTitle">無人機視角</label
-          ><select id="pov" aria-label="無人機視角 / Drone camera">
-            <option value="fpv">第一人稱</option>
-            <option value="chase">後方跟拍</option>
-            <option value="front">正面跟拍</option></select
-          ><button id="corridor">空橋試飛</button>
-        </nav>
-        <nav id="pilot" hidden>
-          <button id="here" title="降落至正下方的平坦屋頂">原地降落</button
-          ><button id="land">降落</button><span id="flightStatus" role="status"></span>
-          <button id="aim">看向 101</button><button id="lock" aria-pressed="false">鎖定 101</button
-          ><button id="home">回起點</button>
-        </nav>
-        <nav id="views">
+      </div>
+      <h3 data-en="Islands">離島</h3>
+      <div class="choices"><a id="penghu" href="?scene=penghu">澎湖馬公</a></div>
+    </nav>
+    <div id="viewSheet">
+      <div id="spots"></div>
+      <div id="views">
           <button id="hill">望象山</button><button id="street">街廓</button
           ><button id="avenue">信義路</button><button id="air">空拍</button
           ><button id="closeup">塔身</button><button id="mirror">倒影</button
@@ -763,59 +700,108 @@
           ><button hidden id="formation"></button><button hidden id="north"></button
           ><button hidden id="south"></button><button hidden id="ferry"></button
           ><button hidden id="marina"></button><button hidden id="mangrove"></button
-          ><button hidden id="boulevard"></button><button hidden id="arch34"></button><button hidden id="dance34"></button><button hidden id="ink34"></button><button hidden id="lake34"></button><button hidden id="lawn33"></button><button hidden id="mall33"></button><button hidden id="park33"></button><button hidden id="troy33"></button><button hidden id="whale32"></button><button hidden id="cab32"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">重設</button
+          ><button hidden id="boulevard"></button><button hidden id="arch34"></button><button hidden id="dance34"></button><button hidden id="ink34"></button><button hidden id="lake34"></button><button hidden id="lawn33"></button><button hidden id="mall33"></button><button hidden id="park33"></button><button hidden id="troy33"></button><button hidden id="whale32"></button><button hidden id="cab32"></button><button hidden id="dihua"></button><button hidden id="traffic31"></button><button hidden id="night31"></button><button hidden id="harborView"></button><button hidden id="skyline"></button><button hidden id="tower85"></button><button hidden id="terminal"></button><button hidden id="gate85"></button><button hidden id="pier28"></button><button id="reset">回到這個鏡位</button
           ><select hidden id="crossing" aria-label="選擇路口 / Junction"></select>
-        </nav>
-        <p id="hint">拖曳環繞，雙指或滾輪縮放。懸停時演出會繼續。</p>
-        <div class="scene">
+
+      </div>
+    </div>
+    <div id="flightSheet">
+      <h3 id="cameraTitle">無人機視角</h3>
+      <div class="row">
+        <select id="pov" aria-label="無人機視角 / Drone camera">
+          <option value="fpv">第一人稱</option>
+          <option value="chase">後方跟拍</option>
+          <option value="front">正面跟拍</option>
+        </select>
+      </div>
+      <h3 data-en="Go to">動作</h3>
+      <div id="pilot" hidden>
+        <button id="here" title="降落至正下方的平坦屋頂">原地降落</button><button id="land">降落</button
+        ><button id="aim">看向 101</button><button id="lock" aria-pressed="false">鎖定 101</button
+        ><button id="corridor">空橋試飛</button>
+      </div>
+    </div>
+    <div id="missionSheet">
+      <p class="lead" data-en="Eight seconds, one continuous shot. Pick a course, then a difficulty.">
+        8 秒內一鏡到底。先選關卡，再選難度。
+      </p>
+      <h3 data-en="Courses">關卡</h3>
+      <div class="choices">
+        <a data-mission="penghu" href="?scene=penghu&mission=1"><strong data-en="Penghu">澎湖</strong><span data-en="Fly under the bridge">穿過彩虹橋</span></a>
+        <a data-mission="tamsui" href="?scene=tamsui&mission=1"><strong data-en="Tamsui">淡水</strong><span data-en="Chase the ferry">追上渡輪</span></a>
+        <a data-mission="taipei" href="?scene=taipei&mission=1"><strong data-en="Taipei">台北</strong><span data-en="Through the skywalk to Taipei 101">穿過空橋，拍下 101</span></a>
+      </div>
+    </div>
+    <div id="settings">
+      <div class="needsLive">
+        <h3 data-en="Picture">畫面</h3>
+        <div class="row">
           <select id="sky" aria-label="夜空 / Sky">
             <option value="midnight">深夜</option>
             <option value="stars">澄澈星空</option>
-            <option value="dusk">暮色</option></select
-          ><label id="weather" hidden
-            ><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
-          ><label id="swarmSwitch" hidden
-            ><input type="checkbox" id="swarm" checked /><span>無人機燈光秀</span></label
-          ><label id="lightSwitch"
-            ><input type="checkbox" id="lights" checked /> <span>建築燈光</span></label
-          >
+            <option value="dusk">暮色</option>
+          </select>
+          <button id="ratio" aria-pressed="false">9:16 直式</button>
+          <button id="fullscreen" aria-pressed="false">全螢幕</button>
         </div>
-        <div class="audio">
+        <div class="row">
+          <label id="weather" hidden><input type="checkbox" checked id="clouds" /><span>雲霧</span></label
+          ><label id="lightSwitch"><input type="checkbox" id="lights" checked /> <span>建築燈光</span></label
+          ><label id="swarmSwitch" hidden><input type="checkbox" id="swarm" checked /><span>無人機燈光秀</span></label>
+        </div>
+        <h3 data-en="Sound">聲音</h3>
+        <div class="row audio">
           <label><input type="checkbox" id="sound" /> <span>煙火音效</span></label>
           <input id="volume" type="range" min="0" max="100" value="68" aria-label="Volume / 音量" />
           <span id="delay"></span>
         </div>
-        <div class="score">
-          <span id="shot" hidden></span>
-          <label id="phase" hidden
-            ><span>首拍</span> <input id="offset" type="number" min="0" step="0.01" /> s</label
-          >
+        <div id="music" class="row">
+          <span data-en="Cut to music">配樂 MV</span>
+          <button id="demo" title="EDM Detection Mode">示範曲</button><button id="choose">本機選曲</button>
+          <input hidden type="file" accept="audio/*" id="file" />
+        </div>
+        <span id="track" role="status"></span>
+        <div id="mvSettings" hidden>
+          <div class="row">
+            <select id="style" aria-label="MV camera">
+              <option value="mix">自動剪輯</option>
+              <option value="orbit">環景巡航</option>
+              <option value="fly">快速穿越</option>
+              <option value="cut">重拍快切</option>
+            </select>
+            <label>BPM <input id="bpm" type="number" min="40" max="240" step="any" /></label>
+            <label id="phase" hidden><span>首拍</span> <input id="offset" type="number" min="0" step="0.01" /> s</label>
+          </div>
+          <div class="row">
+            <span data-en="Music">配樂音量</span>
+            <input id="musicLevel" type="range" value="70" aria-label="Music volume" min="0" max="100" />
+          </div>
+          <small id="by">Kevin MacLeod · incompetech.com · CC BY 4.0 · Edit</small>
+        </div>
+        <h3 data-en="Show">演出</h3>
+        <div class="row">
           <select id="chapter" aria-label="選擇演出段落 · Jump to act"></select>
-          <button id="shuffle" aria-pressed="false">⇄ 隨機</button>
-          <button id="loop" aria-pressed="false">↻ 循環播放</button>
+          <button id="play">從頭播放</button>
+        </div>
+        <div class="row">
+          <button id="shuffle" aria-pressed="false">隨機</button>
+          <button id="loop" aria-pressed="false">循環播放</button>
+          <button id="hover" aria-pressed="false">定住鏡頭</button>
         </div>
         <div id="sequence" hidden></div>
-        <label class="timeline">
-          <input
-            id="seek"
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0"
-            aria-label="煙火時間軸 · Show timeline"
-          />
-          <span id="stamp"></span>
-        </label>
-        <nav id="transport">
-          <button id="play">播放</button><button id="hold">暫停</button
-          ><button id="hover" aria-pressed="false">懸停</button><button id="snap">拍照</button>
-        </nav>
+        <div id="pace" hidden aria-label="運鏡速度 · Camera speed">
+          <span data-en="Camera speed">運鏡速度</span>
+          <button data-speed=".6" aria-pressed="false">慢速</button>
+          <button data-speed="1" aria-pressed="true">標準</button>
+          <button data-speed="1.4" aria-pressed="false">快速</button>
+        </div>
       </div>
-      <div id="fallback" hidden>
-        <p id="note">預設照片 · 靜態模式</p>
-        <nav><a href="taipei.png" download id="save">下載預設照片</a></nav>
-      </div>
+      <h3 data-en="About">關於</h3>
+      <section id="about">
+        <div class="row">
+          <a id="exhibit" href="./tower.html">101 建築展示 ↗</a><button id="lang">English</button>
+          <small>XINYI / 26</small>
+        </div>
       <details>
         <summary>© OpenStreetMap contributors · 內政部地政司 · 臺北市政府</summary>
         <a href="https://poly.pizza/m/DNbUoMtG3H">Drone · NateGazzard</a> · adapted mesh /
@@ -872,24 +858,25 @@
           >
         </div>
       </details>
-    </section>
-  </main>
-  <dialog>
-    <img alt="照片預覽 · Photo preview" />
-    <nav><button id="back">返回</button><a id="download" download="midnight.png">下載 PNG</a></nav>
+      </section>
+    </div>
   </dialog>
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.js" } }
   </script>
   <script type="module">
+    import { menu } from './menu35.js'
     const $ = (s) => document.querySelector(s)
     const en = document.documentElement.lang === 'en' || new URLSearchParams(location.search).has('en')
     if (en) {
       $('#here').textContent = 'Land here'
       $('#here').title = 'Land on flat roof below'
       $('#cameraTitle').textContent = 'Drone view'
+      $('#backHome').href = '/en/projects/'
+      $('#backHome').ariaLabel = "Back to Matt Ye's projects"
+      for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset.en
       $('#corridor').textContent = 'Skywalk'
-      $('.audio label:not(#lightSwitch) span').textContent = 'Fireworks audio'
+      $('.audio label span').textContent = 'Fireworks audio'
       Array.from($('#style').options).forEach(
         (o, i) => (o.textContent = ['Auto edit', 'Panorama', 'Flyby', 'Beat cuts'][i]),
       )
@@ -901,16 +888,24 @@
       document.documentElement.lang = 'en'
       const labels = {
         lang: '中文',
-        hint: 'Drag to orbit, pinch to zoom. Hover keeps the show running.',
-        demo: '♫ Demo',
+        hint: 'Drag to orbit. Pinch or scroll to zoom.',
+        demo: 'Demo track',
         choose: 'Local audio',
-        leave: 'Exit',
+        leave: 'Leave MV',
+        watch: 'Watch',
+        openMission: 'Play',
+        openViews: 'Spots',
+        openFlight: 'Options',
+        openSettings: 'Settings',
+        sheetDone: 'Done',
+        again: 'Replay',
+        ratio: '9:16 frame',
         orbit: 'Orbit',
-        fly: 'Free flight',
-        auto: 'Auto camera',
+        fly: 'Fly',
+        auto: 'Auto',
         aim: 'Face 101',
         lock: 'Lock 101',
-        home: 'Return',
+        home: 'To start',
         hill: 'Xiangshan',
         street: 'Blocks',
         avenue: 'Ave.',
@@ -919,12 +914,12 @@
         mirror: 'Glass',
         bridge: 'Walk',
         junction: 'Crossing',
-        reset: 'Reset',
-        shuffle: '⇄ Mix',
-        loop: '↻ Loop',
-        play: 'Play',
-        hold: 'Pause',
-        hover: 'Hover',
+        reset: 'Back to this spot',
+        shuffle: 'Shuffle',
+        loop: 'Loop',
+        play: 'Play from start',
+        hold: 'Play',
+        hover: 'Hold camera',
         snap: 'Photo',
         note: 'Preset photo · Still mode',
         save: 'Save preset',
@@ -1108,6 +1103,9 @@
       if (en) a.href = link === 'taipei' ? '?en' : a.getAttribute('href') + '&en'
     }
     $('#' + active).setAttribute('aria-current', 'page')
+    $('#openPlace').textContent = place[en ? 3 : 2]
+    if (en) for (const a of document.querySelectorAll('[data-mission]')) a.href += '&en'
+    const ui = menu($, en, scene)
     document.title = place[en ? 3 : 2] + ' · ' + $('h1').textContent
     $('#lang').onclick = () => {
       if (location.pathname.endsWith('/projects/my-midnight-spot/')) {
@@ -1133,7 +1131,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches && !query.has('mission')) fallback()
     else
       import('./main.js')
-        .then((m) => m.start($, en, fallback, scene))
+        .then((m) => m.start($, en, fallback, scene, ui))
         .catch((e) => {
           console.error(e)
           fallback()
