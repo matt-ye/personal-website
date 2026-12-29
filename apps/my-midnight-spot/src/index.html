@@ -867,6 +867,7 @@
   <script type="module">
     import { menu } from './menu35.js'
     const $ = (s) => document.querySelector(s)
+    const exhibit = $('#exhibit')
     const en = document.documentElement.lang === 'en' || new URLSearchParams(location.search).has('en')
     if (en) {
       $('#here').textContent = 'Land here'
@@ -1096,6 +1097,11 @@
       swap.href='?'+previous
       swap.textContent=extended ? (en?'Compare V27 ↗':'對照 V27 ↗') : (en?'See V28 ↗':'觀看 V28 ↗')
       $('#exhibit').replaceWith(swap)
+    }
+    // Version links and build numbers are for development: add ?stats, or open an old version.
+    if (!query.has('stats') && ![...query.keys()].some((key) => /^v\d+$/.test(key))) {
+      $('#compare27')?.replaceWith(exhibit)
+      $('section small').textContent = $('section small').textContent.split(' / ')[0]
     }
     for (const [, link, zh, english] of places) {
       const a = $('#' + link)

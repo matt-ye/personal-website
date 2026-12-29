@@ -215,7 +215,7 @@ export function build(kit, data) {
   pier(kit, g, lamps)
   const tick = bridges(kit, lamps)
   lamps.finish()
-  data.illumination = lakeLight(scene, mobile)
+  data.illumination = lakeLight(scene, mobile, 0.4)
   const crowd = kit.refined ? visitors(kit) : null
   data.detail31 = detail
   data.near31 = scene.children.filter((m) => m.isInstancedMesh)
