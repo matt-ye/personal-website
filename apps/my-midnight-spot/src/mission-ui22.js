@@ -176,6 +176,7 @@ export function missionUI({ en, place, label, intro, start, replay, exit, diffic
     tilt = 0,
     stickID,
     tiltID,
+    home,
     origin,
     phase
   const clamp = (n) => Math.min(1, Math.max(-1, n))
@@ -191,13 +192,14 @@ export function missionUI({ en, place, label, intro, start, replay, exit, diffic
     keys.clear()
     dx = dy = 0
     stickID = tiltID = undefined
+    stick.style.translate = ''
     displayStick()
   }
   function move(e) {
     if (e.pointerId === stickID) {
-      const r = stick.getBoundingClientRect()
-      dx = (e.clientX - r.left - r.width / 2) / (r.width * 0.3)
-      dy = (r.top + r.height / 2 - e.clientY) / (r.height * 0.3)
+      const reach = stick.clientWidth * 0.3
+      dx = (e.clientX - home.x) / reach
+      dy = (home.y - e.clientY) / reach
       const scale = Math.max(1, Math.hypot(dx, dy))
       dx /= scale
       dy /= scale
@@ -207,9 +209,22 @@ export function missionUI({ en, place, label, intro, start, replay, exit, diffic
   }
   listen(hud, 'pointerdown', (e) => {
     if (!active() || e.target.closest('button')) return
-    if (stick.contains(e.target)) {
+    // A thumb landing anywhere in the lower left steers, so a near miss never tilts the camera.
+    const area = hud.getBoundingClientRect()
+    const near =
+      e.pointerType === 'touch' &&
+      !tiltPad.contains(e.target) &&
+      e.clientX < area.left + area.width / 2 &&
+      e.clientY > area.top + area.height * 0.42
+    if (near || stick.contains(e.target)) {
       if (stickID != null) return
       stickID = e.pointerId
+      const r = stick.getBoundingClientRect()
+      home = { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+      if (e.pointerType === 'touch') {
+        stick.style.translate = e.clientX - home.x + 'px ' + (e.clientY - home.y) + 'px'
+        home = { x: e.clientX, y: e.clientY }
+      }
     } else {
       if (tiltID != null) return
       tiltID = e.pointerId
@@ -226,6 +241,7 @@ export function missionUI({ en, place, label, intro, start, replay, exit, diffic
     if (stickID === e.pointerId) {
       stickID = undefined
       dx = dy = 0
+      stick.style.translate = ''
       displayStick()
     }
     if (tiltID === e.pointerId) tiltID = undefined

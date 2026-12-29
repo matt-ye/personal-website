@@ -74,12 +74,16 @@ export function stage($, en, resize, stop, portrait) {
       /* iOS uses viewport mode */
     }
   })
+  expand.id = 'stageToggle'
   function sync() {
     const full = root.classList.contains('immersive')
+    // Leaving sits top left, well away from both thumbs.
+    if (full && bar.firstChild !== expand) bar.prepend(expand)
+    if (!full && bar.lastChild !== expand) bar.append(expand)
     settings.hidden = !full
     ratio.hidden = full
     ratio.textContent = root.classList.contains('vertical') ? '↔ 16:9' : '↕ 9:16'
-    expand.textContent = full ? (en ? 'Exit' : '退出') : en ? '⛶ Fullscreen' : '⛶ 全螢幕'
+    expand.textContent = full ? (en ? '← Exit' : '← 退出') : en ? '⛶ Fullscreen' : '⛶ 全螢幕'
     for (const { id, source, el } of quick) {
       el.hidden =
         !full ||
@@ -122,8 +126,10 @@ export function stage($, en, resize, stop, portrait) {
   for (const { source } of quick) controls.observe(source, { childList: true, attributes: true })
   controls.observe(live, { attributes: true, attributeFilter: ['class'] })
   controls.observe(document.body, { attributes: true, attributeFilter: ['class'] })
+  // A collapsing address bar must not drop a held stick; rotating the phone should.
+  let wide = innerWidth > innerHeight
   const sizes = new ResizeObserver(() => {
-    stop()
+    if (wide !== (wide = innerWidth > innerHeight)) stop()
     resize()
   })
   sizes.observe(frame)
