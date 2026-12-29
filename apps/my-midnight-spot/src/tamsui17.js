@@ -9,6 +9,7 @@ import { riverSurface } from './river17.js'
 export { chapters, tamsuiScore, tamsuiScore as score } from './tamsui-score.js'
 
 // Local east/south in 5 m units, with the main pylon at the origin.
+export const stage = { radius: 1.34, altitude: 0.61, focus: 0.41, from: 22 }
 export const views = {
   marina: ['遊艇泊區', 'Marina', [-108, 6.3, -152], [-94, 1.2, -169]],
   mangrove: ['挖子尾', 'Wetland', [-20, 21, 273], [-15, 5, 211]],

@@ -9,6 +9,7 @@ import { creditPNG } from './credits.js'
 import { flightControls } from './flight.js'
 import { createShuffle } from './playlist.js'
 import { director } from './director.js'
+import { spots } from './spots36.js'
 import * as T from 'three'
 import { OrbitControls } from './vendor/OrbitControls.js'
 import { batch, taipei } from './taipei.js'
@@ -76,18 +77,11 @@ export async function start($, en, fallback, place = 'taipei', ui) {
     else $('section small').textContent = 'XINYI / 10'
     if (params.has('v11')) $('section small').textContent = 'XINYI / 11'
     else if (!params.has('v10')) data.lanes = lanes
-    if (en) $('#junction').textContent = 'Crossing'
   } else {
     canvas.setAttribute(
       'aria-label',
       penghu ? '西瀛虹橋 · Xiying Rainbow Bridge' : '淡江大橋 · Danjiang Bridge',
     )
-    for (const id of ['north', 'south', 'ferry', 'marina', 'mangrove', 'boulevard'])
-      $('#' + id).hidden = !Object.hasOwn(coast.views, id)
-    for (const [id, view] of Object.entries(coast.views)) {
-      $('#' + id).textContent = view[en ? 1 : 0]
-      if (['arch34','dance34','ink34','lake34','lawn33','park33','troy33','mall33','whale32','cab32','night31','traffic31','dihua','skyline','harborView','tower85','terminal','gate85','pier28'].includes(id)) $('#' + id).hidden = false
-    }
     $('#aim').textContent = en ? 'Face bridge' : penghu ? '看向虹橋' : '看向主塔'
     $('#lock').textContent = en ? 'Lock bridge' : penghu ? '鎖定虹橋' : '鎖定主塔'
     $('#corridor').textContent = en ? 'Below deck' : '橋下試飛'
@@ -107,16 +101,15 @@ export async function start($, en, fallback, place = 'taipei', ui) {
     if(data.dadao){camera.far=4800;camera.updateProjectionMatrix();$('summary').textContent='© OpenStreetMap contributors · Dadaocheng'}
     if(data.lake){camera.far=14000;camera.updateProjectionMatrix();$('summary').textContent='© OpenStreetMap contributors · 內政部地政司 DTM'}
     if(data.extended){ camera.far=3400; camera.updateProjectionMatrix() }
-    if(data.harbor){
-      for(const id of ['pier28','gate85','terminal','tower85','skyline','harborView']){
-        const el=$('#'+id)
-        if(!el.hidden) $('#views').prepend(el)
-      }
-    }
     if(data.south) $('summary').textContent='© OpenStreetMap contributors · Southern NPM'
     if(data.eda) $('summary').textContent='© OpenStreetMap contributors · 內政部 DTM'
     if (data.harbor || place==='dream') $('summary').textContent='© OpenStreetMap contributors · Kaohsiung'
     $('#hint').textContent = en ? 'Drag to orbit. Pinch or scroll to zoom.' : '拖曳環繞，雙指或滾輪縮放。切到「飛」接手無人機。'
+  }
+  for (const el of $('#views').querySelectorAll('button:not(#reset)')) el.hidden = true
+  for (const [id, zh, name] of spots[place].flat()) {
+    $('#' + id).textContent = en ? name : zh
+    $('#' + id).hidden = river && !Object.hasOwn(coast.views, id)
   }
   const mobile = matchMedia('(max-width: 720px), (pointer: coarse)').matches
   const map = cloudMap()
@@ -549,7 +542,7 @@ export async function start($, en, fallback, place = 'taipei', ui) {
       saved.copy(camera)
       camera.copy(start)
       orbit.enabled = false
-      auto = tour ? coast.cruise(camera) : director(camera, flight.constrain, river, penghu)
+      auto = director(camera, flight.constrain, coast?.stage)
       $('#hint').textContent = en
         ? 'The camera follows the fireworks. Drag to take over.'
         : '鏡頭正跟著煙火走，拖曳畫面就能自己轉。'

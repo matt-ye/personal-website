@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import { destination } from './src/tour26.js'
+import { director } from './src/director.js'
 import { createContact } from './src/contact15.js'
 import { batch } from './src/taipei.js'
 
@@ -22,7 +23,7 @@ for (const mobile of [true, false]) {
     data.aimTarget = q
     camera.position.set(...p)
     camera.lookAt(...q)
-    const cruise = site.cruise(camera)
+    const cruise = director(camera, (p) => (p.y = Math.max(p.y, 32)), site.stage)
     for (let i = 0; i < 160; i++) {
       cruise(0, 0, 0.1, 2)
       assert.ok(camera.position.toArray().every(Number.isFinite))
