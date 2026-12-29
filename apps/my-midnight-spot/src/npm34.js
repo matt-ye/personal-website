@@ -38,7 +38,7 @@ function fill(b, ring, y, c, holes = []) {
     b.tri(top(i), top(j), top(k), new T.Color(c))
 }
 
-function garden({ batch, scene, beam, mobile }, geo) {
+function garden({ batch, scene, beam, mobile, lamps }, geo) {
   const b = batch(),
     rng = random(3401)
   const lakes = [geo.zhishan, geo.zhide]
@@ -76,6 +76,7 @@ function garden({ batch, scene, beam, mobile }, geo) {
           const [a, , c] = pt(j / len, 1.3)
           b.box(a, 1.2, c, 0.105, 1.85, 0.105, 0x51646c)
           b.box(a, 3, c, 0.32, 0.24, 0.32, ivory)
+          lamps?.push([a, 1.27, c, 1.85])
         }
     }
   for (const [floors, p] of geo.blocks) {

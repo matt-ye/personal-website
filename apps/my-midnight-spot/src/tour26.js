@@ -2,6 +2,7 @@ import * as T from 'three'
 import { nightSky } from './atmosphere.js'
 import { unify } from './palette36.js'
 import { riverSurface } from './river17.js'
+import { chain, lamplight, lane, lanesOf, traffic, trams } from './night37.js'
 import { chapters, waterfront } from './tamsui-score.js'
 
 // Local stage coordinates. Positive Z faces the viewer. They are not GPS bearings.
@@ -21,6 +22,16 @@ const stages = {
   dream: { radius: 1.2, altitude: 0.6, focus: 0.85, from: 42, look: [0, -45], homes: [0], arc: 0.75 },
   love: { radius: 1.05, altitude: 0.5, focus: 0.55, from: 29, look: [-5, 35], homes: [0, 3.02], arc: 0.52 },
   eda: { radius: 1.32, altitude: 0.6, focus: 0.95, from: 42, look: [42, -45], homes: [0], arc: 0.6 },
+}
+// Mapped roads wide enough for cars, with the height of the surface each model draws.
+function streets(id, data, mobile) {
+  const pick = (roads, width) => roads.filter(([w]) => w >= width).map(([, p]) => p)
+  if (id === 'dream' && data.dream) return [pick(data.area.roads, 5), () => 0.25, mobile ? 300 : 405]
+  if (id === 'eda' && data.eda)
+    return [pick(data.eda.roads, 3), (x, z) => data.ground(x, z) + 0.4, mobile ? 480 : 575]
+  if (id === 'npm' && data.south) return [pick(data.south.paths, 3), () => 1.3, mobile ? 232 : 335]
+  if (id === 'love' && data.harbor) return [pick(data.harbor.roads, 3.2), () => 1.1, 900, 0.8]
+  return null
 }
 function beam(b, a, end, width, color) {
   const axis = new T.Vector3().fromArray(end).sub(new T.Vector3().fromArray(a)).normalize()
@@ -132,12 +143,15 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     views.dance34=['湖心水舞','Fountains',[55,9,126],[42,11,56]]
     views.ink34=['墨韻樓','Ink gallery',[-75,15,35],[-33,10,-6]]
     views.lake34=['至善湖','Zhishan Lake',[50,14,127],[10,20,4]]
+    views.north37=['至德湖','Zhide Lake',[92,24,-128],[-10,12,-28]]
     if(south)await south.prepare(data)
   }
   if(id==='eda'&&!legacy){
     views.lawn33=['大草坪','Great lawn',[62,56,188],[48,52,-39]]
     views.park33=['希臘山城','Greek village',[336,25,55],[297,0,-15]]
     views.troy33=['特洛依城堡','Troy',[376,32,44],[426,0,-38]]
+    views.hotel37=['義大皇家酒店','E-DA Royal Hotel',[-118,44,128],[-20,14,38]]
+    views.campus37=['義守大學','I-Shou University',[262,46,440],[120,12,90]]
     views.mall33=['購物廣場','Outlet',[149,63,142],[105,14,16]]
     if(eda)await eda.prepare(data)
   }
@@ -152,6 +166,8 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
   } else if (id === 'dream') {
     data.dream32=!!dream
     if(!legacy) views.whale32=['時代大道','Times Boulevard',[-59,22,-119],[0,22,-15]]
+    if(!legacy) views.sky37=['摩天輪與 85 大樓','Wheel and 85 Sky Tower',[52,46,92],[4,44,-200]]
+    if(!legacy) views.rail37=['輕軌夢時代站','Dream Mall tram stop',[-110,6.5,-6],[-92,8,-70]]
     if(!legacy) views.cab32=['座艙','Gondolas',[20,41,22],[2,39,0]]
     data.region = await import('./region28.js')
     await data.region.prepare(data, views)
@@ -200,10 +216,19 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     if(!lake&&!eda) horizon(scene, batch, id, data.extended||quay, !!south)
     const model = new T.Group()
     scene.add(model)
-    const kit = { data, resort:eda?.resort, scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
+    const lamps = []
+    const kit = { data, lamps, resort:eda?.resort, scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
     const animate = south?south.build(kit):mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
     if(!legacy) unify(model)
+    const plan = legacy ? null : streets(id, data, mobile)
+    const moving = []
+    if (plan) {
+      moving.push(traffic(kit, lanesOf(...plan)))
+      if (data.dream)
+        moving.push(trams(kit, chain(data.dream.rail).map((p) => lane(p, 0, () => 0.25)).filter((l) => l.length > 120)))
+    }
+    const glow = plan && lamplight(kit, lamps)
     const staticMesh = model.children.find((child) => child.userData.contact)
     data.outline = mapped?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()
@@ -225,6 +250,8 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
       if (harbor) animate(clock, light, lit)
       extra?.(clock, light, lit)
       sea?.update(clock)
+      for (const move of moving) move(clock)
+      glow?.(lit)
     }
     update.focusDetail = mapped ? eye => {
       if(data.detail31){

@@ -108,19 +108,24 @@ export const spots = {
     [
       ['lake34', '至善湖', 'Zhishan Lake'],
       ['dance34', '至善湖水舞', 'Zhishan Lake fountains'],
+      ['north37', '至德湖', 'Zhide Lake'],
     ],
   ],
   dream: [
     [
       ['hill', '夢時代花火', 'Dream Mall fireworks'],
       ['air', '夢時代街區', 'Dream Mall district'],
+      ['sky37', '摩天輪與 85 大樓', 'Wheel and 85 Sky Tower'],
     ],
     [
       ['closeup', '高雄之眼', 'Kaohsiung Eye'],
       ['bridge', '屋頂摩天輪', 'Rooftop Ferris wheel'],
       ['cab32', '高雄之眼座艙', 'Kaohsiung Eye gondolas'],
     ],
-    [['whale32', '時代大道', 'Times Boulevard']],
+    [
+      ['whale32', '時代大道', 'Times Boulevard'],
+      ['rail37', '輕軌夢時代站', 'Dream Mall tram stop'],
+    ],
   ],
   love: [
     [
@@ -153,10 +158,12 @@ export const spots = {
       ['closeup', '義大摩天輪', 'E-DA Ferris wheel'],
       ['park33', '聖托里尼山城', 'Santorini village'],
       ['troy33', '特洛伊城堡', 'Troy castle'],
+      ['hotel37', '義大皇家酒店', 'E-DA Royal Hotel'],
     ],
     [
       ['lawn33', '義大大草坪', 'E-DA great lawn'],
       ['mall33', '義大購物廣場', 'E-DA outlet mall'],
+      ['campus37', '義守大學', 'I-Shou University'],
     ],
   ],
 }

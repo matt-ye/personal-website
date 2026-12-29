@@ -4,7 +4,7 @@ const honey = 0xffcb84,
   aqua = 0x62d8ff,
   rose = 0xff547b,
   white = 0xfff7dc
-export function plaza({ batch, scene, beam, mobile, dream }, b) {
+export function plaza({ batch, scene, beam, mobile, dream, lamps }, b) {
   const { box } = b
   const trim = batch()
   const ring = dream.mall
@@ -186,12 +186,28 @@ export function plaza({ batch, scene, beam, mobile, dream }, b) {
           const [a, , c] = point(j, 0, -3.5)
           box(a, 0, c, 0.13, 4.6, 0.13, 0x74869b)
           box(a, 4.6, c, 0.53, 0.32, 0.53, honey)
+          lamps?.push([a, 0.2, c, 4.6])
           const [l, , m] = point(j + 2, 0, -4.9)
           box(l, 0, m, 0.36, 3, 0.36, 0x483f40)
           box(l, 2.1, m, 2.9, 2.4, 2.9, 0x24615a, 0.46)
         }
       }
     }
+  // Dream Mall stop on the circular light rail, under its two mapped canopies.
+  for (const [x, side] of [
+    [-96.5, 1],
+    [-100.1, -1],
+  ]) {
+    const z = -31.5,
+      edge = x + side * 0.65
+    box(edge, 0, z, 1.45, 0.52, 9.6, 0x8d96a6)
+    box(edge - side * 0.66, 0.52, z, 0.13, 0.04, 9.6, 0xffd34f)
+    for (let i = -2; i <= 2; i++) box(edge + side * 0.4, 0.5, z + i * 1.9, 0.16, 2.6, 0.16, 0xaeb9c6)
+    box(x, 3.1, z, 2.7, 0.2, 8.6, 0xd4dde2)
+    box(x, 3, z, 2.2, 0.09, 7.9, 0xfff0c4)
+    box(edge + side * 0.4, 1, z, 0.1, 1.1, 5, 0x3f8f86)
+    lamps?.push([x, 0.5, z - 2.4, 2.5], [x, 0.5, z + 2.4, 2.5])
+  }
   const ribbons = trim.mesh()
   scene.add(ribbons)
   return ribbons
