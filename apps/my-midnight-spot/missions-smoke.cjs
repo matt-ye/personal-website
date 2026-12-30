@@ -6,7 +6,7 @@ async (page) => {
   await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1280, height: 860 })
   const base = 'http://127.0.0.1:4178/'
   await page.goto(base + '?scene=penghu' + (mobile ? '' : '&en'))
-  await page.click('#missionLink')
+  await page.click('[data-mission=penghu]')
   for (const id of ['penghu', 'tamsui', 'taipei']) {
     if (id !== 'penghu') await page.click('[data-stage="' + id + '"]')
     await page.waitForSelector('[data-stage="' + id + '"][aria-current=page]')

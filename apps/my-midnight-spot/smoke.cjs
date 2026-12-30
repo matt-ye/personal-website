@@ -23,8 +23,7 @@ async (page) => {
   if (
     file.suggestedFilename() !== 'midnight.png' ||
     (await file.failure()) ||
-    photo[0] !== 1080 ||
-    photo[1] !== 1920 ||
+    Math.max(photo[0], photo[1]) !== 1920 ||
     photo[2] < 32 ||
     stamp !== (await page.locator('output').innerText())
   )

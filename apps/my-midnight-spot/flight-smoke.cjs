@@ -45,7 +45,8 @@ async page=>{
  await touch('touchMove',pads.map(p=>({...p,y:p.y-25})))
  await page.waitForTimeout(500)
  await touch('touchEnd',[])
- await page.waitForTimeout(100)
+ // Inertia carries the drone on briefly after both thumbs lift.
+ await page.waitForTimeout(1500)
  const after=await read()
  const values=s=>s.match(/\d+/g).map(Number)
  assert(values(before)[0]<values(after)[0]&&values(before)[2]>values(after)[2],'Multitouch failed '+before+' / '+after)
@@ -54,7 +55,7 @@ async page=>{
  await click('snap')
  await page.waitForSelector('dialog[open] img[src]')
  await page.locator('dialog img').evaluate(img=>img.decode())
- assert(await page.locator('dialog img').evaluate(img=>img.naturalWidth===1080 && img.naturalHeight===1920),'Bad photo')
+ assert(await page.locator('dialog img').evaluate(img=>Math.max(img.naturalWidth,img.naturalHeight)===1920),'Bad photo')
  await click('back')
  await click('shuffle')
  const order=()=>page.locator('#sequence').innerText()

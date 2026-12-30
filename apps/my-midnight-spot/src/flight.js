@@ -293,7 +293,7 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       hint.textContent = matchMedia('(pointer: coarse), (max-width:720px)').matches
         ? en
           ? 'Lower left moves, lower right lifts or turns. Drag above to look.'
-          : '左下方移動，右下方升降或轉向。拖曳上方畫面看四周。'
+          : '左下移動，右下升降或轉向，拖曳上方看四周。'
         : en
           ? 'WASD move · Q/E down/up · Drag or arrows to aim · Shift to boost'
           : 'WASD 移動，Q 降 E 升，拖曳或方向鍵轉鏡，Shift 加速。'

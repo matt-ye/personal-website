@@ -13,7 +13,9 @@ async (page) => {
       await page.click('#land')
       await page.waitForTimeout(300)
     }
-    if ((await page.innerText('#hold')) === '繼續') await page.click('#hold')
+    if ((await page.innerText('#hold')) === '播放') await page.click('#hold')
+    // The camera only starts to move once the show or the track is under way.
+    await page.waitForFunction(() => Number(document.querySelector('#seek').value) > 0.4)
     await page.click('#hover')
     const a = await snap()
     await page.waitForTimeout(600)
