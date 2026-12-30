@@ -11,6 +11,14 @@
 
 驗收：先 `npm run build`、`node preview.mjs`，再執行 `node smoke-run.cjs menu-smoke.cjs`。這支只用看得到的按鈕操作。其他 `*-smoke.cjs` 也改由 `smoke-run.cjs` 執行，需要 `playwright-core`。
 
+## 九站共用夜色（2026-12-29）
+
+`src/palette36.js` 是共用色票。`tour26.js` 蓋好場景後呼叫 `unify(model)`，把大面積的牆、地面和草地收進台北站的夜色；燈、窗、細線和高彩度的地標玻璃保留原色。新景點走 `tour26.js` 就會自動套用。
+
+大稻埕的煙火照地強度另外降為 0.4。設定裡的舊版連結和版本編號只在網址帶 `?stats` 或舊版參數時出現。
+
+檢查用 `node check-palette36.mjs`。比較九站時要停在同一秒，煙火顏色才不會干擾判斷。
+
 ## 第二十一版現場操作
 
 沿用下方建置步驟。開[海上花火循環](http://127.0.0.1:4178/?scene=penghu&play=1&loop=1)或[燈光秀特寫](http://127.0.0.1:4178/?scene=penghu&view=formation&play=1&loop=1)。取消「無人機燈光秀」可只看煙火，網址加 &solo 效果相同。開 [V20](http://127.0.0.1:4178/?scene=penghu&v20) 回看舊模型。兩版都可加 &view=street 或 &view=bridge，開場定格在 29.05 秒。

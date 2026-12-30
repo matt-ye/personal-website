@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { nightSky } from './atmosphere.js'
+import { unify } from './palette36.js'
 import { riverSurface } from './river17.js'
 import { chapters, waterfront } from './tamsui-score.js'
 
@@ -193,6 +194,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     const kit = { data, resort:eda?.resort, scene: model, batch, mobile, beam, dream:data.dream,plaza:dream?.plaza,mapped: !!data.region }
     const animate = south?south.build(kit):mapped?mapped.build(kit,data):harbor ? harbor.build(kit, data.harbor) : build(id, kit)
     const extra = data.region?.buildRegion(kit, data)
+    if(!legacy) unify(model)
     const staticMesh = model.children.find((child) => child.userData.contact)
     data.outline = mapped?null:harbor ? data.harbor.outline : staticMesh?.geometry.attributes.position.array
     const materials = new Set()

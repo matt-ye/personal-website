@@ -2,7 +2,8 @@ import * as T from 'three'
 
 // Sample the live trail heads after the show has applied fades, cuts and
 // shuffle. The two energy-weighted centres are shared by all static batches.
-export function lakeLight(model, mobile) {
+// gain: how strongly bursts tint the ground. Dense, warm shows need less.
+export function lakeLight(model, mobile, gain = 1) {
   const sources = [new T.Vector3(), new T.Vector3()]
   const colors = [new T.Vector3(), new T.Vector3()]
   const energy = [0, 0]
@@ -87,7 +88,7 @@ export function lakeLight(model, mobile) {
       if (energy[i]) {
         sources[i].divideScalar(energy[i])
         const brightness = 1 - Math.exp(-energy[i] / (mobile ? 32 : 90))
-        colors[i].multiplyScalar(brightness / energy[i])
+        colors[i].multiplyScalar((gain * brightness) / energy[i])
       }
   }
   return { update, sources, colors }
