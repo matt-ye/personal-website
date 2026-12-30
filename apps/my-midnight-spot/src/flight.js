@@ -4,6 +4,7 @@ import { createContact } from './contact15.js'
 import { miniMap } from './map15.js'
 import * as T from 'three'
 import { axis, levels } from './inertia24.js'
+import { stickInput } from './stick34.js'
 import { flightBounds } from './flight-bounds.js'
 
 // World axes: east +X, south +Z, five metres per scene unit.
@@ -155,42 +156,53 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       '°'
     if ($('#telemetry').textContent !== telemetry) $('#telemetry').textContent = telemetry
   }
-  function stick(id, axis) {
+  function stick(id, axis, single = false) {
     const el = $(id),
-      knob = el.firstElementChild
+      knob = el.firstElementChild,
+      // Touch screens accept a thumb anywhere in the surrounding pad.
+      pad = el.parentElement ?? el
+    let origin
     const update = (e) => {
       if (e.pointerId !== axis.id) return
-      const rect = el.getBoundingClientRect(),
-        radius = rect.width * 0.34
-      const dx = e.clientX - rect.left - rect.width / 2,
-        dy = e.clientY - rect.top - rect.height / 2
-      const k = Math.max(radius, Math.hypot(dx, dy))
-      axis.x = Math.abs(dx / k) < 0.15 ? 0 : dx / k
-      axis.y = Math.abs(dy / k) < 0.15 ? 0 : dy / k
+      const radius = el.clientWidth * 0.34
+      const next = stickInput(e.clientX - origin.x, e.clientY - origin.y, radius, single, axis.lock)
+      axis.x = next.x
+      axis.y = next.y
+      axis.lock = next.axis
       knob.style.transform = 'translate(' + axis.x * radius + 'px,' + axis.y * radius + 'px)'
       wake()
     }
-    el.onpointerdown = (e) => {
+    pad.onpointerdown = (e) => {
       if (!manual() || !flying || axis.id != null) return
+      const rect = el.getBoundingClientRect()
+      const rest = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
       axis.id = e.pointerId
-      el.setPointerCapture(e.pointerId)
+      axis.lock = ''
+      origin = rest
+      if (e.pointerType === 'touch') {
+        origin = { x: e.clientX, y: e.clientY }
+        el.style.translate = origin.x - rest.x + 'px ' + (origin.y - rest.y) + 'px'
+      }
+      pad.setPointerCapture(e.pointerId)
       update(e)
     }
-    el.onpointermove = update
+    pad.onpointermove = update
     axis.stop = () => {
       axis.x = axis.y = 0
       axis.id = null
+      axis.lock = ''
       knob.style.transform = ''
+      if (el.style) el.style.translate = ''
     }
-    el.onpointerup =
-      el.onpointercancel =
-      el.onlostpointercapture =
+    pad.onpointerup =
+      pad.onpointercancel =
+      pad.onlostpointercapture =
         (e) => {
           if (axis.id === e.pointerId) axis.stop()
         }
   }
   stick('#move', move)
-  stick('#lift', lift)
+  stick('#lift', lift, true)
   const lag = levels.assist.lag
   const strafe = axis(lag, 0.001),
     travel = axis(lag, 0.001),
@@ -280,8 +292,8 @@ export function flightControls({ $, en, camera, orbit, canvas, data, grid, wake,
       else aim()
       hint.textContent = matchMedia('(pointer: coarse), (max-width:720px)').matches
         ? en
-          ? 'Left pad moves, right lifts and turns. Drag to aim.'
-          : '左桿移動，右桿升降與轉向。拖曳畫面調視角。'
+          ? 'Lower left moves, lower right lifts or turns. Drag above to look.'
+          : '左下方移動，右下方升降或轉向。拖曳上方畫面看四周。'
         : en
           ? 'WASD move · Q/E down/up · Drag or arrows to aim · Shift to boost'
           : 'WASD 移動，Q 降 E 升，拖曳或方向鍵轉鏡，Shift 加速。'
