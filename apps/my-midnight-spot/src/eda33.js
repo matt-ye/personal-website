@@ -51,7 +51,7 @@ function groundSampler({ heights: h, size: n, step }, stride) {
   }
 }
 
-export function resort({ scene, batch, beam, mobile, data }, b) {
+export function resort({ scene, batch, beam, mobile, data, lamps }, b) {
   const { blocks, roads, grass, park, rides } = data.eda
   data.ground = groundSampler(data.eda.grid, mobile ? 2 : 1)
   const height = data.ground,
@@ -97,10 +97,11 @@ export function resort({ scene, batch, beam, mobile, data }, b) {
         const a = j / count,
           c = (j + 1) / count
         land.face(p(a, -w / 2), p(c, -w / 2), p(c, w / 2), p(a, w / 2), w > 2 ? 0x3b4250 : 0x484853)
-        if (w > 2 && j % 3 === 0) {
+        if (j % (w > 2 ? 3 : mobile ? 7 : 5) === 0) {
           const [l, y, m] = p(a, w * 0.59)
           land.box(l, y - 0.55, m, 0.14, 3.8, 0.14, 0x637288)
           land.box(l, y + 3.25, m, 0.46, 0.28, 0.46, gold)
+          lamps?.push([l, y, m, 3.4])
         }
       }
     }
@@ -128,6 +129,7 @@ export function resort({ scene, batch, beam, mobile, data }, b) {
     tree(x, z + 5, h)
     land.box(x + 1, h, z + 6, 0.14, 3.5, 0.14, 0x576478)
     land.box(x + 1, h + 3.5, z + 6, 0.55, 0.44, 0.55, gold)
+    lamps?.push([x + 1, h, z + 6, 3.7])
     b.box(x, 18, z - 9, 4, 1.5, 7, 0x393951)
     b.box(x, 19.5, z - 9, 4, 0.32, 7, 0x587491)
     b.box(x, h - 0.5, z, 0.58, 6 - h, 0.58, 0xceb798)
@@ -216,6 +218,11 @@ export function resort({ scene, batch, beam, mobile, data }, b) {
       if (!detail) {
         if (len > 5) {
           paint(0, 1, roof - 2, 0.88, 0x314259)
+          // Offices, dormitories and classrooms keep some rooms lit on every floor.
+          for (let y = roof - 4.4; y > low + 3.4; y -= mobile ? 3.6 : 2.4)
+            for (let i = 0; i < Math.floor(len / 3); i++)
+              if (rng() < 0.3)
+                paint((i * 3 + 0.5) / len, (i * 3 + 2.4) / len, y, 1.05, rng() < 0.75 ? 0xe9b06f : 0x7fb0cf, 0.15)
           for (let i = 0; i < Math.floor(len / 6); i++)
             paint((i * 6) / len, (i * 6 + 3) / len, roof - 1.9, 0.52, rng() < 0.48 ? gold : 0x577897, 0.15)
         }

@@ -54,7 +54,7 @@ function wall(b, a, c, y, h, color) {
   b.face([a[0], y, a[1]], [c[0], y, c[1]], [c[0], h, c[1]], [a[0], h, a[1]], color)
 }
 
-function city({ batch, scene, mobile, beam }, g) {
+function city({ batch, scene, mobile, beam, lamps }, g) {
   const blocks = batch(),
     base = batch(),
     details = batch(),
@@ -103,8 +103,8 @@ function city({ batch, scene, mobile, beam }, g) {
       (a, c, d) => {
         if (mobile && width < 2 && Math.hypot(...a) > 135) return
         ribbon(base, a, c, 1.065, width, width >= 2 ? 0x1b2639 : 0x505664)
-        if (width < 3.2) return
-        ribbon(base, a, c, 1.09, 0.11, 0xc9935f)
+        if (width < 2.4) return
+        if (width >= 3.2) ribbon(base, a, c, 1.09, 0.11, 0xc9935f)
         for (let s = 3; s < d; s += mobile ? 18 : 11) {
           const x = a[0] + ((c[0] - a[0]) * s) / d + ((c[1] - a[1]) * width * 0.51) / d
           const z = a[1] + ((c[1] - a[1]) * s) / d - ((c[0] - a[0]) * width * 0.51) / d
@@ -112,12 +112,14 @@ function city({ batch, scene, mobile, beam }, g) {
             if (g.replaced!=null && z>235 && z<855 && x>-275 && x<180) {
               details.box(x,1,z,.16,3.5,.16,0x46556b)
               details.box(x,4.5,z,.66,.3,.66,s%2 ? 0xffc580 : ice)
+              lamps?.push([x, 1, z, 3.6])
               details.box(x,1.12,z,2.45,.04,2.45,0x795e4d)
             }
             continue
           }
           if (Math.hypot(x, z) < 195) details.box(x, 1, z, 0.13, 3.5, 0.13, 0x516075)
           details.box(x, 4.5, z, 0.5, 0.24, 0.5, 0xffc77d)
+          lamps?.push([x, 1, z, 3.6])
         }
       },
       false,

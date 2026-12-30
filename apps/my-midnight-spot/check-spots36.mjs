@@ -27,7 +27,7 @@ for (const [place, rows] of Object.entries(spots)) {
     if (sites[place]) assert(sites[place].views[id], place + ' has no pose ' + id)
   }
 }
-assert.equal(total, 87)
+assert.equal(total, 92)
 
 // Every shared stage: smooth flight, on the audience side, with the show in a phone frame.
 for (const [place, starts] of Object.entries({
@@ -74,4 +74,4 @@ for (const [place, starts] of Object.entries({
     console.log(place.padEnd(11), start.padEnd(9), Math.round((100 * seen) / all) + '% framed')
   }
 }
-console.log('87 named spots in nine places and the shared nine-shot director passed')
+console.log('92 named spots in nine places and the shared nine-shot director passed')

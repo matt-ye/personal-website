@@ -40,7 +40,14 @@ export async function prepare(data, views) {
       pier28: ['登船廊', 'Boarding deck', [-310, 24, 385], [-239, 15, 412]],
     })
   }
-  if(data.dream32)data.dream=await read('./dream32.json')
+  if(data.dream32){
+    data.dream=await read('./dream32.json')
+    geo.far=(await read('./skyline37.json')).towers
+    // Two mapped footprints are the canopies of the tram stop, modelled in dream32.js.
+    geo.buildings=geo.buildings.filter(([,p])=>!(p[0][0]>-102&&p[0][0]<-97&&Math.abs(p[0][1]+27.3)<0.1))
+    // 85 Sky Tower at its true bearing, shrunk like the rest of the far skyline.
+    data.far85=(await import('./tower85.js')).build85
+  }
   const project = (p) => p.map(([x, z]) => [5 * x, 5 * z])
   data.banks.push(...(geo.land ?? []).map((p) => [project(p)]))
   data.parks.push(...geo.parks.map(project))
@@ -54,14 +61,14 @@ function windows(material, rand) {
     h = 128,
     pixels = new Uint8Array(w * h * 4)
   const palette = [
-    [235, 175, 106],
-    [133, 199, 233],
-    [255, 235, 188],
-    [172, 170, 205],
+    [255, 178, 92],
+    [255, 205, 128],
+    [255, 226, 170],
+    [120, 190, 232],
   ]
   for (let y = 0; y < h; y += 4)
     for (let x = 0; x < w; x += 4) {
-      const c = rand() < 0.44 ? palette[Math.floor(rand() * 4)] : [0, 0, 0]
+      const c = rand() < 0.2 ? palette[Math.floor(rand() * 4)] : [0, 0, 0]
       for (let j = 0; j < 4; j++)
         for (let i = 0; i < 4; i++) {
           const n = ((y + j) * w + x + i) * 4
@@ -83,7 +90,12 @@ function windows(material, rand) {
       'uniform float uWindows;\n' +
       shader.fragmentShader.replace(
         '#include <map_fragment>',
-        'diffuseColor.rgb += texture2D(map,vMapUv).rgb*uWindows;',
+        '',
+      )
+      .replace(
+        '#include <color_fragment>',
+        // Panes glow on their own. Adding them before the wall tint left them almost black.
+        '#include <color_fragment>\ndiffuseColor.rgb += texture2D(map,vMapUv).rgb*uWindows;',
       )
   }
   return amount
@@ -100,9 +112,9 @@ function district(kit, geo, port) {
   const outline = batch()
   if (geo.far) {
     // OSM center + recorded height; simplified plan beyond the flight boundary.
-    for (const [x, z, h] of geo.far) {
-      const w = 6 + rand() * 5,
-        d = 5 + rand() * 5
+    for (const [x, z, h, half] of geo.far) {
+      const w = half ?? 6 + rand() * 5,
+        d = half ?? 5 + rand() * 5
       all.push([
         h,
         [
@@ -195,6 +207,16 @@ function district(kit, geo, port) {
           )
         }
         strip(w, 0.035, 0x263145)
+        // Side streets keep a sparse row of lamps, so blocks do not end in darkness.
+        if (kit.lamps && w < 5)
+          for (let t = 6; t < d; t += mobile ? 34 : 22) {
+            const u = x + ((a - x) * t) / d + dx * w * 0.6,
+              r = z + ((b - z) * t) / d + dz * w * 0.6
+            if (Math.abs(u) < 84 && Math.abs(r) < 54) continue
+            streets.box(u, 0, r, 0.11, 2.6, 0.11, 0x627286)
+            streets.box(u, 2.6, r, 0.4, 0.17, 0.4, 0xffc071)
+            kit.lamps.push([u, 0, r, 2.7])
+          }
         if (w >= 5) {
           strip(0.1, 0.051, 0xb5895a)
           for (let t = 1; t < d; t += 14) {
@@ -203,6 +225,7 @@ function district(kit, geo, port) {
             if (Math.abs(u) < 70 && Math.abs(r) < 45) continue
             streets.box(u, 0, r, 0.11, 3, 0.11, 0x627286)
             streets.box(u, 3, r, 0.44, 0.19, 0.44, 0xffc071)
+            kit.lamps?.push([u, 0, r, 3.1])
           }
         }
       }
@@ -215,7 +238,7 @@ function district(kit, geo, port) {
         streets.tri(...f.map((i) => [p[i][0], 0.02, p[i][1]]), new T.Color(0x193b35))
     scene.add(streets.mesh())
   }
-  return (lit) => (amount.value = lit ? 1.35 : 0.002)
+  return (lit) => (amount.value = lit ? 0.62 : 0.002)
 }
 
 export function buildRegion(kit, data) {
@@ -223,6 +246,17 @@ export function buildRegion(kit, data) {
   if (!g) return
   const lamps = district(kit, g, data.extended)
   if (data.extended) quay(kit)
+  let skyline
+  if (data.far85) {
+    const tower = new T.Group()
+    tower.position.set(-1.6, 0, -431)
+    tower.scale.setScalar(431 / 987.4)
+    kit.scene.add(tower)
+    // V28 draws the tower in the Love Bay frame, 42.87 degrees from this one.
+    skyline = data.far85({ ...kit, scene: tower, mobile: true }, { x: 0, z: 0, angle: 0.791 + 0.7482 })
+    // Contacts read untransformed geometry, and this tower is out of flying range.
+    for (const part of tower.children) delete part.userData.contact
+  }
   const landmarks = (data.models ?? []).map((build, i) => {
     const [x, z, angle] = i === 0 ? g.tower : g.terminal
     const group = new T.Group()
@@ -233,6 +267,7 @@ export function buildRegion(kit, data) {
   })
   const animate = (t, light, lit) => {
     lamps(lit)
+    skyline?.(t, light, lit)
     for (const { update } of landmarks) update(t, light, lit)
   }
   animate.focus = (camera) => {
@@ -246,7 +281,7 @@ export function buildRegion(kit, data) {
 }
 
 // Bumpers, painted service lane, mooring bollards and pools of apron light.
-function quay({ batch, scene, mobile }) {
+function quay({ batch, scene, mobile, lamps }) {
   const pier = batch()
   for (let i = 0; i < 31; i++) {
     const z = 315 + i * 5
@@ -258,6 +293,7 @@ function quay({ batch, scene, mobile }) {
     if (i % 3 === 0) {
       pier.box(-267.4, 1, z, 0.14, 3.95, 0.14, 0x508297)
       pier.box(-267.4, 4.95, z, 0.74, 0.18, 0.46, 0xffd796)
+      lamps?.push([-267.4, 1, z, 4])
       for (let j = 0; j < 3; j++)
         pier.box(
           -267.4,
