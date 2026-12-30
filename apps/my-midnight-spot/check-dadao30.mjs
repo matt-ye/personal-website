@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import { destination } from './src/tour26.js'
+import { director } from './src/director.js'
 import { batch } from './src/taipei.js'
 import { fireworks } from './src/show.js'
 import { createContact } from './src/contact15.js'
@@ -39,7 +40,7 @@ for (const mobile of [true, false]) {
     data.view = key
     data.aimTarget = target
     camera.position.set(...pos)
-    const cruise = site.cruise(camera)
+    const cruise = director(camera, (p) => (p.y = Math.max(p.y, 32)), site.stage)
     for (let j = 0; j < 150; j++) {
       cruise(j % 9, 0.5, 0.1, 2)
       const { x, y, z } = camera.position

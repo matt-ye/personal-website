@@ -9,6 +9,7 @@ export { chapters, penghuScore as score } from './penghu-score.js'
 
 // East +X, south +Z, local origin on the central arch. Watch west over the sea.
 const shrine = [temple[0] - center[0], 2.1, temple[1] - center[1]]
+export const stage = { radius: 0.88, altitude: 0.42, focus: 0.31, from: 55, look: [-10, 0] }
 export const views = {
   formation: ['燈光秀', 'Light show', [69, 12, -12], [-80, 56, 12]],
   hill: ['海上花火', 'Festival', [111, 16, -19], [-6, 17, 0]],

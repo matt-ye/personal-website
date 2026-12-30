@@ -13,6 +13,15 @@ const profiles = {
   eda: ['山城之輪', 'Hilltop wheel', 43, 0xffda75, 0xa694ff, 0xff5375],
   npm: ['水墨曲面', 'Ink curves', 12, 0xffd785, 0x96ffff, 0xf85847],
 }
+// How the nine director shots fit each site, from where its fireworks burst.
+const stages = {
+  dadaocheng: { radius: 1.25, altitude: 0.5, focus: 0.6, from: 29, look: [0, 40], homes: [0], arc: 0.8 },
+  sunmoon: { radius: 1.05, altitude: 0.5, focus: 0.62, from: 29, look: [3, 35], homes: [0], arc: 0.7 },
+  npm: { radius: 1.1, altitude: 0.42, focus: 0.75, from: 29, orbit: [8, 0], look: [-10, -110], homes: [-0.08], arc: 0.6 },
+  dream: { radius: 1.2, altitude: 0.6, focus: 0.85, from: 42, look: [0, -45], homes: [0], arc: 0.75 },
+  love: { radius: 1.05, altitude: 0.5, focus: 0.55, from: 29, look: [-5, 35], homes: [0, 3.02], arc: 0.52 },
+  eda: { radius: 1.32, altitude: 0.6, focus: 0.95, from: 42, look: [42, -45], homes: [0], arc: 0.6 },
+}
 function beam(b, a, end, width, color) {
   const axis = new T.Vector3().fromArray(end).sub(new T.Vector3().fromArray(a)).normalize()
   const u = new T.Vector3()
@@ -249,47 +258,6 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     }
     return kind
   }
-  function cruise(camera) {
-    let phase = 0
-    const p = new T.Vector3()
-    const detail = !!(mapped&&['dihua','traffic31','night31','boulevard','north','marina','ferry','south','mangrove'].includes(data.view)) || ['arch34','dance34','ink34','lake34','lawn33','park33','troy33','mall33','harborView', 'skyline', 'terminal', 'tower85', 'gate85', 'pier28'].includes(
-      data.view,
-    )
-    const start = camera.position.clone()
-    const target = detail ? new T.Vector3(...data.aimTarget) : null
-    const offset = detail ? start.clone().sub(target) : null
-    const up = new T.Vector3(0, 1, 0)
-    return (i, u, dt, pace) => {
-      const step = Math.min(0.1, dt)
-      phase += step * pace * 0.22
-      if (detail) {
-        const arc = {
-          dihua:.04,traffic31:.15,night31:.18,harborView: 0.074,
-          skyline: 0.138,
-          terminal: 0.42,
-          tower85: 0.48,
-          gate85: 0.18,
-          pier28: 0.27,
-        }[data.view]??.25
-        p.copy(offset)
-          .applyAxisAngle(up, arc * Math.sin(phase))
-          .add(target)
-        p.y += Math.min(14, offset.length() * 0.055) * Math.sin(phase * 1.3)
-        camera.position.copy(p)
-        camera.lookAt(target)
-        return
-      }
-      const angle = 0.85 * Math.sin(phase)
-      const radius = 171 + 26 * Math.cos(phase * 2) + i * 3
-      p.set(
-        Math.sin(angle) * radius,
-        aim + 13 + 20 * Math.sin(phase * 1.6),
-        Math.cos(angle) * radius,
-      )
-      camera.position.lerp(p, 1 - Math.exp(-step * 1.5))
-      camera.lookAt(0, aim, 0)
-    }
-  }
   const poster = {
     dadaocheng: 28.86,
     sunmoon: 28.88,
@@ -304,7 +272,7 @@ export async function destination(id, legacy = false, v27 = false,v28=false,v29=
     score: south?.score??eda?.score??dream?.dreamScore??mapped?.score??harbor?.score ?? score,
     create,
     shot,
-    cruise,
+    stage: stages[id],
     data,
     chapters:
       mapped?.chapters??harbor?.chapters ??

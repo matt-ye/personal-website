@@ -12,7 +12,7 @@ tags: [Three.js, 互動設計, 煙火]
 
 ## 同一秒，換個位置
 
-先開[澎湖的海面倒影](/projects/my-midnight-spot/?scene=penghu&view=mirror)，讓時間停在 29.05 秒。切到「海上花火」，彩虹橋縮成一道細線，天上多了一隻用光點排成的海鳥。再按「海上回望」，馬公的街燈就成了煙火的背景。
+先開[澎湖的虹橋倒影](/projects/my-midnight-spot/?scene=penghu&view=mirror)，讓時間停在 29.05 秒。切到「觀音亭花火」，彩虹橋縮成一道細線，天上多了一隻用光點排成的海鳥。再按「外海望馬公」，馬公的街燈就成了煙火的背景。
 
 ![三支手機分別顯示台北、淡水與澎湖的煙火](/images/projects/my-midnight-spot/card.webp)
 

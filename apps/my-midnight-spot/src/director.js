@@ -54,15 +54,39 @@ function spring(value, rate) {
     return value
   }
 }
-export function director(camera, constrain, river = false, penghu = false) {
+// Taipei is the reference. Other stages scale the same nine shots: orbit is the
+// circle's center, look is what the lens faces, both [x, z]. A stage with homes
+// swings within arc of the nearest one instead of circling behind its landmark.
+const taipei = { radius: 1, altitude: 1, focus: 1, from: 55 }
+export function director(camera, constrain, stage = taipei) {
   const p = camera.position
-  const distance = Math.hypot(p.x, p.z)
+  const [cx, cz] = stage.orbit ?? [0, 0],
+    [lx, lz] = stage.look ?? [0, 0]
+  const { homes, arc } = stage
+  let yaw = Math.atan2(p.x - cx, p.z - cz),
+    distance = Math.hypot(p.x - cx, p.z - cz),
+    height = p.y,
+    elapsed = 0,
+    home = 0,
+    phase = 0
+  if (homes) {
+    const off = (a) => Math.atan2(Math.sin(yaw - a), Math.cos(yaw - a))
+    home = homes.reduce((a, b) => (Math.abs(off(b)) < Math.abs(off(a)) ? b : a))
+    yaw = home + off(home)
+    phase = Math.asin(MathUtils.clamp((yaw - home) / arc, -1, 1))
+    // Too far to fly there in one breath: cut to the show, as an editor would.
+    if (distance > 260 || Math.abs(yaw - home) > arc + 1) {
+      yaw = home + arc * Math.sin(phase)
+      distance = 170 * stage.radius
+      height = 100 * stage.altitude
+      elapsed = 2
+    }
+  }
   const radius = spring(distance, 2.3),
-    altitude = spring(p.y, 2.1)
-  const focus = spring(river ? 22 : 55, 2.7),
+    altitude = spring(height, 2.1),
+    turn = spring(yaw, 1.6)
+  const focus = spring(stage.from, 2.7),
     speed = spring(0, 3.2)
-  let yaw = Math.atan2(p.x, p.z),
-    elapsed = 0
   const orientation = camera.quaternion.clone(),
     target = new Vector3()
   return (id, progress, seconds, pace) => {
@@ -71,17 +95,19 @@ export function director(camera, constrain, river = false, penghu = false) {
     const [a, b] = shots[id]
     const u = MathUtils.smoothstep(progress, 0, 0.87)
     const goal = (i) => MathUtils.lerp(a[i], b[i], u)
-    const r = radius(goal(0) * (penghu ? 0.88 : river ? 1.34 : 1), dt)
-    yaw += MathUtils.degToRad(speed(goal(3) * pace, dt)) * dt
+    const r = radius(goal(0) * stage.radius, dt)
+    const step = MathUtils.degToRad(speed(goal(3) * pace, dt)) * dt
+    if (homes) {
+      phase += step / arc
+      yaw = turn(home + arc * Math.sin(phase), dt)
+    } else yaw += step
     p.set(
-      Math.sin(yaw) * r,
-      altitude(goal(1) * (penghu ? 0.42 : river ? 0.61 : 1), dt),
-      Math.cos(yaw) * r,
+      cx + Math.sin(yaw) * r,
+      altitude(goal(1) * stage.altitude, dt),
+      cz + Math.cos(yaw) * r,
     )
     constrain(p)
-    camera.lookAt(
-      target.set(penghu ? -10 : 0, focus(goal(2) * (penghu ? 0.31 : river ? 0.41 : 1), dt), 0),
-    )
+    camera.lookAt(target.set(lx, focus(goal(2) * stage.focus, dt), lz))
     if (elapsed < 1.25)
       camera.quaternion.slerp(orientation, 1 - MathUtils.smoothstep(elapsed, 0, 1.25))
   }

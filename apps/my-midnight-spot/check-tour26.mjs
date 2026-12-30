@@ -4,6 +4,7 @@ import { destination } from './src/tour26.js'
 import { createContact } from './src/contact15.js'
 import { batch } from './src/taipei.js'
 import { fireworks } from './src/show.js'
+import { director } from './src/director.js'
 
 for (const id of ['dadaocheng', 'love', 'sunmoon', 'npm', 'dream', 'eda']) {
   for (const mobile of [true, false]) {
@@ -18,7 +19,7 @@ for (const id of ['dadaocheng', 'love', 'sunmoon', 'npm', 'dream', 'eda']) {
     for (const t of [0, 4, 14, 22, d.poster, 31.9]) {
       update(t, render(t, 0.01), 32, t, true, t, true)
       d.shot(camera, () => {}, t, 'mix')
-      d.cruise(camera)(2, 0.4, 0.05, 1)
+      director(camera, () => {}, d.stage)(2, 0.4, 0.05, 1)
       assert.ok(camera.position.toArray().every(Number.isFinite))
     }
     assert.ok(d.data.outline.every(Number.isFinite))

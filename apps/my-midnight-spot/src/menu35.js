@@ -1,16 +1,5 @@
 // The stage is the page. Everything else lives one tap away in a single sheet.
-const wide = 'hill street avenue air bridge junction'
-const groups = {
-  taipei: ['hill air', 'closeup mirror bridge'],
-  tamsui: ['hill air', 'closeup bridge north south'],
-  penghu: ['hill air ferry junction', 'closeup formation street bridge'],
-  dadaocheng: [wide + ' mangrove', 'north'],
-  sunmoon: [wide + ' mangrove', 'closeup north south'],
-  dream: [wide, 'closeup cab32'],
-  love: [wide + ' harborView skyline', 'closeup tower85 terminal gate85'],
-  eda: [wide, 'closeup park33 troy33'],
-  npm: [wide, 'closeup arch34 ink34'],
-}
+import { spots } from './spots36.js'
 
 export function menu($, en, scene) {
   const root = document.documentElement,
@@ -83,23 +72,17 @@ export function menu($, en, scene) {
     // Called once the scene has named its camera spots.
     ready(stop) {
       halt = stop
-      const [panorama, landmark] = groups[scene].map((ids) => ids.split(' '))
-      const boxes = [
-        en ? 'Wide' : '全景',
-        en ? 'Landmarks' : '地標',
-        en ? 'Streets and water' : '街景與水岸',
-      ].map((name) => {
+      const names = en
+        ? ['Wide', 'Landmarks', 'Streets and water']
+        : ['全景', '地標', '街景與水岸']
+      spots[scene].forEach((row, i) => {
         const box = document.createElement('div'),
           head = document.createElement('h3')
-        head.textContent = name
+        head.textContent = names[i]
         box.className = 'choices'
+        for (const [id] of row) box.append($('#' + id))
         $('#spots').append(head, box)
-        return box
       })
-      for (const button of [...$('#views').querySelectorAll('button:not(#reset)')]) {
-        const slot = panorama.includes(button.id) ? 0 : landmark.includes(button.id) ? 1 : 2
-        boxes[slot].append(button)
-      }
       toast()
     },
   }

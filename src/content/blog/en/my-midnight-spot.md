@@ -12,7 +12,7 @@ That moment is why I made [My Midnight Spot](/en/projects/my-midnight-spot/). In
 
 ## Same second, different place
 
-Open [Reflections in Penghu](/en/projects/my-midnight-spot/?scene=penghu&view=mirror) and leave the clock at 29.05 seconds. Switch to Festival. The bridge shrinks to a thin line and a seabird made of lights appears overhead. Choose Offshore and the streetlights of Magong become the backdrop.
+Open [Reflections in Penghu](/en/projects/my-midnight-spot/?scene=penghu&view=mirror) and leave the clock at 29.05 seconds. Switch to Guanyinting fireworks. The bridge shrinks to a thin line and a seabird made of lights appears overhead. Choose Magong from the sea and the streetlights of Magong become the backdrop.
 
 ![Three phone screens showing Taipei, Tamsui and Penghu](/images/projects/my-midnight-spot/card.webp)
 
