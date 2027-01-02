@@ -6,6 +6,7 @@ import { join, relative, sep, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { htmlToMarkdown } from './scripts/lib/html-to-markdown.mjs';
 import { scanTwins, locateInSource } from './scripts/lib/check-placeholders.mjs';
+import { SHOW_DRAFTS, DRAFT_MARKER } from './scripts/lib/preview-drafts.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const SITE = 'https://mattye.dev';
@@ -492,6 +493,10 @@ function verifyI18nHreflang() {
           } catch { return null; }
         };
 
+        const isDraftPage = (file) => {
+          try { return readFileSync(file, 'utf8').includes(DRAFT_MARKER); } catch { return false; }
+        };
+
         const problems = [];
         for (const p of enPages) {
           const rel = p.replace(/^\/|\/$/g, '');
@@ -502,6 +507,9 @@ function verifyI18nHreflang() {
             problems.push(`${p} 有 /en/ 版但找不到中文版 dist${p}index.html`);
             continue;
           }
+          /* 預覽部署的草稿頁放行：草稿還沒登記進 MIGRATED_PATHS 是正常的，
+             翻成 draft: false 之後（記號消失）這裡照常檢查。 */
+          if (SHOW_DRAFTS && isDraftPage(enFile)) continue;
           if (!hasHreflang(enFile)) problems.push(`/en${p} 缺 hreflang`);
           if (!hasHreflang(zhFile)) problems.push(`${p} 缺 hreflang（有 /en 版卻沒互指）`);
         }
